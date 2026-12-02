@@ -964,7 +964,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1085</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1086</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1048,7 +1048,7 @@ function schedulePrologue(){ if(state._proStarted) return; state._proStarted=tru
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
 function toScandal(){ if(state.phase==="scandal") return; state.phase="scandal"; $("#lock-date").textContent="11月2日 日曜日"; $("#news-note").textContent="11月2日（日）夜"; $("#skip-btn").style.display="none"; chapterCard("第6話","バレた日",(state._route==="dating"?"バレたのは、二人の関係だった。アプリと熱愛、両方が表に出た。":"バレたのは、恋じゃなかった。アプリを開いていた、その事実だけだった。")+"<br><span class=\"cc-when\">11月2日（日）夜 —— LINEを開いて様子を見てね</span>"); addDayChip("11月2日（日）"); scheduleFirstPush(); }
 function chapter(n){ if(state.phase!=="prologue") return; state.chapter=n; const LD={1:"9月27日 土曜日",2:"10月4日 土曜日",3:"10月12日 日曜日",4:"10月18日 土曜日",5:"11月1日 土曜日"}; if(LD[n]) $("#lock-date").textContent=LD[n]; const ND={1:"9月27日（土）夜",2:"10月4日（土）夜",3:"10月12日（日）夜",4:"10月18日（土）夜",5:"11月1日（土）夜"}; if(ND[n]) $("#news-note").textContent=ND[n]; const t=state._token; if(n===1) ch1(t); else if(n===2) ch2(t); else if(n===3) ch3(t); else if(n===4) ch4(t); else if(n===5) ch5(t); }
-async function ch1(t){ setChapterWidget("第1話『最初のSuper Like』","Tinderで、運命のスワイプ。"); chapterCard("第1話","最初のSuper Like","分かっててスワイプした先に、推し本人。——眠れるわけが、ない。<br><span class=\"cc-when\">9月27日（土） ・ Tinderで出会った日 —— ホームの Tinder を開いてね</span>"); state._tinderWaiting=true; toast("<b>Tinder</b>を開いて、スワイプしてみて"); }
+async function ch1(t){ setChapterWidget("第1話『最初のSuper Like』","分かってて、右に振った夜。"); chapterCard("第1話","最初のSuper Like","試されて、見透かされて、それでも眠れなかった夜。<br><span class=\"cc-when\">9月27日（土） ・ Tinderで出会った日 —— ホームの Tinder を開いてね</span>"); state._tinderWaiting=true; toast("<b>Tinder</b>を開いて、スワイプしてみて"); }
 async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2話『ちゃんとしたデート』","2回目に会う日。今日は、最初からデートと決めてきた。"); chapterCard("第2話","ちゃんとしたデート","一度会ってしまった二人。今度は、最初からデートと決めて会う一日。<br><span class=\"cc-when\">10月4日（土） ・ 待ち合わせ場所 —— LINEを開いてね</span>"); later(()=>toast("📍 <b>待ち合わせ</b>：柱のそば、黒キャップ。私を見つけて、小さく手が上がった。…2回目やのに、初めてみたいに緊張した"),500); later(()=>toast("💭 <b>（歩き方も、後ろ姿も、もう覚えてる。……『デート』と言い切られた日から、ずっとこの日を考えてた）</b>"),2400); later(()=>toast("💓 <b>（近づくにつれて、どんどん緊張してくる。2回目でも、まるで慣れへん）</b>"),4700); later(()=>toast("🚶 <b>（人混みで離れかけたら、袖口をそっと掴まれた。指先だけ。…なのに、熱い）</b>"),6900);
   await himMsg("…お、なお",700); if(!alive(t))return; await himMsg("ほんまに、来てくれたんやな"); if(!alive(t))return; await himMsg("今日は、最初からデートやで"); if(!alive(t))return; await himMsg("今日は、楽しませたいねん。最初から、ずっと"); if(!alive(t))return;
   if(!alive(t))return; askChoices("なおの反応は——",[
@@ -2428,100 +2428,101 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     tChip("9月27日（土）夜 —— マッチした日");
     tNote("（来た。……分かってて右に振ったのに、心臓が先に騒いでる。画面の向こうは、井汲大翔本人や）");
     await tThem("…マッチ、ありがとう",600);
-    await tThem("ひろとです。……本物の、ほう");
-    await tThem("……知ってて、来たんやろ");
-    await tThem("プロフの写真、全部見た。……3周した");
-    await tThem("笑ってるやつで、手が止まった");
-    await tThem("…気づいたら、また開いてた");
-    tNote("（隠す気、ゼロやん。……まあ、知ってて来た私も、人のこと言えへんけど）");
+    await tThem("ひろとです。……偽物ちゃうで");
+    await tThem("先に聞くわ");
+    await tThem("最後に見た俺の配信、覚えてる？");
+    tNote("（試されてる。……ファンってバレるかどうかの瀬戸際やん、これ）");
     tChoices("なおの返信を選んで",[
-      {label:"隠しても無駄っぽいし、言うわ。……ファンです", fn:async()=>{ await tThem("……やっぱり"); await tThem("ファンの人やったんや"); step2(); }},
-      {label:"写真の感想、詳しく聞かせて", fn:async()=>{ await tThem("カフェのやつ"); await tThem("あれ見て、即決やった。迷う余地、なかった"); await tThem("…あの写真の笑い方、ずるいねん"); step2(); }},
-      {label:"分かってて選んだ。後悔は、まだない", fn:async()=>{ await tThem("…強気やな"); await tThem("後悔は、させへん……たぶん、な"); step2(); }}
+      {label:"覚えてる。最後の曲、予定と変えたやろ", fn:async()=>{ await tThem("……正解"); await tThem("あれ気づいたの、なおが初めてや"); await tThem("……ちょっと、話変わってきたな"); step2(); }},
+      {label:"隠しても無駄っぽいし、言うわ。……ファンです", fn:async()=>{ await tThem("自分から言うんや"); await tThem("……その正直さ、好きやけど"); await tThem("隠し事、下手そうやな、なお"); step2(); }},
+      {label:"セトリより、最後の挨拶のほうが残ってる", fn:async()=>{ await tThem("挨拶、な"); await tThem("……あの日、誰に向けて言うたか、今なら言えるけど"); await tThem("それは、会えたらな"); step2(); }}
     ]);
   }
   async function step2(){
-    await tThem("聞いてもいい？");
-    await tThem("なおって、実際に会うタイプ？");
-    await tThem("文字だけのやり取り、あんま得意ちゃうねん");
-    await tThem("顔見て、声聞いて、話したいねん");
-    await tThem("…合わんかったら、その場で解散でええし");
-    tNote("（もう会う前提で話が進んでる。……断る理由を、探してる自分がおらん）");
+    await tThem("ほな、ルール決めよ");
+    await tThem("会えたら、質問3つずつな");
+    await tThem("答えられへんかったほうが、プリン奢り");
+    await tThem("……文字で先に聞くのは、なしやで");
+    await tThem("直接聞きたいねん。顔見て");
+    tNote("（ゲームの形してるけど、中身はただの『会いたい』やん。……乗るけど）");
     tChoices("なおの返信を選んで",[
-      {label:"うん、会いたい。今日の流れ次第で", fn:async()=>{ stepMorning(); }},
-      {label:"秘密。会えた人だけ知ってる", fn:async()=>{ await tThem("秘密、多いな。……気になるやつ"); stepLazy(); }}
+      {label:"いいよ。その代わり、私の質問は容赦せえへん", fn:async()=>{ stepMorning(); }},
+      {label:"質問より先に、秘密一個ちょうだい", fn:async()=>{ await tThem("……欲張りやな"); await tThem("ほな、秘密の交換からやな"); stepLazy(); }}
     ]);
   }
   async function stepMorning(){
-    await tThem("ほんまに？");
-    await tThem("ほな今週、どっか一回、会わへん？");
-    await tThem("夜、都合つく日ある？");
-    tNote("（初日から、夜に誘ってくる。逃げ道のない言い方、ずるい）");
+    await tThem("来週の予定、今見てる");
+    await tThem("レッスン、収録、レッスン……");
+    await tThem("空いてる夜、一晩だけあった");
+    await tThem("……そこ、なおに使いたいねんけど");
+    tNote("（一晩しかない空きを、初日に差し出してくる。……軽いのか、本気の顔してるのか、分からん）");
     tChoices("なおの返信を選んで",[
-      {label:"夜からでいいよ。飲む感じで", fn:async()=>{ await tThem("…いいの？"); await tThem("夜がええんや。……覚えとく"); await tThem("…夜のほうが、色々と、な"); stepWork(); }},
-      {label:"焦らすのも、悪くないけど？", fn:async()=>{ await tThem("焦らす気は、ないけど"); await tThem("なおのペース、知りたいわ"); stepWork(); }}
+      {label:"その一晩、私で埋めていいん？", fn:async()=>{ await tThem("埋めて"); await tThem("……埋めてほしい、が正解やな"); await tThem("夜のほうが、素が出るし。……俺も、なおも"); stepWork(); }},
+      {label:"焦らすのも、悪くないけど？", fn:async()=>{ await tThem("焦らされたら、余計に考えるけどな"); await tThem("……なおのこと"); stepWork(); }}
     ]);
   }
   async function stepLazy(){
     tNote("（秘密の交換とか、言い出すのずるい。気にならんわけ、ないやん）");
-    await tThem("俺も一個だけ、秘密にしとこ");
+    await tThem("俺の秘密、先に半分だけ言うわ");
+    await tThem("本名で呼ばれたら、俺、だいぶ弱い");
     tChoices("なおの返信を選んで",[
-      {label:"一個だけ？ 気になるやん", fn:async()=>{ await tTyping(1700); await tThem("…会えたら、教える"); await tThem("直接、な"); await tThem("…耳元で、な"); await tThem("…逃げんなよ"); stepWork(); }},
-      {label:"フェアでいこ。秘密は秘密のまま", fn:async()=>{ await tThem("フェア、大事やな"); stepWork(); }}
+      {label:"半分じゃなくて、全部聞きたい", fn:async()=>{ await tTyping(1700); await tThem("残り半分は、会えたとき"); await tThem("その場で、試してみ"); await tThem("……近くで、呼んでみてな"); await tThem("逃げるかどうかは、保証せえへんけど"); stepWork(); }},
+      {label:"フェアでいこ。秘密は秘密のまま", fn:async()=>{ await tThem("フェア、大事やな"); await tThem("……守れるかな、俺"); stepWork(); }}
     ]);
   }
   async function stepWork(){
     await tThem("先に言っとく");
-    await tThem("平日は、レッスンでだいたい埋まってて");
-    await tThem("返事、空く日あると思う。……待たせたら、ごめんな");
+    await tThem("俺、普段あんま喋らんねん");
+    await tThem("喉、守らなあかんくて");
+    await tThem("……やのに、なおには、喋りすぎてる");
     tChoices("なおの返信を選んで",[
-      {label:"知ってる。レッスンも、本番も", fn:async()=>{ await tTyping(1900); await tThem("…そこまで見てるんやな"); await tThem("隠す気は、最初からないけど"); tNote("（隠す気がない、っていうより、隠せてへん。そういうとこ、ちょっと不思議やった）"); stepFood(); }},
-      {label:"忙しい人の空き時間、独占したい", fn:async()=>{ await tThem("ありがとう"); await tThem("空いたら、連絡するわ"); await tThem("…その代わり、俺の空き時間は、全部なおで埋めて"); stepFood(); }},
-      {label:"じゃあ会える日、貴重やね", fn:async()=>{ await tThem("せやねん"); await tThem("会える日は、ちゃんと会いたいねん"); await tThem("…会えたら、帰すの下手やけどな"); stepFood(); }}
+      {label:"知ってる。レッスンも、本番も", fn:async()=>{ await tTyping(1900); await tThem("…そこまで見てるんやな"); await tThem("じゃあ、俺の声の調子も、分かるんや"); tNote("（分かってて、言ってる。今日の声が少し掠れてることまで、言い当てられるかどうか試されてる気がした）"); stepFood(); }},
+      {label:"じゃあ、その声、私にだけ使って", fn:async()=>{ await tThem("……独占欲、強いな"); await tThem("ええよ"); await tThem("その代わり、なおの声も、俺だけに聞かせて"); stepFood(); }},
+      {label:"喋らん時間も、一緒におりたい", fn:async()=>{ await tThem("沈黙、気まずないタイプ？"); await tThem("……それ、一番危ないやつや"); await tThem("隣におるだけで、ええってことやろ"); stepFood(); }}
     ]);
   }
   async function stepFood(){
     tChip("9月28日（日）");
     await tThem("おはよ");
-    await tThem("…なぁ");
-    await tThem("今夜、空いてない？");
+    await tThem("昨日、寝れた？");
+    await tThem("……俺は、あんまり");
+    await tThem("なぁ、今夜の話、していい？");
     tNote("（2日目で、今夜。昨日の続きみたいな速さで、距離を詰めてくる）");
-    
     tChoices("なおの返信を選んで",[
-      {label:"今夜って、今日の夜のこと？", fn:async()=>{ await tThem("うん、今日"); await tThem("…急すぎる？"); await tThem("…我慢は、したほうやで。一晩"); stepMaron(); }},
-      {label:"会いたい、ってことやろ", fn:async()=>{ await tTyping(1700); await tThem("うん"); await tThem("…ほんまに、会いたいねん"); stepMaron(); }},
-      {label:"直球すぎ。……嫌いじゃないけど", fn:async()=>{ await tThem("自覚はある"); await tThem("でも今日がいいねん。……待てんくなった"); stepMaron(); }}
+      {label:"今夜って、今日の夜のこと？", fn:async()=>{ await tThem("うん、今日"); await tThem("行きたい店、今日で限定プリン終わるねん"); await tThem("……口実やけどな"); stepMaron(); }},
+      {label:"口実、要るん？", fn:async()=>{ await tTyping(1700); await tThem("……要らんかったな"); await tThem("会いたい。それだけや"); stepMaron(); }},
+      {label:"直球すぎ。……嫌いじゃないけど", fn:async()=>{ await tThem("自覚はある"); await tThem("でも、今日逃したら、次いつになるか分からん"); await tThem("……分からんまま、待つのが一番嫌やねん"); stepMaron(); }}
     ]);
   }
   async function stepMaron(){
-    await tThem("ちょい待ち、マロンが暴れてる");
-    await tPhoto("assets/maron-close.jpg","確保。スマホ咥えて逃げた犯人");
+    await tThem("出かける準備してたら、止められた");
+    await tPhoto("assets/maron-close.jpg","レッスンバッグの上。……この顔で見られたら、出られへん");
     tNote("（投稿で何度も見たマロン。その写真が、今日は私にだけ届いた）");
-    await tThem("あいつ、俺のスマホ好きみたいで");
+    await tThem("こいつ、俺が出かける日、分かるねん");
     tChoices("なおの返信を選んで",[
-      {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えるわ"); await tThem("あいつ、すぐ顔に出る"); stepNight(); }},
-      {label:"またスマホ持って逃げてるんや笑", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("マロンの癖まで、覚えてるんや"); tNote("（知ってる前提で進む会話。画面越しのはずやのに、距離が縮んでいく気がした）"); stepNight(); }},
-      {label:"犬にまで好かれてるんやな", fn:async()=>{ await tTyping(1600); await tThem("…マロンは特別やねん"); await tThem("…なおも、特別やけどな"); stepNight(); }}
+      {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えたら、この顔すると思うで"); await tThem("……俺より、人気あるけどな"); stepNight(); }},
+      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("俺の帰り、待つのもいつもやねん"); tNote("（知ってる前提で進む会話。画面越しのはずやのに、距離が縮んでいく気がした）"); stepNight(); }},
+      {label:"マロンと私、どっちが待つの上手いと思う？", fn:async()=>{ await tTyping(1600); await tThem("……比べるんや"); await tThem("マロンは素直やで"); await tThem("なおは、素直ちゃうとこが、気になるねんけど"); stepNight(); }}
     ]);
   }
   async function stepNight(){
     tChip("9月28日（日）夜");
     await tThem("なぁ");
-    await tThem("夜、眠れへんとき、何してる？");
-    await tThem("…俺のは、言われへんほうのやつやけど");
-    await tThem("…なおのは、聞きたいけど");
-    await tThem("…答えたら、俺も言うけど");
+    await tThem("眠れへん夜に聴く曲、決まってる？");
+    await tThem("俺のは、自分の曲ちゃうねん");
+    await tThem("……誰にも、言うたことないやつ");
     tNote("（夜の話題に、わざと寄せてきてる。分かってるのに、乗ってしまう）");
     tChoices("なおの返信を選んで",[
-      {label:"大翔の投稿、遡ってる", fn:async()=>{ await tThem("…だいぶ遡ったんちゃう"); await tThem("…遡った先で、手が止まった写真、あるやろ"); stepNight2(); }},
-      {label:"大翔の声、聞いてる", fn:async()=>{ await tThem("…起きてるんやな"); await tThem("ほな、もうちょっと話そか"); stepNight2(); }}
+      {label:"大翔の投稿、遡ってる", fn:async()=>{ await tThem("曲やなくて、俺なんや"); await tThem("…遡った先で、手が止まった写真、あるやろ"); stepNight2(); }},
+      {label:"じゃあ交換。私の眠れへん夜の曲、送る", fn:async()=>{ await tThem("……交換な"); await tThem("送られたら、俺も送る"); await tThem("俺の、聴いて寝られへんくなっても、知らんで"); stepNight2(); }}
     ]);
   }
   async function stepNight2(){
-    await tThem("風呂入ってるときが、一番頭冴えるねん");
-    await tThem("…湯船で、なおのこと考えてた");
-    tNote("（風呂入りながら、私のこと考えてたんや。……そういう想像、させるのうまい）");
+    await tThem("曲、聴いた");
+    await tThem("…なおの選ぶ曲、夜の顔してた");
+    tNote("（曲ひとつで、ここまで言われるなんて。……心臓に悪い）");
     await tThem("…なぁ、なお");
+    await tThem("今、どんな格好で聴いてるん？");
     await tThem("文字だけやと、足りひん");
     await tThem("声、聞きたい");
     await tThem("…顔も、見たい");
@@ -2533,17 +2534,16 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     (function(){ try{pop();}catch(e){} const d=document.createElement("div"); d.className="t-bub me"; d.style.padding="6px"; d.innerHTML='<img loading="lazy" decoding="async" src="assets/nao-send.jpg" alt="" style="width:190px;max-width:100%;border-radius:12px;display:block">'; const tc=document.getElementById("tchat"); tc.appendChild(d); tc.scrollTop=99999; })();
     await tTyping(2400);
     await tThem("…っ");
-    await tThem("……びっくりした");
-    await tThem("めっちゃ、可愛いやん");
-    await tThem("…ずるいわ。その顔で、その格好は");
-    await tThem("…画面越しじゃ、足りひんわ");
+    await tThem("……待って");
+    await tThem("この写真、アプリの他の誰かにも、送ったことあるん？");
+    await tThem("……ないって、言って");
     await tThem("…他の誰にも、見せんなよ");
     await tThem("…それ、俺だけにしといて");
     tNote("（送って、よかった。そう思った。……思ってしまった）");
     await tTyping(2600);
     await tThem("…俺も、送る");
+    await tThem("さっき風呂上がりに、撮ったやつ");
     await tPhoto("assets/hiroto-send.jpg");
-    await tThem("真似、したくなった");
     await tThem("…見たら、消してな");
     tNote("（心臓がうるさい。……保存、した）");
     await tTyping(2100);
@@ -2554,15 +2554,14 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     tNote("（……ずるい。今夜眠れんくなるの、確定したやん）");
     await tTyping(2300);
     await tPhoto("assets/hiroto-send2.jpg");
-    await tThem("…止まらんくなった");
-    await tThem("…なおにだけ、見せたかったやつ");
+    await tThem("…もう一枚は、言い訳できひんやつ");
+    await tThem("誰にも、見せたことない");
     await tThem("…実物は、もっと近くにおるけどな");
     await tTyping(1600);
     await tThem("…ほんまは、もっとあるねん");
     await tThem("…今夜は、ここまで。続きは、会えたら");
     await tThem("…会えたら、の続きは、もっと近くで、な");
     tNote("（『もっと近く』がどういう距離か。分かってて、言ってる。……分かってて、聞いてる）");
-    tNote("（……完全に、寝られへんやつやん）");
     tNote("（入力中が、点いて、消えて、また点いた。……『会いたい』って打つだけやのに、そんなに迷うんや、この人）");
     tChoices("なおの返信を選んで",[
       {label:"夜にそれは反則。…もっと、見せて", fn:async()=>{ await tTyping(1800); await tThem("…見せたやろ"); await tThem("次は、なおが見せてな"); stepFirstNight(); }},
@@ -2581,15 +2580,17 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await new Promise(r=>setTimeout(r,2100));
     tNote("（目が合った瞬間、分かった。……何百回も画面で見た顔が、ほんまに目の前にいる）");
     await new Promise(r=>setTimeout(r,2100));
-    tNote("彼が先に口を開いた。「…気づいてたやろ」——笑って、頷くしかなかった");
+    tNote("彼が先に口を開いた。「…思ってたより、小さいな」——笑って、頷くしかなかった");
     await new Promise(r=>setTimeout(r,2100));
     tNote("名乗りは、短かった。「井汲大翔です」。……何度も画面で見てた顔が、目の前で笑ってる");
     await new Promise(r=>setTimeout(r,2100));
-    tNote("一軒目では近くの席で、二軒目ではもっと近くで。時間の感覚だけ、どこかに置いてきた");
+    tNote("一軒目に入る前に寄ったコンビニで、彼は迷わずコーラを2本取った。『なおも、こっちやろ』——プロフィールの好物まで、覚えられてた");
+    await new Promise(r=>setTimeout(r,2100));
+    tNote("店までの路地、人が来るたび、彼は私を壁側に回した。守るみたいに、囲うみたいに");
     await new Promise(r=>setTimeout(r,2100));
     tNote("（二軒目、隣に座った彼の膝が、ずっと触れてた。離す気は、どっちにもなかった）");
     await new Promise(r=>setTimeout(r,2100));
-    tNote("（彼の手が、テーブルの下で一瞬だけ迷って、私の袖口に触れた。……気づかないふりした）");
+    tNote("二軒目を出たあと、彼は私の袖口を、帰り道の全部で、離さなかった。手は、繋がへんかったのに");
     await new Promise(r=>setTimeout(r,1900));
     tNote("終電は、最初からなかった。帰る理由も、もうなかった");
     await new Promise(r=>setTimeout(r,1900));
@@ -2606,25 +2607,26 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   }
   async function stepAfter(){
     await tThem("おはよ");
-    await tThem("昨日のこと、まだ頭の中で回ってる");
-    await tThem("…ほんまは、こうなるつもりじゃなかったんやけど");
-    tNote("（自分のことやのに、驚いたみたいに言った。……こっちも、同じやけど）");
+    await tThem("…起きたら、ベッドの横に、なおの髪留めあった");
+    await tThem("返すけどな");
+    await tThem("……返すだけじゃ、終わらせへんけど");
+    tNote("（忘れ物ひとつで、次が決まってしまった。……わざとじゃ、ないけど。ほんまに、わざとじゃないけど）");
     await tThem("…また会いたいねん");
-    await tThem("…なぁ、昨日の続き、またしよな");
-    await tThem("…昨日の感触、まだ手に残ってる");
-    await tThem("…シャツの匂いも、まだ残ってるし");
-    tNote("（昨日の今日で、それを言えるんや。……私も、同じこと考えてたのに）");
+    await tThem("髪留め、預かったままのほうが、俺は落ち着くけど");
+    await tThem("…なおは、どうしたい？");
+    tNote("（昨日の今日で、それを聞けるんや。……答えは、もう決まってるのに）");
     step3();
   }
   async function step3(){
     await tThem("…LINE、交換しよ");
-    await tThem("ここだけで話してるの、なんかもったいないねん");
+    await tThem("朝の声、送りたいねん");
+    await tThem("アプリ越しやと、届かへんやつ");
     tChoices("LINEを交換する？",[
       {label:"いいよ、交換しよ", fn:async()=>{ await tThem("ありがとう。もう追加した"); finishTinder(); }},
       {label:"ID送るね", fn:async()=>{ await tThem("おっけー"); await tThem("今、追加するわ"); finishTinder(); }}
     ]);
   }
-  window.__tinderAfterCall=()=>{ setTimeout(async()=>{ try{ await tTyping(1500); await tThem("…切ったのに"); await tThem("声、聞いたら、もっと会いたくなった"); await tThem("…今すぐ、が本音や"); tNote("（電話のあとの静けさの中で、会いたいはこっちも同じやって、認めた）"); stepFirstNight(); }catch(e){ try{ stepFirstNight(); }catch(_){ } } },700); };
+  window.__tinderAfterCall=()=>{ setTimeout(async()=>{ try{ await tTyping(1500); await tThem("…切ったのに"); await tThem("電話の向こうの音、まだ耳に残ってる"); await tThem("なおの部屋の音、知ってしまった"); await tThem("…今すぐ、が本音や"); tNote("（電話のあとの静けさの中で、会いたいはこっちも同じやって、認めた）"); stepFirstNight(); }catch(e){ try{ stepFirstNight(); }catch(_){ } } },700); };
   function finishTinder(){
     if(state._tinderDone) return; state._tinderDone=true;
     try{ push("LINE","#06c755","💬","LINEで ひろと と友だちになりました","タップで LINE を開く",()=>{ show("line"); }); }catch(e){}
@@ -12050,7 +12052,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1085"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1086"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- Safari mini browser: rebuilt here and wired by delegation from the dock, so the
