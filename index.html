@@ -964,7 +964,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1087</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1088</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1109,18 +1109,18 @@ async function ch3(t){ addDayChip("10月12日（日）"); setChapterWidget("第3
     {label:"…なに、その顔。ドキッとする",fn:async()=>{ if(!alive(t))return; await himMsg("うまく言える自信、ないねんけど",1100); cont3(); }},
     {label:"ごめん、いったん深呼吸させて",fn:async()=>{ if(!alive(t))return; await himMsg("怖い顔、してた？　…ごめんな",900); cont3(); }},
   ]); }
-async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4話『曖昧な距離』","友達の顔のまま、あと一歩が踏み出せない二人。"); chapterCard("第4話","曖昧な距離","言い訳は、プリンと雨。それでも、帰らなかった夜。<br><span class=\"cc-when\">10月18日（土） ・ 夜 —— LINEを開いてね</span>"); later(()=>toast("🌆 <b>（昼の映画のあと、土曜の夕方。今日は、誘われたら行く。……そう決めてた）</b>"),1300);
-  await himPhoto("assets/pudding-new.jpg"); if(!alive(t))return; await himMsg("写真、見た？",800); if(!alive(t))return; await himMsg("新作のプリン。発売前のやつ",1000); if(!alive(t))return; await himMsg("…なおの分だけ、冷蔵庫に残してある",1100); await himStamp("😎"); if(!alive(t))return; await himMsg("マロンも、待ってるで。……たぶん、俺より",1300); if(!alive(t))return; await himMsg("…今日、親が夜までおらんねん",1100); if(!alive(t))return; await himMsg("…このまま、来る？",1200); if(!alive(t))return; await himMsg("…口実はプリンやけど、本音は別や",1100); if(!alive(t))return; await himMsg("…会いたい、だけやけどな",1000); later(()=>toast("🍮 <b>（プリンと犬。断れない口実が、二つも揃ってしまった）</b>"),1400);
-  if(!alive(t))return; const cont4=async()=>{ if(!alive(t))return; await himMsg("ほな、決まり。…着いたら、連絡して",900); if(!alive(t))return; await himMsg("マロンはもう、玄関で待ってるで",800); if(!alive(t))return; await himMsg("…俺もや",1400);
+async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4話『曖昧な距離』","プリンと雨と、帰さない理由。"); chapterCard("第4話","曖昧な距離","言い訳は、プリンと雨。それでも、帰らなかった夜。<br><span class=\"cc-when\">10月18日（土） ・ 夜 —— LINEを開いてね</span>"); later(()=>toast("🌆 <b>（昼の映画のあと、土曜の夕方。隣の席は、思ってたより近かった。今日は、誘われたら行く。……そう決めてた）</b>"),1300);
+  await himPhoto("assets/pudding-new.jpg"); if(!alive(t))return; await himMsg("写真、見た？",800); if(!alive(t))return; await himMsg("新作のプリン。発売前のやつ",1000); if(!alive(t))return; await himMsg("試作品、店には出されへんねん",1000); if(!alive(t))return; await himMsg("味見できるの、家だけやねん",1000); if(!alive(t))return; await himMsg("…なおの分、冷蔵庫に残してある",1100); await himStamp("😎"); if(!alive(t))return; await himMsg("マロンも、玄関で待ってるで。……たぶん、俺より本気で",1300); if(!alive(t))return; await himMsg("…今日、親が夜までおらんねん",1100); if(!alive(t))return; await himMsg("…このまま、来る？",1200); if(!alive(t))return; await himMsg("口実はプリンやけど",1100); if(!alive(t))return; await himMsg("…試食なんか、明日でもできたんや",1100); if(!alive(t))return; await himMsg("今日がええねん。…会いたい、だけやけどな",1000); later(()=>toast("🍮 <b>（プリンと犬と、試食の口実。断れない理由が、三つも揃ってしまった）</b>"),1400);
+  if(!alive(t))return; const cont4=async()=>{ if(!alive(t))return; await himMsg("ほな、決まり。…着いたら、連絡して",900); if(!alive(t))return; await himMsg("嘘。やっぱり駅まで行くわ",900); if(!alive(t))return; await himMsg("家で待つの、無理やった",1100);
   later(()=>toast("📷 ひろとが<b>ストーリー</b>を更新した（彼の垢 ・ フォロワー全員に公開）"),4200);
   later(()=>toast("🚃 <b>（電車の向かいで、もう寝てる。起こすのもったいなくて、1枚だけ撮った）</b>"),5600);
   later(()=>{ addPhoto("assets/couple-20.jpg","電車で居眠り"); },6100);
   later(()=>toast("🐶 <b>（マロンはすぐ膝に乗ってきた。帰り道、雨が降り出して——傘は、一本だけやった）</b>"),8000);
-  const ch4fade=async()=>{ if(!alive(t))return; toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("昨日は、……ごめんな",1100); if(!alive(t))return; await himMsg("止めるって決めてたん、俺やのに",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("…起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("…それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("…それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
+  const ch4fade=async()=>{ if(!alive(t))return; toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("先に起きてた。…寝顔、見てたとか、ちゃうで",1100); if(!alive(t))return; await himMsg("昨日は、……ごめんな",1100); if(!alive(t))return; await himMsg("止めるって決めてたん、俺やのに",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("…起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("…それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("…それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
     {label:"私も、止めへんかっただけ",fn:async()=>{ if(!alive(t))return; await himMsg("…救われる、その言い方",1000); last5(); }},
     {label:"昨日のこと、なかったことには、せえへん",fn:async()=>{ if(!alive(t))return; await himMsg("…うん。消す気、ない",1200); if(!alive(t))return; await himMsg("…忘れる気も、ない",1000); last5(); }},
   ]); },3800); };
-  const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("…プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("…店に出す前の、試作品や",800); if(!alive(t))return; await himMsg("味見、なおに最初にしてもらいたくて",1100); if(!alive(t))return; await himMsg("…試作を誰かに最初に、って、初めてやわ",1100); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼の視線が、ずっとこっちにあった。マロンを見てるふり、下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); push("写真","#8e8e93","🌼","思い出が追加されました","腕の中で寝るマロン —— タップで写真へ",()=>show("photos")); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himMsg("…雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; toast("☂️ <b>（彼の肩は、もう濡れてる。傘は最後まで、私のほうに傾いたままやった）</b>"); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); push("写真","#8e8e93","🌼","思い出が追加されました","傘、一本の夜 —— タップで写真へ",()=>show("photos")); },2400); later(()=>{ addPhoto("assets/couple-21.jpg","傘の下の二人"); push("写真","#8e8e93","🌼","思い出が追加されました","傘の下の二人 —— タップで写真へ",()=>show("photos")); },5400); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); if(!alive(t))return; await himMsg("…帰したら、後悔する気しかせえへん",1100); if(!alive(t))return; askChoices("なおの返信を選んで",[
+  const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("…プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("一口目、目つぶって",900); if(!alive(t))return; await himMsg("感想、顔に出るタイプやろ、なおは",1000); if(!alive(t))return; toast("🍮 <b>（差し出されたスプーンが、思ってたより近かった。目を開けたら、彼は感想より先に、私の顔を見てた）</b>"); if(!alive(t))return; await himMsg("…どう？",800); if(!alive(t))return; await himMsg("…試作を誰かに最初に、って、初めてやわ",1100); if(!alive(t))return; await himMsg("なおに最初に、って決めててん",1000); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼の視線が、ずっとこっちにあった。マロンを見てるふり、下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); push("写真","#8e8e93","🌼","思い出が追加されました","腕の中で寝るマロン —— タップで写真へ",()=>show("photos")); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himMsg("…雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; toast("☂️ <b>（彼の肩は、もう濡れてる。傘は最後まで、私のほうに傾いたままやった）</b>"); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); push("写真","#8e8e93","🌼","思い出が追加されました","傘、一本の夜 —— タップで写真へ",()=>show("photos")); },2400); later(()=>{ addPhoto("assets/couple-21.jpg","傘の下の二人"); push("写真","#8e8e93","🌼","思い出が追加されました","傘の下の二人 —— タップで写真へ",()=>show("photos")); },5400); later(()=>toast("🚉 <b>（改札まで、あと少し。彼は傘を閉じる動作を、二回やり直した）</b>"),5600); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("…送るって、言うたんは俺やのに",1100); if(!alive(t))return; await himMsg("足、止まってまうねん",1000); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); if(!alive(t))return; await himMsg("…帰したら、後悔する気しかせえへん",1100); if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"うん。雨のせいに、しよ",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに？",1700); if(!alive(t))return; await himMsg("…なお",900); if(!alive(t))return; await himMsg("…帰すの、やめた",1300); if(!alive(t))return; await himMsg("…今日は、もう送らん",1200); ch4fade(); }},
     {label:"帰らなあかん、はずなんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("…分かってる",1100); if(!alive(t))return; await himMsg("でも、口が勝手に引き止めてまうねん",1400); ch4fade(); }},
   ]); };
@@ -1130,7 +1130,7 @@ async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4
     {label:"マロンに会えるん、楽しみ",fn:async()=>{ if(!alive(t))return; await himMsg("…そっちか",700); await himMsg("…俺も、楽しみにしてて、ええんか",1200); ch4night(); }},
   ]); };
   askChoices("なおの返信を選んで",[
-    {label:"プリンと犬は反則や。……行くけど",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　…ありがとう",900); cont4(); }},
+    {label:"口実、三つも用意する？……行くけど",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　…ありがとう",900); cont4(); }},
     {label:"マロンが待ってるなら、断れへん",fn:async()=>{ if(!alive(t))return; await himMsg("マロン、強いな…",1200); cont4(); }},
   ]); }
 async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『少し空いた距離』","会えない日が、少しずつ増えていった。"); chapterCard("第5話","少し空いた距離","「後悔はしてへん」——離れてた二週間、その一言だけが近くにあった。<br><span class=\"cc-when\">11月1日（土） ・ 久しぶりのカフェ —— LINEを開いてね</span>");
@@ -4084,10 +4084,12 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
  ];
  window.startInterlude=async function(t){
    if(state._interludeDone) return; state._interludeStage="line";
-   chapterCard("幕間","切れない電話","ブレーキを踏んだ当人のくせに、眠れへん夜に限って電話が鳴る。<br><span class=\"cc-when\">10月12日（日） 深夜 —— LINEを開いてね</span>");
+   chapterCard("幕間","切れない電話","30秒だけ、って約束やったのに。ブレーキを踏んだ当人の声が、深夜に鳴る。<br><span class=\"cc-when\">10月12日（日） 深夜 —— LINEを開いてね</span>");
    addDayChip("10月12日（日）深夜");
    await himMsg("…起きとる？",1700); if(!alive(t))return;
-   await himMsg("寝てたら、そのままでええから",700); if(!alive(t))return;
+   await himMsg("約束、覚えてるか。寝る前、30秒だけ電話するやつ",900); if(!alive(t))return;
+   await himMsg("今日から、実行しよ思って",900); if(!alive(t))return;
+   await himMsg("……30秒で切れる気は、せえへんけどな",1100); if(!alive(t))return;
    state._interludeStage="ring";
    push("着信","#111111","📞","ひろと","「いま、電話できる？」—— タップで出る",()=>{ if(state._interludeStage==="ring"){ state._interludeStage="call"; state._interludeCall=true; showIncomingCall("hiroto"); } });
    later(()=>{ if(state._interludeStage==="ring"&&alive(t)){ state._interludeStage="call"; state._interludeCall=true; showIncomingCall("hiroto"); } },12000);
@@ -4095,22 +4097,28 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
  window.interludeAfter=async function(){
    state._interludeStage="done"; state._interludeDone=true; const t=state._token;
    await himMsg("出てくれて、ありがとう",500); if(!alive(t))return;
-   await himMsg("声、聞いたらな、決めたはずの気持ちが急に揺らいだ"); if(!alive(t))return;
-   await himMsg("…なぁ、なお。さっき言えんかったこと"); if(!alive(t))return;
-   await himMsg("昼間、もう終わりにしよって、決めてたんや"); if(!alive(t))return;
-   await himMsg("…声、聞いたら、全部なしになった"); if(!alive(t))return;
-   const finI=()=>{ toast("🌙 <b>（昼間、あんなに決めたのに。声ひとつで、また揺らいでしまう夜）</b>"); later(()=>{ if(alive(t)) chapter(4); },2400); };
+   await himMsg("30秒の約束、なんやったんやろな"); if(!alive(t))return;
+   await himMsg("時計、見たら分かる。……だいぶ、過ぎてる"); if(!alive(t))return;
+   await himMsg("昼間な、線引いたの、俺や"); if(!alive(t))return;
+   await himMsg("引いた本人が、夜に電話してる。……最低やな"); if(!alive(t))return;
+   await himMsg("でも、声聞いたら、線のほうが嘘みたいに思えて"); if(!alive(t))return;
+   await himMsg("…なぁ、なお。さっき言いかけたこと"); if(!alive(t))return;
+   await himMsg("切る前に言うたら、帰られへんくなるから、やめとく"); if(!alive(t))return;
+   await himMsg("…次、会えたときに言うわ"); if(!alive(t))return;
+   const finI=()=>{ toast("🌙 <b>（昼間、あんなに決めたのに。30秒の約束ひとつで、また全部揺らいでしまう夜）</b>"); later(()=>{ if(alive(t)) chapter(4); },2400); };
    askChoices("なおの返信を選んで",[
     {label:"おやすみ。…また明日",fn:async()=>{ if(!alive(t))return; await himMsg("おやすみ。夢に出たら、ごめんな"); finI(); }},
-    {label:"切るの、あと少しだけ待って",fn:async()=>{ if(!alive(t))return; await himMsg("…俺もや。切りたいわけ、ないやろ"); if(!alive(t))return; await himMsg("あと少しだけな。……切らんと、いて"); if(!alive(t))return; await himMsg("…このまま、寝るまで繋いどいて"); finI(); }},
-    {label:"明日も鳴らして。寝てても起こして",fn:async()=>{ if(!alive(t))return; await himMsg("…それ、俺に言わせる？"); if(!alive(t))return; await himMsg("ほな明日も鳴らす。…約束、やで"); if(!alive(t))return; await himMsg("…声だけで、こんなんや"); finI(); }}]);
+    {label:"切るの、あと少しだけ待って",fn:async()=>{ if(!alive(t))return; await himMsg("…俺もや。切りたいわけ、ないやろ"); if(!alive(t))return; await himMsg("ほな、切る理由が見つかるまで、繋いどく"); if(!alive(t))return; await himMsg("…先に寝たほうが、負けな"); finI(); }},
+    {label:"明日も鳴らして。寝てても起こして",fn:async()=>{ if(!alive(t))return; await himMsg("…それ、俺に言わせる？"); if(!alive(t))return; await himMsg("ほな明日も鳴らす。…約束、やで"); if(!alive(t))return; await himMsg("30秒の約束は、もう守られへんけどな"); finI(); }}]);
  };
  window.interludeDeclined=async function(){
    state._interludeStage="done"; state._interludeDone=true; const t=state._token;
    await himMsg("…寝てたか",400); if(!alive(t))return;
    await himMsg("鳴らしたんは、俺やねん"); if(!alive(t))return;
-   await himMsg("用事は、ないねんけどな。…おやすみ"); if(!alive(t))return;
-   toast("🌙 <b>（出られなかった電話の明かりが、しばらく枕元に残った）</b>");
+   await himMsg("30秒の約束、今日からやったんやけどな"); if(!alive(t))return;
+   await himMsg("…用事は、ないねん。声、聞きたかっただけ"); if(!alive(t))return;
+   await himMsg("明日は、出てな。……おやすみ"); if(!alive(t))return;
+   toast("🌙 <b>（出られなかった電話の明かりが、しばらく枕元に残った。約束、したばっかりやったのに）</b>");
    later(()=>{ if(alive(t)) chapter(4); },2400);
  };
 
@@ -6057,45 +6065,58 @@ app.querySelector("#sf-q").addEventListener("keydown",e=>{ if(e.key==="Enter"){ 
  ready(function(){
   if(typeof window.chapter!=="function"||typeof himMsg!=="function"||typeof askChoices!=="function") return;
   async function ch3b(t){
-   setChapterWidget("特別編『近づく休日』","言いかけて、飲み込んで。それでも、週末は近づいてくる。");
-   chapterCard("特別編","近づく休日","短い「おはよ」から始まる、ぎこちない数日間。飲み込んだはずの誘いが、少しずつ週末を引き寄せていく。<br><span class=\"cc-when\">10月13日（月）〜17日（金） ・ 距離を置かれた翌日からの数日間 —— LINEを開いてね</span>");
+   setChapterWidget("特別編『近づく休日』","30秒の約束と、言いかけた一言と。");
+   chapterCard("特別編","近づく休日","距離を置かれた翌日からの、ぎこちない数日間。昨夜の電話の照れと、言いかけたままの一言を抱えて、それでも週末は近づいてくる。<br><span class=\"cc-when\">10月13日（月）〜17日（金） ・ 距離を置かれた翌日からの数日間 —— LINEを開いてね</span>");
    addDayChip("10月13日（月）");
    await himMsg("おはよ",1200); if(!alive(t))return;
-   await himMsg("昨日、帰り道のこと、ずっと考えてた"); if(!alive(t))return;
-   await himMsg("…重い話して、ごめんな"); if(!alive(t))return;
+   await himMsg("昨夜な、電話切ったあと"); if(!alive(t))return;
+   await himMsg("言いかけたやつ、ずっと頭に残ってて、寝られへんかった"); if(!alive(t))return;
+   await himMsg("…重い電話して、ごめんな"); if(!alive(t))return;
    await new Promise(res=>{ askChoices("なおの返信を選んで",[
-    {label:"気にしない。私、そういうの平気",fn:async()=>{ await himMsg("…そっか、ありがとう"); await himMsg("そう言われると、ちょっとだけ楽になる"); res(); }},
-    {label:"私も昨日、ありがとう",fn:async()=>{ await himMsg("…そっか"); await himMsg("帰り道、なおと並んで歩けたんが、楽しかった"); res(); }}
+    {label:"気にしない。……私も、起きてたし",fn:async()=>{ await himMsg("…そっか、ありがとう"); await himMsg("起きててくれたんや。……それ、嬉しいわ"); res(); }},
+    {label:"言いかけたこと、私も気になってる",fn:async()=>{ await himMsg("…気づいてたんや"); await himMsg("あれは、会えたときに言う。……逃げてへんから"); res(); }}
    ]); }); if(!alive(t))return;
    await himMsg("…会いたい、は言わんとく。…今は"); if(!alive(t))return;
+   await himMsg("でも、30秒の電話は、続けさせて"); if(!alive(t))return;
    await himMsg("仕事、行ってくるわ"); if(!alive(t))return;
    addDayChip("10月14日（火）");
-   await himMsg("マロン、今日は元気やで",1600); if(!alive(t))return;
+   await himMsg("マロンな、今日は玄関から動かへん",1600); if(!alive(t))return;
    await himPhoto("assets/maron-nose.jpg"); if(!alive(t))return;
-   await himMsg("なおの名前出したら、首かしげてた"); if(!alive(t))return;
-   await himMsg("…また今度、会えたらええな"); if(!alive(t))return;
+   await himMsg("なおの傘、置いたままやろ"); if(!alive(t))return;
+   await himMsg("あれに鼻押し当てて、ずっと匂い嗅いでる"); if(!alive(t))return;
+   await himMsg("…俺より、正直やな、あいつ"); if(!alive(t))return;
+   await himMsg("傘、取りに来る口実、残しといて正解やったわ"); if(!alive(t))return;
    addDayChip("10月15日（水）");
    await himMsg("なぁ、なお",1400); if(!alive(t))return;
-   await himMsg("今週末、土曜って…予定ある？"); if(!alive(t))return;
-   await himMsg("映画、観たいやつあってん"); if(!alive(t))return;
-   await himMsg("…一人でも行くつもりやったけど、な"); if(!alive(t))return;
+   await himMsg("先に謝っとく"); if(!alive(t))return;
+   await himMsg("土曜の映画、チケットもう取ってもうた"); if(!alive(t))return;
+   await himMsg("…2枚な"); if(!alive(t))return;
+   await himMsg("聞く前に取るのは、ずるいと思う"); if(!alive(t))return;
+   await himMsg("でも、一人で行くつもりで取る気には、なれへんかった"); if(!alive(t))return;
    await new Promise(res=>{ askChoices("なおの返信を選んで",[
-    {label:"それ、誘ってくれてる？",fn:async()=>{ await himMsg("…うん"); await himMsg("距離置くとか言ったあとやけど"); await himMsg("なおと、行きたいねん。…それだけ"); res(); }},
+    {label:"ずるい。……でも、嬉しい",fn:async()=>{ await himMsg("…うん"); await himMsg("距離置くとか言った口で、隣の席取ってる"); await himMsg("…矛盾してるのは、分かってるねん"); res(); }},
     {label:"土曜、空いてる",fn:async()=>{ await himMsg("…ほんまに？"); await himMsg("ありがとう"); await himMsg("…無理して、空けてくれたんちゃうよな"); res(); }}
    ]); }); if(!alive(t))return;
-   await himMsg("じゃあ、詳細また送るわ"); if(!alive(t))return;
-   await himMsg("…隣の席、空けとくからな"); if(!alive(t))return; await himMsg("…暗くなったら、近いほうがええやろ",1100); if(!alive(t))return;
+   await himMsg("席、端っこのほうやで"); if(!alive(t))return;
+   await himMsg("人目、気にならんように、な"); if(!alive(t))return; await himMsg("…暗くなったら、近いほうがええやろ",1100); if(!alive(t))return;
    addDayChip("10月16日（木）");
    await himMsg("土曜、昼の回にした",1500); if(!alive(t))return;
-   await himMsg("席、端っこのほう取ったで"); if(!alive(t))return;
-   await himMsg("…あと、傘いるかも。天気、怪しいらしい"); if(!alive(t))return;
-   await himMsg("映画のあと、ちょっと歩けたらな、って"); if(!alive(t))return;
+   await himMsg("映画のあと、寄りたいとこあるねん"); if(!alive(t))return;
+   await himMsg("新作のプリン、出る店"); if(!alive(t))return;
+   await himMsg("…なおに、最初に食べてほしいやつ"); if(!alive(t))return;
+   await himMsg("天気、雨になるかもやって"); if(!alive(t))return;
+   await himMsg("傘、一本で済む距離の店、選んどいた"); if(!alive(t))return;
+   await himMsg("…計算、ちゃうで。たまたまや"); if(!alive(t))return;
    addDayChip("10月17日（金）");
    await himMsg("明日、よろしくな",1400); if(!alive(t))return;
+   await himMsg("なぁ、明日、何着てくる？"); if(!alive(t))return;
+   await himMsg("…合わせたいとか、ちゃうで"); if(!alive(t))return;
+   await himMsg("先に着いて待つとき、遠くから見つけたいねん"); if(!alive(t))return;
    await himMsg("明日、雨でも行こな。映画"); if(!alive(t))return;
    await himMsg("…おやすみ。……いい夢、見てな"); if(!alive(t))return;
-   await himMsg("…寝れる気、せえへんわ。明日のこと考えたら"); if(!alive(t))return;
-   toast("🍁 <b>（あの電話の日から、ずっと落ち着かんままや。それでも明日が、やけに待ち遠しい）</b>");
+   await himMsg("電話、30秒過ぎてるけど"); if(!alive(t))return;
+   await himMsg("…今日は、特別や。明日の前やから"); if(!alive(t))return;
+   toast("🍁 <b>（あの電話の日から、ずっと落ち着かんままや。30秒の約束は、もう名ばかり。それでも明日が、やけに待ち遠しい）</b>");
   }
   var _ch=window.chapter;
   window.chapter=async function(n){
@@ -10396,16 +10417,19 @@ setInterval(upd,900); upd();
   await himMsg("今日、時間あるか？",900); if(!alive(t))return;
   await himMsg("個室のカフェ、予約取れた",1100); if(!alive(t))return;
   await himMsg("誰にも見られへん、はずの場所",1000); if(!alive(t))return;
-  later(()=>toast("☕ <b>（雨の昼、映画のあと。個室のカフェ。膝が触れそうな距離の向かいで、彼はもう友達の顔をしてなかった）</b>"),2600);
-  later(()=>toast("💭 <b>（マロンの写真で笑う横顔。…この笑い方、他の誰にも見せたくない）</b>"),5200);
-  later(()=>toast("💭 <b>（席を立つ直前、腕を引かれた。振り向いたら、思ってたよりずっと顔が近かった。……何もしないまま、笑って離れた）</b>"),8000);
-  later(()=>toast("💭 <b>（あの距離のまま、もう少しだけ。……そう思ってたのは、私も同じやった）</b>"),10900);
+  await himMsg("…ここやったら、帽子も外せる",1000); if(!alive(t))return;
+  later(()=>toast("☕ <b>（雨の昼、映画のあと。個室のカフェ。帽子とマスクを外した彼は、向かいの席から、断りもなく隣に移ってきた）</b>"),2600);
+  later(()=>toast("💭 <b>（隣に座ったら、膝が触れた。彼は気づいてへんふりをして、私は離れるふりをしなかった）</b>"),5200);
+  later(()=>toast("💭 <b>（マロンの写真で笑う横顔。…この笑い方、他の誰にも見せたくない）</b>"),8000);
+  later(()=>toast("💭 <b>（席を立つ直前、腕を引かれた。振り向いたら、思ってたよりずっと顔が近かった。……何もしないまま、笑って離れた）</b>"),10900);
   later(()=>toast("💭 <b>（引かれた腕は、そのまま離されへんかった。……少しだけ、そのままにしといた）</b>"),13600);
   meMsg("あ、そういえば。来週、会社の飲み会入ったわ"); if(!alive(t))return;
   await himMsg("…なあ",2600); if(!alive(t))return;
   await himMsg("その飲み会、男もおるん？",1200); if(!alive(t))return;
   await himMsg("…あかん、今のなし",800); if(!alive(t))return;
   await himMsg("彼氏みたいなこと、言ってもうた",1000); if(!alive(t))return;
+  await himMsg("……彼氏、やけどな",900); if(!alive(t))return;
+  await himMsg("言い直すわ。彼氏やから、気になるねん",1000); if(!alive(t))return;
   await himMsg("…なおのことになると、余裕なくなるねん",1100); if(!alive(t))return;
   askChoices("なおの返信を選んで",[
    {label:"彼氏やもん、焼いていいよ",fn:async()=>{ if(!alive(t))return; await himMsg("その言い方、反則やわ",1100); if(!alive(t))return; await himMsg("…他の男の前で、笑わんといてな",1100); if(!alive(t))return; await himMsg("…帰り、一報入れてな",1000); fin4(); }},
@@ -10418,6 +10442,8 @@ setInterval(upd,900); upd();
    await himMsg("今日は、ここで解散",1500); if(!alive(t))return;
    await himMsg("…離れがたい、けど",1100); if(!alive(t))return;
    await himMsg("……ほんまは、帰したないねん",1200); if(!alive(t))return;
+   await himMsg("飲み会の日、終わったら電話して",1000); if(!alive(t))return;
+   await himMsg("30秒でええから。…声、聞かせて",1000); if(!alive(t))return;
    await himMsg("…今の、忘れてくれ",900); if(!alive(t))return;
    await himMsg("着いたら、一言だけ、くれ",1000);
    later(()=>chapter(5),2600); }
@@ -12060,7 +12086,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1087"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1088"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- Safari mini browser: rebuilt here and wired by delegation from the dock, so the
@@ -12651,34 +12677,43 @@ dock.addEventListener("click",function(e){
   chapterCard("特別編","内緒の二週間","付き合ってから、すれ違うまで。<br><span class=\"cc-when\">10月19日（日）〜31日（金） ・ 内緒の関係の二週間 —— LINEを開いてね</span>");
   addDayChip("10月19日（日）");
   await himMsg("昨日、楽しかったわ",1200); if(!alive(t))return;
-  await himMsg("指、絡めた感触が、まだ残ってて",1000); if(!alive(t))return;
-  await himMsg("…改札で、離してもうたけどな",900); if(!alive(t))return;
-  await himMsg("ほんまは、離す気なかったんやけど",1000); if(!alive(t))return;
+  await himMsg("改札で手、離したあとな",1000); if(!alive(t))return;
+  await himMsg("なお、俺の袖口、掴んだままやった",1000); if(!alive(t))return;
+  await himMsg("…気づいてた？",900); if(!alive(t))return;
+  await himMsg("離す気なかったんは、俺もや",1000); if(!alive(t))return;
   await himMsg("…人が、おったから、な",900); if(!alive(t))return;
   addDayChip("10月22日（水）");
   await himMsg("マロンに、なおの写真見せたで",1500); if(!alive(t))return;
   await himPhoto("assets/maron-close.jpg"); if(!alive(t))return;
-  await himMsg("尻尾、ずっと振ってたで",400); if(!alive(t))return; await himMsg("あいつには、隠し事できひん",900); if(!alive(t))return;
+  await himMsg("画面、舐めようとしてたで",600); if(!alive(t))return; await himMsg("…お気に入り、認定らしいわ",800); if(!alive(t))return; await himMsg("俺は待ち受けにもできひんのにな",900); if(!alive(t))return; await himMsg("あいつには、隠し事できひん",900); if(!alive(t))return;
   addDayChip("10月25日（土）");
   await himMsg("配信、ちらっとでも見てくれた？",1500); if(!alive(t))return;
-  await himMsg("コメント欄、ちょこちょこ探してたけど、見つけられへんかった",1000); if(!alive(t))return;
+  await himMsg("合図、決めてたの、気づいた？",1000); if(!alive(t))return;
+  await himMsg("最後の曲の前、コーラ飲むやつ",900); if(!alive(t))return;
+  await himMsg("…なおにだけ、の合図やで",900); if(!alive(t))return;
+  await himMsg("コメント欄も、ちょこちょこ探してたけどな",1000); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"見てた。ファンやもん",fn:async()=>{ await himMsg("…おったんか"); await himMsg("次は、見つけるわ"); res(); }},
-   {label:"一ファンとして、ね笑",fn:async()=>{ await himMsg("一ファン、か"); await himMsg("…その距離が、ちょっと……悔しいな"); res(); }}
+   {label:"見てた。ファンやもん",fn:async()=>{ await himMsg("…おったんか"); await himMsg("合図、届いてたんやな"); await himMsg("次は、見つけるわ"); res(); }},
+   {label:"一ファンとして、ね笑",fn:async()=>{ await himMsg("一ファン、か"); await himMsg("…その距離が、ちょっと……悔しいな"); await himMsg("彼女、って言える場所、早く作りたいわ"); res(); }}
   ]); }); if(!alive(t))return;
   addDayChip("10月28日（火）");
   await himMsg("ハロウィン、予定あるか？",1400); if(!alive(t))return;
+  await himMsg("外は無理やけど、家でなら",1000); if(!alive(t))return;
+  await himMsg("マロンに、ちっちゃいマント買ってもうた",1000); if(!alive(t))return;
+  await himMsg("…写真、送るわ。当日な",900); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"家で映画、とかは？",fn:async()=>{ await himMsg("それが、ええな"); await himMsg("マロンも、入れよ"); res(); }},
+   {label:"家で映画、とかは？",fn:async()=>{ await himMsg("それが、ええな"); await himMsg("マロンも、入れよ"); await himMsg("映画は、暗いやつにしよ。…隣、近いほうがええ"); res(); }},
    {label:"お仕事ちゃうん？笑",fn:async()=>{ await himMsg("夜だけ、空けてあるで"); await himMsg("…なお用に、な"); await himMsg("映画、観よ"); res(); }}
   ]); }); if(!alive(t))return;
   await himMsg("あと、土曜の昼、カフェ行かへん？",1200); if(!alive(t))return;
   addDayChip("10月31日（金）");
   await himMsg("今夜、映画やな。マロンも待ってる",1200); if(!alive(t))return;
+  await himMsg("マントのマロン、似合ってたやろ",1000); if(!alive(t))return;
   await himMsg("明日、約束のカフェや",1400); if(!alive(t))return;
   await himMsg("待ち遠しい。……顔、出てる？",1100); if(!alive(t))return; await himMsg("…なぁ、写真、送って",1200); if(!alive(t))return; await himMsg("今の、なお",900); (function(){ try{ pop(); }catch(e){} var d=document.createElement("div"); d.className="msg me"; d.innerHTML='<span class="bub photo"><img loading="lazy" decoding="async" src="assets/nao-send.jpg" alt=""></span>'; var c=document.getElementById("chat"); if(c){ c.appendChild(d); c.scrollTop=99999; } })(); await new Promise(r=>setTimeout(r,1300)); if(!alive(t))return; await himMsg("…保存した。俺だけのやつ",900); if(!alive(t))return; await himMsg("…他の誰にも、見せんなよ",1100); if(!alive(t))return;
   await himMsg("今夜は、帰す自信、ないわ",1100); if(!alive(t))return;
   await himMsg("…冗談、半分だけ",900); if(!alive(t))return;
+  await himMsg("残り半分は、映画のあとで確かめて",1000); if(!alive(t))return;
   toast("🎃 <b>（誰にも言えない二週間は、穏やかな顔して、思ったよりずっと近かった）</b>");
  }
  var _chDm=window.chapter;
@@ -13089,21 +13124,30 @@ dock.addEventListener("click",function(e){
   addDayChip("10月19日（日）");
   later(()=>toast("💭 <b>（会わない一日目）</b>"),400);
   await himMsg("傘、乾いたで",900); if(!alive(t))return;
+  await himMsg("玄関に、立てかけといた",900); if(!alive(t))return;
+  await himMsg("…マロンが、毎日匂い嗅いでるやつ",900); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"ありがと。今度、もらうね",fn:async()=>{ await himMsg("いつでもええで",800); res(); }},
-   {label:"ごめん、置きっぱなしで",fn:async()=>{ await himMsg("預かっとくわ。取りに来るまで",800); res(); }}
+   {label:"ありがと。今度、もらうね",fn:async()=>{ await himMsg("いつでもええで",800); await himMsg("…急いでへんから。ほんまに",800); res(); }},
+   {label:"ごめん、置きっぱなしで",fn:async()=>{ await himMsg("預かっとくわ。取りに来るまで",800); await himMsg("返す日が、会える日やからな",800); res(); }}
   ]); }); if(!alive(t))return;
   addDayChip("10月22日（水）");
-  later(()=>toast("🎧 <b>（彼が出たラジオの日。帰り道、イヤホンで聞いた。声だけの彼が笑うところで、私も笑ってた）</b>"),400);
+  later(()=>toast("🎧 <b>（彼が出たラジオの日。帰り道、イヤホンで聞いた。「最近、笑うの増えました？」の質問に、彼が一瞬だけ黙ったのが分かった）</b>"),400);
   await himMsg("今日、ラジオ出てた",1200); if(!alive(t))return;
   await himMsg("聞かんでええで。……恥ずかしいし",900); if(!alive(t))return;
+  await himMsg("途中で、笑うの増えた理由、聞かれてん",900); if(!alive(t))return;
+  await himMsg("…答え、濁したわ",900); if(!alive(t))return;
+  await himMsg("ほんまの理由、電波には乗せられへん",900); if(!alive(t))return;
   await himMsg("…聞いてくれたら、嬉しい、けどな",900); if(!alive(t))return;
   addDayChip("10月26日（日）");
   later(()=>toast("💭 <b>（会わない週末。サウナで整えて、買い物して、普通の日曜日）</b>"),400);
-  await himMsg("マロン、今日はずっと寝てる",1200); if(!alive(t))return;
+  await himMsg("マロンと、散歩行ってきた",1200); if(!alive(t))return;
+  await himMsg("あいつ、駅のほう行きたがって",900); if(!alive(t))return;
+  await himMsg("…なおと歩いた道、覚えてるねん",900); if(!alive(t))return;
   await himMsg("平和な日曜日や",800); if(!alive(t))return;
   await himMsg("…平和すぎて、なんか物足りんわ",900); if(!alive(t))return;
+  await himMsg("物足りん理由、犬も俺も分かってるんやけどな",900); if(!alive(t))return;
   addDayChip("10月31日（金）");
+  await himMsg("13日、経ったな",1100); if(!alive(t))return;
   await himMsg("明日、暇？",1400); if(!alive(t))return;
   await himMsg("…2週間、長かったわ",1000); if(!alive(t))return;
   await himMsg("久しぶりに、会わへんか",1100); if(!alive(t))return;
