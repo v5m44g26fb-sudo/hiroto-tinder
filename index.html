@@ -499,6 +499,15 @@ input,textarea{font-size:16px!important}
 .blurme{filter:blur(7px);transform:scale(1.12)}
 .picktile span{font-size:12px;font-weight:700;display:block;margin-top:5px;color:#111;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:104px}
 </style>
+<style id="ui-polish-1">
+.prof-chip{color:#262626}
+#prof-cancel{color:#262626}
+#nao-edit-bio{color:#262626}
+#nao-edit-cancel{color:#262626}
+#x-nav button,.igx-nav button,#line-tabbar button{transition:transform .15s ease-out}
+#x-nav button:active,.igx-nav button:active,#line-tabbar button:active{transform:scale(.96)}
+.ig-grid img,#ph-grid img{outline:1px solid rgba(0,0,0,.08);outline-offset:-1px}
+</style>
 </head>
 <body>
 <header class="page-head">
@@ -964,7 +973,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1090</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1091</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1536,8 +1545,8 @@ $$("#album-tabs button").forEach(b=>b.addEventListener("click",()=>{ $$("#album-
   $$("#ph-grid figure").forEach(f=>{ f.style.display=(c==="all"||f.dataset.cat===c)?"":"none"; }); }));
 /* his follow toggle */
 (function(){ const prof=$("#v-hisig .ig-prof"); if(!prof) return; const row=document.createElement("div"); row.style.cssText="display:flex;gap:8px;padding:10px 14px 2px";
-  const b1=document.createElement("button"); b1.textContent="フォロー中"; b1.style.cssText="flex:1;background:#efefef;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit";
-  const b2=document.createElement("button"); b2.textContent="メッセージ"; b2.style.cssText="flex:1;background:#efefef;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit";
+  const b1=document.createElement("button"); b1.textContent="フォロー中"; b1.style.cssText="flex:1;background:#efefef;color:#262626;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit";
+  const b2=document.createElement("button"); b2.textContent="メッセージ"; b2.style.cssText="flex:1;background:#efefef;color:#262626;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit";
   let on=true; b1.addEventListener("click",()=>{ on=!on; b1.textContent=on?"フォロー中":"フォローする"; b1.style.background=on?"#efefef":"#0095f6"; b1.style.color=on?"#111":"#fff"; toast(on?"✔ <b>193.hiroto_jixiang</b> をフォロー中":"フォローを外しました（物語には影響しません）"); });
   b2.addEventListener("click",()=>toast("💬 彼へのDMは、物語の中ではLINEでね"));
   row.appendChild(b1); row.appendChild(b2); prof.after(row); })();
@@ -4298,7 +4307,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   if(!$("#line-tabbar")){ const bar=document.createElement("div"); bar.id="line-tabbar";
    bar.style.cssText="position:absolute;left:0;right:0;bottom:0;height:56px;background:rgba(255,255,255,.97);border-top:1px solid #e6e6ea;display:flex;z-index:30";
    const TG=(inner)=>'<span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg></span>';
-   bar.innerHTML=[[TG('<path d="M3.5 11 12 3.5 20.5 11"/><path d="M6 9.3V20h12V9.3"/>'),"ホーム","home"],[TG('<path d="M12 4c-4.7 0-8.5 3.1-8.5 7 0 2.5 1.6 4.6 4 5.8-.1 1-.5 2-1.2 2.9-.2.25 0 .6.3.5 1.9-.3 3-1.1 3.9-1.8.5.06 1 .1 1.5.1 4.7 0 8.5-3.1 8.5-7s-3.8-7-8.5-7Z"/>'),"トーク","line"],[TG('<path d="M5.6 3.9c.4-.4 1-.4 1.4 0l1.6 1.6c.4.4.4 1 .1 1.4L7.4 8.2c.6 1.2 1.6 2.2 2.8 2.8l1.3-1.3c.4-.3 1-.3 1.4.1l1.6 1.6c.4.4.4 1 0 1.4l-.9.9c-.5.5-1.2.7-1.9.5C7.6 13.4 5 10.8 4.2 6.6c-.1-.7.1-1.4.6-1.9l.8-.8Z" transform="translate(1.8,1.8) scale(0.85)"/>'),"通話",null],[TG('<rect x="3.5" y="5" width="13" height="14" rx="1.6"/><path d="M6.8 9h6.4M6.8 12h6.4M6.8 15h4"/><path d="M16.5 8.5H19a1.5 1.5 0 0 1 1.5 1.5v7a2 2 0 0 1-2 2H16.5"/>'),"ニュース",null],['<span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span>',"その他",null]].map(([i,l,v])=>'<button data-v="'+(v||"")+'" style="flex:1;background:none;border:none;font-size:19px;cursor:pointer;font-family:inherit;color:#111">'+i+'<div style="font-size:9.5px;color:#8e8e93">'+l+'</div></button>').join("");
+   bar.innerHTML=[[TG('<path d="M3.5 11 12 3.5 20.5 11"/><path d="M6 9.3V20h12V9.3"/>'),"ホーム","home"],[TG('<path d="M12 4c-4.7 0-8.5 3.1-8.5 7 0 2.5 1.6 4.6 4 5.8-.1 1-.5 2-1.2 2.9-.2.25 0 .6.3.5 1.9-.3 3-1.1 3.9-1.8.5.06 1 .1 1.5.1 4.7 0 8.5-3.1 8.5-7s-3.8-7-8.5-7Z"/>'),"トーク","line"],[TG('<path d="M5.6 3.9c.4-.4 1-.4 1.4 0l1.6 1.6c.4.4.4 1 .1 1.4L7.4 8.2c.6 1.2 1.6 2.2 2.8 2.8l1.3-1.3c.4-.3 1-.3 1.4.1l1.6 1.6c.4.4.4 1 0 1.4l-.9.9c-.5.5-1.2.7-1.9.5C7.6 13.4 5 10.8 4.2 6.6c-.1-.7.1-1.4.6-1.9l.8-.8Z" transform="translate(-1.6,-1.2) scale(1.45)"/>'),"通話",null],[TG('<rect x="3.5" y="5" width="13" height="14" rx="1.6"/><path d="M6.8 9h6.4M6.8 12h6.4M6.8 15h4"/><path d="M16.5 8.5H19a1.5 1.5 0 0 1 1.5 1.5v7a2 2 0 0 1-2 2H16.5"/>'),"ニュース",null],['<span><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg></span>',"その他",null]].map(([i,l,v])=>'<button data-v="'+(v||"")+'" style="flex:1;background:none;border:none;font-size:19px;cursor:pointer;font-family:inherit;color:#111">'+i+'<div style="font-size:9.5px;color:#8e8e93">'+l+'</div></button>').join("");
    $("#v-line").appendChild(bar);
    bar.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.v) show(b.dataset.v); else toast("物語の中だけのタブだよ"); }));
    const lv=$("#v-line"); if(lv) lv.style.paddingBottom="56px"; }
@@ -10325,7 +10334,7 @@ setInterval(upd,900); upd();
  const G=[
   S('<path d="M3.5 11 12 3.5 20.5 11"/><path d="M6 9.3V20h12V9.3"/>'),
   S('<path d="M12 4c-4.7 0-8.5 3.1-8.5 7 0 2.5 1.6 4.6 4 5.8-.1 1-.5 2-1.2 2.9-.2.25 0 .6.3.5 1.9-.3 3-1.1 3.9-1.8.5.06 1 .1 1.5.1 4.7 0 8.5-3.1 8.5-7s-3.8-7-8.5-7Z"/>'),
-  S('<path d="M5.6 3.9c.4-.4 1-.4 1.4 0l1.6 1.6c.4.4.4 1 .1 1.4L7.4 8.2c.6 1.2 1.6 2.2 2.8 2.8l1.3-1.3c.4-.3 1-.3 1.4.1l1.6 1.6c.4.4.4 1 0 1.4l-.9.9c-.5.5-1.2.7-1.9.5C7.6 13.4 5 10.8 4.2 6.6c-.1-.7.1-1.4.6-1.9l.8-.8Z" transform="translate(1.8,1.8) scale(0.85)"/>'),
+  S('<path d="M5.6 3.9c.4-.4 1-.4 1.4 0l1.6 1.6c.4.4.4 1 .1 1.4L7.4 8.2c.6 1.2 1.6 2.2 2.8 2.8l1.3-1.3c.4-.3 1-.3 1.4.1l1.6 1.6c.4.4.4 1 0 1.4l-.9.9c-.5.5-1.2.7-1.9.5C7.6 13.4 5 10.8 4.2 6.6c-.1-.7.1-1.4.6-1.9l.8-.8Z" transform="translate(-1.6,-1.2) scale(1.45)"/>'),
   S('<rect x="3.5" y="5" width="13" height="14" rx="1.6"/><path d="M6.8 9h6.4M6.8 12h6.4M6.8 15h4"/><path d="M16.5 8.5H19a1.5 1.5 0 0 1 1.5 1.5v7a2 2 0 0 1-2 2H16.5"/>'),
   '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'];
  /* v798: the LINE tab-bar repaint loop is retired - the bar is now born with its SVG glyphs at creation, so nothing re-draws emoji into SVG after the fact. */
@@ -10999,7 +11008,7 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1
   home:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h13V9"/></svg>',
   homeF:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z"/><path d="M9.5 21v-6h5v6" fill="#fff"/></svg>',
   search:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>',
-  grok:'<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M12 2.6a9.4 9.4 0 1 0 0 18.8 9.4 9.4 0 0 0 0-18.8zM18.4 7.4L16.6 5.6 5.6 16.6l1.8 1.8z"/></svg>',
+  grok:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="8.6"/><path d="M17.6 6.4 6.4 17.6"/></svg>',
   bell:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18.1 15.6c-.7-.9-1.1-1.7-1.1-3.6a5 5 0 1 0-10 0c0 1.9-.4 2.7-1.1 3.6-.25.32.02.8.46.8h11.3c.44 0 .71-.48.45-.8Z"/><path d="M10.2 19.2a2 2 0 0 0 3.6 0"/></svg>',
   msg:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>'};
  if(nav){
@@ -11114,7 +11123,7 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1
 .igx-nav img{width:26px;height:26px;border-radius:50%;object-fit:cover}
 .ig-note-b{position:absolute;background:#fff;border-radius:12px;box-shadow:0 3px 12px rgba(0,0,0,.18);padding:5px 9px;font-size:11px;color:#262626;z-index:3}
 .ig-note-b::after{content:"";position:absolute;left:20px;bottom:-5px;width:10px;height:10px;background:#fff;transform:rotate(45deg)}
-.ig-pbtn{flex:1;background:#efefef;border:none;border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.ig-pbtn{flex:1;background:#efefef;color:#262626;border:none;border-radius:10px;padding:9px 4px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit}
 .igr{position:absolute;inset:0;background:#000;z-index:60;display:none;color:#fff}
 .igr.on{display:block}
 .igr .rail{position:absolute;right:10px;bottom:110px;display:flex;flex-direction:column;gap:17px;align-items:center;z-index:3}
@@ -11277,7 +11286,7 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1
   dms.dataset.v259="1";
   const wrap=document.createElement("div");
   wrap.innerHTML='<div style="display:flex;align-items:center;padding:12px 14px 4px"><span style="font-weight:900;font-size:15.5px">メッセージ</span><button id="igd-req" style="margin-left:auto;background:none;border:none;color:#0095f6;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit">リクエスト</button><button id="igd-new" style="background:none;border:none;cursor:pointer;margin-left:6px" aria-label="新規メッセージ"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button></div>'
-   +'<div style="padding:8px 14px 2px"><input id="igd-q" placeholder="検索する、またはMeta AIに聞く" autocomplete="off" style="width:100%;box-sizing:border-box;background:#efefef;border:none;border-radius:10px;padding:9px 13px;font-size:13px;font-family:inherit"></div>'
+   +'<div style="padding:8px 14px 2px"><input id="igd-q" placeholder="検索する、またはMeta AIに聞く" autocomplete="off" style="width:100%;box-sizing:border-box;background:#efefef;color:#262626;border:none;border-radius:10px;padding:9px 13px;font-size:13px;font-family:inherit"></div>'
    +'<div style="display:flex;gap:14px;padding:10px 14px 2px;align-items:flex-start"><div style="text-align:center"><div style="position:relative;width:56px;height:56px"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" style="width:56px;height:56px;border-radius:50%;object-fit:cover" alt=""><span class="ig-note-b" style="left:-6px;top:-13px;white-space:nowrap">サクヤ💚 と 大翔🤍</span></div><div style="font-size:11px;color:#8e8e93;margin-top:3px">自分のノート</div></div></div>';
   dms.parentNode.insertBefore(wrap, dms);
   wrap.querySelector("#igd-req").addEventListener("click",()=>dms.scrollIntoView({block:"center"}));
@@ -12109,7 +12118,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1090"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1091"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- Safari mini browser: rebuilt here and wired by delegation from the dock, so the
@@ -19814,7 +19823,7 @@ if(typeof ending==="function"){ var _e605=ending; ending=async function(kind){ i
 #v-subig .v628-tabs span{flex:1;display:flex;justify-content:center;padding:8px 0;color:#8e8e93;border-top:1.5px solid transparent;margin-top:-1.5px}
 #v-subig .v628-tabs span.act{color:#262626;border-top-color:#262626}
 #v-subig .v628-ownrow{display:flex;gap:8px;padding:10px 14px 2px}
-#v-subig .v628-ownrow button{flex:1;background:#efefef;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+#v-subig .v628-ownrow button{flex:1;background:#efefef;color:#262626;border:none;border-radius:10px;padding:8px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
 #v-subig .v587-backprof{display:flex !important;align-items:center;gap:8px;margin:0 0 4px !important;background:#fff !important;border-bottom:1px solid #efefef;border-radius:0 !important;padding:12px 14px !important;font-size:15px}
 </style>
 <script>
@@ -32874,7 +32883,7 @@ body:has(#v-tiktok.on) .statusbar{mix-blend-mode:normal;color:#fff}
      +'<div style="flex:1"><div style="font-weight:700;font-size:15.5px">193.hiroto_jixiang '+BADGE+'</div>'
      +'<div style="display:flex;gap:20px;margin-top:7px;font-size:13.5px"><span><b>25</b> 投稿</span><span><b>8.1万</b> フォロワー</span><span><b>12</b> フォロー中</span></div></div></div>'
      +'<div style="padding:10px 16px 0;font-size:13.5px;line-height:1.55"><b>井汲大翔　Hiroto</b><br><span style="color:#8a8a8e">ミュージシャン</span></div>'
-     +'<div style="display:flex;gap:7px;padding:12px 16px 14px"><div style="flex:1;text-align:center;background:#efefef;border-radius:9px;padding:8px 0;font-weight:600;font-size:13.5px">フォロー中</div><div style="flex:1;text-align:center;background:#efefef;border-radius:9px;padding:8px 0;font-weight:600;font-size:13.5px">メッセージ</div></div>'
+     +'<div style="display:flex;gap:7px;padding:12px 16px 14px"><div style="flex:1;text-align:center;background:#efefef;color:#262626;border-radius:9px;padding:8px 0;font-weight:600;font-size:13.5px">フォロー中</div><div style="flex:1;text-align:center;background:#efefef;color:#262626;border-radius:9px;padding:8px 0;font-weight:600;font-size:13.5px">メッセージ</div></div>'
      +'<div id="sfwig-grid">'
      +["ig-real-DPd0vncEzhp.jpg","ig-real-DO3L6bqE-rE.jpg","ig-real-DMcpE8sTvEy.jpg","ig-real-DLhaCZcz48g.jpg","ig-real-DK2HoFAzGBq.jpg","ig-real-C7rDkicv2sz.jpg"].map(function(f){ return '<img src="assets/'+f+'" alt="" loading="lazy">'; }).join("")
      +'</div>'
