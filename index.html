@@ -964,7 +964,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1088</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1089</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1133,38 +1133,38 @@ async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4
     {label:"口実、三つも用意する？……行くけど",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　…ありがとう",900); cont4(); }},
     {label:"マロンが待ってるなら、断れへん",fn:async()=>{ if(!alive(t))return; await himMsg("マロン、強いな…",1200); cont4(); }},
   ]); }
-async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『少し空いた距離』","会えない日が、少しずつ増えていった。"); chapterCard("第5話","少し空いた距離","「後悔はしてへん」——離れてた二週間、その一言だけが近くにあった。<br><span class=\"cc-when\">11月1日（土） ・ 久しぶりのカフェ —— LINEを開いてね</span>");
-  later(()=>toast("🌙 <b>（2週間ぶりの、会える日。……通知を見ただけで、少し緊張した）</b>"),1300);
-  await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; await himMsg("…久しぶり、やな",1200); if(!alive(t))return; await himMsg("仕事、立て込んでて、な",900); if(!alive(t))return; await himMsg("会う時間、作られへんかった",900); if(!alive(t))return; await himMsg("傘な、ずっと持ったままやった",1100); if(!alive(t))return; await himMsg("…傘返す、口実ができた",1400);
-  later(()=>toast("☕ <b>（着いたら、もうおった。私の席の前には、温かいカフェオレが待ってた）</b>"),500);
-  if(!alive(t))return; await himMsg("…早めに来て、待ってた",900); if(!alive(t))return; await himMsg("いつもの、頼んどいた",1000);
+async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『少し空いた距離』","傘一本で、繋がってた二週間。"); chapterCard("第5話","少し空いた距離","返しそびれた傘と、言いそびれた本音。二週間ぶりのカフェで、やっと向き合う。<br><span class=\"cc-when\">11月1日（土） ・ 久しぶりのカフェ —— LINEを開いてね</span>");
+  later(()=>toast("🌙 <b>（二週間ぶりの約束の日。……傘、持って行かなあかんのに、朝から鞄に入れては出し、してた）</b>"),1300);
+  await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; await himMsg("…久しぶり、やな",1200); if(!alive(t))return; await himMsg("先に、言うとくな",900); if(!alive(t))return; await himMsg("傘な、今日こそ返すつもりやった",1000); if(!alive(t))return; await himMsg("玄関まで、持って行ったんやけど",1000); if(!alive(t))return; await himMsg("……置いてきた",1400); if(!alive(t))return; await himMsg("返したら、口実、なくなるやろ",1300); if(!alive(t))return; await himMsg("…仕事、立て込んでたんは、ほんまやで",1100); if(!alive(t))return; await himMsg("でも、会われへんかった理由は、それだけちゃうねん",1300);
+  later(()=>toast("☕ <b>（私より先に着いてた。窓際の席。……私の分まで、もう頼んである）</b>"),500);
+  if(!alive(t))return; await himMsg("席、取っといた。……いつもの窓際",900); if(!alive(t))return; await himMsg("カフェオレ、頼んどいた。冷める前に来て、よかったわ",1000);
   later(()=>{ addPhoto("assets/cafe-latte.jpg","カフェのラテ"); push("写真","#8e8e93","🌼","思い出が追加されました","カフェのラテ —— タップで写真へ",()=>show("photos")); },2200);
-  later(()=>toast("💭 <b>（私の分のカフェオレ、温かいうちに出てきた。……2週間って、なんやったんやろな）</b>"),2600);
-  if(!alive(t))return; const cont5b=async()=>{ if(!alive(t))return; await himMsg("この前の、夜のことやけど",1500); if(!alive(t))return; await himMsg("…忘れられた日が、なかったわ",1400); if(!alive(t))return; await himMsg("…会われへんかったん、仕事のせいにしてたけど",1300); if(!alive(t))return; await himMsg("…会おうと思えば、時間くらい作れたはずやねん",1300); if(!alive(t))return; await himMsg("…その間に、他の誰かと、とか。……考えてまう",1100);
-  if(!alive(t))return; const cont5c=async()=>{ if(!alive(t))return; await himMsg("あの夜、引き止めたんは俺やのに",1100); if(!alive(t))return; await himMsg("…最低、やな",900); if(!alive(t))return; await himMsg("…でも、後悔はしてへんねん",1600); if(!alive(t))return; await himMsg("…また、同じことすると思うけどな",1200); if(!alive(t))return; await himMsg("…なおも、止めてくれるなよ",1200); if(!alive(t))return; await himMsg("新作プリン、なおに食べてもらえて、よかったわ",1000); if(!alive(t))return; await himMsg("帽子、深く被りすぎたやろ。…目立つんが、怖かってん",1200); if(!alive(t))return; await himMsg("帰り、遠回りしよ。人混み、避けたいねん",1000);
-  later(()=>toast("💭 <b>（遠回りの理由、半分は人目。……もう半分は、言わんでも分かった）</b>"),1400);
+  later(()=>toast("💭 <b>（甘さ控えめ。前のカフェで一回、言っただけやのに。……二週間って、なんやったんやろな）</b>"),2600);
+  if(!alive(t))return; const cont5b=async()=>{ if(!alive(t))return; await himMsg("二週間な、下書きにいっぱい溜まっててん",1500); if(!alive(t))return; await himMsg("『元気？』とか、『仕事、終わった』とか",1200); if(!alive(t))return; await himMsg("送る前に、全部消した",1100); if(!alive(t))return; await himMsg("送ったら、会いたくなるのが分かってたから",1300); if(!alive(t))return; await himMsg("…会おうと思えば、会えたはずやねん。止めてたんは、俺や",1400); if(!alive(t))return; await himMsg("止めながら、なおが誰かと会ってたら、とか",1200); if(!alive(t))return; await himMsg("…最低な想像まで、してたわ",1200);
+  if(!alive(t))return; const cont5c=async()=>{ if(!alive(t))return; await himMsg("引き止めたんは、俺や",1100); if(!alive(t))return; await himMsg("引いた線を、自分で越えたんも、俺や",1200); if(!alive(t))return; await himMsg("…でも、後悔はしてへんねん",1600); if(!alive(t))return; await himMsg("また同じ夜が来たら、俺はまた止めへんと思う",1300); if(!alive(t))return; await himMsg("…なおも、止めてくれるなよ",1200); if(!alive(t))return; await himMsg("新作プリン、感想聞かせて。……なおの『美味しい』が、一番信用できるねん",1200); if(!alive(t))return; await himMsg("帰り、送るわ。……今日は帽子、置いてきた",1200); if(!alive(t))return; await himMsg("隠れて歩くん、もうやめたいねん",1100);
+  later(()=>toast("💭 <b>（遠回りは、してくれた。人混みを避けるためだけじゃなく、信号のたびに歩く速度が落ちる帰り道）</b>"),1400);
   later(()=>{ addPhoto("assets/night.jpg","夜の散歩"); },9000);
   later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに🙃」（彼の垢）"),6000);
   if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"今日、来てよかった",fn:async()=>{ if(!alive(t))return; ch5end(t); }},
     {label:"また、近いうちに会いたい",fn:async()=>{ if(!alive(t))return; await himMsg("…俺も。同じや",900); if(!alive(t))return; await himMsg("約束、とは言われへんけど。…また誘うわ",1300); if(!alive(t))return; await himMsg("…次は、2週間も空けへん。空けたくない",1000); ch5end(t); }},
-    {label:"傘、ずっと持っててくれてありがとう",fn:async()=>{ if(!alive(t))return; await himMsg("…口実、やったけど、な",1000); if(!alive(t))return; await himMsg("ほんまは、ただ会いたかっただけやねん",1300); ch5end(t); }},
+    {label:"傘、置いてきたん、わざと？",fn:async()=>{ if(!alive(t))return; await himMsg("…半分は、うっかり",1000); if(!alive(t))return; await himMsg("半分は……返したく、なかった",1300); ch5end(t); }},
   ]); };
   askChoices("なおの返信を選んで",[
-    {label:"私も、ずっと頭から離れへんかった",fn:async()=>{ if(!alive(t))return; await himMsg("…そっか。……よかった",1200); cont5c(); }},
-    {label:"忘れたほうが、楽やとは思ったけど",fn:async()=>{ if(!alive(t))return; await himMsg("それでも、ええ。それでええわ",1300); cont5c(); }},
+    {label:"私も、ずっと頭から離れへんかった",fn:async()=>{ if(!alive(t))return; await himMsg("…そっか",1100); if(!alive(t))return; await himMsg("下書き、送ればよかったな",1200); cont5c(); }},
+    {label:"忘れる努力は、したんやけどな",fn:async()=>{ if(!alive(t))return; await himMsg("努力させたん、俺やな",1100); if(!alive(t))return; await himMsg("…それでも、ええ。今日、おるから",1200); cont5c(); }},
   ]); };
   askChoices("なおの返信を選んで",[
-    {label:"顔見たら、ほっとした",fn:async()=>{ if(!alive(t))return; await himMsg("心配、させたな。ごめん",1100); cont5b(); }},
-    {label:"…心配、したんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("…うん。ごめん",1100); cont5b(); }},
+    {label:"ごめん。私も、連絡待ってばっかりやった",fn:async()=>{ if(!alive(t))return; await himMsg("待っててくれたんや",1100); if(!alive(t))return; await himMsg("…それ、聞けてよかったわ",1200); cont5b(); }},
+    {label:"…心配、したんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("心配かけた分は、今日、全部聞く",1100); if(!alive(t))return; await himMsg("…ごめん、だけじゃ足りひんのは、分かってる",1200); cont5b(); }},
   ]); }
 async function ch5end(t){ if(!alive(t))return; await himMsg("今日は、ありがとうな😎",900); if(!alive(t))return; await himMsg("今日のプリン、また一緒に食べに行こな",1200); if(!alive(t))return; await himVoice("assets/voice-msg-daily.mp3","0:04");
-  later(()=>{ if(!alive(t))return; toast("📸 <b>…今、シャッターの音、した？</b>　……気のせい、だよね"); },2500);
+  later(()=>{ if(!alive(t))return; toast("📸 <b>（……今の音。レンズの閉まる音に、聞こえた。……気のせい、だよね）</b>"); },2500);
   later(async()=>{ if(!alive(t))return; await himMsg("なぁ……今、光った？",1300); if(!alive(t))return; await himMsg("…気のせい、やな。……たぶん",1500); later(()=>{ if(alive(t)) toScandal(); },3200); },4200); }
 /* ============ story start ============ */
 function scheduleFirstPush(){ if(state._pushScheduled) return; state._pushScheduled=true;
   later(()=>{ if(state.started) return;
-    push("ニュース速報","#e60012","N","【速報】人気アイドル、マッチングアプリ利用か","「現役アイドルがTinder」週刊誌が今夜配信——タップで記事へ",()=>{show("news"); startScandal();});
+    push("ニュース速報","#e60012","N","【速報】人気アイドル、マッチングアプリ利用か","「現役アイドルがTinder」週刊誌の配信記事が公開——タップで記事へ",()=>{show("news"); startScandal();});
   },2600);
 }
 function unlock(){ if(!$("#v-lock").classList.contains("on")) return; show("home"); schedulePrologue(); }
@@ -1174,74 +1174,74 @@ function fmt(n){return n.toLocaleString("ja-JP")}
 function animateCount(el,from,to,dur,format){const t0=performance.now();function step(t){const p=Math.min(1,(t-t0)/dur);const e=1-Math.pow(1-p,3);const v=Math.round(from+(to-from)*e);el.textContent=format?format(v):fmt(v);if(p<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
 function setHeat(v){state.heat=Math.min(100,v);state._heatPeak=Math.max(state._heatPeak||0,state.heat);$("#w-meter").style.width=state.heat+"%"}
 function startScandal(){ if(state.started) return; state.started=true;
-$("#w-title").textContent="🔥 バレた。スマホが、止まらない";
-$("#w-main").textContent="「現役アイドルがTinder」——マッチした“なお”の特定が、始まってる";
+$("#w-title").textContent="🔥 バレた。通知が、止まらへん";
+$("#w-main").textContent="「現役アイドルがTinder」——マッチした“なお”の名前が、探され始めてる";
 $("#news-calm") && $("#news-calm").remove();
 addNewsHero(); addArticleDefault(); bump("news");
 setHeat(35);
 animateCount($("#ig-fol-n"),342,52814,26000); animateCount($("#w-ig"),342,52814,26000);
 animateCount($("#x-fol-n"),189,38427,26000); animateCount($("#w-x"),189,38427,26000);
 animateCount($("#his-fol-n"),81476,77900,26000,v=>(v/10000).toFixed(1)+"万");
-buildTrends(); buildTimeline(); toast("🔥 <b>炎上度上昇中</b>：トレンド1位を獲得");
+buildTrends(); buildTimeline(); toast("🔥 <b>炎上度上昇中</b>：トレンド1位に「#大翔Tinder」");
 floodComments(); floodMentions(); floodDms(); every(genContent,15000); every(genAct,13000); every(bumpTrends,8000);
   state._imp=312; every(()=>{ if(state._imp<1480){ state._imp+=Math.floor(Math.random()*26+7); const el=$("#imp-n"); if(el) el.textContent=state._imp.toLocaleString("ja-JP")+"万"; } },3000);
   state._batt=43; every(()=>{ if(state._batt>36){ state._batt--; $("#batt-n").textContent=state._batt; const bf=document.querySelector(".batt .fill"); bf.style.width=state._batt+"%"; bf.style.background=state._batt<=37?"#ff453a":state._batt<=39?"#ff9f0a":"#fff"; if(state._batt===38&&!state._battWarned){ state._battWarned=true; toast("🪫 <b>電池残量わずか</b>： 通知の嵐で電池がピンチ"); } } },25000);
   $("#nao-story-viewers").innerHTML="👁 2,314人 ・ <b>193.hiroto_jixiang</b>、yui_s、sauna_m 他 —— 彼、見てる…";
   later(groupFlood,23000); later(()=>{ if(!state._mgrDone&&!state.ended){ state._mgrDone=true; showIncomingCall("manager"); } },85000);
-later(()=>push("X","#000","𝕏","トレンド1位 #大翔Tinder",state._route==="dating"?"「アイドルがアプリはやばい」「交際、認めたってこと？」——賛否、真っ二つ":"「アイドルがアプリはやばい」「交際はしてないらしい」——賛否、真っ二つ",()=>show("x")),6000);
-later(()=>push("Instagram","linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","フォロワーが+10,000人突破","コメントとDMリクエストが殺到している",()=>show("ig")),12000);
+later(()=>push("X","#000","𝕏","トレンド1位 #大翔Tinder",state._route==="dating"?"「アイドルがアプリはやばい」「交際、認めたってこと？」——意見は、真っ二つ":"「アイドルがアプリはやばい」「でも交際は否定されてる」——意見は、真っ二つ",()=>show("x")),6000);
+later(()=>push("Instagram","linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","フォロワーが+10,000人突破","コメント欄とDMが、開くたびに増えている",()=>show("ig")),12000);
 later(()=>{lineSequence1()},16000);
-later(()=>{addNewsRow("assets/crown-full.jpg",state._route==="dating"?"事務所がコメント発表「プライベートは本人に任せています」":"事務所がコメント発表「交際の事実はございません」","芸能デスク ・ たった今",()=>openStatement()); setHeat(62); push("ニュース速報","#e60012","N","事務所コメント発表",state._route==="dating"?"「プライベートは本人に任せています」——アプリ利用は確認中":"「交際の事実はございません」——アプリ利用は確認中",()=>show("news"));},32000);
-later(()=>{addNewsRow("assets/insta-post.jpg","「時間が止まればいいのに」投稿に「誰と？」の声——過去投稿の掘り起こし、相次ぐ","週刊デジタル ・ たった今",null); setHeat(78);},47000);
-later(()=>{addNewsRow("assets/tinder-bed.jpg","出会いはマッチングアプリか——彼のものとされる“私服プロフ写真”が拡散","週刊デジタル ・ たった今",()=>openTinderArticle()); setHeat(86); push("ニュース速報","#e60012","N","続報：出会いの経緯が判明？","「マッチングアプリで、Super Likeから」——タップで記事へ",()=>show("news"));},62000);
-later(()=>{addNewsRow("assets/glasses.jpg","お相手は「マッチした瞬間、気づいた」？——証言が拡散、賛否は真っ二つ","芸能デスク ・ たった今",()=>openTinderArticle()); setHeat(91);},80000);
-later(()=>{addNewsRow("assets/crown.jpg","『アプリを使う自由』か『ファンへの配慮』か——現役アイドルの私生活、議論は続く","芸能デスク ・ たった今",null); setHeat(94);},96000);
-later(()=>{addNewsRow("assets/stage.jpg","事務所「アプリの退会を確認」——今後の活動は、予定どおりと発表","芸能デスク ・ たった今",null); setHeat(88);},110000);
+later(()=>{addNewsRow("assets/crown-full.jpg",state._route==="dating"?"事務所がコメント発表「プライベートは本人に任せています」":"事務所がコメント発表「交際の事実はございません」","芸能デスク ・ たった今",()=>openStatement()); setHeat(62); push("ニュース速報","#e60012","N","事務所コメント発表",state._route==="dating"?"「プライベートは本人に任せています」——アプリ利用については『確認中』":"「交際の事実はございません」——アプリ利用については『確認中』",()=>show("news"));},32000);
+later(()=>{addNewsRow("assets/insta-post.jpg","「時間が止まればいいのに」投稿に『誰とおったん？』の声——過去の投稿まで遡る動き、相次ぐ","週刊デジタル ・ たった今",null); setHeat(78);},47000);
+later(()=>{addNewsRow("assets/tinder-bed.jpg","プロフ写真は本人のものか——“IGにない私服自撮り”が拡散、真偽の検証が始まる","週刊デジタル ・ たった今",()=>openTinderArticle()); setHeat(86); push("ニュース速報","#e60012","N","続報：出会いのきっかけが判明？","「Super Likeから始まった」という関係者証言——タップで記事へ",()=>show("news"));},62000);
+later(()=>{addNewsRow("assets/glasses.jpg","お相手は「マッチした瞬間、気づいた」？——元々ファンだったという証言が拡散、賛否は真っ二つ","芸能デスク ・ たった今",()=>openTinderArticle()); setHeat(91);},80000);
+later(()=>{addNewsRow("assets/crown.jpg","『アプリを使う自由』か『ファンへの配慮』か——24歳の私生活をめぐる議論は続く","芸能デスク ・ たった今",null); setHeat(94);},96000);
+later(()=>{addNewsRow("assets/stage.jpg","事務所「アプリの退会を確認」——週末のファンミーティングは、予定どおり実施と発表","芸能デスク ・ たった今",null); setHeat(88);},110000);
 }
 /* ============ NEWS ============ */
-function addNewsHero(){const d=document.createElement("div");d.className="news-hero";d.innerHTML=`<img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><div class="in"><span class="tag">速報</span><h3>人気アイドル・井汲大翔にアプリ利用報道——大阪のカフェで、一般女性との目撃情報</h3><p>大阪のカフェで一般女性と会っていたとの目撃情報が報じられた。交際を示す写真はないものの、本人のものとされるアプリのプロフィールが拡散し、騒動は一気に広がっている。</p></div>`;d.style.cursor="pointer";d.addEventListener("click",openArticle);$("#news-list").prepend(d)}
+function addNewsHero(){const d=document.createElement("div");d.className="news-hero";d.innerHTML=`<img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><div class="in"><span class="tag">速報</span><h3>人気アイドル・井汲大翔にアプリ利用報道——大阪のカフェでの目撃情報が発端</h3><p>大阪のカフェで一般女性と会っていたとの目撃情報が報じられた。二人きりの写真は出ていないが、本人のものとされるアプリのプロフィールが拡散し、騒動は一気に広がっている。</p></div>`;d.style.cursor="pointer";d.addEventListener("click",openArticle);$("#news-list").prepend(d)}
 function newsBack(){ $("#news-article").style.display="none"; $("#news-list").style.display="block"; $("#news-scroll").scrollTop=0}
-function openArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>${state._route==="dating"?"人気アイドル、マッチングアプリ利用＆熱愛か　一般女性とカフェで目撃":"人気アイドル、マッチングアプリ利用疑惑——一般女性とカフェで目撃"}</h2><div class="m">週刊デジタル ・ 20:49配信</div><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>${state._route==="dating"?"人気上昇中のアイドル・井汲大翔（24）が、マッチングアプリを利用し、一般女性と交際しているとみられることが分かった。":"人気上昇中のアイドル・井汲大翔（24）が、マッチングアプリを利用していたとみられることが分かった。"}拡散中のプロフィールは、私服の自撮り写真と「大阪。暇つぶしで入れた。気軽に会える人がええな。ごはんとコーラは好き」という飾らない自己紹介文。彼とみられる男性が一般女性と大阪のカフェで過ごしていたとの目撃情報も寄せられた。ただし、交際を裏付ける決定的な写真は確認されていない。</p><div class="box">目撃者「帽子もマスクもしてたけど、背格好と声でバレバレでした。女性のほうが緊張してて、彼がずっと笑わせてたのが印象的でした」</div><p>井汲はソロで活動する歌手で、オーディション番組出身。古くからのファンが多いことでも知られる。ネットでは早くもお相手の特定が進み、本人のInstagramには数時間でフォローとコメントが殺到。何気ない日常の投稿までが、次々と“検証”の対象にされている。</p><p>所属事務所は取材に対し「担当者が不在のため、確認中」と回答している。</p></div>`; $("#news-scroll").scrollTop=0}
+function openArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>${state._route==="dating"?"人気アイドル、マッチングアプリ利用＆熱愛か　一般女性とカフェで目撃":"人気アイドル、マッチングアプリ利用疑惑——一般女性とカフェで目撃"}</h2><div class="m">週刊デジタル ・ 20:49配信</div><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>${state._route==="dating"?"人気上昇中のアイドル・井汲大翔（24）が、マッチングアプリを利用し、一般女性と交際しているとみられることが分かった。":"人気上昇中のアイドル・井汲大翔（24）が、マッチングアプリを利用していたとみられることが分かった。"}先に拡散したのは、彼とみられるアカウントのプロフィール画面だった。私服の自撮り写真と、『大阪。暇つぶしで入れた。気軽に会える人がええな。ごはんとコーラは好き』という飾らない自己紹介文が、スクリーンショットで回っている。</p><div class="box">目撃者『帽子を目深に被ってたけど、声ですぐ分かりました。女性のほうが緊張してて、彼がプリンの話でずっと笑わせてたのが印象的でした』</div><p>井汲はソロで活動する歌手で、オーディション番組出身。古くからのファンが多いことでも知られる。ネットでは早くもお相手の特定が進み、本人のInstagramには数時間でフォローとコメントが殺到。何気ない日常の投稿までが、次々と“検証”の対象にされている。</p><p>所属事務所は取材に対し「担当者が不在のため、確認中」と回答している。</p></div>`; $("#news-scroll").scrollTop=0}
 function addArticleDefault(){}
-function openStatement(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>事務所がコメント発表「${state._route==="dating"?"プライベートは本人に任せています":"交際の事実はございません"}」</h2><div class="m">芸能デスク ・ たった今</div><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>所属事務所は報道について、次のようにコメントした。</p><div class="box">${state._route==="dating"?"「お相手とされる方とのプライベートにつきましては、本人に任せています。マッチングアプリの利用につきましては、本人に確認中です。今後の活動に変更はありません」":"「お相手とされる方との交際の事実はございません。マッチングアプリの利用につきましては、本人に確認中です。今後の活動に変更はありません」"}</div><p>${state._route==="dating"?"交際については、否定も肯定もされなかった":"交際は否定された"}。ただ、アプリ利用については「確認中」の言葉が残り、SNSでは「使っていたなら、そこは正直に」「大人なんだから自由では」と声が割れ続けている。ソロで活動する彼の場合、背負うものは全部、自分の名前ひとつ分。本人が何を語るのかに、注目が集まっている。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">12,408件</span></h3>
-<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">a</span> aaa***さん</div><div class="yt">${state._route==="dating"?"交際、否定せんかったな。『本人に任せる』って事務所も思い切った。活動に変更なしは安心したけど":"交際してないのは分かった。でも『確認中』のままなのが、いちばんモヤる。活動に変更なしは、安心したけど"}</div><div class="yb"><span class="like-btn">👍 そう思う 4,208</span><span>返信 312件</span></div></div>
-<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">r</span> rot***さん</div><div class="yt">${state._route==="dating"?"複雑だけど、認めたなら相手の子を叩くのは違うと思う":"複雑だけど、交際してないなら相手の子を叩くのは違うと思う"}</div><div class="yb"><span class="like-btn">👍 そう思う 3,914</span><span>返信 208件</span></div></div>
-<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#8a8a8a">y</span> yun***さん</div><div class="yt">ファンミの『彼女いない』は、嘘じゃなかったんやね。それは信じる。アプリの方だけ、説明がほしい</div><div class="yb"><span class="like-btn">👍 そう思う 2,577</span><span>返信 489件</span></div></div>
-<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7ac68d">s</span> sak***さん</div><div class="yt">24歳の大人。アプリ使うくらい、自由やと思うけどな。叩きすぎは違う</div><div class="yb"><span class="like-btn">👍 そう思う 5,102</span><span>返信 156件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
-function openTinderArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>出会いはマッチングアプリか　お相手は「マッチした瞬間、気づいた」？</h2><div class="m">週刊デジタル ・ たった今</div><img loading="lazy" decoding="async" src="assets/tinder-bed.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>マッチングアプリ利用が報じられた井汲大翔（24）について、出会いの経緯に新たな情報が出てきた。関係者によれば、きっかけはアプリ内の「Super Like」。送ったのは、彼の側だったという。${state._route==="dating"?"なお、事務所は二人の関係について「プライベートは本人に任せています」としている。":"なお、事務所は二人の交際を否定している。"}</p><p>拡散されているプロフィール写真は、ステージ衣装ではなく私服の自撮りで、本人のInstagramには載っていないものだった。お相手の女性は元々彼のファンで、名前と顔写真が一致していたため、マッチした時点で本人ではないかと気づいていたという。残る疑問は「本物か、写真を使った別人か」だけだったとされる。</p><div class="box">知人とされる人物「会った瞬間に本物だと確信したそうです。『写真の人とステージの人が、目の前にいた』って。頭が真っ白になったみたいで」</div><p>ネットでは「ファンなら気づくやろ、当然」「気づいたうえで会いに行ったのか」「現役アイドルが一般の人と同じようにアプリを使う時代か」と賛否が分かれている。所属事務所はアプリの利用について「確認中」としている。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">19,204件</span></h3><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">t</span> tat***さん</div><div class="yt">気づいてたなら、なおさら運命やん。ファンが推しとマッチするなんて、叩いていい話じゃないと思う</div><div class="yb"><span class="like-btn">👍 そう思う 6,311</span><span>返信 402件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">f</span> fan***さん</div><div class="yt">アプリで一般の人みたいに振る舞ってたなら、ファンへの説明はほしい。でも幸せなら…複雑</div><div class="yb"><span class="like-btn">👍 そう思う 3,872</span><span>返信 517件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
+function openStatement(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>事務所がコメント発表「${state._route==="dating"?"プライベートは本人に任せています":"交際の事実はございません"}」</h2><div class="m">芸能デスク ・ たった今</div><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>所属事務所は報道について、次のようにコメントした。</p><div class="box">${state._route==="dating"?"「お相手とされる方とのプライベートにつきましては、本人に任せています。マッチングアプリの利用につきましては、本人に確認中です。今後の活動に変更はありません」":"「お相手とされる方との交際の事実はございません。マッチングアプリの利用につきましては、本人に確認中です。今後の活動に変更はありません」"}</div><p>${state._route==="dating"?"コメントが出たのは、報道から半日ほど経ってからだった。交際については、否定も肯定もされなかった。アプリ利用については『確認中』の三文字が残り、SNSでは『認めたようなもの』『大人の私生活に踏み込みすぎ』と声が割れ続けている。グループではなく、ソロ。コメントの一語一句が、そのまま本人の評価になる立場だ。":"コメントが出たのは、報道から半日ほど経ってからだった。交際は否定された。ただ、アプリ利用については『確認中』の三文字が残り、SNSでは『使っていたなら、そこは正直に』『大人なんだから自由では』と声が割れ続けている。グループではなく、ソロ。コメントの一語一句が、そのまま本人の評価になる立場だ。"}</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">12,408件</span></h3>
+<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">a</span> aaa***さん</div><div class="yt">${state._route==="dating"?"『本人に任せています』って、事務所も思い切ったな。活動に変更なしは、安心した":"『活動に変更なし』、そこが一番ほっとした。アプリの説明は、本人から聞きたい"}</div><div class="yb"><span class="like-btn">👍 そう思う 4,208</span><span>返信 312件</span></div></div>
+<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">r</span> rot***さん</div><div class="yt">${state._route==="dating"?"認めたなら、相手の子を叩くのは違うと思う。それは筋が通らん":"お相手の女の子を叩く流れだけは、違うと思う。始めたのは彼の側の話やん"}</div><div class="yb"><span class="like-btn">👍 そう思う 3,914</span><span>返信 208件</span></div></div>
+<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#8a8a8a">y</span> yun***さん</div><div class="yt">ファンミで聞いた言葉と、今日のコメント。矛盾してないか、自分の中でずっと確かめてる</div><div class="yb"><span class="like-btn">👍 そう思う 2,577</span><span>返信 489件</span></div></div>
+<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7ac68d">s</span> sak***さん</div><div class="yt">24歳の大人やで。アプリ使うくらい、ほんまは自由やと思うけどな。叩きすぎは違う</div><div class="yb"><span class="like-btn">👍 そう思う 5,102</span><span>返信 156件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
+function openTinderArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>出会いはアプリの『Super Like』か　お相手は、マッチした瞬間に気づいていた？</h2><div class="m">週刊デジタル ・ たった今</div><img loading="lazy" decoding="async" src="assets/tinder-bed.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>マッチングアプリ利用が報じられた井汲大翔（24）について、出会いの経緯に新たな情報が出てきた。拡散中のプロフィールには登録時期を示す表示があり、騒動の少し前から使われていた可能性が高いという。関係者によれば、きっかけはアプリ内の『Super Like』。送ったのは、彼の側だった。${state._route==="dating"?"なお、事務所は二人の関係について「プライベートは本人に任せています」としている。":"なお、事務所は二人の交際を否定している。"}</p><p>お相手の女性は元々彼のファンで、名前と顔写真が一致していたため、マッチした時点で本人ではないかと気づいていたという。拡散されているプロフィール写真は、ステージ衣装ではなく私服の自撮りで、本人のInstagramには載っていないものだった。</p><div class="box">同じカフェの常連『あの日、二人で入ってきたのを見ました。彼は帽子を取って、普通に笑ってた。隠れてる感じじゃなかったです』</div><p>ネットでは『ファンなら気づくやろ、当然』『気づいたうえで会いに行ったのか』『現役アイドルが一般の人と同じようにアプリを使う時代か』と賛否が分かれている。所属事務所はアプリの利用について『確認中』としている。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">19,204件</span></h3><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">t</span> tat***さん</div><div class="yt">気づいてたなら、なおさら運命やん。ファンが推しとマッチするなんて、叩いていい話じゃないと思う</div><div class="yb"><span class="like-btn">👍 そう思う 6,311</span><span>返信 402件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">f</span> fan***さん</div><div class="yt">アプリで一般の人みたいに振る舞ってたなら、説明はほしい。でも、相手の子への攻撃は見ててつらい</div><div class="yb"><span class="like-btn">👍 そう思う 3,872</span><span>返信 517件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
 function addNewsRow(img,h,m,cb){const d=document.createElement("div");d.className="newsrow";d.innerHTML=`<img loading="lazy" decoding="async" src="${img}" alt=""><span><span class="h">${h}</span><br><span class="m">${m}</span></span>`; if(cb){d.style.cursor="pointer";d.addEventListener("click",cb)} else { const mm=d.querySelector(".m"); if(mm){ const s=document.createElement("span"); s.textContent="見出しのみ"; s.style.cssText="margin-left:6px;background:#f2f2f7;color:#8e8e93;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;white-space:nowrap"; mm.appendChild(s); } } $("#news-list").prepend(d); bump("news")}
 /* ============ X ============ */
 const X_POSTS=[
-{n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"【速報】人気アイドル・井汲大翔に“アプリ利用”報道。週刊誌が一般女性とのカフェ写真を掲載、事務所は「事実関係を確認中」",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
-{n:"芸能ウォッチャー",h:"@geino_watch",t:"カフェ写真が出た途端、相手のインスタ特定班がもう動いてる。早すぎるって…。しかも出てくるのが『ただの休日』の写真ばっかりで、余計に複雑",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
-{n:"ロットダン💙",h:"@rottdan_love",t:"何回も読み返した。交際は否定されてる。でもアプリの件は『確認中』って…。信じたい気持ちとモヤモヤが、両方ほんま",m:["💬 903","🔁 4,102","❤️ 18,930"]},
+{n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"井汲大翔にマッチングアプリ利用報道。週刊誌が一般女性とのカフェ写真を掲載し、SNSは騒然。事務所は『事実関係を確認中』",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
+{n:"芸能ウォッチャー",h:"@geino_watch",t:"目撃情報が出た途端、相手のインスタ特定班がもう動いてる。早すぎるって…。しかも出てくるのが『ただの休日』の写真ばっかりで、余計に複雑",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
+{n:"ロットダン💙",h:"@rottdan_love",t:"交際は否定されてる、それは信じる。引っかかってるのは、否定されなかったほう。アプリの『確認中』だけが、ずっと残ってる",m:["💬 903","🔁 4,102","❤️ 18,930"]},
 {n:"ゆん",h:"@yun_o0",t:"日プの頃から見てる身としては、アプリの件より『暇つぶしで入れた』の正直さの方が刺さった。飾らない人だとは思ってたけど、ここまでとは",m:["💬 2,311","🔁 1,540","❤️ 3,208"]},
-{n:"現場レポ",h:"@genba_repo",t:"ファンミのレポを書いてた側からすると、あの距離感を知ってるからこそ飲み込みにくい。…でも、レポと現実は別って、自分に言い聞かせてる",m:["💬 412","🔁 1,870","❤️ 9,640"]},
-{n:"特定班",h:"@tokutei_work",t:"検証班メモ：①目撃されたカフェ＝本人の休日投稿の店と内装が一致 ②プロフ写真はIG未掲載の私服自撮り ③日プ時代の写真まで掘り返すのは、さすがに別問題",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
+{n:"現場レポ",h:"@genba_repo",t:"レポ垢として思い返してるけど、ファンミで彼は『彼女いません』って言い方、一度もしてなかった気がする。『今は歌だけ見て』やった。その言葉の選び方、今なら分かる気がする",m:["💬 412","🔁 1,870","❤️ 9,640"]},
+{n:"特定班",h:"@tokutei_work",t:"検証班メモ：①プロフ写真はIG未掲載の私服自撮り ②プロフ文の言い回しが本人の配信の口癖と一致 ③目撃されたカフェは本人の休日投稿の店と内装が一致",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
 {n:"さくらの推し活",h:"@sakura_act",t:"24歳、大人、一般の人とコーヒー飲んだだけ。犯罪でもなんでもない。あと、マロンは関係ない。マロンだけは守って",m:["💬 432","🔁 3,987","❤️ 22,150"]},
 {n:"まとめ速報",h:"@matome_soku",t:"事務所が第1報コメント『交際の事実はございません』。アプリ利用は『確認中』のまま #大翔Tinder",m:["💬 3,020","🔁 18,442","❤️ 7,650"]},
 {n:"特定班",h:"@tokutei_work",t:"出会いの経緯、アプリ説が濃厚に。しかも、彼の側から Super Like が先らしい。それが一番ざわついてるポイント",m:["💬 6,940","🔁 24,880","❤️ 11,203"]},
 {n:"まとめ速報",h:"@matome_soku",t:"『お相手は、マッチした瞬間に気づいていた』という証言が拡散。ファンなら当然分かる、という声と、気づいたうえで会ったのかという声で真っ二つ #大翔Tinder",m:["💬 4,512","🔁 19,730","❤️ 9,441"]},
-{n:"ロットダン💙",h:"@rottdan_love",t:"彼のほうから行ってた、のね…。でも交際じゃないなら、それは“出会い方”の話でしかないのかも。自分の中で整理がつかん",m:["💬 1,180","🔁 5,204","❤️ 21,870"]},
+{n:"ロットダン💙",h:"@rottdan_love",t:"彼のほうから Super Like、か……。交際じゃないなら、余計にファンへの説明がいる話やと思う。整理、つかん",m:["💬 1,180","🔁 5,204","❤️ 21,870"]},
 {n:"布教垢",h:"@fukyou_hiro",t:"荒れてるタイムラインに布教置いとくね。彼のダンス、まずこれ見てから判断してほしい。ステージの上の人と、記事の中の人が同じ人に見えないなら、それが答えだと思う",m:["💬 640","🔁 8,910","❤️ 19,270"]},
-{n:"芸能ウォッチャー",h:"@geino_watch",t:"続報はまだなし。週末のファンミ、やるのか中止なのかもまだ出てない。事務所の『確認中』が長引くほど憶測が増えるタイプの炎上",m:["💬 861","🔁 5,430","❤️ 8,214"]},
-{n:"まひろ",h:"@mahiro_kk",t:"燃え方の中心が『裏切り』じゃなくて『現役アイドルも普通にアプリする時代』なの、なんか象徴的やな。切ないけど",m:["💬 1,540","🔁 7,802","❤️ 26,540"]},
+{n:"芸能ウォッチャー",h:"@geino_watch",t:"事務所の次の動き待ち。ファンミの払い戻し案内もまだ出てない。この沈黙がいちばん憶測を呼ぶやつ",m:["💬 861","🔁 5,430","❤️ 8,214"]},
+{n:"まひろ",h:"@mahiro_kk",t:"叩かれてる理由が『アプリを使ってたこと』だけで成立してるの、時代を感じる。昔なら交際そのものが燃えてたはずやのに",m:["💬 1,540","🔁 7,802","❤️ 26,540"]},
 {n:"海外ファン垢",h:"@hiroto_global",t:"海外のファン垢も一斉に声明の翻訳を回してる。創造営の頃から見てる子たちが、言葉の壁越しに同じモヤモヤを抱えてる。鯖番オタク、こういう時の団結だけ早い",m:["💬 890","🔁 6,430","❤️ 14,120"]},
 {n:"特定班",h:"@tokutei_work",t:"プロフ文の『ごはんとコーラは好き』、盛ってなさすぎて逆に本物。アイドルのプロフって、普通もっと飾るやろ",m:["💬 3,208","🔁 15,670","❤️ 12,305"]},
-{n:"さくらの推し活",h:"@sakura_act",t:"同担が泣いてたから、隣に座ってた。気持ちは痛いほど分かる。でも彼の口から聞くまでは、私は結論を出さない",m:["💬 289","🔁 2,410","❤️ 15,980"]},
+{n:"さくらの推し活",h:"@sakura_act",t:"泣いてる同担の隣で、私まで泣きそうになった。でも、彼の言葉が出るまでは誰の言葉も鵜呑みにしないって、決めた",m:["💬 289","🔁 2,410","❤️ 15,980"]},
 {n:"まとめ速報",h:"@matome_soku",t:"【賛否】『24歳の自由やん』擁護派 vs『ファンのお金で立つステージ』批判派。交際自体は事務所が否定済み #大翔Tinder",m:["💬 2,764","🔁 16,208","❤️ 6,930"]},
 {n:"特定班",h:"@tokutei_work",t:"検証班メモ②：彼の投稿『このまま時間が止まればいいのに』の写真、よく見ると傘が写ってる。11月1日の夜、帰り道の一枚。…その傘、誰の？",m:["💬 4,512","🔁 19,340","❤️ 8,204"]},
-{n:"さくらの推し活",h:"@sakura_act",t:"掘り起こされてる彼のプリンのストーリー、あれ10月18日のやつやで。『新作プリン、完成』って、ただ嬉しそうにしてただけのやつ",m:["💬 356","🔁 2,140","❤️ 9,870"]},
-{n:"まとめ速報",h:"@matome_soku",t:"各局の情報番組が特集を編成中。『現役アイドルとマッチングアプリ』、明日のワイドショーはこの話題で持ちきりになりそう",m:["💬 1,208","🔁 9,654","❤️ 3,311"]},
-{n:"一般の感想",h:"@ippan_no",t:"職場でも話題になってた。『推しがアプリやってたらどうする』って聞かれて、普通に『相手による』って答えた自分がいた",m:["💬 892","🔁 5,430","❤️ 21,305"]},
+{n:"さくらの推し活",h:"@sakura_act",t:"10月18日のプリンのストーリーまで掘るのは、さすがにやりすぎ。あの日はただ、新作が上手くできて嬉しそうやっただけやで",m:["💬 356","🔁 2,140","❤️ 9,870"]},
+{n:"まとめ速報",h:"@matome_soku",t:"明日のワイドショー、各局ともこの話題をトップに編成。『アイドルとアプリ』、しばらく合言葉になりそう",m:["💬 1,208","🔁 9,654","❤️ 3,311"]},
+{n:"一般の感想",h:"@ippan_no",t:"昼休み、職場の先輩までこの話してた。『推しに限って、はないんやな』って。……ほんま、それな",m:["💬 892","🔁 5,430","❤️ 21,305"]},
 {n:"海外ファン垢",h:"@hiroto_global",t:"声明の韓国語訳が回ってる。『お相手に迷惑をかけた』の一文に、海外ファンの反応が一番集まってる",m:["💬 1,104","🔁 6,208","❤️ 14,930"]},
 {n:"週刊デジタル公式",h:"@shukan_digi ☑",t:"次号では『アイドルとマッチングアプリの現在地』を特集します。今回の件の続報とは別枠で、識者コメントも交えてお届けする予定です",m:["💬 2,340","🔁 7,915","❤️ 2,204"]},
-{n:"ゆん",h:"@yun_o0",t:"声明、読んだ。ソロで、全部自分の名前で背負う人。逃げてないと思う。…それでも、しばらくは複雑なままやと思う",m:["💬 1,975","🔁 1,102","❤️ 5,468"]},
-{n:"ロットダン💙",h:"@rottdan_love",t:"アプリ、退会したって。もう、あの子と会うこともないんやね。……ステージで返してくれるなら、私は見届ける。それだけ",m:["💬 1,340","🔁 6,540","❤️ 24,310"]},
-{n:"みお",h:"@mio_hrt",t:"担降りします、って書く気はない。でも今日だけは、推しの名前を検索するのがつらい。明日、配信のアーカイブ見たら、また戻ってくる気がする",m:["💬 186","🔁 342","❤️ 2,431"]},
-{n:"一般の感想",h:"@ippan_no",t:"一般の女の子を叩く流れだけは、違うと思う。始まりは彼の Super Like って話やん。責めるなら順番が違うし、特定して晒すのは論外",m:["💬 4,120","🔁 11,860","❤️ 19,450"]},
+{n:"ゆん",h:"@yun_o0",t:"声明、全文読んだ。言い訳の並び方じゃなかった。……信じるかどうかは、まだ決めてないけど",m:["💬 1,975","🔁 1,102","❤️ 5,468"]},
+{n:"ロットダン💙",h:"@rottdan_love",t:"退会、確認されたって。あのアプリの中の彼には、もう会えないんやね。……私はステージで会うわ",m:["💬 1,340","🔁 6,540","❤️ 24,310"]},
+{n:"みお",h:"@mio_hrt",t:"今日は検索しないって決めたのに、結局見てる。担降りって、こんな簡単にはできへんねんな",m:["💬 186","🔁 342","❤️ 2,431"]},
+{n:"一般の感想",h:"@ippan_no",t:"叩く矛先、順番が違うと思う。始まりは彼の Super Like で、相手の子は一般人やで。特定して晒すのは論外",m:["💬 4,120","🔁 11,860","❤️ 19,450"]},
 {n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"井汲大翔がコメント発表『マッチングアプリを利用していたのは事実です。軽率でした』 交際については改めて否定",m:["💬 9,870","🔁 38,540","❤️ 52,300"],imp:428},
-{n:"まひろ",h:"@mahiro_kk",t:"声明で一番残った一文、『お相手に迷惑をかけた』。自分の保身より先に、相手のことを書いてた",m:["💬 976","🔁 4,320","❤️ 17,260"]}
+{n:"まひろ",h:"@mahiro_kk",t:"声明、短かったな。短いのに『お相手に迷惑をかけた』だけは、はっきり書いてあった",m:["💬 976","🔁 4,320","❤️ 17,260"]}
 ];
 function avaTxt(name){let h=0;for(const c of name)h=(h*31+c.charCodeAt(0))%360;return `<span class="ava-txt" style="background:hsl(${h},55%,55%)">${name.trim()[0]||"？"}</span>`}
 const XIC9={reply:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>',rp:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1.5 21 5.5l-4 4"/><path d="M3 12.5V11a3 3 0 0 1 3-3h15"/><path d="m7 22.5-4-4 4-4"/><path d="M21 11.5V13a3 3 0 0 1-3 3H3"/></svg>',like:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',views:'<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="11" width="3.4" height="9" rx="1"/><rect x="10.3" y="4" width="3.4" height="16" rx="1"/><rect x="17.1" y="8" width="3.4" height="12" rx="1"/></svg>'};
@@ -1252,7 +1252,7 @@ function postEl(p,hot){const d=document.createElement("div");d.className="post";
  tog(".like-btn","❤️","#f91880"); tog(".rp-btn","🔁","#00ba7c"); if(window.__xApply) window.__xApply(d,p); return d}
 function buildTimeline(){const tl=$("#x-pane-tl"); X_POSTS.forEach((p,i)=>later(()=>{ if(p.t){ if(p.t.indexOf("カフェ写真を掲載")>=0) p=Object.assign({},p,{t:p.t.replace("一般女性とのカフェ写真を掲載","一般女性とのカフェでの目撃情報を掲載")}); if(p.t.indexOf("カフェ写真が出た途端")>=0) p=Object.assign({},p,{t:p.t.replace("カフェ写真が出た途端","目撃情報が出た途端")}); } if(state._route==="dating"&&p.t){ if(p.t.indexOf("事務所が第1報コメント")===0) p=Object.assign({},p,{t:"事務所が第1報コメント『プライベートは本人に任せています』。アプリ利用は『確認中』のまま #大翔Tinder"}); else if(p.t.indexOf("交際自体は事務所が否定済み")>=0) p=Object.assign({},p,{t:p.t.replace("交際自体は事務所が否定済み","交際自体は事務所が否定も肯定もしてない")}); else if(p.t.indexOf("交際は否定されてる")>=0) p=Object.assign({},p,{t:p.t.replace("交際は否定されてる","交際、否定はされてへん")}); else if(p.t.indexOf("交際じゃないなら")>=0) p=Object.assign({},p,{t:p.t.replace("交際じゃないなら","交際してるなら")}); else if(p.t.indexOf("交際については改めて否定")>=0) p=Object.assign({},p,{t:p.t.replace("交際については改めて否定","交際については明言を避けた")}); } const el=postEl(p,i===0); tl.prepend(el); if(i===0){el.style.cursor="pointer"; el.title="タップでスレッド表示"; el.addEventListener("click",openThread);}},i*2600));
 const mine=document.createElement("div"); $("#x-me-posts").appendChild(postEl({n:"なお",h:"@nao_0324",t:"（このアカウント、今めちゃくちゃ見られてる…）",m:["💬 0","🔁 0","❤️ 0"]},false));}
-const TRENDS=[["エンターテイメント ・ トレンド","#大翔Tinder","128,409 件のポスト"],["日本のトレンド","マッチングアプリ","96,540 件のポスト"],["日本のトレンド","現役アイドル","84,210 件のポスト"],["日本のトレンド","事務所コメント","61,003 件のポスト"],["エンターテイメント ・ トレンド","Super Like","52,118 件のポスト"],["日本のトレンド","マロン","31,204 件のポスト"],["日本のトレンド","傘の写真","18,204 件のポスト"],["エンターテイメント ・ トレンド","ワイドショー","44,812 件のポスト"],["スポーツ ・ トレンド","甲子園 組み合わせ","27,540 件のポスト"]];
+const TRENDS=[["エンターテイメント ・ トレンド","#大翔Tinder","128,409 件のポスト"],["日本のトレンド","井汲大翔","96,540 件のポスト"],["日本のトレンド","事務所コメント","84,210 件のポスト"],["日本のトレンド","Super Like","61,003 件のポスト"],["エンターテイメント ・ トレンド","マッチングアプリ","52,118 件のポスト"],["日本のトレンド","マロン","31,204 件のポスト"],["日本のトレンド","プリンのストーリー","18,204 件のポスト"],["エンターテイメント ・ トレンド","ワイドショー","44,812 件のポスト"],["スポーツ ・ トレンド","甲子園 組み合わせ","27,540 件のポスト"]];
 function buildTrends(){const w=$("#x-pane-trend"); w.innerHTML=""; TRENDS.forEach((t,i)=>{const d=document.createElement("div");d.className="trend";d.style.cursor="pointer";d.title="タップで検索";d.addEventListener("click",()=>{ $("#x-q").value=t[1].replace("#",""); doSearch(t[1].replace("#","")); });d.innerHTML=`<div class="cat">${i+1} ・ ${t[0]}</div><div class="kw">${t[1]}</div><div class="cnt">${t[2]}</div>`;w.appendChild(d)})}
 function bumpTrends(){ $$("#x-pane-trend .trend .cnt").forEach(el=>{ const n=parseInt(el.textContent.replace(/[^0-9]/g,"")); if(isNaN(n)) return; const row=el.closest(".trend"); const kw=row&&row.querySelector(".kw")?row.querySelector(".kw").textContent:""; const hot=/井汲|大翔|マッチングアプリ|匂わせ|ツーショット|事務所|熱愛|Tinder|なお|相手の女/.test(kw); const hotNow=(typeof state!=="undefined"&&(state.phase==="scandal"||state.started)); const add=hot&&hotNow?Math.floor(Math.random()*900+120):hot?Math.floor(Math.random()*70+10):Math.floor(Math.random()*25); el.textContent=(n+add).toLocaleString("ja-JP")+" 件のポスト"; }); }
 $$("[data-xtab]").forEach(b=>b.addEventListener("click",()=>{$$("[data-xtab]").forEach(x=>x.classList.remove("act"));b.classList.add("act");$("#x-thread").style.display="none";const cb=$("#x-compose-btn"); if(cb) cb.style.display="";["tl","trend","mention","me","search"].forEach(k=>$("#x-pane-"+k).style.display=k===b.dataset.xtab?"block":"none")}));
@@ -1260,15 +1260,15 @@ const MEN_D8={"応援垢@m_support":"@nao_0324 叩かれてるけど負けない
 const IG_D8={"rottdan_a":"複雑だけど…相手が同担ってとこが、一番こたえる","hiro_wife（自称）":"付き合ってるなら、私はどうしたらいいの…？　マロンの投稿だけは今まで通り見たい","canvas_mama":"娘がファンで…本人が認めたなら、応援するしかないね","geino_otaku":"匂わせじゃなくて、本物だったんだね"};
 const MENTIONS=[
 ["ゆん@yun_o0","@nao_0324 あんたが大翔とマッチしてたの？　説明して"],
-["応援垢@m_support","@nao_0324 叩かれてるけど負けないで。交際してないなら、あなたも被害者やと思う"],
-["特定班@tokutei_work","@nao_0324 拡散されてるプロフ写真、あれ本人のだよね？"],
+["応援垢@m_support","@nao_0324 叩かれてるけど負けないで。交際してないなら、あなたも巻き込まれた側やと思う"],
+["特定班@tokutei_work","@nao_0324 回ってるプロフのスクショ、あれ本人のだよね？"],
 ["古参ファン@old_fan","@nao_0324 彼のこと、どうか悪く言わないであげて"],
-["通りすがり@passer_by","@nao_0324 トレンドで見かけて来た。すごい通知量だろうな…"],
+["通りすがり@passer_by","@nao_0324 トレンドで見かけて来た。通知、すごい量だろうな…"],
 ["アンチ@anti_02","@nao_0324 ファンの気持ちも考えて。こっちは日プから応援してるんよ"],
-["記者気取り@scoop_mania","@nao_0324 週刊デジタルの記者が取材DM送ってるらしい。答えたら切り取られるよ"],
+["記者気取り@scoop_mania","@nao_0324 週刊誌の記者が取材DM送ってるって話。答えたら、言葉は切り取られるよ"],
 ["通りすがり@pass_by","@nao_0324 フォローした。更新楽しみにしてます（野次馬）"],
 ["ロットダン💙@rottdan_love","@nao_0324 大翔は嘘ついてへんかったって、信じたい"],
-["アンチ予備軍@anti_yobi","@nao_0324 匂わせだけは許せない。昨日の投稿なに？　偶然で済む話？"],
+["アンチ予備軍@anti_yobi","@nao_0324 昨日の投稿、なに？　偶然で済む話？　匂わせだけは許せない"],
 ["なおの友達@yui_s","@nao_0324 えっっっ、なお！？　LINE見て！？"],
 ["特定班@tokutei_work","@nao_0324 マッチングアプリで出会ったって本当？ 最初から気づいてたって話も出てるけど…"],
 ["通りすがり@pass_by2","@nao_0324 拡散されてる私服自撮り、あれ彼のTinderのプロフ写真なの？"],
@@ -1277,12 +1277,12 @@ const MENTIONS=[
 function floodMentions(){const list=$("#x-men-list"); MENTIONS.forEach((m,i)=>later(()=>{const d=document.createElement("div");d.className="post";d.innerHTML=`${avaTxt(m[0])}<span style="min-width:0"><span class="nm">${m[0].split("@")[0]}</span> <span class="hd">@${m[0].split("@")[1]||""} ・ 今</span><div class="tx">${(state._route==="dating"&&MEN_D8[m[0]])?MEN_D8[m[0]]:m[1]}</div><div class="mt" data-v258="1"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1.5 21 5.5l-4 4"/><path d="M3 12.5V11a3 3 0 0 1 3-3h15"/><path d="m7 22.5-4-4 4-4"/><path d="M21 11.5V13a3 3 0 0 1-3 3H3"/></svg></span><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span></div></span>`;list.prepend(d);bump("x");},5000+i*7000))}
 /* ============ Instagram floods ============ */
 const IG_CMTS=[
-["yun_o0","あんたなの？　大翔とマッチした相手って"],["rottdan_a","複雑だけど…交際してないのは信じるよ"],["tokutei_jp","このカフェ、昨日の彼の投稿と同じ店だよね"],["m_support","炎上してるけど応援してます！"],["pass_fan","フォロワー3万超えおめでとう（違う）"],["hiro_wife（自称）","付き合ってないなら、安心していいの…？　マロンの投稿だけは今まで通り見たい"],["yui_s","なお！？　これなおのアカウントだよね！？"],["geino_otaku","匂わせじゃなくて偶然だと思いたい"],["sakura_act","コメント欄荒れてるけど、あなたの日常はあなたのものだよ"],["anti_01","説明がほしい。ファンは泣いてるよ"],["canvas_mama","娘がファンで…交際否定は信じたい"],["neutral_jp","騒ぎすぎ。そっとしておこうよ"],["hiro_gachi","ステージの大翔が本物なら、それでいいと思う"],["watcher_x","通知が止まらないアカウント、初めて見た"],
-["tokutei2","Tinderのプロフ写真って言われてる私服自撮り、本人のっぽい…IGに載せてない写真だよね"],
+["yun_o0","あんたなの？　大翔とマッチした相手って"],["rottdan_a","複雑だけど…交際してないのは信じるよ"],["tokutei_jp","そのカフェの写真、彼の休日投稿の店と内装が同じだよね"],["m_support","荒れてるけど、応援してる人はここにもいます"],["pass_fan","フォロワー3万超えおめでとう（違う）"],["hiro_wife（自称）","付き合ってないなら、安心していいの…？　マロンの投稿だけは今まで通り見たい"],["yui_s","なお！？　これなおのアカウントだよね！？"],["geino_otaku","あの投稿、匂わせって決めつけるのは早いと思う"],["sakura_act","コメント欄荒れてるけど、あなたの日常はあなたのものだよ"],["anti_01","説明がほしい。ファンは泣いてるよ"],["canvas_mama","娘がファンで、泣いてました。交際否定、本当だと信じたいです"],["neutral_jp","一般の女の子やで。騒ぎすぎやと思う"],["hiro_gachi","ステージの大翔が本物なら、それでいいと思う"],["watcher_x","フォロワーの増え方が異常。通知、止まらんやろな"],
+["tokutei2","Tinderのプロフって言われてる私服自撮り、本人のっぽい…IGに載せてない写真だよね"],
 ["fan_omo","ファンで、マッチした瞬間に気づいたって本当なら運命すぎる。ドラマやん"],
 ["dou_tan","同担として、なおさんのこと悪く言いたくない。…でも気持ちの整理はついてない。日プから見てる同担、みんな同じ顔してる"],
-["sagasu_fan","推しの名前で検索したらここに辿り着いた…荒らす気はないよ、ごめんね"],
-["m_check","最初から気づいてたなら、覚悟のうえってことか。マッチした側にも事情はある"],
+["sagasu_fan","検索から辿り着きました。荒らす気はないです、様子見だけ"],
+["m_check","気づいたうえで会ったなら、その覚悟は本物やったんやろな"],
 ["misaki_s2","コメント欄、荒れてるけど。私らは変わらんから"],
 ["rina_s","なおの投稿はいつも通りでいいの！　味方はここにおるよ"]
 ];
@@ -1302,16 +1302,16 @@ function meMsg(text){ try{ window.__se ? __se.send() : pop(); }catch(e){}const d
 function askChoices(q,opts){const w=$("#choices");w.innerHTML=`<div class="q">${q}</div>`;opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.label;b.addEventListener("click",()=>{ if(w.dataset.done) return; w.dataset.done="1"; $$("#choices button").forEach(x=>x.disabled=true); w.classList.remove("on"); meMsg(o.label); o.fn(); setTimeout(()=>{delete w.dataset.done},600); });w.appendChild(b)});w.classList.add("on");$("#chat").scrollTop=$("#chat").scrollHeight}
 async function lineSequence1(){ if(state.act2||state.ended||state._seq1) return; state._seq1=true;
 push("LINE","#06c755","💬","ひろと","「なお」——タップでトークを開く",()=>{show("line");openChat()});
-await himMsg("なお、見たか？",700); await himMsg("出てしもた。……名前、全開のやつ",1200); await himMsg("発端は、アプリ入れてたことや",1300); await himMsg("俺は、平気や。ほんまに",1000); await himMsg("心配なんは、なおの画面のほうやねん",1500); await himVoice("assets/vm-t-sorry.mp3","0:04"); await himMsg("…声でしか、言えんくて、な",1000); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("…ひとりで、抱え込むなよ",1300);
+await himMsg("なお、見たか？",700); await himMsg("出たわ。……アプリのこと、名前つきで",1200); await himMsg("発端は、アプリ入れてたことや",1300); await himMsg("俺は、平気や。ほんまに",1000); await himMsg("心配なんは、なおの画面のほうやねん",1500); await himVoice("assets/vm-t-sorry.mp3","0:04"); await himMsg("…声でしか、言えんくて、な",1000); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("通知、切っとき。……見るたび、しんどくなるから",1200); await himMsg("…ひとりで、抱え込むなよ",1300);
 askChoices("なおの返信を選んで",[
-{label:"うん。私は、平気",fn:async()=>{state.choice1="strong";await himMsg("……ほんまか？",1000);await himMsg("顔、見てへんから、分からん",1200);await himMsg("…無理だけは、すんな。……な",1400);lineSequence2();}},
-{label:"平気なわけ、ないやん",fn:async()=>{state.choice1="scared";await himMsg("ごめん",1100);await himMsg("そばに、おれんのが一番あかん",1300); if(!alive(t))return; await himMsg("…せめて、声だけでも、近くにおらせて",1200);await himMsg("俺が、ちゃんと話すから。……聞いてな",1500);lineSequence2();}},
+{label:"うん。私は、平気",fn:async()=>{state.choice1="strong";await himMsg("……ほんまか？",1000);await himMsg("顔見て、確認したいわ",1200);await himMsg("…無理だけは、すんな。……な",1400);lineSequence2();}},
+{label:"平気なわけ、ないやん",fn:async()=>{state.choice1="scared";await himMsg("ごめん",1100);await himMsg("そばに、おれんのが一番あかん",1300); if(!alive(t))return; await himMsg("…せめて今夜は、声の届く距離におらせて",1200);await himMsg("俺が、順番に話すから。……聞いてな",1500);lineSequence2();}},
 {label:"声、聞かせて。……今すぐ",fn:async()=>{state.choice1="call";await himMsg("俺もや",900);await himMsg("今、かける",1000);later(showIncomingCall,1200);}},
 ]);
 }
 async function lineSequence2(){ if(!state.started||state._seq2) return; state._seq2=true;
   
-if(state._route==="dating"){ await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「プライベートは本人に任せています」や",1400); await himMsg("「交際の事実はない」とは、言わせへんかった",1300); await himMsg("アプリの件は、俺ひとりで被る",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("…今日、かける言うた電話も、こんな形やな",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); } else { await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「交際の事実はない」や",1400); await himMsg("アプリの件は、俺ひとりで被る",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); await himVoice("assets/vm-t-bye.mp3","0:03"); }
+if(state._route==="dating"){ await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「プライベートは本人に任せています」や",1400); await himMsg("「交際の事実はない」とは、言わせへんかった",1300); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("今日かける言うてた電話、こんな形になって、ごめんな",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); } else { await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「交際の事実はない」や",1400); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); await himVoice("assets/vm-t-bye.mp3","0:03"); }
 askChoices("これから、どうする？",[
 {label:"嘘は、つかずにいこう",fn:()=>ending("open")},
 {label:"今は、静かに待つ",fn:()=>ending("wait")},
@@ -1333,9 +1333,9 @@ else { startCallVoice(); }
 $("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall("📞 "+(state._callWho||"ひろと")+" ・ 通話 "+Math.floor(state.callSec/60)+":"+String(state.callSec%60).padStart(2,"0")+" ・ "+nowTime()); state._answered=false; } clearInterval(state.callTimer); stopCallVoice(); ringStop(); if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeAfter) interludeAfter(); return; } if(state._tinderCall){ state._tinderCall=false; state.caller="hiroto"; show("tinder"); if(window.__tinderAfterCall) __tinderAfterCall(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所、電話したんか？"); await himMsg("「連絡は控えて」って、言われたんやろ");
    const w198=$("#choices");
    if(w198&&!w198.classList.contains("on")&&!state.ended&&!state.act2){ askChoices("なおの返信を選んで",[
-    {label:"ひろとは、怒られたんかな",fn:async()=>{ await himMsg("怒られは、したわ"); await himMsg("でも、俺より、なおがどうしてるか、やった"); }},
-    {label:"謝るのは、私のほうやろ",fn:async()=>{ await himMsg("ちゃう。それは、違う"); await himMsg("アプリ開いたんは、俺や。謝るのも、俺だけや"); }},
-    {label:"もう、連絡したらあかんの？",fn:async()=>{ await himMsg("……事務所は、そう言いたいらしいな"); await himMsg("けど、決めるんは事務所やない。……俺らや"); }}]); }
+    {label:"ひろとは、怒られたんかな",fn:async()=>{ await himMsg("怒られは、したわ"); await himMsg("でも俺は、なおの名前を出すなって話しか、してへんかった"); }},
+    {label:"謝るのは、私のほうやろ",fn:async()=>{ await himMsg("ちゃう。それは、違う"); await himMsg("アプリ開いたんも、会いに行ったんも、俺や。謝る順番が、違う"); }},
+    {label:"もう、連絡したらあかんの？",fn:async()=>{ await himMsg("……事務所の言うとおりにするなら、ここで終わりや"); await himMsg("俺は、終わらせる気ないけどな"); }}]); }
    else { await himMsg("ごめん"); await himMsg("俺は、平気やから。……心配すんな"); }
    return; } show("line"); openChat(); if(state.ended||state.act2){ await himMsg("…電話、ありがとう"); await himMsg("元気でな"); return; } await himMsg("…出てくれて、ありがとうな"); await himMsg("声、聞いたら少し落ち着いた"); lineSequence2();});
 async function ending(kind){ if(state.ended) return; state.ended=true;
@@ -1381,7 +1381,7 @@ const THREAD_REPLIES=[
  ["芸能ウォッチャー@geino_watch","続報待ちの空気が一番荒れる。特定合戦は程々に"],
  ["さくらの推し活@sakura_act","みんな、本人の言葉が出るまで深呼吸しよ"],
  ["まとめ速報@matome_soku","事務所の否定が早かったのは、交際の事実がないから、という読みが多い"],
- ["通りすがり@pass_by","カフェの写真、彼は楽しそうやった。それだけが、なんか余計に刺さる"],
+ ["通りすがり@pass_by","カフェの目撃談、彼は楽しそうやったらしい。それだけが、なんか余計に刺さる"],
 ];
 function openThread(){ ["tl","trend","mention","me"].forEach(k=>$("#x-pane-"+k).style.display="none"); $("#x-thread").style.display="block"; const cb=$("#x-compose-btn"); if(cb) cb.style.display="none"; $("#x-scroll").scrollTop=0;
   const tm=$("#thread-main"); tm.innerHTML=""; tm.appendChild(postEl(X_POSTS[0],true));
@@ -1414,7 +1414,7 @@ function sendGroup(){ pop(); const inp=$("#g-text"); const v=inp.value.trim(); i
 }
 $("#g-send").addEventListener("click",sendGroup);
 $("#g-text").addEventListener("keydown",e=>{ if(e.key==="Enter") sendGroup(); });
-async function groupFlood(){ const art=state._route==="dating"?"記事、最後まで読んだ。事務所は否定してへん。けど、認めてもないんやろ？":"記事、最後まで読んだ。「交際はしてない」って書いてある"; const seq=[["りな","なお！！ 電話出なさい！！"],["ゆい","見出しに名前、出てる…これ、なおのことやんな？"],["ゆい",art],["みさき","返事は、急がんでいいから。私らは、なおの言うことだけ信じる"],["ゆい","今夜、うち来な。ごはん作るし、話はそれから"]]; for(const [n,t] of seq){ gMsg(n,t); await new Promise(r=>setTimeout(r,2100)); } push("LINE","#06c755","💬","いつメン🍻","「なお！？ ニュース見た！？」——タップでグループへ",()=>{show("line");openGroup()}); }
+async function groupFlood(){ const art=state._route==="dating"?"記事、全部読んだ。事務所、否定も肯定もしてへんかった。……それが答えなん？":"記事、全部読んだ。『交際はしてない』って、はっきり書いてある"; const seq=[["りな","なお、電話出て。……出るまでかけるから"],["ゆい","ニュースの見出し、なおの名前で出てる。これ、ほんまに、なおのことやんな？"],["ゆい",art],["みさき","返事は後でいい。私らは、なおの言葉だけ聞くから"],["ゆい","今夜、うち来な。鍵、開けとく。ごはんは作る"]]; for(const [n,t] of seq){ gMsg(n,t); await new Promise(r=>setTimeout(r,2100)); } push("LINE","#06c755","💬","いつメン🍻","「なお、ニュース見た」——タップでグループへ",()=>{show("line");openGroup()}); }
 /* ===== v5: his IG extra posts ===== */
 (function(){ const hs=$("#v-hisig .scroll"); if(!hs) return;
   const mk=(img,cap,likes,date)=>{ const d=document.createElement("div"); d.className="ig-post"; d.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/ig-avatar.jpg" width="30" height="30" alt=""> 193.hiroto_jixiang <span class="verified">☑</span><span style="margin-left:auto;color:#8e8e93">…</span></div><img loading="lazy" decoding="async" class="pimg" src="${img}" alt=""><div class="acts"><span class="like-btn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>💬</span><span>✈</span><span class="save-btn">🔖</span></div><div class="cap">いいね！：${likes}件<br><b>193.hiroto_jixiang</b> ${cap}<br><span style="color:#8e8e93;font-size:12px">${date}</span></div>`; hs.appendChild(d); };
@@ -1752,7 +1752,7 @@ $("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.ca
     {label:"なんて、言いたかったんやろ",fn:async()=>{ await himMsg("中身は、俺が聞いた。事実確認と、例のコメントの話"); await himMsg("「連絡は控えて」も。それだけや"); }},
     {label:"怖くて、出られへんかった",fn:async()=>{ await himMsg("ええんや。知らん番号は、誰でも怖いわ"); await himMsg("大事なことは、俺の口から言うからな"); }}]); }
    else { await himMsg("中身は、俺から言うわ"); }
-   return; } show("line"); openChat(); await himMsg("出れんかった？",300); await himMsg("大丈夫、気にせんといて"); await himMsg("文字でも、なおと話せたらいい"); lineSequence2(); });
+   return; } show("line"); openChat(); await himMsg("出れんかった？",300); await himMsg("ええねん、気にせんといて"); await himMsg("事務所の話は、文字で順番に言うわ"); lineSequence2(); });
 /* ===== v2: act2 next morning ===== */
 async function startAct2(kind){ if(state._act2) return; state._act2=true; state.act2=true; state.started=true; state._mgrDone=true; $("#lock-date").textContent="11月3日 月曜日";
   const ec=$("#endcard"); if(ec) ec.remove();
@@ -10506,19 +10506,22 @@ setInterval(upd,900); upd();
   state.chapter=5;
   const ld=document.querySelector("#lock-date"); if(ld) ld.textContent="11月1日 土曜日";
   const nd=document.querySelector("#news-note"); if(nd) nd.textContent="11月1日（土）夜";
-  setChapterWidget("第5話『すれ違い』","会えるはずやった日に、仕事が入った。");
-  chapterCard("第5話","すれ違い","約束の日は、仕事に流れた。小さな言い合いと、夜更けの仲直りだけが残った。<br><span class=\"cc-when\">11月1日（土） ・ 約束のカフェ —— LINEを開いてね</span>");
+  setChapterWidget("第5話『すれ違い』","流れた約束と、言いすぎた夜。");
+  chapterCard("第5話","すれ違い","楽しみにしてた日は、仕事に流れた。既読のまま止まった画面と、夜更けにやっと届いた『ごめん』だけが残った。<br><span class=\"cc-when\">11月1日（土） ・ 約束のカフェ —— LINEを開いてね</span>");
   addDayChip("11月1日（土）");
   show("line"); openChat();
   await himMsg("ごめん。収録、まだ終わらへんねん",1100); if(!alive(t))return;
-  await himMsg("抜けられるん、夜やと思う",1100); if(!alive(t))return;
+  await himMsg("共演の子のNGが続いて、巻き直しになってて",1100); if(!alive(t))return;
+await himMsg("終わるん、夜になると思う",1100); if(!alive(t))return;
   await himMsg("今日のカフェ、ずらしても、ええか",1200); if(!alive(t))return;
   const fight=async()=>{ if(!alive(t))return;
    await himMsg("俺も、会いたかったんや。……ほんまに",1200); if(!alive(t))return;
+   await himMsg("謝ってばっかりで、『次』を言わんのが、一番あかんな",1300); if(!alive(t))return;
    await himMsg("…今の言い方、きつかったら、謝る",1300); if(!alive(t))return;
-   later(()=>toast("💭 <b>（既読のまま、画面が静かになった。……私も、言いすぎた）</b>"),1800);
+   later(()=>toast("💭 <b>（既読のまま、画面が止まった。楽しみにしてた分だけ、言葉が尖ったのは、私も同じやった）</b>"),1800);
    await himMsg("…ごめん。ほんまに、ごめん",3400); if(!alive(t))return;
    await himMsg("仕事のせいにしたら、あかんかった",1300); if(!alive(t))return;
+   await himMsg("明日な、収録終わったら、真っ先に電話する",1200); if(!alive(t))return;
    await himMsg("明日、終わり次第、かけるわ",1200); if(!alive(t))return;
    await himMsg("声だけでも、聞かせて。……な",1100); if(!alive(t))return;
    askChoices("なおの返信を選んで",[
@@ -10526,7 +10529,7 @@ setInterval(upd,900); upd();
     {label:"私こそ、ごめん",fn:async()=>{ if(!alive(t))return; await himMsg("謝るんは、俺のほうや",1000); if(!alive(t))return; await himMsg("おやすみ。……離したないな",1300); if(!alive(t))return; await himMsg("…夢の中でも、会えたらええのに",1000); later(()=>toScandal(),2600); }}
    ]); };
   askChoices("なおの返信を選んで",[
-   {label:"仕事なら、仕方ない。……寂しいけど",fn:async()=>{ if(!alive(t))return; await himMsg("笑って、言うてるんか？",1300); if(!alive(t))return; await himMsg("…無理、すんなよ。……な",1200); fight(); }},
+   {label:"仕事なら、仕方ない。……寂しいけど",fn:async()=>{ if(!alive(t))return; await himMsg("…笑ってないやろ、その言い方",1300); if(!alive(t))return; await himMsg("無理に『仕方ない』って、言わんでええ",1200); fight(); }},
    {label:"ずっと、楽しみにしてたのに…",fn:fight}
   ]);
  }
@@ -12086,7 +12089,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1088"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1089"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- Safari mini browser: rebuilt here and wired by delegation from the dock, so the
@@ -13401,12 +13404,12 @@ dock.addEventListener("click",function(e){
  function openProofArticle(){
   var list=document.querySelector("#news-list"); if(list) list.style.display="none";
   var a=document.querySelector("#news-article"); if(!a) return; a.style.display="block";
-  a.innerHTML='<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>騒動の最中、お相手女性が"匂わせ"投稿か　寄り添うツーショットにネット騒然</h2><div class="m">週刊デジタル ・ たった今</div><img loading="lazy" decoding="async" src="assets/scar-proof.jpg" style="width:100%;border-radius:12px;margin:6px 0 12px" alt=""><p>マッチングアプリ利用が報じられている井汲大翔（24）のお相手とされる女性が、騒動の最中にSNSを更新。顔を寄せ合うツーショットを投稿し、ネットは騒然。「事務所の否定は崩れた」との声が広がっている。</p><p>事務所は「交際の事実はない」とのコメントを出したばかり。タイミングの悪さに、ネットでは「火に油」「これは擁護できない」と批判が殺到する一方、「大人の自由だ」と擁護する声も根強い。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">24,860件</span></h3><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">h</span> hir***さん</div><div class="yt">否定した直後にこれは、さすがに事務所がかわいそう</div><div class="yb"><span class="like-btn">👍 そう思う 7,204</span><span>返信 388件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">m</span> mam***さん</div><div class="yt">写真自体はただの仲良しツーショット。ここまで叩く話か？</div><div class="yb"><span class="like-btn">👍 そう思う 5,933</span><span>返信 264件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#8a8a8a">t</span> tok***さん</div><div class="yt">顔が完全に本人。もう言い逃れは無理やろ</div><div class="yb"><span class="like-btn">👍 そう思う 4,517</span><span>返信 431件</span></div></div></div>';
+  a.innerHTML='<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>騒動の最中、お相手女性がツーショットを投稿　『否定の直後』のタイミングに騒然</h2><div class="m">週刊デジタル ・ たった今</div><img loading="lazy" decoding="async" src="assets/scar-proof.jpg" style="width:100%;border-radius:12px;margin:6px 0 12px" alt=""><p>マッチングアプリ利用が報じられている井汲大翔（24）のお相手とされる女性が、騒動の最中にSNSを更新。顔を寄せ合うツーショットを投稿し、ネットは騒然となっている。事務所が交際を否定するコメントを出した直後だったこともあり、『否定は崩れた』との声が広がっている。</p><p>タイミングの悪さに、ネットでは『火に油』『これは擁護できない』と批判が殺到する一方、『大人の自由だ』と擁護する声も根強い。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">24,860件</span></h3><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">h</span> hir***さん</div><div class="yt">否定した直後にこれは、さすがに事務所がかわいそう</div><div class="yb"><span class="like-btn">👍 そう思う 7,204</span><span>返信 388件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">m</span> mam***さん</div><div class="yt">写真自体はただの仲良しツーショット。ここまで叩く話か？</div><div class="yb"><span class="like-btn">👍 そう思う 5,933</span><span>返信 264件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#8a8a8a">t</span> tok***さん</div><div class="yt">顔が完全に本人。もう言い逃れは無理やろ</div><div class="yb"><span class="like-btn">👍 そう思う 4,517</span><span>返信 431件</span></div></div></div>';
   var sc=document.querySelector("#news-scroll"); if(sc) sc.scrollTop=0;
  }
  function fireProofStorm(){
   try{ setHeat(Math.min(100,(state.heat||0)+22)); state._scar=(state._scar||0)+22; }catch(e){}
-  try{ push("X","#000","𝕏","メンションが急増しています","あなたの投稿が拡散されています",function(){ show("x"); }); }catch(e){}
+  try{ push("X","#000","𝕏","メンションが急増しています","あなたの投稿が、スクショで拡散されています",function(){ show("x"); }); }catch(e){}
   var herCap=(function(){ var c=document.querySelector("#v-ig .ig-post .pc-cap"); return c&&c.textContent?c.textContent:"🍻"; })();
   var TL=[
    {n:"特定班",h:"@tokutei_jp",tm:"今",t:"例の相手の女、IG更新したぞ。顔寄せ合ったツーショット、背景は夜。これ完全に本人やん",q:{n:"nao_0324",h:"@nao_0324",tm:"今",t:herCap,img:"assets/scar-proof.jpg"},m:["💬 3,102","🔁 21,408","❤️ 12,940"]},
@@ -13420,19 +13423,19 @@ dock.addEventListener("click",function(e){
   MEN.forEach(function(m,i){ later(function(){ try{ mentionV7(m[0],m[1]); }catch(e){} }, 13000+i*9000); });
   later(function(){
    var w=document.querySelector("#x-pane-trend"); if(!w||w.dataset.proof) return; w.dataset.proof="1";
-   var SC2=[["日本のトレンド",state._route==="dating"?"ツーショット投稿":"匂わせ投稿","248,913 件のポスト"],["日本のトレンド","相手の女","176,204 件のポスト"],["エンターテイメント ・ トレンド","井汲大翔","158,772 件のポスト"],["日本のトレンド","事務所コメント","54,209 件のポスト"],["エンターテイメント ・ トレンド","マッチングアプリ","49,318 件のポスト"]];
+   var SC2=[["日本のトレンド",state._route==="dating"?"ツーショット投稿":"匂わせ投稿","248,913 件のポスト"],["日本のトレンド","お相手の女性","176,204 件のポスト"],["エンターテイメント ・ トレンド","井汲大翔","158,772 件のポスト"],["日本のトレンド","事務所コメント","54,209 件のポスト"],["エンターテイメント ・ トレンド","マッチングアプリ","49,318 件のポスト"]];
    w.innerHTML="";
    SC2.forEach(function(t,i){ var d=document.createElement("div"); d.className="trend"; d.style.cursor="pointer"; d.title="タップで検索";
     d.addEventListener("click",function(){ var q=document.querySelector("#x-q"); if(q) q.value=t[1]; if(typeof doSearch==="function") doSearch(t[1]); });
     d.innerHTML='<div class="cat">'+(i+1)+' ・ '+t[0]+'</div><div class="kw">'+t[1]+'</div><div class="cnt">'+t[2]+'</div>';
     w.appendChild(d); });
   },16000);
-  later(function(){ try{ addNewsRow("assets/scar-proof.jpg",state._route==="dating"?"騒動の最中、お相手女性がツーショット投稿　ネット騒然":"騒動の最中、お相手女性が\"匂わせ\"投稿か　ネット騒然","芸能ニュース ・ たった今", function(){ openProofArticle(); }); bump("news"); }catch(e){} },26000);
+  later(function(){ try{ addNewsRow("assets/scar-proof.jpg","騒動の最中、お相手女性がツーショット投稿　ネット騒然","芸能ニュース ・ たった今", function(){ openProofArticle(); }); bump("news"); }catch(e){} },26000);
   var tries=0;
   var react=function(){ tries++;
    if(state.ended||state._seq2) return;
    if(busy()){ if(tries<=2) later(react,20000); return; }
-   (async function(){ try{ if(typeof state!=="undefined" && state._route!=="dating"){ await himMsg("…なお。投稿、見た"); await himMsg("…何、してくれてんの"); await himMsg("消して。今すぐ、消して"); await himMsg("俺ら、付き合ってすら、ないのに"); await himMsg("事務所の否定も、全部パーになるで"); await himMsg("…なんで、こんなことしたんや"); } else { await himMsg("…なお、投稿、見た"); await himMsg("あれは、今はまずいって。……な"); } }catch(e){} })();
+   (async function(){ try{ if(typeof state!=="undefined" && state._route!=="dating"){ await himMsg("…なお。投稿、見た"); await himMsg("…何、してくれてんの"); await himMsg("消して。今すぐ、消して"); await himMsg("俺ら、付き合ってすら、ないのに"); await himMsg("事務所の否定も、全部パーになるで"); await himMsg("消したら、俺が事務所に言う。……順番、間違えんなよ"); } else { await himMsg("…なお、投稿、見た"); await himMsg("あの写真は、二人だけのやつやったやろ"); await himMsg("あれは、今はまずいって。……な"); } }catch(e){} })();
   };
   later(react,32000);
  }
@@ -19710,10 +19713,10 @@ if(typeof state==="undefined"||state._subLeaked||state.ended||state.act2) return
 state._subLeaked=true; state._subPublic="leaked";
 applySubPublic();
 if(typeof setHeat==="function") setHeat(97);
-if(typeof addNewsRow==="function") addNewsRow("assets/couple-8.jpg","【第二波】鍵垢のはずが、公開に——サブ垢「nao_ura」が拡散、写真32件が流出","週刊デジタル ・ たった今",null);
+if(typeof addNewsRow==="function") addNewsRow("assets/couple-8.jpg","鍵垢のはずの「nao_ura」が公開状態に——二人の写真32件が、一斉に拡散","週刊デジタル ・ たった今",null);
 var tl=document.querySelector("#x-pane-tl");
-if(tl&&typeof postEl==="function"){ var pel=postEl({n:"まとめ速報",h:"@matome_soku",t:"【拡散中】相手の女性が作ったサブ垢とされる「nao_ura」が、公開状態に。鍵垢のはずが、写真32件が一斉に回り始めてる #大翔Tinder #nao_ura",m:["💬 7,204","🔁 28,930","❤️ 13,540"]},true); tl.prepend(pel);}
-if(typeof push==="function") push("Instagram","linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","nao_ura が公開になりました","鍵が外れて、フォロワーが急増している——タップでアカウントへ",function(){ show("subig");});
+if(tl&&typeof postEl==="function"){ var pel=postEl({n:"まとめ速報",h:"@matome_soku",t:"お相手の女性のサブ垢とされる「nao_ura」が、公開状態になっている。鍵垢のはずが、写真32件がスクショで回り始めてる #大翔Tinder #nao_ura",m:["💬 7,204","🔁 28,930","❤️ 13,540"]},true); tl.prepend(pel);}
+if(typeof push==="function") push("Instagram","linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","nao_ura が公開になりました","鍵が外れて、フォロワー数が増え続けている——タップでアカウントへ",function(){ show("subig");});
 if(typeof toast==="function") toast("🔥 <b>第二波</b>：なおのサブ垢が、公開になってしまった");
 }catch(e){}
 };
@@ -20536,10 +20539,10 @@ try{
 (function(){
  if(window.__v656) return; window.__v656=true;
  var WAVES=[
-  {dt:12000, push:true, cs:[["anri_h1029","否定コメント出た日にこれ？ 頭わいてる"],["daisho_1ban","大翔の人生、ガチで終わらせる気？ 消えろ"]]},
-  {dt:38000, push:true, cs:[["hrt_mamoru","もう隠す気すらないじゃん。終わってる"],["anti_yobi2","売名モンスターｗ その顔と神経、逆にすごいわ"]]},
-  {dt:70000, push:false, cs:[["kawa_sui7","付き合ってない男にこの距離、普通に引く。事務所、訴えた方がいい"],["yume_owata","推しのこんな顔、なんでこの女にだけ見せてんの…無理"]]},
-  {dt:105000, push:false, cs:[["suji_chu","ファンの金で食ってきた推しを、テメェの承認欲求で潰すな"],["rottdan_a","叩きすぎ。写真1枚で人の人生決めるな"]]},
+  {dt:12000, push:true, cs:[["anri_h1029","否定コメント出た日にこれ？ 頭わいてる"],["daisho_1ban","大翔の人生、終わらせる気か。消えろ"]]},
+  {dt:38000, push:true, cs:[["hrt_mamoru","もう隠す気もないんやな。終わってる"],["anti_yobi2","承認欲求の塊やん。その神経だけはすごいわ"]]},
+  {dt:70000, push:false, cs:[["kawa_sui7","付き合ってない男にこの距離、普通に引く。事務所、訴えた方がいい"],["yume_owata","推しのこの顔、なんでこの女にだけ向けてんの…無理"]]},
+  {dt:105000, push:false, cs:[["suji_chu","ファンのお金で立ってきたステージ、自分の承認欲求で潰すな"],["rottdan_a","叩きすぎ。写真1枚で人の人生決めるな"]]},
   {dt:150000, push:true, cs:[["hote_hote","スクショ全部保存した。消しても無駄"],["tokutei_san","カフェも家も、だいたい割れてるよ"]]}
  ];
  function findPost(){
@@ -20633,8 +20636,8 @@ try{
            if(state._xPostedProof) return;
            try{ setHeat(Math.min(100,(state.heat||0)+8)); state._scar=(state._scar||0)+8; }catch(e){}
            var q=text.length>40?text.slice(0,40)+"\u2026":text;
-           tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【速報】例の相手の女、Xでポスト → 引用で荒れ始める",q:{n:"なお",h:"@nao_0324",tm:"今",t:q},m:["💬 1,208","🔁 8,930","❤️ 4,120"]});
-           later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"相手の女のポスト、スクショ完了。今は黙ってるのが正解やったのに",m:["💬 640","🔁 5,102","❤️ 2,870"]}); },7000);
+           tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"お相手の女性、本垢でポスト → 引用で荒れ始める",q:{n:"なお",h:"@nao_0324",tm:"今",t:q},m:["💬 1,208","🔁 8,930","❤️ 4,120"]});
+           later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"ポストした瞬間にスクショされた。消しても、もう遅いやつや",m:["💬 640","🔁 5,102","❤️ 2,870"]}); },7000);
          },400);
          return;
        } }
@@ -20654,8 +20657,8 @@ try{
      if(!leaked) return;
      spreadFired=true;
      later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t: state._route==="dating" ? "【発端】二人が公開した記録用アカウントの写真、スクショがXに転載され始める" : "【発端】お相手の非公開アカウントが一時公開状態に。フォロワーが保存したスクショがXへ転載され始める",m:["💬 1,204","🔁 8,930","❤️ 3,412"]}); },600);
-     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"例のサブ垢、鍵外れて写真回ってきた。ソファでこの距離は、付き合ってないの無理ある",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月25日",t:"のせ忘れてたやつ。この日ずっと笑ってた",img:"assets/scar-sofa.jpg"},m:["💬 2,431","🔁 18,204","❤️ 9,870"]}); },2000);
-     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【拡散】サブ垢の写真、キス寸前のまで出回る　『交際事実なし』と矛盾の声",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月11日",t:"お気に入りの一枚。ここにだけ",img:"assets/scar-kiss2.jpg"},m:["💬 3,540","🔁 26,870","❤️ 12,540"]});
+     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"例のサブ垢、鍵が外れて写真が回ってきた。ソファでこの距離は、付き合ってない説明がつかん",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月25日",t:"載せるつもりなかったやつ。この日、ずっと笑ってた",img:"assets/scar-sofa.jpg"},m:["💬 2,431","🔁 18,204","❤️ 9,870"]}); },2000);
+     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"サブ垢の写真、キス寸前の一枚まで出回る 『交際事実なし』のコメントと矛盾の声",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月11日",t:"一番好きなやつ。ここにだけ置く",img:"assets/scar-kiss2.jpg"},m:["💬 3,540","🔁 26,870","❤️ 12,540"]});
        try{ push("X","#000","𝕏","写真が拡散されています","サブ垢の写真がXで出回っています",function(){ show("x"); }); }catch(e){} },26000);
    }catch(e){}
  },1000);
@@ -20710,7 +20713,7 @@ try{
      if(!leaked) return;
      fired=true;
      later(function(){ tlPrepend({n:"現場レポ",h:"@genba_repo",tm:"今",t:"路上で撮られたやつまで回ってきた。…これ、完全に付き合ってる距離感やろ",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"路上キス寸前ショット",img:"assets/scar-street.jpg"},m:["💬 1,870","🔁 14,650","❤️ 7,230"]}); },40000);
-     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【悲報】サブ垢、ソファのキス写真まで流出　もう止まらない",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月25日",t:"映画、最後まで見たことない",img:"assets/scar-sofa2.jpg"},m:["💬 2,980","🔁 22,410","❤️ 10,860"]}); },75000);
+     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【悲報】サブ垢、ソファのキス写真まで流出　もう止まらない",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月25日",t:"映画の結末、まだ知らん",img:"assets/scar-sofa2.jpg"},m:["💬 2,980","🔁 22,410","❤️ 10,860"]}); },75000);
    }catch(e){}
  },1000);
 })();
@@ -20808,7 +20811,7 @@ try{
      var leaked = state._route!=="dating" ? (!!state._subLeaked || !!state._subPublic || (t0 && Date.now()-t0>110000)) : !!state._subOpened;
      if(!leaked) return;
      fired=true;
-     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"サブ垢、顔近すぎる写真まであった。…これ本気のやつやん",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月18日",t:"近づきすぎ、って分かってる",img:"assets/scar-nose.jpg"},m:["💬 2,140","🔁 16,980","❤️ 8,460"]}); },110000);
+     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"サブ垢、顔の近すぎる写真まであった。…これ本気のやつやん",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月18日",t:"近い、って分かってるのに",img:"assets/scar-nose.jpg"},m:["💬 2,140","🔁 16,980","❤️ 8,460"]}); },110000);
    }catch(e){}
  },1000);
 })();
@@ -20869,7 +20872,7 @@ try{
      var leaked = state._route!=="dating" ? (!!state._subLeaked || !!state._subPublic || (t0 && Date.now()-t0>110000)) : !!state._subOpened;
      if(!leaked) return;
      fired=true;
-     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"一番古い投稿まで掘られた。『初日の夜』って、出会った日の夜じゃん…",q:{n:"流出画像",h:"@ryushutsu_img",tm:"9月28日",t:"初日の夜",img:"assets/scar-first.jpg"},m:["💬 3,120","🔁 24,560","❤️ 11,340"]}); },150000);
+     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"一番古い投稿まで掘られた。『初日の夜』って、出会った日の夜じゃん…",q:{n:"流出画像",h:"@ryushutsu_img",tm:"9月28日",t:"始まった日",img:"assets/scar-first.jpg"},m:["💬 3,120","🔁 24,560","❤️ 11,340"]}); },150000);
    }catch(e){}
  },1000);
 })();
@@ -20888,11 +20891,11 @@ try{
      var leaked = state._route!=="dating" ? (!!state._subLeaked || !!state._subPublic || (t0 && Date.now()-t0>110000)) : !!state._subOpened;
      if(!leaked) return;
      fired=true;
-     later(function(){ tlPrepend({n:"現場レポ",h:"@genba_repo",tm:"今",t:"コンビニ帰りの後ろ姿まで回ってきた。ポケットに手、入れてるやん",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"夜のコンビニ帰り、密着して歩く二人",img:"assets/couple-nightstreet.jpg"},m:["💬 1,540","🔁 12,310","❤️ 6,120"]}); },185000);
-     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【流出】サブ垢の自撮り、首に腕を回した密着ショットまで出回る",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月30日",t:"誤爆したら終わるやつ。…それでも残したかった",img:"assets/couple-sofa-selfie.jpg"},m:["💬 2,760","🔁 20,480","❤️ 10,240"]}); },220000);
-     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【新たな写真】マンション前で抱き合う二人の写真が拡散。別れ際まで撮られていた",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"マンション前、離れられない二人",img:"assets/couple-hug.jpg"},m:["💬 3,310","🔁 25,940","❤️ 11,870"]}); },255000);
-     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"エレベーターホールの壁際のやつ、距離ゼロ。完全に素の二人やん",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"エレベーターホール、壁際で見つめ合う二人",img:"assets/couple-elevator.jpg"},m:["💬 2,480","🔁 18,760","❤️ 8,930"]}); },290000);
-     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"玄関先の写真まで流出。サブ垢の記録、どこまで掘られる",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月24日",t:"帰したくなかった日",img:"assets/couple-genkan.jpg"},m:["💬 2,090","🔁 15,620","❤️ 7,540"]}); },325000);
+     later(function(){ tlPrepend({n:"現場レポ",h:"@genba_repo",tm:"今",t:"コンビニ帰りの後ろ姿まで回ってきた。ポケットに手、入れてるやん",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"夜のコンビニ帰り、ポケットに手を入れて歩く二人",img:"assets/couple-nightstreet.jpg"},m:["💬 1,540","🔁 12,310","❤️ 6,120"]}); },185000);
+     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【流出】サブ垢の自撮り、首に腕を回した密着ショットまで出回る",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月30日",t:"出しちゃいけないやつ。……消せなかった",img:"assets/couple-sofa-selfie.jpg"},m:["💬 2,760","🔁 20,480","❤️ 10,240"]}); },220000);
+     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【新たな写真】マンション前で抱き合う二人の写真が拡散。別れ際まで撮られていた",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"マンションの前、なかなか離れない二人",img:"assets/couple-hug.jpg"},m:["💬 3,310","🔁 25,940","❤️ 11,870"]}); },255000);
+     later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"エレベーターホールの壁際のやつ、距離ゼロ。完全に素の二人やん",q:{n:"週刊デジタル",h:"@shukan_digi",tm:"今",t:"エレベーター前、壁際の二人",img:"assets/couple-elevator.jpg"},m:["💬 2,480","🔁 18,760","❤️ 8,930"]}); },290000);
+     later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"玄関先の写真まで流出。サブ垢の記録、どこまで掘られる",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月24日",t:"帰したくない、って言われた日",img:"assets/couple-genkan.jpg"},m:["💬 2,090","🔁 15,620","❤️ 7,540"]}); },325000);
    }catch(e){}
  },1000);
 })();
@@ -20994,7 +20997,7 @@ try{
      fired=true;
      later(function(){ tlPrepend({n:"まとめ速報",h:"@matome_soku",tm:"今",t:"【続報】決定的な一枚まで出回ってる。どこにも投稿されてない写真らしい。ベッドの上、ワインの瓶…これは言い逃れ、無理でしょ",q:{n:"流出画像",h:"@ryushutsu_img",tm:"さっき",t:"井汲大翔と女性の未投稿写真",img:"assets/scar-bed.jpg"},m:["\U0001F4AC 4,208","\U0001F501 31,204","\u2764\uFE0F 9,412"]}); },195000);
      later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"こっちも出回ってる。彼女目線で撮ったやつ。…この距離で撮れる関係ってこと",q:{n:"流出画像",h:"@ryushutsu_img",tm:"さっき",t:"井汲大翔と女性の未投稿写真（彼女目線）",img:"assets/scar-pov.jpg"},m:["\U0001F4AC 2,208","\U0001F501 18,340","\u2764\uFE0F 5,104"]}); },246000);
-     later(function(){ tlPrepend({n:"元同担",h:"@moto_dotan",tm:"今",t:"相手の女、こんな写真まで残してたの。確信犯すぎて引く",m:["\U0001F4AC 512","\U0001F501 3,208","\u2764\uFE0F 2,140"]}); },213000);
+     later(function(){ tlPrepend({n:"元同担",h:"@moto_dotan",tm:"今",t:"相手の女、こんな写真まで残してたんか。……残してた側にも、理由はあるんやろけど",m:["\U0001F4AC 512","\U0001F501 3,208","\u2764\uFE0F 2,140"]}); },213000);
      later(function(){ tlPrepend({n:"担降り表明",h:"@orimasu_jp",tm:"今",t:"大翔、これは擁護できない。今日で担降りする。6年間ありがとう",m:["\U0001F4AC 894","\U0001F501 1,530","\u2764\uFE0F 4,208"]}); },231000);
    }catch(e){}
  },1000);
@@ -30876,7 +30879,7 @@ var EXACT=[
 ["ソロで全部背負ったのは立派",[["ファンの一人","@fan_no_hitori","『ステージは変わらない』って言葉に救われる。古参が戻ってきてるのも分かる"],["同担","@dotan_x","ソロで全部背負ったのは立派、その通りやと思う"],["新規ファン","@shinki_fan","前向きな投稿が増えてるの、見てて安心する"]]],
 ["拡散中のプロフ写真、過去の私服投稿と耳の形",[["特定班ウォッチ","@tokutei_watch","耳の形まで照合してるの、特定班の本気を見た"],["まとめ読み専","@matome_yomi","プロフ写真と私服投稿の照合、ここまで出ると本人で確定の流れやな"],["冷静派","@reisei_ha","検証が進むほど、事務所の確認中コメントとの温度差が際立つ"]]],
 ["大翔が最近つけてるネックレス、シンプルでかわいい",[["衣装オタ","@ishou_ota","シンプルなネックレス、最近よくつけてるよね。ブランド気になる"],["ファンの一人","@fan_no_hitori","私服のさりげないアイテムまでかわいいの、ずるい"],["新規ファン","@shinki_fan","特定班まだ出てこないの？ってくらい気になるやつ"]]],
-["例のサブ垢、鍵外れて写真回ってきた",[["特定班","@tokutei_jp","回ってきた写真、私も見た。距離の近さが全てを語ってる"],["担降り検討","@kangaechu","ソファの距離感であの空気は、ただの知り合いで出せるもんじゃない"],["まとめ読み","@matome_yomi","鍵が外れた経緯が一番の問題。誰が外したのか"]]],
+["例のサブ垢、鍵が外れて写真が回ってきた。ソファでこの距離は、付き合ってない説明がつかん",[["特定班","@tokutei_jp","回ってきた写真、私も見た。距離の近さが全てを語ってる"],["担降り検討","@kangaechu","ソファの距離感であの空気は、ただの知り合いで出せるもんじゃない"],["まとめ読み","@matome_yomi","鍵が外れた経緯が一番の問題。誰が外したのか"]]],
 ["Xでポスト → 引用で",[["まとめ読み専","@matome_yomi","引用で荒れる元ポスト、原文は彼女のプロフィールにある。切り取りで判断しない方がいい"],["傍観者","@boukansha_x","荒れ始める、じゃなくてもう荒れてる。引用欄が戦場"],["冷静派","@reisei_ha","本人の言葉は短いのに、周りの解釈だけが一人歩きしてる"]]],
 ["が公開状態に。鍵垢のはずが、写真32件",[["まとめ読み専","@matome_yomi","32件一斉に回り始めたの、鍵垢の事故じゃ済まない規模"],["特定班","@tokutei_jp","#nao_ura で検索すると全部出てくる状態。拡散が早すぎる"],["心配なファン","@shinpai_fan","写真の中身より、鍵が外れたこと自体が怖い。本人たち大丈夫かな"]]],
 ["サブ垢、ふたりで回してたんやって",[["ファンの一人","@fan_no_hitori","否定のあとに自ら開けるのは、覚悟決めた人のやること。応援する"],["同担","@dotan_x","ふたりで回してたって事実が、なにより正直でいい"],["古参ファン","@koha_fan","事務所のコメントより本人の行動を信じる。ついていく"]]],
@@ -30923,7 +30926,7 @@ var EXACT=[
  var QT=[
  ["神戸ファンミ、王子様衣装の大翔が近すぎて",[["ファンミレポまとめ","@fanmi_repo","神戸ファンミのレポ、これが一番詳しい。王子様衣装の近さ、行った人全員同じこと言ってる"],["衣装オタ","@ishou_ota","王子様衣装のレポ写真、何回見ても仕上がってる。このポストの表現が一番近い"]]],
  ["ファンミーティング追加公演が決定しました",[["同担速報","@dotan_sokuho","追加公演の公式発表これ。本人のポストが一次情報。詳細まだだけど申し込みは確定"],["ファンの一人","@fan_no_hitori","公式発表をそのまま置いとく。追加公演、絶対行く"]]],
- ["鍵外れて写真回ってきた",[["まとめ速報","@matome_soku","サブ垢の鍵が外れて写真が回り始めた件、発端のポストはこれ。ソファの距離感が物議"],["特定班","@tokutei_jp","例のサブ垢の件、起点はこのポスト。写真はもう削除不能なレベルで回ってる"]]],
+ ["例のサブ垢、鍵が外れて写真が回ってきた。ソファでこの距離は、付き合ってない説明がつかん",[["まとめ速報","@matome_soku","サブ垢の鍵が外れて写真が回り始めた件、発端のポストはこれ。ソファの距離感が物議"],["特定班","@tokutei_jp","例のサブ垢の件、起点はこのポスト。写真はもう削除不能なレベルで回ってる"]]],
  ["が公開状態に。鍵垢のはずが、写真32件",[["まとめ速報","@matome_soku","nao_ura公開状態のまとめ。32件一斉拡散の起点はこれ"],["まとめ読み専","@matome_yomi","鍵垢のはずが公開に、の経緯まとめ。ハッシュタグ付きで拡散中"]]],
  ["Xでポスト → 引用で",[["まとめ速報","@matome_soku","相手の女性のポストが引用で荒れ始めた件、流れはこれ"],["傍観者","@boukansha_x","引用欄の荒れ方をまとめたやつ。元ポストは短いのに解釈だけが暴走してる"]]],
  ["ここは、ふたりの日常の置き場でした",[["まとめ読み専","@matome_yomi","炎上したサブ垢の固定ポストこれ。『特別なことは何もない』の一文が静かすぎて、逆に印象に残る"],["一般人","@ippanjin_jp","サブ垢本人の言葉、原文で。騒ぎの大きさのわりに、ただの日常の記録だった"]]],
@@ -31081,7 +31084,7 @@ also replaced in this version, so unknown (user-composed) posts can no longer pr
 (function(){
 if(window.__v885) return; window.__v885=true;
 var EXACT2=[
-["人気アイドル・井汲大翔に“アプリ利用”報道",[["記事検証班","@kiji_kensho","速報の文面、『確認中』が一番重い。交際は否定されてる点もセットで読むべき"],["担降り検討","@kangaechu","朝からこの見出しは心臓に悪い。でも逃げずに最後まで読んだ"],["一般人","@ippanjin_jp","ワイドショーより先にTLで知る時代なんだな、って実感した"]]],
+["井汲大翔にマッチングアプリ利用報道。週刊誌が一般女性とのカフェ写真を掲載し、SNSは騒然。事務所は『事実関係を確認中』",[["記事検証班","@kiji_kensho","速報の文面、『確認中』が一番重い。交際は否定されてる点もセットで読むべき"],["担降り検討","@kangaechu","朝からこの見出しは心臓に悪い。でも逃げずに最後まで読んだ"],["一般人","@ippanjin_jp","ワイドショーより先にTLで知る時代なんだな、って実感した"]]],
 ["目撃情報が出た途端、相手のインスタ特定班がもう動いてる",[["傍観者","@boukansha_x","特定の速さが一番怖い。写真一枚でここまで行くのか"],["心配なファン","@shinpai_fan","相手は一般の人なのに…特定班の動きだけは止まってほしい"],["冷静派","@reisei_ha","『ただの休日』の写真ばっかり、って所に一番モヤモヤが残る"]]],
 ["寝る前に何回も読み返した。交際は否定されてる",[["同担","@dotan_x","何回も読み返すの、分かりすぎる。否定の文と確認中の文の間で揺れるやつ"],["ファンの一人","@fan_no_hitori","信じたいとモヤモヤが両方ほんま、って言葉が一番正確だと思う"],["古参ファン","@koha_fan","ロットダンのこの揺れ方、古参ほど経験してるやつ"]]],
 ["寝る前に何回も読み返した。交際、否定はされてへん",[["同担","@dotan_x","否定されてへん、ってのが一番モヤる。認めたわけでもないのに"],["ファンの一人","@fan_no_hitori","何回も読み返すの、分かりすぎる。本人の言葉を待つしかない"],["冷静派","@reisei_ha","『任せています』は否定でも肯定でもない。決めつけないほうがいい"]]],
@@ -31092,36 +31095,36 @@ var EXACT2=[
 ["事務所が第1報コメント『交際の事実はございません』",[["記事検証班","@kiji_kensho","交際否定とアプリ確認中の温度差が、この件の全てだと思う"],["様子見","@yousumi_jp","第1報としてはそれ以上言えないよね、って納得はある"],["担降り検討","@kangaechu","否定は出た。でもアプリの方が残るのがしんどい"]]],["事務所が第1報コメント『プライベートは本人に任せています』",[["記事検証班","@kiji_kensho","否定も肯定もしない、という温度が、この件の全てだと思う"],["様子見","@yousumi_jp","第1報としてはそれ以上言えないよね、って納得はある"],["担降り検討","@kangaechu","肯定も出てない。でもアプリの方が残るのがしんどい"]]],
 ["出会いの経緯、アプリ説が濃厚に",[["傍観者","@boukansha_x","彼の側からSuper Likeが先、って所が一番ざわつくのは確か"],["ファンの一人","@fan_no_hitori","先に声をかけたのが彼、という事実の受け止め方が人で真っ二つ"],["冷静派","@reisei_ha","濃厚、はまだ確定じゃない。言い回しに引っ張られないようにしたい"]]],
 ["『お相手は、マッチした瞬間に気づいていた』という証言が拡散",[["目撃検証","@mokugeki_ken","ファンなら気づく、は分かる。気づいた上で会ったのか、の議論が核心だね"],["心配なファン","@shinpai_fan","気づいてた側の気持ちも、少しは想像してほしい"],["一般人","@ippanjin_jp","証言の出どころが曖昧なまま拡散だけ進んでるのが怖い"]]],
-["彼のほうから行ってた、のね",[["同担","@dotan_x","出会い方の話でしかない、って整理の仕方に救われる"],["ファンの一人","@fan_no_hitori","自分の中で整理がつかん、って正直なのがいい。無理に決めなくていい"],["古参ファン","@koha_fan","ロットダンの揺れ方が一番ファンの実態に近いと思う"]]],
+["彼のほうから Super Like、か……。交際じゃないなら、余計にファンへの説明がいる話やと思う。整理、つかん",[["同担","@dotan_x","出会い方の話でしかない、って整理の仕方に救われる"],["ファンの一人","@fan_no_hitori","自分の中で整理がつかん、って正直なのがいい。無理に決めなくていい"],["古参ファン","@koha_fan","ロットダンの揺れ方が一番ファンの実態に近いと思う"]]],
 ["荒れてるタイムラインに布教置いとくね",[["布教され組","@fukyou_sare","このタイミングの布教でダンス見た。ステージの人は別人みたいだった"],["鯖番オタ","@saba_ota2","記事の中の人とステージの人が同じに見えないなら答え、は強い言葉"],["新規ファン","@shinki_fan","荒れたTLで一番まともな判断材料は、結局パフォーマンスだと思う"]]],
-["続報はまだなし。週末のファンミ、やるのか中止なのかもまだ出てない",[["ファンミ待ち","@fanmi_machi","ファンミの開催可否が一番気になる。チケット持ってる側は落ち着かない"],["記事検証班","@kiji_kensho","『確認中』が長引くほど憶測が増えるタイプ、まさにその通りの展開"],["様子見","@yousumi_jp","出てないものは出てない。それ以上は誰も分からないはずなのに"]]],
-["燃え方の中心が『裏切り』じゃなくて『現役アイドルも普通にアプリする時代』",[["一般人","@ippanjin_jp","象徴的、って表現が一番しっくりくる炎上だと思う"],["冷静派","@reisei_ha","切ないけど、っていう温度感がこの件の本質かも"],["通りすがり","@toorisugari_x","時代の話に広がってるのを見ると、個人の話じゃ終わらない感じがする"]]],
+["事務所の次の動き待ち。ファンミの払い戻し案内もまだ出てない。この沈黙がいちばん憶測を呼ぶやつ",[["ファンミ待ち","@fanmi_machi","ファンミの開催可否が一番気になる。チケット持ってる側は落ち着かない"],["記事検証班","@kiji_kensho","『確認中』が長引くほど憶測が増えるタイプ、まさにその通りの展開"],["様子見","@yousumi_jp","出てないものは出てない。それ以上は誰も分からないはずなのに"]]],
+["叩かれてる理由が『アプリを使ってたこと』だけで成立してるの、時代を感じる。昔なら交際そのものが燃えてたはずやのに",[["一般人","@ippanjin_jp","象徴的、って表現が一番しっくりくる炎上だと思う"],["冷静派","@reisei_ha","切ないけど、っていう温度感がこの件の本質かも"],["通りすがり","@toorisugari_x","時代の話に広がってるのを見ると、個人の話じゃ終わらない感じがする"]]],
 ["海外のファン垢も一斉に声明の翻訳を回してる",[["海外ファン垢","@hiroto_global","創造営の頃からの子たちの団結の速さ、今回もすごかった"],["同担","@dotan_x","言葉の壁越しに同じモヤモヤ、って表現が正確すぎる"],["ファンの一人","@fan_no_hitori","海外まで一斉に動くの、彼の活動範囲の広さの証明でもある"]]],
 ["プロフ文の『ごはんとコーラは好き』、盛ってなさすぎて逆に本物",[["特定班ウォッチ","@tokutei_watch","盛ってなさすぎて本物、は検証班の言葉として一番説得力ある"],["一般人","@ippanjin_jp","アイドルのプロフって普通もっと飾るやろ、はほんとそれ"],["さくらの推し活","@sakura_act","ごはんとコーラ、彼の素の感じがそのまま出てる文だよね"]]],
-["同担が泣いてたから、隣に座ってた",[["心配なファン","@shinpai_fan","彼の口から聞くまでは結論を出さない、って決められるの強い"],["同担","@dotan_x","隣に座ってた、っていう静かな支え方が一番ファンらしい"],["ファンの一人","@fan_no_hitori","気持ちは痛いほど分かる、の前置きがあるから刺さる"]]],
+["泣いてる同担の隣で、私まで泣きそうになった。でも、彼の言葉が出るまでは誰の言葉も鵜呑みにしないって、決めた",[["心配なファン","@shinpai_fan","彼の口から聞くまでは結論を出さない、って決められるの強い"],["同担","@dotan_x","隣に座ってた、っていう静かな支え方が一番ファンらしい"],["ファンの一人","@fan_no_hitori","気持ちは痛いほど分かる、の前置きがあるから刺さる"]]],
 ["『24歳の自由やん』擁護派 vs",[["傍観者","@boukansha_x","賛否の軸がきれいに割れてる。どっちの言い分も分かるのがしんどい"],["冷静派","@reisei_ha","交際自体は否定済み、っていう前提を忘れてる人が多すぎる"],["一般人","@ippanjin_jp","ファンのお金で立つステージ、って批判は重いけど無視もできない"]]],
 ["検証班メモ②：彼の投稿『このまま時間が止まればいいのに』の写真、よく見ると傘が写ってる",[["特定班ウォッチ","@tokutei_watch","傘の写り込みに気づくの、検証班の目が怖すぎる"],["目撃検証","@mokugeki_ken","11月1日の夜の帰り道の一枚、という時系列の整理が核心だね"],["様子見","@yousumi_jp","その傘、誰の？で終わらせる問いかけが一番拡散するやつ"]]],
-["掘り起こされてる彼のプリンのストーリー、あれ10月18日のやつやで",[["さくらの推し活","@sakura_act","ただ嬉しそうにしてただけのやつ、って擁護の仕方が優しい"],["ファンの一人","@fan_no_hitori","新作プリン完成の無邪気なストーリー、今見ると複雑な気持ちになる"],["冷静派","@reisei_ha","日付の特定で文脈が変わる典型。掘り起こしは慎重に"],["記事検証班","@kiji_kensho","補足すると、プリンの写真に相手は写っていない。『誰といた』は推測の域を出ない"]]],
-["各局の情報番組が特集を編成中",[["一般人","@ippanjin_jp","ワイドショーが持ちきりになるの、もう確定路線なんだ"],["記事検証班","@kiji_kensho","テレビが入ると憶測の増幅が一段階上がるのが怖い"],["傍観者","@boukansha_x","明日の朝の空気、もう想像つくのがしんどい"]]],
-["職場でも話題になってた。『推しがアプリやってたらどうする』",[["通りすがり","@toorisugari_x","『相手による』って答えた自分がいた、の正直さが好き"],["一般人","@ippanjin_jp","職場で話題になる規模の炎上ってこと自体がすごい"],["冷静派","@reisei_ha","一般の感覚が一番の物差しになると思う"]]],
+["10月18日のプリンのストーリーまで掘るのは、さすがにやりすぎ。あの日はただ、新作が上手くできて嬉しそうやっただけやで",[["さくらの推し活","@sakura_act","ただ嬉しそうにしてただけのやつ、って擁護の仕方が優しい"],["ファンの一人","@fan_no_hitori","新作プリン完成の無邪気なストーリー、今見ると複雑な気持ちになる"],["冷静派","@reisei_ha","日付の特定で文脈が変わる典型。掘り起こしは慎重に"],["記事検証班","@kiji_kensho","補足すると、プリンの写真に相手は写っていない。『誰といた』は推測の域を出ない"]]],
+["明日のワイドショー、各局ともこの話題をトップに編成。『アイドルとアプリ』、しばらく合言葉になりそう",[["一般人","@ippanjin_jp","ワイドショーが持ちきりになるの、もう確定路線なんだ"],["記事検証班","@kiji_kensho","テレビが入ると憶測の増幅が一段階上がるのが怖い"],["傍観者","@boukansha_x","明日の朝の空気、もう想像つくのがしんどい"]]],
+["昼休み、職場の先輩までこの話してた。『推しに限って、はないんやな』って。……ほんま、それな",[["通りすがり","@toorisugari_x","『相手による』って答えた自分がいた、の正直さが好き"],["一般人","@ippanjin_jp","職場で話題になる規模の炎上ってこと自体がすごい"],["冷静派","@reisei_ha","一般の感覚が一番の物差しになると思う"]]],
 ["声明の韓国語訳が回ってる",[["海外ファン垢","@hiroto_global","『お相手に迷惑をかけた』の一文に反応が集まるの、国を問わず同じなんだ"],["同担","@dotan_x","自分の保身より相手、っていう声明の姿勢が海外でも伝わってる"],["ファンの一人","@fan_no_hitori","翻訳を回すファンの速さと優しさに救われる"]]],
 ["次号では『アイドルとマッチングアプリの現在地』を特集します",[["記事検証班","@kiji_kensho","続報とは別枠の特集、週刊誌側もこの件を時代の話として見てる"],["傍観者","@boukansha_x","識者コメント付きの特集号、売れるんだろうなという諦め"],["一般人","@ippanjin_jp","当事者そっちのけで特集が組まれるの、ちょっと怖い"]]],
 ["声明、読んだ。ソロで、全部自分の名前で背負うやつ",[["同担","@dotan_x","逃げてないと思う、の一言に古参の本音が出てる"],["ファンの一人","@fan_no_hitori","しばらくは複雑なまま、って正直さも含めて信じたい"],["古参ファン","@koha_fan","ソロで全部背負う重さを知ってるから、軽く叩けない"]]],
-["アプリ、退会したって。もう、あの子と会うこともないんやね",[["ファンの一人","@fan_no_hitori","ステージで返してくれるなら見届ける、が一番の答えだと思う"],["同担","@dotan_x","ロットダンのこの決め方、静かで強い"],["心配なファン","@shinpai_fan","会うこともない、の受け止め方は人それぞれだよね"]]],
-["担降りします、って書く気はない。でも今日だけは、推しの名前を検索するのがつらい",[["同担","@dotan_x","明日アーカイブ見たら戻ってくる気がする、までが本音のセット"],["心配なファン","@shinpai_fan","今日だけは、って言える距離感が健全だと思う"],["ファンの一人","@fan_no_hitori","検索するのがつらい日は、見ない選択も立派な応援"]]],
+["退会、確認されたって。あのアプリの中の彼には、もう会えないんやね。……私はステージで会うわ",[["ファンの一人","@fan_no_hitori","ステージで返してくれるなら見届ける、が一番の答えだと思う"],["同担","@dotan_x","ロットダンのこの決め方、静かで強い"],["心配なファン","@shinpai_fan","会うこともない、の受け止め方は人それぞれだよね"]]],
+["今日は検索しないって決めたのに、結局見てる。担降りって、こんな簡単にはできへんねんな",[["同担","@dotan_x","明日アーカイブ見たら戻ってくる気がする、までが本音のセット"],["心配なファン","@shinpai_fan","今日だけは、って言える距離感が健全だと思う"],["ファンの一人","@fan_no_hitori","検索するのがつらい日は、見ない選択も立派な応援"]]],
 ["一般の女の子を叩く流れだけは違うと思う。始まりは彼の Super Like",[["冷静派","@reisei_ha","責めるなら順番が違う、は一番まともな指摘"],["心配なファン","@shinpai_fan","特定して晒すのは論外、ほんとにそこだけは全員一致してほしい"],["一般人","@ippanjin_jp","一般の感想、って立場からここまで言えるの貴重"]]],
 ["井汲大翔がコメント発表『マッチングアプリを利用していたのは事実です",[["記事検証班","@kiji_kensho","利用は事実、交際は改めて否定。この線引きが公式の最終形だね"],["担降り検討","@kangaechu","『軽率でした』の一言までが本人の言葉。重く受け止めた"],["様子見","@yousumi_jp","コメント発表で空気が一段階変わったのは感じる"]]],
-["声明で一番残った一文、『お相手に迷惑をかけた』",[["ファンの一人","@fan_no_hitori","自分の保身より先に相手、ってまひろの読みが一番しっくりくる"],["同担","@dotan_x","この一文で彼の人柄を信じ直した人、多そう"],["心配なファン","@shinpai_fan","相手の子のことを書いてた、が静かに広がってほしい"]]],
+["声明、短かったな。短いのに『お相手に迷惑をかけた』だけは、はっきり書いてあった",[["ファンの一人","@fan_no_hitori","自分の保身より先に相手、ってまひろの読みが一番しっくりくる"],["同担","@dotan_x","この一文で彼の人柄を信じ直した人、多そう"],["心配なファン","@shinpai_fan","相手の子のことを書いてた、が静かに広がってほしい"]]],
 ["あんたが大翔とマッチしてたの？　説明して",[["心配なファン","@shinpai_fan","説明して、の裏にある心配の方が大きい気がする"],["冷静派","@reisei_ha","メンションで直接聞くのは、ファンとしては自然な反応かも"],["ファンの一人","@fan_no_hitori","ゆんの動揺が伝わる。責めるより先に、知りたいんだよね"]]],
-["叩かれてるけど負けないで。交際してないなら、あなたも被害者やと思う",[["ファンの一人","@fan_no_hitori","あなたも被害者、って言える応援垢の存在が救い"],["同担","@dotan_x","叩かれてる側に声をかけるファン、増えてきてる気がする"],["心配なファン","@shinpai_fan","こういうメンションが届いてるといいな"]]],
-["拡散されてるプロフ写真、あれ本人のだよね？",[["特定班ウォッチ","@tokutei_watch","プロフ写真の本人確認、特定班の目はもう確信に近い"],["冷静派","@reisei_ha","本人のだよね？と聞く形でも、拡散は進んでしまうのが難しい"],["傍観者","@boukansha_x","この質問自体がTLの確信度を上げていくやつ"]]],
+["@nao_0324 叩かれてるけど負けないで。交際してないなら、あなたも巻き込まれた側やと思う",[["ファンの一人","@fan_no_hitori","あなたも被害者、って言える応援垢の存在が救い"],["同担","@dotan_x","叩かれてる側に声をかけるファン、増えてきてる気がする"],["心配なファン","@shinpai_fan","こういうメンションが届いてるといいな"]]],
+["@nao_0324 回ってるプロフのスクショ、あれ本人のだよね？",[["特定班ウォッチ","@tokutei_watch","プロフ写真の本人確認、特定班の目はもう確信に近い"],["冷静派","@reisei_ha","本人のだよね？と聞く形でも、拡散は進んでしまうのが難しい"],["傍観者","@boukansha_x","この質問自体がTLの確信度を上げていくやつ"]]],
 ["彼のこと、どうか悪く言わないであげて",[["ファンの一人","@fan_no_hitori","古参ファンのこの懇願、一番静かで一番重い"],["同担","@dotan_x","悪く言わないで、が届く相手に届いてほしい"],["心配なファン","@shinpai_fan","彼女側にこれを言えるファンは強いと思う"]]],
-["トレンドで見かけて来た。すごい通知量だろうな",[["通りすがり","@toorisugari_x","通知量を心配する通りすがり、意外と優しい"],["一般人","@ippanjin_jp","トレンド経由の野次馬が一番多い層だよね"],["傍観者","@boukansha_x","すごい通知量だろうな、は想像するだけで怖い"]]],
+["@nao_0324 トレンドで見かけて来た。通知、すごい量だろうな…",[["通りすがり","@toorisugari_x","通知量を心配する通りすがり、意外と優しい"],["一般人","@ippanjin_jp","トレンド経由の野次馬が一番多い層だよね"],["傍観者","@boukansha_x","すごい通知量だろうな、は想像するだけで怖い"]]],
 ["ファンの気持ちも考えて。こっちは日プから応援してるんよ",[["同担","@dotan_x","日プからの人の気持ちは、軽く扱えない"],["古参ファン","@koha_fan","アンチと書かれてるけど、中身は古参の悲鳴に近い"],["冷静派","@reisei_ha","気持ちも考えて、は本人たちにもファン同士にも言える言葉"]]],
-["週刊デジタルの記者が取材DM送ってるらしい",[["記事検証班","@kiji_kensho","答えたら切り取られる、の警告は経験則として正しい"],["心配なファン","@shinpai_fan","記者DMの話まで出てくるの、騒ぎの大きさが分かる"],["傍観者","@boukansha_x","取材の手が一般の子に届くのはさすがに心配"]]],
+["@nao_0324 週刊誌の記者が取材DM送ってるって話。答えたら、言葉は切り取られるよ",[["記事検証班","@kiji_kensho","答えたら切り取られる、の警告は経験則として正しい"],["心配なファン","@shinpai_fan","記者DMの話まで出てくるの、騒ぎの大きさが分かる"],["傍観者","@boukansha_x","取材の手が一般の子に届くのはさすがに心配"]]],
 ["フォローした。更新楽しみにしてます（野次馬）",[["一般人","@ippanjin_jp","野次馬を自認するフォロワー、正直で逆に清々しい"],["通りすがり","@toorisugari_x","こういう層がフォロワー数を押し上げてるんだろうな"],["傍観者","@boukansha_x","楽しみにしてます、の温度が平和で助かる"]]],
 ["大翔は嘘ついてへんかったって、信じたい",[["ファンの一人","@fan_no_hitori","信じたい、で止まれるロットダンの優しさ"],["同担","@dotan_x","嘘ついてへんかった、という願いは古参ほど強い"],["心配なファン","@shinpai_fan","この一言メンション、届いてほしい"]]],
-["匂わせだけは許せない。昨日の投稿なに？",[["冷静派","@reisei_ha","偶然で済む話？という問いの立て方はまだ冷静な方"],["担降り検討","@kangaechu","匂わせへの怒りは、ファンの期待の裏返しでもある"],["傍観者","@boukansha_x","昨日の投稿なに？はTL全員の疑問だった"]]],
+["@nao_0324 昨日の投稿、なに？　偶然で済む話？　匂わせだけは許せない",[["冷静派","@reisei_ha","偶然で済む話？という問いの立て方はまだ冷静な方"],["担降り検討","@kangaechu","匂わせへの怒りは、ファンの期待の裏返しでもある"],["傍観者","@boukansha_x","昨日の投稿なに？はTL全員の疑問だった"]]],
 ["えっっっ、なお！？　LINE見て！？",[["ゆい","@yui_s","友達のこの反応が一番リアル。LINE見て、は正解"],["みさき","@misaki_s2","メンションじゃなくLINEに来い、の距離感が友達"],["りな","@rina_s","驚き方が素直で、こっちまでドキドキする"]]],
 ["マッチングアプリで出会ったって本当？ 最初から気づいてたって話も出てるけど",[["目撃検証","@mokugeki_ken","最初から気づいてた説、証言の出どころが一番の論点"],["冷静派","@reisei_ha","気づいてたことと、会ったことは分けて考えたい"],["ファンの一人","@fan_no_hitori","特定班が本人に直接聞く形になってるのが今のTL"]]],
 ["拡散されてる私服自撮り、あれ彼のTinderのプロフ写真なの？",[["特定班ウォッチ","@tokutei_watch","プロフ写真の出どころ特定が進むと、アプリ説は一気に現実味を帯びる"],["傍観者","@boukansha_x","私服自撮りの拡散速度、写真の説得力が強すぎる"],["一般人","@ippanjin_jp","本人のIGにない写真、という点が一番の証拠扱いされてる"]]],
@@ -31157,14 +31160,14 @@ var EXACT2=[
 ["相手の女、Xにキス写真上げたぞ。もう終わりだろ、これ",[["あんり","@anri_h1029","特定班の断定口調がTLの確信に変わっていく"],["担降り検討","@kangaechu","もう終わりだろ、と思った人は多かったはず"],["冷静派","@reisei_ha","写真の破壊力が全ての議論を飛び越えた瞬間"]]],
 ["相手の女性、Xに写真付きポスト → トレンド入りへ",[["まとめ読み専","@matome_yomi","トレンド入りへの速さが、事態の大きさを物語ってる"],["一般人","@ippanjin_jp","写真付き、という一言で空気が変わった"],["傍観者","@boukansha_x","まとめの見出しが一番拡散する形になってる"]]],
 ["路上で撮られたやつまで回ってきた",[["目撃検証","@mokugeki_ken","路上キス寸前ショット、週刊デジタル側の写真が決定的すぎる"],["担降り検討","@kangaechu","完全に付き合ってる距離感、は写真が語ってる"],["心配なファン","@shinpai_fan","撮られたやつ、という出どころの怖さが残る"]]],
-["サブ垢、顔近すぎる写真まであった",[["特定班ウォッチ","@tokutei_watch","近づきすぎ、って分かってる、という本人の言葉付きなのが生々しい"],["あんり","@anri_h1029","これ本気のやつやん、の断定が広がる理由は分かる"],["冷静派","@reisei_ha","流出画像として回る構図自体が一番の問題"]]],
+["サブ垢、顔の近すぎる写真まであった。…これ本気のやつやん",[["特定班ウォッチ","@tokutei_watch","近づきすぎ、って分かってる、という本人の言葉付きなのが生々しい"],["あんり","@anri_h1029","これ本気のやつやん、の断定が広がる理由は分かる"],["冷静派","@reisei_ha","流出画像として回る構図自体が一番の問題"]]],
 ["一番古い投稿まで掘られた。『初日の夜』って",[["まとめ読み","@matome_yomi","出会った日の夜から記録があった、という事実の重さ"],["心配なファン","@shinpai_fan","初日の夜、という言葉に普通の恋愛の始まりが見える"],["担降り検討","@kangaechu","一番古い投稿まで掘る執念も含めて怖い話"]]],
 ["二度と表に出てくんな。ファンの気持ち、踏みにじりすぎ",[["冷静派","@reisei_ha","言葉は過激だけど、ファンの傷の深さは本物だと思う"],["心配なファン","@shinpai_fan","踏みにじりすぎ、と感じる側の気持ちも置いておけない"],["傍観者","@boukansha_x","メンションの形をしたこのポスト、TLに流れるのが一番きつい"]]],
 ["スクショ撮った。事務所にもファンクラブにも送ったから",[["傍観者","@boukansha_x","事務所とファンクラブへの送信宣言、圧の掛け方がすごい"],["記事検証班","@kiji_kensho","特定班の行動力が組織的になってきてる"],["冷静派","@reisei_ha","送ったから、で終わらないのがこの炎上の怖さ"]]],
 ["担降り続出してるの、見えてる？ あんたのせいだよ",[["担降り検討","@kangaechu","担降りの理由を一人に集約する言い方は危うい"],["心配なファン","@shinpai_fan","あんたのせい、と断定する空気が一番怖い"],["冷静派","@reisei_ha","続出、という観測と原因の断定は分けて見たい"]]],
 ["Tinderで送ったとされる写真まで出回る",[["特定班ウォッチ","@tokutei_watch","本人しか持ってないはずのやつ、という点が最大の謎"],["あんり","@anri_h1029","送った写真まで出るのは、流出の質が変わってきてる"],["冷静派","@reisei_ha","出回る経路自体が犯罪に近い話だと思う"]]],
 ["こっちも出回ってる。彼女目線で撮ったやつ",[["目撃検証","@mokugeki_ken","彼女目線で撮れる関係、という説得力が写真にある"],["担降り検討","@kangaechu","この距離で撮れる関係ってこと、の一言が全て"],["心配なファン","@shinpai_fan","私的な写真が回る構図、やっぱり異常だと思う"]]],
-["相手の女、こんな写真まで残してたの。確信犯すぎて引く",[["元同担","@moto_dotan","残してたこと自体を責める空気、元同担の複雑さが出てる"],["冷静派","@reisei_ha","確信犯、という決めつけは写真だけでは言い切れない"],["傍観者","@boukansha_x","引く、という反応の多さが炎上の熱を表してる"]]],
+["相手の女、こんな写真まで残してたんか。……残してた側にも、理由はあるんやろけど",[["元同担","@moto_dotan","残してたこと自体を責める空気、元同担の複雑さが出てる"],["冷静派","@reisei_ha","確信犯、という決めつけは写真だけでは言い切れない"],["傍観者","@boukansha_x","引く、という反応の多さが炎上の熱を表してる"]]],
 ["送られた側だけ責めるの、やめない？ 送った側も、同じ熱量だよこれ",[["古参ファン","@koha_fan","送った側も同じ熱量、は古参の公平な見方だと思う"],["ファンの一人","@fan_no_hitori","片方だけ責める構図への違和感、もっと広がってほしい"],["同担","@dotan_x","この視点が出てきたのは、空気が変わってきた証拠"]]],
 ["批判のポストも、少しずつ減ってきた。ちゃんと自分の言葉で話してくれたのが、よかった。少し、安心した",[["ファンの一人","@fan_no_hitori","自分の言葉で話してくれて、安心した人が多そう"],["同担","@dotan_x","静かになってきた空気を一番感じてるのは本人たちだと思う"],["通りすがり","@toorisugari_x","一夜明けての変化、TLで見てても分かる"]]],
 ["トレンドの順位、下がってきたね。アプリの件は反省して、またステージで元気な姿を見せてくれたら、それでいい",[["様子見","@yousumi_jp","ステージで元気な姿を、という着地点が一番健全"],["ファンの一人","@fan_no_hitori","順位が下がってきた朝の静けさ、ほっとした"],["冷静派","@reisei_ha","反省と歌、ファンの多くが待ってるのは結局そこ"]]],
@@ -31184,12 +31187,12 @@ var EXACT2=[
 ["井汲大翔の彼女とされる鍵垢が公開状態に　流出した写真が止まらない件",[["特定班","@tokutei_jp","流出が止まらない件、まとめの見出し通りになってる"],["まとめ読み専","@matome_yomi","鍵垢が公開状態に、の経緯が一番の問題だと思う"],["心配なファン","@shinpai_fan","写真の中身より、止まらない拡散の方が怖い"]]]
 ];
 var QT2=[
-["人気アイドル・井汲大翔に“アプリ利用”報道",[["ニュース速報まとめ","@news_matome","週刊誌のカフェ写真が起点の速報。事務所は確認中、交際は否定という二段構え"],["記事検証班","@kiji_kensho","速報の時点で確定してるのは報道があったことだけ。それ以外は全部これから"]]],
+["井汲大翔にマッチングアプリ利用報道。週刊誌が一般女性とのカフェ写真を掲載し、SNSは騒然。事務所は『事実関係を確認中』",[["ニュース速報まとめ","@news_matome","週刊誌のカフェ写真が起点の速報。事務所は確認中、交際は否定という二段構え"],["記事検証班","@kiji_kensho","速報の時点で確定してるのは報道があったことだけ。それ以外は全部これから"]]],
 ["事務所が第1報コメント『交際の事実はございません』",[["まとめ速報","@matome_soku","第1報の全文はこれ。交際否定とアプリ確認中、温度差のある二文"],["ファンの一人","@fan_no_hitori","事務所コメントへの反応、安堵と不安が半々で流れてる"]]],
 ["井汲大翔がコメント発表『マッチングアプリを利用していたのは事実です",[["同担速報","@dotan_sokuho","本人のコメント全文。利用は認めて軽率だったと謝罪、交際は改めて否定"],["記事検証班","@kiji_kensho","本人の言葉が出たことで、憶測のフェーズは終わったはず"]]],
 ["出会いの経緯、アプリ説が濃厚に",[["特定班ウォッチ","@tokutei_watch","Super Likeが先だった、という点に反応が集中してるポスト"],["傍観者","@boukansha_x","出会いの経緯への執着が、この炎上の燃料そのもの"]]],
 ["24歳、大人、一般の人とコーヒー飲んだだけ",[["さくらの推し活","@sakura_act","擁護側の声で一番回ってるのこれ。マロンは関係ない、までがセット"],["冷静派","@reisei_ha","犯罪でもなんでもない、という当たり前を言うポストが一番伸びてる"]]],
-["声明で一番残った一文、『お相手に迷惑をかけた』",[["ファンの一人","@fan_no_hitori","声明で一番残った一文はこれ、という声が一番多い"],["同担","@dotan_x","保身より相手、という声明の姿勢を象徴するポスト"]]],
+["声明、短かったな。短いのに『お相手に迷惑をかけた』だけは、はっきり書いてあった",[["ファンの一人","@fan_no_hitori","声明で一番残った一文はこれ、という声が一番多い"],["同担","@dotan_x","保身より相手、という声明の姿勢を象徴するポスト"]]],
 ["例の相手の女、IG更新したぞ。顔寄せ合ったツーショット",[["まとめ速報","@matome_soku","否定直後のIG更新を伝えたポスト。ツーショットの説得力が全て"],["あんり","@anri_h1029","この更新が第二波の起点になったのは間違いない"]]],
 ["相手の女、Xにキス写真上げたぞ。もう終わりだろ、これ",[["まとめ速報","@matome_soku","本人がXに上げた写真ポストの第一報。ここからトレンド入りまで一瞬だった"],["特定班","@tokutei_jp","キス写真ポスト、スクショの拡散がもう止まらない"]]],
 ["路上で撮られたやつまで回ってきた",[["流出画像","@ryushutsu_img","路上キス寸前ショット付きのポスト。週刊デジタルの写真が回ってる"],["目撃検証","@mokugeki_ken","路上の写真は目撃談と繋がるやつ。時系列で見ると重い"]]],
