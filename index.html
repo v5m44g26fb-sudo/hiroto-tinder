@@ -41,7 +41,8 @@ text-shadow:0 1px 4px rgba(0,0,0,.35);mix-blend-mode:difference;
 #clock{pointer-events:auto;cursor:pointer}
 .statusbar .sicons{pointer-events:auto}
 .batt{display:inline-flex;align-items:center;gap:3px}
-.batt .box{width:24px;height:12px;border:1.5px solid rgba(255,255,255,.7);border-radius:4px;padding:1.5px;display:inline-block}
+.batt .box{width:24px;height:12px;border:1.5px solid rgba(255,255,255,.7);border-radius:4px;padding:1.5px;display:inline-block;position:relative}
+.batt .box::after{content:"";position:absolute;right:-4.6px;top:50%;transform:translateY(-50%);width:2.6px;height:5.5px;border-radius:0 2px 2px 0;background:rgba(255,255,255,.55)}
 .batt .fill{display:block;height:100%;width:43%;background:#fff;border-radius:2px}
 .homebar{position:absolute;bottom:6px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.85);z-index:190;cursor:pointer;box-shadow:0 0 3px rgba(0,0,0,.3)}
 /* ===== views ===== */
@@ -973,7 +974,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1099</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1100</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -10938,7 +10939,7 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1
  const tabs=$(".xtabs");
  const relabel=(key,txt)=>{ const b=view.querySelector('[data-xtab="'+key+'"]'); if(!b) return;
    const badge=b.querySelector("span"); b.textContent=txt; if(badge) b.appendChild(badge); };
- relabel("tl","おすすめ ▽"); relabel("trend","トレンド"); relabel("mention","メンション"); relabel("me","自分");
+ relabel("tl","おすすめ"); relabel("trend","トレンド"); relabel("mention","メンション"); relabel("me","自分");
  const scroller=$("#x-scroll");
  const folPane=document.createElement("div"); folPane.id="x-pane-fol"; folPane.style.display="none"; scroller.appendChild(folPane);
  const folBtn=document.createElement("button"); folBtn.dataset.xtab="fol"; folBtn.textContent="フォロー中";
@@ -11198,9 +11199,9 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1
   herHead.insertBefore(plus, herHead.children[1]||null);
   const t=herHead.querySelector(".t"); if(t && !t.textContent.includes("▽")) t.innerHTML="🔒 nao_0324 <span style='font-size:11px'>▽</span>";
   const bell=$("#ig-bell-btn"); if(bell){ const bd=bell.querySelector("#ig-bell"); bell.innerHTML=IC.heart; if(bd) bell.appendChild(bd); }
-  const th=document.createElement("button"); th.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8.6"/><path d="M8.5 12.2c.6-2 2-3 3.5-3 1.8 0 3 1.3 3 3.2 0 2-1.3 3.3-3 3.3-1 0-1.9-.5-2.4-1.3" stroke-linecap="round"/></svg>';
+  const th=document.createElement("button"); th.innerHTML='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3.4a8.6 8.6 0 1 0 8.6 8.6c-.2 3-1.9 5-4.3 5.3-2.4.3-4.6-1.3-4.9-3.6-.3-2.5 1.4-4.6 3.7-4.8 2-.2 3.7 1.3 3.9 3.2.1 1.4-.7 2.7-1.9 3.2"/></svg>';
   th.style.cssText="border:none;background:none;cursor:pointer;margin-left:auto";
-  th.addEventListener("click",()=>{ if(window.toast) toast("◎ Threads（この物語では表示だけ）"); });
+  th.addEventListener("click",()=>{ if(window.toast) toast("Threads（この物語では表示だけ）"); });
   herHead.insertBefore(th, bell||null);
   const ham=document.createElement("button"); ham.textContent="≡";
   ham.style.cssText="border:none;background:none;font-size:19px;cursor:pointer";
@@ -12044,7 +12045,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1099"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1100"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -15608,7 +15609,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .tel-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid #eee;cursor:pointer}
 .tel-row img{width:44px;height:44px;border-radius:50%;object-fit:cover}
 .tel-row .ini{width:44px;height:44px;border-radius:50%;background:#c7c7cc;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px}
-#v453-tabs{flex:none;display:flex;border-top:1px solid #e5e5ea;background:rgba(255,255,255,.96);padding:6px 30px 16px;gap:8px}
+#v453-tabs{flex:none;display:flex;border-top:1px solid #e5e5ea;background:rgba(255,255,255,.96);padding:6px 10px 16px;gap:2px}
 .tel-tab{flex:1;background:none;border:none;color:#8a8a8e;font-size:10.5px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;font-family:inherit}
 .tel-tab.on{color:#007aff}
 #v453-disp{min-height:46px;font-size:32px;font-weight:300;letter-spacing:2px;text-align:center;display:flex;align-items:center;justify-content:center}
@@ -16982,7 +16983,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
    var n; var grid=document.querySelector("#ph-grid");
    var count=grid? grid.querySelectorAll("figure").length : 0;
    while(n=walker.nextNode()){
-     if(n.nodeValue.indexOf("同期")>=0){ n.nodeValue=count+"項目"; break; }
      if(/^\d+項目$/.test(n.nodeValue.trim())&&grid){ n.nodeValue=count+"項目"; }
    }
    return true;
@@ -21939,7 +21939,7 @@ window.__v733inject=inject;
  function renderDrawer(){
   var un=unlocked();
   var fol=(document.querySelector("#x-fol-n")||{}).textContent||"189";
-  var subTop=un?'<img loading="lazy" decoding="async" id="v738-sub-ava" src="assets/cafe-latte.jpg" width="34" height="34" alt="" style="border-radius:50%;object-fit:cover;cursor:pointer">':"";
+  var subTop='<img loading="lazy" decoding="async" id="v738-sub-ava" src="assets/cafe-latte.jpg" width="34" height="34" alt="" style="border-radius:50%;object-fit:cover;cursor:pointer">';
   var subRow=un?'<button class="mrow" id="v738-sub-row"><img loading="lazy" decoding="async" src="assets/cafe-latte.jpg" width="26" height="26" alt="" style="border-radius:50%;object-fit:cover"><span>サブ垢 @nao_ura</span>'+(state._subPublic?"":IC.lock)+'</button>':"";
   drawer.innerHTML='<div class="bk"></div><div class="pn">'
    +'<div style="display:flex;align-items:flex-start">'
@@ -21962,9 +21962,9 @@ window.__v733inject=inject;
   var sr=drawer.querySelector("#v738-sub-row");
   if(sr) sr.addEventListener("click", openSub);
   var sa=drawer.querySelector("#v738-sub-ava");
-  if(sa) sa.addEventListener("click", openSub);
+  if(sa) sa.addEventListener("click", function(){ if(un) openSub(); else toast("🔒 サブ垢はまだ開けないよ"); });
   var dots=drawer.querySelector("#v738-dots");
-  if(dots) dots.addEventListener("click", function(){ toast(un?"アカウントは2つ（本垢とサブ垢）だよ":"アカウントは本垢だけだよ"); });
+  if(dots) dots.addEventListener("click", function(){ toast("アカウントは2つ（本垢とサブ垢）だよ"); });
   ["#v738-bm","#v738-list","#v738-gear"].forEach(function(sel){
    var b=drawer.querySelector(sel);
    if(b) b.addEventListener("click", function(){ toast("この画面はまだ飾りだよ"); });
@@ -32569,6 +32569,7 @@ body:has(#v-tiktok.on) .statusbar{mix-blend-mode:normal;color:#fff}
 body:has(#v-tiktok.on:not(.tt-fm)) .statusbar{color:#111;text-shadow:none}
 body:has(#v-tiktok.on:not(.tt-fm)) .statusbar .sicons svg{fill:#111}
 body:has(#v-tiktok.on:not(.tt-fm)) .statusbar .batt .box{border-color:rgba(0,0,0,.4)}
+body:has(#v-tiktok.on:not(.tt-fm)) .statusbar .batt .box::after{background:rgba(0,0,0,.4)}
 body:has(#v-tiktok.on:not(.tt-fm)) .statusbar .batt .fill{background:#111}
 </style>
 
@@ -33422,6 +33423,93 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    if(!on){ var i=a.indexOf(f); if(i>=0){ a.splice(i,1); store(a); } }
   }, 60);
  }, true);
+})();
+</script>
+
+<script>
+/* ===== UI4: audit candidates C1 + C4 (nao approved all seven) =====
+   C1: the IG pill nav takes the current iOS order - home / search /
+   create(+) / reels / profile. The DM slot leaves the nav; her feed
+   header gains the paper-plane at the top right, which opens the very
+   same DM panel the old slot reached (through the hidden #v258-plane,
+   exactly like the v261 rewiring). Create opens the existing post
+   composer (#nao-new-post -> #nao-composer) on her view; on his view
+   it answers like his header furniture does.
+   C4: the phone app gains the real five tabs - favorites / recents /
+   contacts / keypad / voicemail, in the real order. Favorites and
+   voicemail are real-app empty states; recents / contacts / keypad
+   (0324 included) are untouched. The fav/vm panes ride the same
+   post-draw overwrite pattern v460 uses for contacts. */
+(function(){
+ if(window.__ui4) return; window.__ui4=true;
+ var $=function(q,r){ return (r||document).querySelector(q); };
+ var $$=function(q,r){ return Array.prototype.slice.call((r||document).querySelectorAll(q)); };
+ var CREATE='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="M12 8.2v7.6M8.2 12h7.6"/></svg>';
+ var PLANE='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+ var STAR='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 4.2l2.3 4.7 5.2.8-3.8 3.7 1 5.1L12 16.1l-4.7 2.4 1-5.1L4.5 9.7l5.2-.8z"/></svg>';
+ var VMIC='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="7.2" cy="14.5" r="3.4"/><circle cx="16.8" cy="14.5" r="3.4"/><path d="M7.2 11.1V8.6h9.6v2.5"/></svg>';
+ /* ---- C1: nav reorder ---- */
+ function setupNav(){
+  $$(".igx-nav").forEach(function(bar){
+   if(bar.dataset.ui4) return;
+   var dm=bar.querySelector('button[data-n="dm"]'); if(!dm) return;
+   bar.dataset.ui4="1";
+   var view=bar.parentElement, isHis=!!(view&&view.id==="v-hisig");
+   var home=bar.querySelector('button[data-n="home"]'), srch=bar.querySelector('button[data-n="srch"]'),
+       reels=bar.querySelector('button[data-n="reels"]'), prof=bar.querySelector('button[data-n="prof"]');
+   dm.remove();
+   var create=document.createElement("button"); create.type="button"; create.dataset.n="create"; create.setAttribute("aria-label","作成"); create.innerHTML=CREATE;
+   [home,srch,create,reels,prof].forEach(function(b){ if(b) bar.appendChild(b); });
+   bar.addEventListener("click",function(e){
+    var b=e.target&&e.target.closest? e.target.closest('button[data-n="create"]') : null; if(!b) return;
+    if(!isHis){ var np=$("#nao-new-post"); if(np){ np.click(); return; } }
+    if(window.toast) toast("＋ 投稿の作成はこの物語では固定だよ");
+    bar.querySelectorAll("button").forEach(function(x){ x.classList.toggle("on", x.dataset.n==="home"); });
+   });
+  });
+ }
+ /* ---- C1: DM plane in her feed header ---- */
+ function setupPlane(){
+  var head=$("#v-ig .ig-head"); if(!head||head.querySelector("#ui4-dm-plane")) return;
+  var b=document.createElement("button"); b.type="button"; b.id="ui4-dm-plane"; b.setAttribute("aria-label","メッセージ");
+  b.innerHTML=PLANE; b.style.cssText="border:none;background:none;cursor:pointer;color:#262626;padding:2px";
+  b.addEventListener("click",function(){
+   var pl=$("#v258-plane"); if(pl){ pl.click(); return; }
+   var p=$("#v258-dmpanel"); if(p) p.style.display="flex";
+  });
+  var ham=null; $$("button",head).forEach(function(x){ if((x.textContent||"").trim()==="≡") ham=x; });
+  if(ham) head.insertBefore(b,ham); else head.appendChild(b);
+ }
+ /* ---- C4: phone favorites / voicemail tabs ---- */
+ var FAV_HTML='<div style="font-size:23px;font-weight:800;margin-bottom:8px">お気に入り</div><div style="color:#8a8a8e;font-size:14px;padding:26px 0;text-align:center">お気に入りなし</div>';
+ var VM_HTML='<div style="font-size:23px;font-weight:800;margin-bottom:8px">留守番電話</div><div style="color:#8a8a8e;font-size:14px;padding:26px 0;text-align:center">留守番電話なし</div>';
+ var telCur=null;
+ function setupTel(){
+  var tabs=$("#v453-tabs"); if(!tabs) return;
+  if(!tabs.querySelector('[data-ttab="fav"]')){
+   var fav=document.createElement("button"); fav.type="button"; fav.className="tel-tab"; fav.dataset.ttab="fav"; fav.innerHTML=STAR+"お気に入り";
+   tabs.insertBefore(fav, tabs.firstChild);
+  }
+  if(!tabs.querySelector('[data-ttab="vm"]')){
+   var vm=document.createElement("button"); vm.type="button"; vm.className="tel-tab"; vm.dataset.ttab="vm"; vm.innerHTML=VMIC+"留守番電話";
+   tabs.appendChild(vm);
+  }
+  var order=["fav","rec","con","pad","vm"], have={}, cur=[];
+  $$("[data-ttab]",tabs).forEach(function(b){ have[b.dataset.ttab]=b; cur.push(b.dataset.ttab); });
+  if(have.con && cur.join(",")!==order.filter(function(k){ return have[k]; }).join(",")){
+   order.forEach(function(k){ if(have[k]) tabs.appendChild(have[k]); });
+  }
+ }
+ document.addEventListener("click",function(e){
+  var tb=e.target&&e.target.closest? e.target.closest("#v453-tabs [data-ttab]") : null;
+  if(!tb) return;
+  var k=tb.dataset.ttab; telCur=(k==="fav"||k==="vm")? k : null;
+  if(telCur){ var want=telCur;
+   setTimeout(function(){ if(telCur!==want) return; var m=$("#v453-main"); if(m) m.innerHTML=(want==="fav"? FAV_HTML : VM_HTML); },40);
+  }
+ }, false);
+ function all(){ setupNav(); setupPlane(); setupTel(); }
+ all(); setInterval(all,1200);
 })();
 </script>
 </body>
