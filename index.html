@@ -974,7 +974,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1102</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1103</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12071,7 +12071,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1102"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1103"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -21471,12 +21471,12 @@ try{
  if(window.__v730) return; window.__v730 = true;
  var $=function(s){return document.querySelector(s);};
  var POSTS={
-  "couple-9.jpg":{t:"夜の連写のうちの一枚。3枚目は、内緒", tm:"10月18日", m:["842","12,408","48,203"], imp:"312"},
-  "couple-14.jpg":{t:"カフェオレ係、交代制", tm:"10月19日", m:["1,204","18,930","61,447"], imp:"428"},
-  "couple-18.jpg":{t:"傘、1本。濡れてるのは、彼の肩のほう", tm:"10月18日", m:["693","9,812","35,209"], imp:"256"},
-  "couple-21.jpg":{t:"マロンと、三人で散歩", tm:"11月3日", m:["587","8,415","31,860"], imp:"214"},
-  "couple-27.jpg":{t:"海雲台。風、つよすぎ", tm:"11月22日", m:["512","7,340","28,955"], imp:"198"},
-  "couple-32.jpg":{t:"初めてのクリスマス。マフラーは半分こ", tm:"12月24日", m:["1,068","16,772","55,301"], imp:"372"},
+  "couple-9.jpg":{t:"初めてのクリスマス。マフラーは半分こ", tm:"12月24日", m:["842","12,408","48,203"], imp:"312"},
+  "couple-14.jpg":{t:"帰り道。…歩幅、わざと遅くしてた？", tm:"10月12日", m:["1,204","18,930","61,447"], imp:"428"},
+  "couple-18.jpg":{t:"笑うと、目がなくなる人", tm:"9月28日", m:["693","9,812","35,209"], imp:"256"},
+  "couple-21.jpg":{t:"傘、1本。濡れてるのは、彼の肩のほう", tm:"10月18日", m:["587","8,415","31,860"], imp:"214"},
+  "couple-27.jpg":{t:"パン選び、真剣すぎる人", tm:"11月29日", m:["512","7,340","28,955"], imp:"198"},
+  "couple-32.jpg":{t:"耳、つけてみた。ツリー大きかった", tm:"12月14日", m:["1,068","16,772","55,301"], imp:"372"},
   "couple-sofa-selfie.jpg":{t:"ソファで自撮り。近いって言われるやつ", tm:"10月21日", m:["658","8,904","33,471"], imp:"229"},
   "couple-genkan.jpg":{t:"玄関で、行ってきますの前", tm:"10月9日", m:["431","5,672","21,308"], imp:"156"},
   "couple-nightstreet.jpg":{t:"夜の帰り道。街灯の下で", tm:"10月15日", m:["764","10,238","39,864"], imp:"267"},
@@ -33733,6 +33733,81 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   var hp=hbars.parentElement;
   if(hp && !hp.querySelector(".sub2-replybar")) hp.appendChild(replyBar());
  }
+})();
+</script>
+
+<script>
+/* ===== SUB4: sub-account realism, round 4 (display + wiring only) =====
+   (a) Her own sub-account story player (#subst-player, v643): SUB2's
+       reply bar was the visitor form - on your own story the real app
+       shows the viewers instead. The reply bar inside this one player
+       is replaced by the own-story bottom bar: eye glyph + the two
+       followers' avatar stack + a viewers label, opening a sheet that
+       lists the account's only two followers (him, then her main) -
+       existing accounts only, no viewer counts or times invented.
+       Tapping a row walks the real app's path (viewer -> profile),
+       closing the player through its own x button first, exactly as
+       v805's dismiss does, so the player's own close() clears its
+       timer. The highlight player is untouched: in the real app a
+       highlight carries no viewer list at all. */
+(function(){
+ if(window.__sub4) return; window.__sub4=true;
+ var sub=document.querySelector("#v-subig"); if(!sub) return;
+ var EYE='<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+ var PEOPLE=[
+  {img:"assets/ig-avatar.jpg", name:"193.hiroto_jixiang", sub:"井汲大翔", go:"hisig"},
+  {img:"assets/nao-avatar4.jpg", name:"nao_0324", sub:"なお", go:"ig"}
+ ];
+ var sheet=null;
+ function buildSheet(){
+  if(sheet) return;
+  sheet=document.createElement("div"); sheet.id="sub4-viewers";
+  sheet.style.cssText="position:absolute;left:0;right:0;bottom:0;z-index:130;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);display:none;padding:8px 0 26px;color:#262626";
+  var html='<div style="width:38px;height:4px;border-radius:2px;background:#dbdbdb;margin:2px auto 6px"></div>'
+   +'<div style="display:flex;align-items:center;padding:4px 16px 8px"><b style="font-size:15px">閲覧者</b><span id="sub4-vx" style="margin-left:auto;font-size:17px;cursor:pointer;padding:2px 6px;color:#555">✕</span></div>';
+  PEOPLE.forEach(function(p,i){
+   html+='<div class="sub4-vrow" data-go="'+p.go+'" style="display:flex;align-items:center;gap:11px;padding:8px 16px;cursor:pointer">'
+    +'<img loading="lazy" decoding="async" alt="" src="'+p.img+'" style="width:44px;height:44px;border-radius:50%;object-fit:cover">'
+    +'<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:13.5px">'+p.name+'</div><div style="color:#8e8e93;font-size:12.5px">'+p.sub+'</div></div></div>';
+  });
+  sheet.innerHTML=html;
+  sub.appendChild(sheet);
+  sheet.querySelector("#sub4-vx").addEventListener("click",function(){ sheet.style.display="none"; });
+  sheet.querySelectorAll(".sub4-vrow").forEach(function(r){
+   r.addEventListener("click",function(){
+    var go=r.dataset.go;
+    sheet.style.display="none";
+    var x=document.querySelector("#subst-x"); if(x) x.click();
+    try{ if(typeof show==="function") show(go); }catch(e){}
+   });
+  });
+ }
+ function attach(){
+  var pl=document.querySelector("#subst-player"); if(!pl) return false;
+  if(pl.dataset.sub4) return true;
+  var rb=pl.querySelector(".sub2-replybar"); if(rb) rb.remove();
+  var bar=document.createElement("div"); bar.className="sub4-viewbar";
+  bar.style.cssText="display:flex;align-items:center;gap:9px;padding:10px 14px 26px;color:#fff;font-size:13px;cursor:pointer";
+  bar.innerHTML='<span style="display:inline-flex;flex:none">'+EYE+'</span>'
+   +'<span style="display:inline-flex;flex:none"><img loading="lazy" decoding="async" alt="" src="assets/ig-avatar.jpg" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,0,0,.55);box-sizing:border-box"><img loading="lazy" decoding="async" alt="" src="assets/nao-avatar4.jpg" style="width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid rgba(0,0,0,.55);box-sizing:border-box;margin-left:-9px"></span>'
+   +'<span style="font-weight:600">閲覧者</span>'
+   +'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" style="margin-left:auto"><path d="M6 15l6-6 6 6"/></svg>';
+  bar.addEventListener("click",function(e){ e.stopPropagation(); buildSheet(); sheet.style.display="block"; });
+  var cap=pl.querySelector("#subst-cap");
+  if(cap && cap.nextSibling) pl.insertBefore(bar, cap.nextSibling); else pl.appendChild(bar);
+  pl.dataset.sub4="1";
+  return true;
+ }
+ if(!attach()){
+  var iv=setInterval(function(){ if(attach()) clearInterval(iv); },600);
+  setTimeout(function(){ clearInterval(iv); },15000);
+ }
+ setInterval(function(){
+  if(sheet && sheet.style.display!=="none"){
+   var pl=document.querySelector("#subst-player");
+   if(!pl || pl.style.display==="none") sheet.style.display="none";
+  }
+ },700);
 })();
 </script>
 </body>
