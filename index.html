@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1107</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1108</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -7315,7 +7315,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
   },1200); }
 })();
 /* ===== Tinder ver v53 (orig v237): the lock screen joins the timeline - it reads the day before the match while the prologue runs (her lock notification was already reworded for the match in this arc) ===== */
-(function(){ const d=document.querySelector("#lock-date"); if(d&&state.chapter<1) d.textContent="9月26日 金曜日"; })();
+(function(){ const d=document.querySelector("#lock-date"); if(d&&state.chapter<1) d.textContent="9月27日 土曜日"; })();
 /* ===== Tinder ver v53 (orig v238): X search answers the actual topic - sauna / Busan / cafe queries get their own posts ===== */
 (function(){
  if(state._v238t||typeof doSearch!=="function") return; state._v238t=true;
@@ -8165,7 +8165,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
   "#title-ov.bye{opacity:0;pointer-events:none}"+
   "#title-ov .t-kick{font-size:11.5px;font-weight:800;letter-spacing:.34em;color:#ffd7e6;animation:tup .7s ease both}"+
   "#title-ov .t-l1{font-size:27px;font-weight:900;margin-top:16px;line-height:1.25;animation:tup .7s .12s ease both}"+
-  "#title-ov .t-l2{font-size:47px;font-weight:900;line-height:1.12;letter-spacing:.01em;background:linear-gradient(92deg,#fff 20%,#ffb3cd 55%,#ff7854);-webkit-background-clip:text;background-clip:text;color:transparent;animation:tup .7s .24s ease both}"+
+  "#title-ov .t-l2{font-size:36px;white-space:nowrap;font-weight:900;line-height:1.12;letter-spacing:.01em;background:linear-gradient(92deg,#fff 20%,#ffb3cd 55%,#ff7854);-webkit-background-clip:text;background-clip:text;color:transparent;animation:tup .7s .24s ease both}"+
   "#title-ov .t-tag{margin-top:16px;font-size:14.5px;line-height:1.75;color:#eef0f6;animation:tup .7s .36s ease both}"+
   "#title-ov .t-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px;animation:tup .7s .44s ease both}"+
   "#title-ov .t-chips span{font-size:11px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:4px 10px;backdrop-filter:blur(6px)}"+
@@ -8183,7 +8183,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
  ov.innerHTML='<div class="t-kick">スマホの中の、小さな物語</div>'
   +'<div class="t-l1">『現役アイドル、</div><div class="t-l2">Tinderやってた件』</div>'
   +'<div class="t-tag">Super Like から始まった、<br>付き合わなかった二人の話。</div>'
-  +'<div class="t-chips"><span>全6話＋炎上編・翌朝編</span><span>🎙 ボイス付き</span><span>📱 彼の視点あり</span></div>'
+  +'<div class="t-chips"><span>全6話＋翌朝編・エピローグ</span><span>🎙 ボイス付き</span><span>📱 彼の視点あり</span></div>'
   +'<div id="title-notif"><span class="ic">🔥</span><span style="flex:1"><div class="hd"><span><b>Tinder</b></span><span>たった今</span></div><div class="bd"><b>ひろと</b> があなたに <b>Super Like</b> を送りました ⭐</div></span></div>'
   +'<div class="t-fic">※ この作品は創作フィクションです。実在の人物・団体とは関係ありません。<br>※ 通話の声はAI生成音声を使用しています。</div>'
   +'<button id="title-start">物語をはじめる ▶</button>'
@@ -8392,7 +8392,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
  if(infoBox){ const m=(infoBox.textContent||"").match(/v\d+/); if(m) ver=m[0]; }
  const head=document.createElement("div"); head.id="work-head";
  head.innerHTML='<div class="wh-cover"><span class="wh-title">『現役アイドル、<br>Tinderやってた件』</span><span class="wh-ver"></span></div>'
-  +'<div class="wh-body"><div class="wh-syn">Super Like から始まった、付き合わなかった二人の話。現役アイドルの彼と、ファンだった彼女。気づかないまま始まって、バレて、終わりを選んだ数日間の記録。</div>'
+  +'<div class="wh-body"><div class="wh-syn">Super Like から始まった、付き合わなかった二人の話。現役アイドルの彼と、ファンだった彼女。推しだと気づいたまま始まって、バレて、終わりを選んだ数日間の記録。</div>'
   +'<div class="wh-fic">※ この作品は創作フィクションです。実在の人物・団体とは関係ありません。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。</div>'
   +'<button id="wp-credits">🎬 スタッフロール</button></div>';
  head.querySelector(".wh-ver").textContent=ver;
@@ -9428,7 +9428,7 @@ setInterval(upd,900); upd();
  "@media (max-height:780px){"+
   "#title-ov{padding:56px 24px 20px}"+
   "#title-ov .t-l1{font-size:23px;margin-top:10px}"+
-  "#title-ov .t-l2{font-size:38px}"+
+  "#title-ov .t-l2{font-size:32px}"+
   "#title-ov .t-tag{margin-top:10px;font-size:13.5px;line-height:1.65}"+
   "#title-ov .t-chips{margin-top:10px}"+
   "#title-notif{margin-top:16px;padding:10px 12px}"+
@@ -12089,7 +12089,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1107"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1108"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12716,9 +12716,9 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
  function save(){ try{ if(window.__resumeOff) return; var s=snap(); if(s) localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} }
  setInterval(save, 2500);
  document.addEventListener("visibilitychange", function(){ if(document.hidden) save(); });
- document.addEventListener("click", function(e){ if(e.target && e.target.id==="title-start"){ try{ localStorage.removeItem(KEY); }catch(err){} } }, true);
+ document.addEventListener("click", function(e){ if(e.target && e.target.id==="title-start" && !data){ try{ localStorage.removeItem(KEY); }catch(err){} } }, true);
  var data=null; try{ data=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
- if(!data) return;
+ if(!data){ var stN=document.querySelector("#title-start"); if(stN) stN.textContent="物語をはじめる ▶"; return; }
  var TITLES={2:"第2話『ちゃんとしたデート』",3:"第3話『ブレーキ』",4:"第4話",5:"第5話"};
  var label = data.at==="act2" ? "翌朝編" : data.at==="scandal" ? "第6話『バレた日』" : (TITLES[data.n]||("第"+data.n+"話"));
  var enter=function(){
@@ -12746,16 +12746,28 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    }catch(e){}
   }, 650);
  };
- var b=document.createElement("button");
- b.id="title-resume";
- b.textContent="💾 つづきから ▶ " + label;
- b.style.cssText="margin-top:14px;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;backdrop-filter:blur(6px)";
  var ov=document.querySelector("#title-ov");
- if(ov){ ov.appendChild(b);
-  b.addEventListener("click", function(ev){ ev.stopPropagation();
+ var stM=ov?ov.querySelector("#title-start"):null;
+ if(ov&&stM){
+  stM.textContent="つづきからはじめる ▶ " + label;
+  stM.addEventListener("click", function(ev){ ev.stopPropagation();
    ov.classList.add("bye"); setTimeout(function(){ if(ov.parentNode) ov.remove(); },480);
    enter(); });
+  var nb=document.createElement("button");
+  nb.id="title-newgame";
+  nb.textContent="最初からはじめる";
+  nb.style.cssText="margin-top:14px;align-self:flex-start;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85);border-radius:999px;padding:9px 16px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;backdrop-filter:blur(6px)";
+  ov.appendChild(nb);
+  nb.addEventListener("click", function(ev){ ev.stopPropagation();
+   try{ localStorage.removeItem(KEY); }catch(err){}
+   window.__resumeOff=false;
+   ov.classList.add("bye"); setTimeout(function(){ if(ov.parentNode) ov.remove(); },480);
+  });
  } else {
+  var b=document.createElement("button");
+  b.id="title-resume";
+  b.textContent="💾 つづきから ▶ " + label;
+  b.style.cssText="margin-top:14px;align-self:flex-start;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);color:#fff;border-radius:999px;padding:10px 18px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;backdrop-filter:blur(6px)";
   var li=document.querySelector(".lock-inner");
   if(!li) return;
   b.style.alignSelf="center";
@@ -12786,7 +12798,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   card.style.cssText="background:#fff;border-radius:13px;padding:13px 15px;margin-bottom:9px";
   card.innerHTML='<div style="font-size:13.5px;color:#555">つづきからポイント</div>'+
    '<div id="r5-pt" style="font-size:14.5px;font-weight:800;margin-top:3px">'+labelOf(d)+'</div>'+
-   (d?'<div style="font-size:11.5px;color:#999;margin-top:4px">タイトル画面の「💾 つづきから」で、この章の頭から再開できます</div>'+
+   (d?'<div style="font-size:11.5px;color:#999;margin-top:4px">タイトル画面の「つづきからはじめる」で、この章の頭から再開できます</div>'+
    '<button id="r5-del" style="margin-top:9px;background:none;border:1px solid #ddd;color:#888;border-radius:999px;padding:7px 13px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">セーブを消して最初からにする</button>':'');
   var copy=panel.querySelector("#sv-copy");
   sc.insertBefore(card, copy);
