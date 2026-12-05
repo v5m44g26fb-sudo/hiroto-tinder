@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1114</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1115</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12102,7 +12102,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1114"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1115"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -33964,6 +33964,94 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   });
   return b;
  };
+})();
+</script>
+
+<script>
+/* ===== REAL4 (settings + work-info realism pass):
+   1. The vibration row (v334) never got the dark button
+      text the SE/BGM rows received in v530 - its OFF
+      button sat white-on-white (invisible) and the
+      selected ON was white on the #ffd60a yellow.
+      Dark text now, the SE/BGM convention.
+   2. The font-size row (v329) has the same white-on-
+      yellow on its selected button (its paint writes
+      background/fontWeight only). A light sync keeps
+      the selected button's text dark; the unselected
+      buttons keep their white-on-grey.
+   3. The battery page's app-usage bars never filled:
+      .ubar .fl is an inline span, so its width/height
+      were ignored and every fill measured 0px. Block
+      display restores the green fills.
+   4. Section/group mismatch in the settings list:
+      v457/v468 inserted the device rows (battery /
+      storage / Wi-Fi) before the first .setrow, which
+      put them inside the story group; and three story /
+      record rows (ending collection / what he remembers /
+      match day) fell into v166's "rest" and sit inside
+      the device group. Node moves only - no label, value
+      or handler changes; v864's poll re-tags the group
+      corners from adjacency. ===== */
+(function(){
+ if(window.__real4) return; window.__real4=true;
+ var css=document.createElement("style"); css.id="real4css";
+ css.textContent="#r5-vib-row button{color:#111}"+
+   "#v457-ios .ubar .fl{display:block}";
+ document.head.appendChild(css);
+ function fsFix(){
+   var row=document.querySelector("#r5-fs-row"); if(!row) return;
+   var v=localStorage.getItem("r5-fs")||"m";
+   row.querySelectorAll("button").forEach(function(b){
+     var want=(b.dataset.v===v)?"#111":"";
+     if((b.dataset.real4c||"")!==want){ b.style.color=want; b.dataset.real4c=want; }
+   });
+ }
+ function rowByLabel(sc, word){
+   var rows=sc.querySelectorAll(":scope > .setrow");
+   for(var i=0;i<rows.length;i++){
+     var sp=rows[i].querySelector("span");
+     if(sp && sp.textContent.replace(/\s+/g,"").indexOf(word)>=0) return rows[i];
+   }
+   return null;
+ }
+ function secByLabel(sc, word){
+   var kids=sc.children;
+   for(var i=0;i<kids.length;i++){
+     if(kids[i].classList && kids[i].classList.contains("wp-sec") && kids[i].textContent.indexOf(word)>=0) return kids[i];
+   }
+   return null;
+ }
+ function before3(el, a, b, c){
+   return el && el.previousElementSibling===c &&
+     c.previousElementSibling===b && b.previousElementSibling===a;
+ }
+ function reorder(){
+   var sc=document.querySelector("#v-settings .scroll"); if(!sc) return;
+   var wall=rowByLabel(sc,"ホーム画面の壁紙");
+   var batt=document.getElementById("v457-batt-row");
+   var stor=document.getElementById("v468-stor-row");
+   var wifi=document.getElementById("v457-wifi-row");
+   if(wall && batt && stor && wifi && batt.parentNode===sc && stor.parentNode===sc && wifi.parentNode===sc){
+     if(!before3(wall, batt, stor, wifi)){
+       sc.insertBefore(batt, wall); sc.insertBefore(stor, wall); sc.insertBefore(wifi, wall);
+     }
+   }
+   var recSec=secByLabel(sc,"記録");
+   var ends=rowByLabel(sc,"エンディング図鑑");
+   if(recSec && ends && ends.parentNode===sc && ends.nextElementSibling!==recSec){
+     sc.insertBefore(ends, recSec);
+   }
+   var devSec=secByLabel(sc,"端末設定");
+   var topic=rowByLabel(sc,"彼が覚えている話題");
+   var mday=rowByLabel(sc,"マッチした日");
+   if(devSec && topic && mday && topic.parentNode===sc && mday.parentNode===sc){
+     if(!(topic.nextElementSibling===mday && mday.nextElementSibling===devSec)){
+       sc.insertBefore(topic, devSec); sc.insertBefore(mday, devSec);
+     }
+   }
+ }
+ function all(){ fsFix(); reorder(); }
+ all(); setInterval(all, 1200);
 })();
 </script>
 </body>
