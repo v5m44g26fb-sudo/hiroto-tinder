@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1125</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1126</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12118,7 +12118,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1125"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1126"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -34380,6 +34380,62 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   ov.querySelector("#xdc-ng").addEventListener("click",function(){ ov.remove(); });
   ov.querySelector("#xdc-ok").addEventListener("click",function(){ ov.remove(); window.__xDeletePost(post); });
  };
+})();
+</script>
+<style id="press1-style">
+/* PRESS1: unified press feedback (better-ui: scale .96 / 150ms).
+   Only depth and duration are normalized; intentional motion keeps its
+   own easing (the home icons' springy squash, the rows' bg highlight). */
+/* home + dock icons: was container .88 stacked on springy .ic .87 (~.77).
+   Container stack removed; the spring squash stays, depth now .96. */
+.appicon:active{transform:none}
+.appicon:active .ic{transform:scale(.96)}
+/* tinder nav tabs: .93 / 100ms -> .96 / 150ms */
+.tinder-tabs button{transition:transform .15s ease}
+.tinder-tabs button:active{transform:scale(.96)}
+/* phone tab bar: no press feedback before */
+.tel-tab{transition:transform .15s ease}
+.tel-tab:active{transform:scale(.96)}
+/* sheet buttons: no press feedback before */
+.sheet-close,#rp-sheet button,.v903-sheet button,.v904-sheet button,.v442-rowbtn{transition:transform .15s ease}
+.sheet-close:active,#rp-sheet button:active,.v903-sheet button:active,.v904-sheet button:active,.v442-rowbtn:active{transform:scale(.96)}
+/* settings: buttons inside rows (pills / segments / on-off) had none */
+#v-settings .setrow button{transition:transform .15s ease}
+#v-settings .setrow button:active{transform:scale(.96)}
+/* rows: scale comes from the guarded helper below (cancels on scroll) */
+.talkrow,.dmrow,.newsrow{transition:background .12s ease,transform .15s ease}
+#v-settings .setrow{transition:transform .15s ease}
+.press1-on{transform:scale(.96)}
+</style>
+<script>
+/* PRESS1 guarded row press: a tap gets scale .96; a scroll-drag (move
+   over 10px, or the browser taking the gesture over) cancels it, so a
+   row is never left shrunk while scrolling. Click handling is untouched
+   (no preventDefault, capture-phase listener only toggles a class). */
+(function(){
+  var ROWS = ".talkrow,.dmrow,.newsrow";
+  function target(el){
+    if(!el || !el.closest) return null;
+    var r = el.closest(ROWS);
+    if(r) return r;
+    var s = el.closest("#v-settings .setrow");
+    if(s && !el.closest("button,input,select,textarea,a") && getComputedStyle(s).cursor === "pointer") return s;
+    return null;
+  }
+  var cur = null, sx = 0, sy = 0;
+  function clear(){ if(cur){ cur.classList.remove("press1-on"); cur = null; } }
+  document.addEventListener("pointerdown", function(e){
+    var r = target(e.target);
+    if(!r) return;
+    clear(); cur = r; sx = e.clientX; sy = e.clientY;
+    r.classList.add("press1-on");
+  }, true);
+  document.addEventListener("pointermove", function(e){
+    if(cur && (Math.abs(e.clientX - sx) > 10 || Math.abs(e.clientY - sy) > 10)) clear();
+  }, true);
+  document.addEventListener("pointerup", clear, true);
+  document.addEventListener("pointercancel", clear, true);
+  window.addEventListener("blur", clear);
 })();
 </script>
 </body>
