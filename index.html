@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1126</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1127</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12118,7 +12118,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1126"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1127"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -34436,6 +34436,62 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   document.addEventListener("pointerup", clear, true);
   document.addEventListener("pointercancel", clear, true);
   window.addEventListener("blur", clear);
+})();
+</script>
+
+<script>
+/* ===== DEAD1: the LINE + attachment panel (v793) was wired only for his
+   room (#line-chat) - its own header comment says the friend and group
+   rooms were left untouched, so the identical + mark there was inert.
+   Give both rooms the same panel, built the same way: photo delegates
+   to the room's own photo button, pin answers with v793's existing
+   free-talk toast. No new text, no new screens, no story changes. ===== */
+(function(){
+ if(window.__dead1) return; window.__dead1=1;
+ var css=document.createElement("style");
+ css.textContent=
+  ".dead1-panel{display:none;background:#fff;border-top:1px solid #e5e5ea;padding:16px 10px 20px}"+
+  ".dead1-panel.on{display:block}"+
+  ".dead1-panel .dead1-grid{display:flex;gap:6px}"+
+  ".dead1-panel button{flex:1;background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;font-family:inherit;font-size:11.5px;color:#333}"+
+  ".dead1-panel .dead1-ic{width:52px;height:52px;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center}"+
+  ".dead1-panel button:active .dead1-ic{background:#e8e8ee}"+
+  "#friend-chat .line-input>span.v878-plusmark,#group-chat .line-input>span.v878-plusmark{cursor:pointer;display:inline-block;transition:transform .18s ease}"+
+  "#friend-chat .line-input>span.dead1-x,#group-chat .line-input>span.dead1-x{transform:rotate(45deg)}";
+ document.head.appendChild(css);
+ var IC={
+  photo:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6" fill="#333" stroke="none"/><path d="M4.5 17.5 10 12l3.5 3.5L17 12l2.5 2.8"/></svg>',
+  pin:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>'};
+ function wire(roomSel, sendSel){
+  var room=document.querySelector(roomSel); if(!room) return;
+  var bar=room.querySelector(".line-input"); if(!bar) return;
+  var plus=bar.querySelector(".v878-plusmark"); if(!plus || plus.dataset.dead1) return;
+  plus.dataset.dead1="1";
+  var panel=document.createElement("div"); panel.className="dead1-panel";
+  panel.innerHTML='<div class="dead1-grid">'
+   +'<button type="button" data-a="photo"><span class="dead1-ic">'+IC.photo+'</span>写真</button>'
+   +'<button type="button" data-a="pin"><span class="dead1-ic">'+IC.pin+'</span>位置情報</button>'
+   +'</div>';
+  bar.parentNode.insertBefore(panel, bar);
+  function close(){ if(panel.classList.contains("on")){ panel.classList.remove("on"); plus.classList.remove("dead1-x"); } }
+  plus.addEventListener("click", function(){ var on=panel.classList.toggle("on"); plus.classList.toggle("dead1-x", on); });
+  var send=room.querySelector(sendSel); if(send) send.addEventListener("click", close);
+  panel.addEventListener("click", function(e){
+   var b=e.target.closest("button[data-a]"); if(!b) return;
+   var a=b.dataset.a;
+   if(a==="photo"){
+    close();
+    var pb=bar.querySelector(".v877-icobtn"); if(pb) pb.click();
+   } else if(a==="pin"){
+    close();
+    if(typeof toast==="function") toast("位置情報はフリートークで送れるよ");
+   }
+  });
+ }
+ /* the friend room rebuilds its input bar on open, so re-wire on a poll
+    (the codebase's usual dataset-guarded attach pattern) */
+ function attach(){ wire("#friend-chat", "#f-send"); wire("#group-chat", "#g-send"); }
+ attach(); setInterval(attach, 700);
 })();
 </script>
 </body>
