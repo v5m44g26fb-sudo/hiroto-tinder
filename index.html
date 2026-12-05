@@ -679,7 +679,7 @@ input,textarea{font-size:16px!important}
 </div>
 </section>
 
-<div id="dm-thread"><div class="line-head" style="padding-top:56px;background:#fff"><button class="back" id="dm-back" style="border:none;background:none;font-size:19px;cursor:pointer">‹</button><img loading="lazy" decoding="async" class="avatar" src="assets/fr-yui.jpg" width="30" height="30" alt=""><span class="t" style="font-size:15px;font-weight:800">yui_s</span></div><div class="dm-scroll" id="dm-scroll"><div class="dm-bub them">なお！？　ニュース見たんだけど…</div><div class="dm-bub them">あれ、なおだよね？　心配でDMした</div></div><div class="cmt-input"><input id="dm-text" placeholder="メッセージ..." autocomplete="off"><button id="dm-send">送信</button></div></div>
+<div id="dm-thread"><div class="line-head" style="padding-top:56px;background:#fff"><button class="back" id="dm-back" style="border:none;background:none;font-size:19px;cursor:pointer">‹</button><img loading="lazy" decoding="async" class="avatar" src="assets/fr-yui.jpg" width="30" height="30" alt=""><span class="t" style="font-size:15px;font-weight:800">yui_s</span></div><div class="dm-scroll" id="dm-scroll"><div class="dm-bub them dm-scandal">なお！？　ニュース見たんだけど…</div><div class="dm-bub them dm-scandal">あれ、なおだよね？　心配でDMした</div></div><div class="cmt-input"><input id="dm-text" placeholder="メッセージ..." autocomplete="off"><button id="dm-send">送信</button></div></div>
     <div id="nao-story-view"><div class="sbar"><i></i></div><button id="nao-story-close" style="position:absolute;top:66px;right:14px;background:rgba(0,0,0,.4);color:#fff;border:none;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;z-index:2">✕</button><img loading="lazy" decoding="async" src="assets/cafe-latte.jpg" alt="" style="flex:1;width:100%;object-fit:cover;min-height:0"><div style="position:absolute;left:0;right:0;bottom:110px;text-align:center;color:#fff;font-size:19px;font-weight:800;text-shadow:0 2px 10px rgba(0,0,0,.8)">カフェオレ☕</div><div id="nao-story-viewers" style="padding:14px 16px 30px;color:#fff;font-size:12.5px">👁 12人 ・ yui_s、sauna_m 他</div></div>
 <div id="hl-view"><div class="sbar" id="hl-bars"></div><button id="hl-close">✕</button><img loading="lazy" decoding="async" id="hl-img" src="" alt=""><div id="hl-txt"></div><div style="padding:14px 16px 30px;color:#fff;font-size:13px;display:flex;gap:9px;align-items:center"><img loading="lazy" decoding="async" class="avatar" id="hl-fimg" src="assets/nao-avatar4.jpg" width="30" height="30" alt=""> <span id="hl-fname">nao_0324 ・ ハイライト</span></div></div>
     <!-- ===== Instagram (hiroto) ===== -->
@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1120</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1121</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1521,7 +1521,7 @@ $("#ig-dms").addEventListener("click",e=>{ const row=e.target.closest(".dmrow");
 $("#dm-back").addEventListener("click",()=>$("#dm-thread").classList.remove("on"));
 const YUI_REPLIES=["ありがとう…心配で寝れなかった","あんたは悪くないからね","何かあったらすぐ電話して。いつでも出る"];
 function sendDm(){ pop(); const inp=$("#dm-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; const d=document.createElement("div"); d.className="dm-bub me"; d.textContent=v; $("#dm-scroll").appendChild(d); $("#dm-scroll").scrollTop=$("#dm-scroll").scrollHeight;
-  setTimeout(()=>{ const r=document.createElement("div"); r.className="dm-bub them"; r.textContent=pick(YUI_REPLIES); $("#dm-scroll").appendChild(r); $("#dm-scroll").scrollTop=$("#dm-scroll").scrollHeight; },1500); }
+  if(state.started||state.phase==="scandal"||state.act2) setTimeout(()=>{ const r=document.createElement("div"); r.className="dm-bub them"; r.textContent=pick(YUI_REPLIES); $("#dm-scroll").appendChild(r); $("#dm-scroll").scrollTop=$("#dm-scroll").scrollHeight; },1500); }
 $("#dm-send").addEventListener("click",sendDm);
 $("#dm-text").addEventListener("keydown",e=>{ if(e.key==="Enter") sendDm(); });
 /* ===== v7: brush-up features ===== */
@@ -12117,7 +12117,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1120"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1121"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -19826,7 +19826,7 @@ if(typeof ending==="function"){ var _e605=ending; ending=async function(kind){ i
   }
   var sc=thread.querySelector("#dm-scroll");
   if(sc&&!sc.querySelector(".dm-ts")){
-   var ts=document.createElement("div"); ts.className="dm-ts"; ts.textContent="11月2日 23:12";
+   var ts=document.createElement("div"); ts.className="dm-ts dm-scandal"; ts.textContent="11月2日 23:12";
    sc.insertBefore(ts,sc.firstChild);
   }
   var ci=thread.querySelector(".cmt-input");
@@ -34209,6 +34209,22 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   var g=vig.querySelector("#nao-grid"); if(g){ Array.prototype.forEach.call(g.children, function(c){ var img=c.querySelector("img"); if(!img) return; var d=D[base(img)]||0; if(!d) return; c.classList.toggle("ph1cal", d>sd); }); }
  }
  setInterval(upd,1000); upd();
+})();
+</script>
+
+<style>
+/* ===== FIXDM1: yui_s DM scandal-night content hidden until the scandal starts ===== */
+#dm-thread.pre-scandal .dm-scandal{display:none !important}
+</style>
+<script>
+/* ===== FIXDM1: the 11/2 23:12 messages in yui_s' IG DM thread and their date chip are scandal-night content. Keep them hidden until the scandal has started (state.started / phase "scandal" / act2). The gate class lives on #dm-thread itself, so the innerHTML save/restore cycles of the v217/v628 thread shells cannot lose it. No story text changed. ===== */
+(function(){
+ if(window.__fixdm1) return; window.__fixdm1=true;
+ var thread=document.querySelector("#dm-thread"); if(!thread) return;
+ function sync(){ var open=false;
+  try{ open=!!(state.started||state.phase==="scandal"||state.act2); }catch(e){}
+  thread.classList.toggle("pre-scandal",!open); }
+ sync(); setInterval(sync,800);
 })();
 </script>
 </body>
