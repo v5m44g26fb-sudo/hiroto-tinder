@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1124</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1125</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1979,7 +1979,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 (function(){ const box=$("#x-me-posts"); if(!box||!window.MutationObserver) return;
   function arm(post){ if(post.querySelector(".me-del")) return; const b=document.createElement("button"); b.className="me-del"; b.textContent="…"; b.title="このポストを削除";
     b.style.cssText="margin-left:auto;background:none;border:none;color:#8e8e93;font-size:13px;cursor:pointer;padding:2px 4px;align-self:flex-start";
-    b.addEventListener("click",e=>{ e.stopPropagation(); if(b.dataset.arm){ post.remove(); toast("🗑 <b>ポストを削除しました</b>"); return; } b.dataset.arm="1"; b.textContent="削除"; b.style.color="#d70015"; b.style.fontWeight="800"; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent="…"; b.style.color="#8e8e93"; b.style.fontWeight=""; } },2600); });
+    b.addEventListener("click",e=>{ e.stopPropagation(); if(b.dataset.arm){ if(typeof window.__xDeletePost==="function"){ window.__xDeletePost(post); } else { post.remove(); toast("🗑 <b>ポストを削除しました</b>"); } return; } b.dataset.arm="1"; b.textContent="削除"; b.style.color="#d70015"; b.style.fontWeight="800"; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.arm; b.textContent="…"; b.style.color="#8e8e93"; b.style.fontWeight=""; } },2600); });
     post.appendChild(b); }
   box.querySelectorAll(".post").forEach(arm);
   new MutationObserver(ms=>{ ms.forEach(m=>m.addedNodes.forEach(n=>{ if(n.nodeType===1){ if(n.classList.contains("post")) arm(n); n.querySelectorAll&&n.querySelectorAll(".post").forEach(arm); } })); }).observe(box,{childList:true,subtree:true});
@@ -5168,13 +5168,14 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    document.querySelectorAll(".post-menu").forEach(m=>m.remove());
    const m=document.createElement("div"); m.className="post-menu";
    m.style.cssText="background:#fff;border:1px solid #e6e6ea;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.16);padding:5px;margin-top:5px;font-size:13.5px;color:#111";
-   m.innerHTML='<div class="pm-pin" style="padding:8px 10px;cursor:pointer">📌 プロフィールに固定する</div><div class="pm-del" style="padding:8px 10px;cursor:pointer;color:#e60012">🗑 このポストを削除</div>';
+   m.innerHTML='<div class="pm-pin" style="padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5V10l2.3 3.1a1 1 0 0 1-.8 1.6H8a1 1 0 0 1-.8-1.6L9.5 10z"/><path d="M12 14.7V21"/></svg>プロフィールに固定する</div><div class="pm-del" style="padding:8px 10px;cursor:pointer;color:#e60012;display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8A1.3 1.3 0 0 1 10.8 3.5h2.4a1.3 1.3 0 0 1 1.3 1.3V7"/><path d="M6.7 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h5.8a1.5 1.5 0 0 0 1.5-1.3l.9-12.2"/><path d="M10 11v5.5M14 11v5.5"/></svg>このポストを削除</div>';
    p.appendChild(m);
-   m.querySelector(".pm-pin").addEventListener("click",()=>{ mine.querySelectorAll(".pin-label").forEach(x=>x.remove());
-    const lb=document.createElement("div"); lb.className="pin-label"; lb.textContent="📌 固定されたポスト";
+   m.querySelector(".pm-pin").addEventListener("click",e=>{ e.stopPropagation(); if(typeof window.__xPinPost==="function"){ m.remove(); window.__xPinPost(p); return; }
+    mine.querySelectorAll(".pin-label").forEach(x=>x.remove());
+    const lb=document.createElement("div"); lb.className="pin-label"; lb.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M9.5 3.5h5V10l2.3 3.1a1 1 0 0 1-.8 1.6H8a1 1 0 0 1-.8-1.6L9.5 10z"/><path d="M12 14.7V21"/></svg> 固定されたポスト';
     lb.style.cssText="font-size:11.5px;color:#71767b;padding:2px 0";
     p.prepend(lb); mine.prepend(p); m.remove(); if(typeof toast==="function") toast("ポストを固定したよ📌"); });
-   m.querySelector(".pm-del").addEventListener("click",()=>{ p.style.opacity=".35"; setTimeout(()=>p.remove(),250); if(typeof toast==="function") toast("ポストを削除したよ"); });
+   m.querySelector(".pm-del").addEventListener("click",e=>{ e.stopPropagation(); m.remove(); if(typeof window.__xConfirmDelete==="function"){ window.__xConfirmDelete(p); return; } p.style.opacity=".35"; setTimeout(()=>p.remove(),250); if(typeof toast==="function") toast("ポストを削除したよ"); });
    setTimeout(()=>document.addEventListener("click",()=>m.remove(),{once:true}),10);
   }); };
  mine.querySelectorAll(".post").forEach(setup);
@@ -12117,7 +12118,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1124"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1125"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -13879,7 +13880,11 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    var vdisp=fmtN(_vn);
    var q=post.querySelector(".tx + div");
    var body=document.querySelector("#xd-body");
-   body.innerHTML='<div style="display:flex;gap:10px;align-items:center"><span style="width:42px;height:42px;border-radius:50%;background:#1d9bf0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px">'+esc(nm.textContent.trim().slice(0,1))+'</span><span><div style="font-weight:800;font-size:15.5px">'+esc(nm.textContent.trim())+'</div><div style="color:#536471;font-size:13.5px">'+esc(handle)+'</div></span></div>'
+   var avaHTML; var _sav=post.querySelector("img.avatar,.ava-txt");
+   if(_sav&&_sav.tagName==="IMG"&&_sav.getAttribute("src")) avaHTML='<img src="'+_sav.getAttribute("src")+'" style="width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none" alt="">';
+   else if(_sav){ var _sc=_sav.cloneNode(true); _sc.style.width="42px"; _sc.style.height="42px"; _sc.style.fontSize="17px"; avaHTML=_sc.outerHTML; }
+   else avaHTML='<span style="width:42px;height:42px;border-radius:50%;background:#1d9bf0;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px">'+esc(nm.textContent.trim().slice(0,1))+'</span>';
+   body.innerHTML='<div style="display:flex;gap:10px;align-items:center">'+avaHTML+'<span><div style="font-weight:800;font-size:15.5px">'+esc(nm.textContent.trim())+'</div><div style="color:#536471;font-size:13.5px">'+esc(handle)+'</div></span></div>'
      +'<div style="font-size:17px;line-height:1.55;margin-top:12px">'+esc(tx.textContent.trim())+'</div><div id="xd-q"></div>'
      +'<div style="color:#536471;font-size:13.5px;margin-top:12px;padding-bottom:11px;border-bottom:1px solid #eff3f4">'+hhmm+' · '+date+' · <b style="color:#0f1419">'+vdisp+'</b> 回表示</div>'
      +'<div id="xd-mt" style="display:flex;gap:26px;padding:11px 2px;border-bottom:1px solid #eff3f4;font-size:14.5px"></div>'
@@ -13933,6 +13938,30 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    rl.querySelectorAll(".xd-bmk").forEach(function(b){ b.addEventListener("click",function(){ var on=b.dataset.on==="1"; b.dataset.on=on?"":"1"; b.style.color=on?"":"#1d9bf0"; var pth=b.querySelector("svg path"); if(pth) pth.setAttribute("fill",on?"none":"#1d9bf0"); }); });
    rl.querySelectorAll(".xd-share").forEach(function(b){ b.addEventListener("click",function(){ if(window.toast) toast("\uD83D\uDD17 \u30ea\u30f3\u30af\u3092\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f"); }); });
    if(qBox){ var excerpt=(tx.textContent||"").trim().slice(0,60); qBox.innerHTML=quoteList(topic,tx.textContent).map(function(qz){ return '<div style="padding:11px 0;border-bottom:1px solid #f3f5f6;font-size:13.5px;line-height:1.5"><b>'+esc(qz[0])+'</b> <span style="color:#536471">'+esc(qz[1])+'</span><div>'+esc(qz[2])+'</div><div style="border:1px solid #cfd9de;border-radius:12px;padding:9px 11px;margin-top:7px"><div style="font-size:12.5px"><b>'+esc(nm.textContent.trim())+'</b> <span style="color:#536471">'+esc(handle)+'</span></div><div style="font-size:13px;margin-top:2px">'+esc(excerpt)+'\u2026</div></div></div>'; }).join(""); }
+   det.dataset.curTx=(tx.textContent||"").trim();
+   var _dh=det.firstElementChild;
+   if(_dh){
+    var _mb=_dh.querySelector("#xd-menu-btn");
+    if(!_mb){
+     _mb=document.createElement("button"); _mb.id="xd-menu-btn"; _mb.textContent="⋯";
+     _mb.style.cssText="margin-left:auto;background:none;border:none;font-size:19px;font-weight:900;color:#536471;cursor:pointer;padding:4px 8px";
+     _mb.addEventListener("click",function(e){
+      e.stopPropagation();
+      document.querySelectorAll(".post-menu").forEach(function(m){ m.remove(); });
+      if(!curPost) return;
+      var m=document.createElement("div"); m.className="post-menu";
+      m.style.cssText="position:absolute;top:calc(100% + 2px);right:8px;z-index:95;background:#fff;border:1px solid #e6e6ea;border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.16);padding:5px;font-size:13.5px;color:#111;min-width:216px";
+      m.innerHTML='<div id="xd-pm-pin" style="padding:8px 10px;cursor:pointer;display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5V10l2.3 3.1a1 1 0 0 1-.8 1.6H8a1 1 0 0 1-.8-1.6L9.5 10z"/><path d="M12 14.7V21"/></svg>プロフィールに固定する</div><div id="xd-pm-del" style="padding:8px 10px;cursor:pointer;color:#e60012;display:flex;align-items:center;gap:9px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8A1.3 1.3 0 0 1 10.8 3.5h2.4a1.3 1.3 0 0 1 1.3 1.3V7"/><path d="M6.7 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h5.8a1.5 1.5 0 0 0 1.5-1.3l.9-12.2"/><path d="M10 11v5.5M14 11v5.5"/></svg>このポストを削除</div>';
+      _dh.style.position="relative";
+      _dh.appendChild(m);
+      m.querySelector("#xd-pm-pin").addEventListener("click",function(ev){ ev.stopPropagation(); m.remove(); if(typeof window.__xPinPost==="function") window.__xPinPost(curPost); });
+      m.querySelector("#xd-pm-del").addEventListener("click",function(ev){ ev.stopPropagation(); m.remove(); if(typeof window.__xConfirmDelete==="function") window.__xConfirmDelete(curPost); });
+      setTimeout(function(){ document.addEventListener("click",function(){ m.remove(); },{once:true}); },10);
+     });
+     _dh.appendChild(_mb);
+    }
+    _mb.style.display=isMe?"":"none";
+   }
    prevPane=null;
    paneIds.forEach(function(k){ var p=document.querySelector("#x-pane-"+k); if(p&&p.style.display!=="none") prevPane=k; p&&(p.style.display="none"); });
    var th=document.querySelector("#x-thread"); if(th) th.style.display="none";
@@ -34293,6 +34322,64 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   }catch(e){}
  }
  setInterval(sync,1000); sync();
+})();
+</script>
+
+<script>
+/* ===== FIXX2: X own-post delete overhaul - real-X confirm dialog, removal from every surface, persistence sync, shared pin ===== */
+(function(){
+ if(window.__xFixDel2) return; window.__xFixDel2=true;
+ var KEY="hiroto_xmine_v1";
+ function ptext(p){ var t=p&&p.querySelector?p.querySelector(".tx"):null; return t?t.textContent.trim():""; }
+ function isMine(p){ var h=p&&p.querySelector?p.querySelector(".hd"):null; return !!h&&h.textContent.indexOf("@nao_0324")>=0; }
+ function copies(text){
+  return [...document.querySelectorAll("#v-x .post")].filter(function(p){
+   if(p.closest("#thread-replies")||p.closest("#x-ptab-replies")||p.closest("#xd-replies")) return false;
+   return isMine(p)&&ptext(p)===text;
+  });
+ }
+ function unpersist(text){
+  try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); if(Array.isArray(a)){ var b=a.filter(function(x){ return x!==text; }); if(b.length!==a.length) localStorage.setItem(KEY,JSON.stringify(b)); } }catch(e){}
+ }
+ window.__xDeletePost=function(post){
+  if(!post) return;
+  var text=ptext(post);
+  if(!text){ post.remove(); return; }
+  var list=copies(text); if(!list.length) list=[post];
+  list.forEach(function(p){ p.remove(); });
+  if(post.isConnected) post.remove();
+  unpersist(text);
+  var det=document.querySelector("#x-detail");
+  if(det&&det.style.display!=="none"&&det.dataset.curTx===text){ var bk=document.querySelector("#xd-back"); if(bk) bk.click(); }
+  if(typeof toast==="function") toast("ポストを削除したよ");
+ };
+ window.__xPinPost=function(post){
+  var mine=document.querySelector("#x-me-posts"); if(!mine||!post) return;
+  var text=ptext(post);
+  var target=[...mine.querySelectorAll(".post")].filter(function(p){ return ptext(p)===text; })[0]||(post.closest&&post.closest("#x-me-posts")?post:null);
+  if(!target) return;
+  mine.querySelectorAll(".pin-label").forEach(function(x){ x.remove(); });
+  var lb=document.createElement("div"); lb.className="pin-label";
+  lb.style.cssText="font-size:11.5px;color:#71767b;padding:2px 0";
+  lb.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M9.5 3.5h5V10l2.3 3.1a1 1 0 0 1-.8 1.6H8a1 1 0 0 1-.8-1.6L9.5 10z"/><path d="M12 14.7V21"/></svg> 固定されたポスト';
+  target.prepend(lb); mine.prepend(target);
+  if(typeof toast==="function") toast("ポストを固定したよ📌");
+ };
+ window.__xConfirmDelete=function(post){
+  if(!post||document.querySelector("#x-del-confirm")) return;
+  var host=document.querySelector("#phone")||document.querySelector("#v-x")||document.body;
+  var ov=document.createElement("div"); ov.id="x-del-confirm";
+  ov.style.cssText="position:absolute;inset:0;z-index:400;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center";
+  ov.innerHTML='<div style="background:#fff;border-radius:16px;width:min(320px,86%);padding:20px 18px 16px;color:#0f1419;box-shadow:0 12px 34px rgba(0,0,0,.3)">'
+   +'<div style="font-weight:800;font-size:16.5px;margin-bottom:8px">ポストを削除しますか？</div>'
+   +'<div style="font-size:13.5px;color:#536471;line-height:1.65">この操作は取り消せません。プロフィールやタイムラインから、このポストが削除されます。</div>'
+   +'<button id="xdc-ok" style="display:block;width:100%;margin-top:16px;background:#f4212e;color:#fff;border:none;border-radius:999px;padding:10px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit">削除</button>'
+   +'<button id="xdc-ng" style="display:block;width:100%;margin-top:8px;background:#fff;color:#0f1419;border:1px solid #cfd9de;border-radius:999px;padding:10px;font-size:14.5px;font-weight:800;cursor:pointer;font-family:inherit">キャンセル</button></div>';
+  host.appendChild(ov);
+  ov.addEventListener("click",function(e){ if(e.target===ov) ov.remove(); });
+  ov.querySelector("#xdc-ng").addEventListener("click",function(){ ov.remove(); });
+  ov.querySelector("#xdc-ok").addEventListener("click",function(){ ov.remove(); window.__xDeletePost(post); });
+ };
 })();
 </script>
 </body>
