@@ -477,7 +477,7 @@ input,textarea{font-size:16px!important}
 .t-setrow span:last-child{color:#fd267d}
 .tgl-chip{border:1.5px solid #e5e5ea;background:#fff;border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;color:#3a3a3c}
 .tgl-chip.sel{background:linear-gradient(135deg,#fd267d,#ff7854);color:#fff;border-color:transparent}
-.sheet-close{width:100%;background:#f2f2f7;border:none;border-radius:999px;padding:12px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px}
+.sheet-close{width:100%;background:#f2f2f7;color:#111;border:none;border-radius:999px;padding:12px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px}
 .boosting{box-shadow:inset 0 0 0 3px #ffb302,0 0 34px rgba(255,179,2,.55)}
 /* ===== Tinder ver v16: matches / chat / premium / story state ===== */
 .t-bub{position:relative}
@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1127</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1128</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12118,7 +12118,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1127"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1128"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -34492,6 +34492,61 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
     (the codebase's usual dataset-guarded attach pattern) */
  function attach(){ wire("#friend-chat", "#f-send"); wire("#group-chat", "#g-send"); }
  attach(); setInterval(attach, 700);
+})();
+</script>
+
+<script>
+/* ===== MORE1: resume X followers / ending stats snap / profile segment bars ===== */
+(function(){
+ if(window.__more1) return; window.__more1=true;
+ function num(el){ return el? parseInt(String(el.textContent).replace(/[^0-9]/g,""),10)||0 : 0; }
+ function fmt(n){ return n.toLocaleString("en-US"); }
+ /* 1) act2 resume: X followers fell back to 189 because startAct2 only re-animates IG.
+       Guard only fires while the value still sits at the initial 189 and act2 is live. */
+ setInterval(function(){
+  try{
+   if(typeof state==="undefined"||!state.act2) return;
+   var wx=document.querySelector("#w-x"), xn=document.querySelector("#x-fol-n");
+   if(wx&&num(wx)===189){ wx.textContent=fmt(38427); if(xn) xn.textContent=fmt(38427); }
+  }catch(e){}
+ },2000);
+ /* 2) ending card stats: snap to the canon finals before showEnding reads the widgets,
+       so a still-running count-up can never leak a mid-animation value into the record. */
+ var _se=window.showEnding;
+ if(typeof _se==="function"){
+  window.showEnding=function(box){
+   try{
+    if(typeof state!=="undefined"&&(state.started||state.phase==="scandal"||state.act2)){
+     var igT=state.act2?58920:52814, xT=38427;
+     var wig=document.querySelector("#w-ig"), wx2=document.querySelector("#w-x"),
+         nig=document.querySelector("#ig-fol-n"), nx=document.querySelector("#x-fol-n");
+     if(wig&&num(wig)<igT) wig.textContent=fmt(igT);
+     if(nig&&num(nig)<igT) nig.textContent=fmt(igT);
+     if(wx2&&num(wx2)<xT) wx2.textContent=fmt(xT);
+     if(nx&&num(nx)<xT) nx.textContent=fmt(xT);
+    }
+   }catch(e){}
+   return _se(box);
+  };
+ }
+ /* 3) Tinder profile photo segment bars (real Tinder style), synced to the existing
+       tap-cycle counter #nao-prof-count. */
+ var img=document.getElementById("nao-prof-photo"), cnt=document.getElementById("nao-prof-count");
+ if(img&&cnt&&img.parentElement){
+  var wrap=img.parentElement;
+  var bar=document.createElement("span");
+  bar.id="nao-prof-segs";
+  bar.style.cssText="position:absolute;top:8px;left:10px;right:10px;display:flex;gap:4px;z-index:3;pointer-events:none";
+  var segs=[];
+  for(var k=0;k<5;k++){ var s=document.createElement("span");
+   s.style.cssText="flex:1;height:2.5px;border-radius:99px;background:rgba(255,255,255,.38);box-shadow:0 0 2px rgba(0,0,0,.25)";
+   bar.appendChild(s); segs.push(s); }
+  wrap.appendChild(bar);
+  var sync=function(){ var m=/^(\d+)\s*\//.exec(cnt.textContent||""); var i=m?parseInt(m[1],10)-1:0;
+   segs.forEach(function(s,j){ s.style.background = j<=i ? "#fff" : "rgba(255,255,255,.38)"; }); };
+  new MutationObserver(sync).observe(cnt,{childList:true,characterData:true,subtree:true});
+  sync();
+ }
 })();
 </script>
 </body>
