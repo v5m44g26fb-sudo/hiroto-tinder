@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1136</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1137</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1136"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1137"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -34869,6 +34869,62 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(inp&&inp.value.trim()) return;
   openPicker();
  },true);
+})();
+</script>
+<script>
+/* ===== NOTI1: notification history learns the rewind. Every push is tagged with the
+   story rank it happened at (chapter number / 6 = scandal / 7 = morning-after) in a
+   parallel localStorage array (r5-noti-rk, index-aligned with __notiHist; v417's own
+   save format is untouched). A chapter-select rewind (v412) drops the entries from
+   after the rewind point - the replay re-pushes them as it catches up - and a restore
+   whose snapshot sits earlier than tagged entries drops those too, extending the
+   v1120 restore gate from existence to phase. Entries restored from a pre-NOTI1
+   save have no tag; they are tagged at the rank of the snapshot they rode in with
+   (the upper bound consistent with that save), so the rewind filter covers them. ===== */
+(function(){
+ if(window.__noti1) return; window.__noti1=true;
+ var RK="r5-noti-rk";
+ function rank(){ try{ if(typeof state==="undefined") return 0; if(state.act2) return 7; if(state.phase==="scandal"||state.started) return 6; return state.chapter||0; }catch(e){ return 0; } }
+ function loadRk(){ try{ var a=JSON.parse(localStorage.getItem(RK)||"null"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+ function saveRk(){ try{ localStorage.setItem(RK, JSON.stringify(rk)); }catch(e){} }
+ function saveHist(){ try{ localStorage.setItem("r5-noti", JSON.stringify((window.__notiHist||[]).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm}; }))); }catch(e){} }
+ function clampSeen(){ try{ var t=(window.__notiHist||[]).length; var s=parseInt(localStorage.getItem("r5-noti-seen")||"0",10)||0; if(s>t) localStorage.setItem("r5-noti-seen",String(t)); }catch(e){} }
+ var rk=loadRk();
+ function syncLen(){ var h=window.__notiHist||[]; while(rk.length>h.length) rk.pop(); while(rk.length<h.length) rk.push(null); }
+ function dropAfter(limit){
+   var h=window.__notiHist||[]; if(!h.length) return 0;
+   syncLen();
+   var keptH=[], keptR=[], dropped=0;
+   for(var i=0;i<h.length;i++){ var r=rk[i]; if(typeof r==="number"&&r>limit){ dropped++; } else { keptH.push(h[i]); keptR.push(rk[i]); } }
+   if(dropped){ window.__notiHist=keptH; rk=keptR; saveHist(); saveRk(); clampSeen(); }
+   return dropped;
+ }
+ /* restore: align tags. Entries restored from a pre-NOTI1 save carry no tag; they
+   rode in with this snapshot, so they are tagged at the snapshot's rank (the upper
+   bound consistent with that save - in an untainted save every entry's true rank is
+   <= the snapshot rank). Then drop any tagged entries newer than the snapshot. */
+ syncLen();
+ try{ var snap=JSON.parse(localStorage.getItem("r5-resume-v1")||"null");
+   if(snap){ var sr=snap.at==="act2"?7:snap.at==="scandal"?6:(snap.n||0);
+     for(var i=0;i<rk.length;i++){ if(typeof rk[i]!=="number") rk[i]=sr; }
+     saveRk(); dropAfter(sr);
+   } else saveRk();
+ }catch(e){ saveRk(); }
+ /* tag every new push with the current rank (v417 records the entry itself) */
+ if(typeof push==="function"&&!push.__noti1){
+   var _p=push;
+   var w=function(){ var r=_p.apply(this,arguments); try{ syncLen(); rk.unshift(rank()); if(rk.length>30) rk.length=30; syncLen(); saveRk(); }catch(e){} return r; };
+   w.__noti1=true; push=w;
+ }
+ /* chapter-select rewind: drop what the rewound timeline has not reached yet */
+ document.addEventListener("click",function(e){
+   var t=e.target; if(!t||!t.closest) return;
+   var b=t.closest("#chap-ov button[data-ch]"); if(!b) return;
+   var n=parseInt(b.dataset.ch,10)||0;
+   try{ if(typeof state!=="undefined"&&state.phase==="prologue"&&n>=2&&n<=5&&n<(state.chapter||0)) dropAfter(n); }catch(err){}
+ },true);
+ /* keep the tag array aligned when other systems clear the history (v422 / newgame) */
+ setInterval(function(){ var h=window.__notiHist||[]; if(!h.length&&rk.length){ rk=[]; try{ localStorage.removeItem(RK); }catch(e){} } else if(rk.length!==h.length){ syncLen(); saveRk(); } },1500);
 })();
 </script>
 </body>
