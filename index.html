@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1132</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1133</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12118,7 +12118,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1132"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1133"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -34720,6 +34720,49 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   send.click();
   setTimeout(function(){ inp.dispatchEvent(new Event("input",{bubbles:true})); },80);
  },true);
+})();
+</script>
+
+<script>
+/* ===== MGR1: manager-call order guarantee - the 85s timer in startScandal is
+   the normal path, but a fast reader can reach the final choice and run
+   ending() before it fires; state.ended then blocks the call forever (and
+   act2 marks _mgrDone, so it never comes at all). ending() is wrapped once
+   more, after the v250/v605 wrappers: when the final choice is picked while
+   the call is still pending, the ending is held, the call rings immediately,
+   and the held ending resumes only after the call and its aftermath have
+   fully settled (not ringing, not answered, no story choices on screen, no
+   typing). _mgrDone is set at fire time exactly like the timer path, so the
+   two can never double-fire, and the guard's original intent stands: nothing
+   rings behind the ending screen or in act2. MGR lines, subtitles, mute and
+   voices are untouched. ===== */
+(function(){
+ if(window.__mgrGate1) return; window.__mgrGate1=true;
+ if(typeof ending!=="function"||typeof showIncomingCall!=="function") return;
+ var _prevEnding=ending;
+ ending=async function(kind){
+  if(typeof state!=="undefined"&&state.started&&!state._mgrDone&&!state.ended&&!state.act2&&state._mgrHeld==null){
+   state._mgrHeld=kind;
+   state._mgrDone=true;
+   try{ showIncomingCall("manager"); }catch(e){}
+   var quiet=0,polls=0;
+   var iv=setInterval(function(){
+    polls++;
+    if(typeof state==="undefined"||state._mgrHeld==null){ clearInterval(iv); return; }
+    var inc=document.querySelector("#call-incoming");
+    var ringing=!!inc&&inc.style.display==="flex";
+    var busy=ringing||!!state._answered||state.caller==="manager"||!!document.querySelector("#choices.on")||!!document.querySelector("#typing.on");
+    quiet=busy?0:quiet+1;
+    if(quiet>=3||(polls>1500&&!ringing&&!state._answered)){
+     clearInterval(iv);
+     var k=state._mgrHeld; state._mgrHeld=null;
+     if(k!=null&&!state.ended&&!state.act2){ try{ _prevEnding(k); }catch(e){} }
+    }
+   },700);
+   return;
+  }
+  return _prevEnding(kind);
+ };
 })();
 </script>
 </body>
