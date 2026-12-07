@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1142</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1143</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1142"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1143"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -35034,6 +35034,199 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(ar&&t.tagName==="IMG"&&t.classList.contains("avatar")){ var b=ar.querySelector("b"); var h3=b?b.textContent.trim():"";
    if(FP[h3]){ e.stopPropagation(); e.preventDefault(); openFP(h3); } return; }
  },true);
+})();
+</script>
+<script>
+/* ===== IGFEED1: her Instagram gains a real home feed - a story tray (her / hiroto / the three friends) and a feed of other people's posts, mirroring the scandal version's feed structure (v349 feed + v460 card actions + v502 friend stories) built only from Tinder-version materials. Opening IG from the phone home lands on the feed in normal time; her profile stays on the bottom-nav profile tab. Feed cards re-present the existing posts of #v-ig / #v-hisig (calendar-gated posts stay out), and every card action delegates to the original post's own wiring, so likes / saves / shares / comments keep their single source of truth. ===== */
+(function(){
+ "use strict";
+ if(window.__igfeed1) return; window.__igfeed1=true;
+ var vig=document.querySelector("#v-ig"), vhis=document.querySelector("#v-hisig"), iscroll=document.querySelector("#ig-scroll");
+ if(!vig||!iscroll) return;
+ var css=document.createElement("style");
+ css.textContent=
+  "#ig-feed{display:none}"
+ +"#v-ig.feed-mode #ig-feed{display:block}"
+ +"#v-ig.feed-mode #ig-scroll>*:not(#ig-feed){display:none!important}"
+ +"#v-ig.feed-mode .ig-head .back{display:none!important}"
+ +".feed-stories{display:flex;gap:18px;padding:12px 16px 10px;border-bottom:1px solid #f0f0f3;overflow-x:auto;background:#fff}"
+ +".feed-stories button{background:none;border:none;cursor:pointer;font-family:inherit;font-size:11px;color:#333;display:flex;flex-direction:column;align-items:center;gap:4px;flex:none;padding:0}"
+ +".feed-stories .ring{display:block;padding:3px;border-radius:50%;background:conic-gradient(from 210deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,#feda75)}"
+ +".feed-stories button.seen .ring{background:#dbdbdb}"
+ +".feed-stories .fs-ava{position:relative;display:block}"
+ +".feed-stories img{width:52px;height:52px;border-radius:50%;display:block;border:2px solid #fff;object-fit:cover}"
+ +".feed-stories .fs-name{max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}"
+ +".feed-stories .plus{position:absolute;right:-2px;bottom:-2px;width:18px;height:18px;border-radius:50%;background:#0095f6;color:#fff;font-size:14px;line-height:14px;text-align:center;border:2px solid #fff;font-weight:700}"
+ +".feed-card{border-bottom:1px solid #e5e5ea;padding-bottom:10px;background:#fff}"
+ +".feed-card .fc-head{display:flex;align-items:center;gap:9px;padding:9px 12px;font-size:13.5px;font-weight:700;color:#262626}"
+ +".feed-card .fc-head img{width:30px;height:30px;border-radius:50%;object-fit:cover}"
+ +".feed-card .fc-img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;cursor:pointer}"
+ +".feed-card .fc-acts{display:flex;gap:15px;padding:8px 12px 0;align-items:center}"
+ +".feed-card .fc-acts button{background:none;border:none;cursor:pointer;padding:0;color:#262626;display:inline-flex;font-family:inherit}"
+ +".feed-card .fc-acts .fc-save{margin-left:auto}"
+ +".feed-card .fc-cap{padding:7px 12px 0;font-size:13px;line-height:1.55;color:#262626}"
+ +".feed-card .fc-likes{font-weight:700}"
+ +"#igf-fstory{position:absolute;inset:0;background:#000;z-index:150;display:none;flex-direction:column;color:#fff}"
+ +"#igf-fstory .fsbar{display:flex;padding:52px 10px 8px}"
+ +"#igf-fstory .fsbar i{display:block;height:2.5px;flex:1;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}"
+ +"#igf-fstory .fsbar i b{display:block;height:100%;width:0;background:#fff}"
+ +"#igf-fstory .fshd{display:flex;align-items:center;gap:9px;padding:2px 12px;font-size:13.5px}"
+ +"#igf-fstory .fshd img{width:30px;height:30px;border-radius:50%;object-fit:cover}"
+ +"#igf-fstory .fshd span{color:#bbb;font-size:13px}"
+ +"#igf-fstory .fshd button{margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer;font-family:inherit}"
+ +"#igf-fstory .fsph{flex:1;position:relative}"
+ +"#igf-fstory .fsph img{width:100%;height:100%;object-fit:cover;display:block}";
+ document.head.appendChild(css);
+ var HEART=function(on){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(on?"#ff3040":"none")+'" stroke="'+(on?"#ff3040":"currentColor")+'" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>'; };
+ var SAVE=function(on){ return '<svg width="24" height="24" viewBox="0 0 24 24" fill="'+(on?"currentColor":"none")+'" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 3.5h11V21L12 16.8 6.5 21z"/></svg>'; };
+ var CMT='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>';
+ var PLANE='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>';
+ /* ---- feed skeleton: story tray + cards ---- */
+ var feed=document.createElement("div"); feed.id="ig-feed";
+ feed.innerHTML='<div class="feed-stories">'
+  +'<button type="button" id="fs-nao"><span class="fs-ava"><span class="ring"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" alt=""></span><span class="plus">+</span></span><span class="fs-name">なお</span></button>'
+  +'<button type="button" id="fs-hiroto"><span class="ring"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt=""></span><span class="fs-name">ひろと</span></button>'
+  +'<button type="button" id="fs-yui"><span class="ring"><img loading="lazy" decoding="async" src="assets/fr-yui.jpg" alt=""></span><span class="fs-name">yui_s</span></button>'
+  +'<button type="button" id="fs-misaki"><span class="ring"><img loading="lazy" decoding="async" src="assets/fr-misaki.jpg" alt=""></span><span class="fs-name">misaki_s2</span></button>'
+  +'<button type="button" id="fs-rina"><span class="ring"><img loading="lazy" decoding="async" src="assets/fr-rina.jpg" alt=""></span><span class="fs-name">rina_s</span></button>'
+  +'</div><div id="feed-cards"></div>';
+ iscroll.insertBefore(feed, iscroll.firstChild);
+ /* ---- stories ---- */
+ function markSeen(id){ var b=feed.querySelector("#"+id); if(b) b.classList.add("seen"); }
+ feed.querySelector("#fs-nao").addEventListener("click",function(){ var b=document.querySelector("#nao-story-btn"); if(b) b.click(); });
+ feed.querySelector("#fs-hiroto").addEventListener("click",function(){
+  if(typeof state!=="undefined"&&state.phase==="prologue"&&(state.chapter||0)<2){ if(typeof toast==="function") toast("🔒 まだ開けないよ<br>物語が進んだら、彼の投稿をゆっくり見れるようになる"); return; }
+  markSeen("fs-hiroto");
+  if(window.openHisStory){ openHisStory(); return; }
+  var b=document.querySelector("#story-btn"); if(b) b.click();
+ });
+ /* friend stories: a simple full-screen viewer over their existing photos */
+ var FRIENDS=[
+  {key:"yui_s",btn:"fs-yui",ava:"assets/fr-yui.jpg",img:"assets/grp-itsumen.jpg",when:"2時間前"},
+  {key:"misaki_s2",btn:"fs-misaki",ava:"assets/fr-misaki.jpg",img:"assets/cafe.jpg",when:"4時間前"},
+  {key:"rina_s",btn:"fs-rina",ava:"assets/fr-rina.jpg",img:"assets/takoyaki.jpg",when:"6時間前"}
+ ];
+ var fov=document.createElement("div"); fov.id="igf-fstory";
+ fov.innerHTML='<div class="fsbar"><i><b></b></i></div><div class="fshd"><img alt=""><b></b><span></span><button type="button" id="igf-fs-x">✕</button></div><div class="fsph"><img alt=""></div>';
+ vig.appendChild(fov);
+ var fsIdx=0, fsTimer=null;
+ function closeFs(){ fov.style.display="none"; clearTimeout(fsTimer); var b=fov.querySelector(".fsbar i b"); if(b){ b.style.transition="none"; b.style.width="0"; } }
+ function showFs(i){ fsIdx=Math.max(0,Math.min(FRIENDS.length-1,i)); var f=FRIENDS[fsIdx];
+  fov.querySelector(".fshd img").src=f.ava;
+  fov.querySelector(".fshd b").textContent=f.key;
+  fov.querySelector(".fshd span").textContent=f.when;
+  fov.querySelector(".fsph img").src=f.img;
+  fov.style.display="flex";
+  markSeen(f.btn);
+  var bar=fov.querySelector(".fsbar i b");
+  bar.style.transition="none"; bar.style.width="0";
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transition="width 5s linear"; bar.style.width="100%"; }); });
+  clearTimeout(fsTimer);
+  fsTimer=setTimeout(function(){ if(fsIdx<FRIENDS.length-1) showFs(fsIdx+1); else closeFs(); },5000);
+ }
+ fov.querySelector("#igf-fs-x").addEventListener("click",closeFs);
+ fov.querySelector(".fsph").addEventListener("click",function(e){ var r=fov.getBoundingClientRect();
+  if(e.clientX-r.left<r.width*0.35) showFs(fsIdx-1); else if(fsIdx<FRIENDS.length-1) showFs(fsIdx+1); else closeFs(); });
+ FRIENDS.forEach(function(f,i){ feed.querySelector("#"+f.btn).addEventListener("click",function(){ showFs(i); }); });
+ /* ---- feed cards: re-presentations of the existing posts ---- */
+ function srcOf(img){ return img?(img.getAttribute("src")||img.getAttribute("data-lz")||img.getAttribute("data-v575src")||""):""; }
+ function base(el){ return srcOf(el).split("/").pop(); }
+ function likesOf(p){ var t=p.textContent||"";
+  var m=t.match(/いいね！[:：]?\s*([\d,]+)\s*件/); if(m) return "いいね！"+m[1]+"件";
+  var m2=t.match(/いいね！[:：]?\s*(\S+?)、他/); if(m2) return "いいね！："+m2[1]+"、他";
+  return ""; }
+ function capOf(p){
+  var c=p.querySelector(".cap-body")||p.querySelector(".cap"), t="";
+  if(c) t=c.textContent||"";
+  else { var lb=p.querySelector(".like-btn"); if(lb&&lb.parentElement&&lb.parentElement.children[1]) t=lb.parentElement.children[1].textContent||""; }
+  t=t.replace(/\s+/g," ").trim();
+  t=t.replace(/いいね！[:：]?\s*[\d,]+\s*件\s*/,"");
+  t=t.replace(/^いいね！[:：]?\s*\S+、他\s*/,"");
+  return t.slice(0,120);
+ }
+ function eligible(p){
+  /* the calendar classes are the only story gates (v72cal / ph1cal);
+     inline display is just the profiles' grid/list mode state in both
+     views (v248/v251 switches rewrite it), so it must not exclude a
+     post - except the v76 duplicate guard, which hides a spare copy
+     for good and marks it with data-v76x. */
+  if(p.classList.contains("v72cal")||p.classList.contains("ph1cal")) return false;
+  if(p.dataset.v76x) return false;
+  var img=p.querySelector("img.pimg");
+  if(!img||!srcOf(img)) return false;
+  return true;
+ }
+ function collect(view,owner){ if(!view) return []; return [...view.querySelectorAll(".ig-post")].filter(eligible).map(function(p){
+  var img=p.querySelector("img.pimg"); return {owner:owner,img:base(img),src:srcOf(img),cap:capOf(p),likes:likesOf(p),post:p}; }); }
+ function findPlane(p){ var acts=p.querySelector(".acts"); if(!acts) return null;
+  var kids=[...acts.children];
+  for(var i=0;i<kids.length;i++){ if((kids[i].textContent||"").indexOf("✈")>=0) return kids[i]; }
+  var c=kids[2]; return (c&&!c.classList.contains("like-btn")&&!c.classList.contains("save-btn"))?c:null; }
+ function syncCard(card,d){ var p=d.post; if(!p||!p.isConnected) return;
+  var lb=p.querySelector(".like-btn"); var liked=!!(lb&&lb.classList.contains("liked"));
+  var lk=card.querySelector(".fc-like"); lk.innerHTML=HEART(liked);
+  var sb=card.querySelector(".fc-save"); if(sb) sb.innerHTML=SAVE(p.classList.contains("my-saved"));
+  var el=card.querySelector(".fc-likes"); if(el) el.textContent=likesOf(p); }
+ function goPost(owner,b){
+  var view=owner==="his"?vhis:vig; if(!view) return;
+  function jump(){ var p=[...view.querySelectorAll(".ig-post")].find(function(x){ var i=x.querySelector("img.pimg"); return i&&base(i)===b; });
+   if(p){ p.scrollIntoView({behavior:"smooth",block:"center"}); p.classList.remove("post-flash"); void p.offsetWidth; p.classList.add("post-flash"); } return p; }
+  if(owner==="his"){ show("hisig");
+   /* his profile opens as a grid (v251) and its show-wrap re-applies
+      grid at 400ms - the same trap v223 fixed for saved-tab jumps:
+      if the post is still hidden after that, switch him to feed mode
+      and jump again. */
+   setTimeout(function(){ var p=jump();
+    if(p&&p.style.display==="none"){ if(state._v251setMode) state._v251setMode("feed"); setTimeout(jump,120); } },650);
+  }
+  else { if(window.__igSavedOpen){ var pb=vig.querySelector('.ig-tabs [data-t="posts"]'); if(pb) pb.click(); }
+   if(window.__naoSetMode&&window.__naoGridOn) window.__naoSetMode(false);
+   setMode("profile");
+   setTimeout(jump,140); }
+ }
+ function buildFeed(){
+  var his=collect(vhis,"his"), nao=collect(vig,"nao");
+  var merged=[]; for(var i=0;i<Math.max(his.length,nao.length)&&merged.length<14;i++){ if(his[i]) merged.push(his[i]); if(nao[i]&&merged.length<14) merged.push(nao[i]); }
+  var box=feed.querySelector("#feed-cards"); box.innerHTML="";
+  merged.forEach(function(d){
+   var card=document.createElement("div"); card.className="feed-card";
+   var av=d.owner==="his"?"assets/ig-avatar.jpg":"assets/nao-avatar4.jpg";
+   var nm=d.owner==="his"?'193.hiroto_jixiang <span class="verified" style="color:#0095f6">☑</span>':"nao_0324";
+   card.innerHTML='<div class="fc-head"><img loading="lazy" decoding="async" src="'+av+'" alt=""> '+nm+'</div>'
+    +'<img loading="lazy" decoding="async" class="fc-img" src="'+d.src+'" alt="">'
+    +'<div class="fc-acts"><button type="button" class="fc-like" aria-label="いいね"></button><button type="button" class="fc-cmt" aria-label="コメント">'+CMT+'</button><button type="button" class="fc-share" aria-label="シェア">'+PLANE+'</button><button type="button" class="fc-save" aria-label="保存"></button></div>'
+    +'<div class="fc-cap"><span class="fc-likes"></span> <span class="fc-text"></span></div>';
+   card.querySelector(".fc-text").textContent=d.cap;
+   syncCard(card,d);
+   card.querySelector(".fc-like").addEventListener("click",function(e){ e.stopPropagation(); var lb=d.post.querySelector(".like-btn"); if(lb) lb.click(); setTimeout(function(){ syncCard(card,d); },40); });
+   card.querySelector(".fc-save").addEventListener("click",function(e){ e.stopPropagation(); var sb=d.post.querySelector(".save-btn"); if(sb) sb.click(); setTimeout(function(){ syncCard(card,d); },40); });
+   card.querySelector(".fc-share").addEventListener("click",function(e){ e.stopPropagation(); var pl=findPlane(d.post); if(pl) pl.click(); });
+   card.querySelector(".fc-cmt").addEventListener("click",function(e){ e.stopPropagation(); goPost(d.owner,d.img); });
+   card.addEventListener("click",function(){ goPost(d.owner,d.img); });
+   box.appendChild(card);
+  });
+ }
+ /* ---- modes + nav + entry ---- */
+ function setMode(m){ vig.classList.toggle("feed-mode", m==="feed");
+  vig.querySelectorAll(".igx-nav button").forEach(function(b){ if(b.dataset.n==="home") b.classList.toggle("on", m==="feed"); if(b.dataset.n==="prof") b.classList.toggle("on", m==="profile"); });
+  if(m==="feed") buildFeed();
+  if(iscroll) iscroll.scrollTop=0;
+ }
+ window.__igSetMode=setMode;
+ vig.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest(".igx-nav button"); if(!b) return;
+  if(b.dataset.n==="home") setMode("feed"); else if(b.dataset.n==="prof") setMode("profile");
+  closeFs();
+ },true);
+ if(vhis) vhis.addEventListener("click",function(e){ var b=e.target.closest&&e.target.closest(".igx-nav button"); if(!b) return;
+  if(b.dataset.n==="home"){ show("ig"); setMode("feed"); } },true);
+ if(typeof show==="function"){ var _ps=show;
+  show=function(id){ var prev=document.querySelector(".view.on"); var r=_ps(id);
+   try{ if(id==="ig"){ var fromHome=!!(prev&&prev.id==="v-home");
+    var normal=(typeof state!=="undefined"&&state.phase==="prologue"&&!state.act2);
+    if(fromHome&&normal) setMode("feed"); else setMode("profile"); } }catch(e){}
+   return r; };
+ }
+ setTimeout(buildFeed,1600);
 })();
 </script>
 </body>
