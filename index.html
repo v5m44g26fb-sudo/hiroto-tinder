@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1133</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1134</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -5057,7 +5057,31 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   const daysTo=(m,d)=>{ const now=new Date(); let t=new Date(now.getFullYear(),m-1,d);
    if(t<new Date(now.getFullYear(),now.getMonth(),now.getDate())) t=new Date(now.getFullYear()+1,m-1,d);
    return Math.round((t-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000); };
+  /* CHOICE1: the forecast box follows the story date. Weather kind and hi/lo come only
+     from the v440 table (the canon); hourly temps stay inside that day's lo..hi range;
+     the weekly rows are the table's own story dates from today on - no invented days. */
+  const WXD=[["9/27","clear","☀️",27,20],["10/4","clear","🌤️",25,18],["10/12","cloud","☁️",22,16],["10/18","rain","🌧️",19,14],["11/1","clear","☀️",20,12],["11/2","rain","🌧️",17,12],["11/3","clear","☀️",19,10]];
+  const wxMd=()=>{ try{
+    if(state.act2) return "11/3";
+    if(state.phase==="scandal") return "11/2";
+    const ch=state.chapter||1;
+    if(ch>=5) return "11/1"; if(ch===4) return "10/18"; if(ch===3) return "10/12"; if(ch===2) return "10/4";
+   }catch(e){} return "9/27"; };
+  const wxBuild=()=>{ const md=wxMd(); let idx=WXD.findIndex(r=>r[0]===md); if(idx<0) idx=0; const cur=WXD[idx];
+   const hi=cur[3], lo=cur[4], mid=Math.round((hi+lo)/2);
+   const icons={clear:["☀️","☀️","🌆","🌙","🌙"],cloud:["☁️","⛅","☁️","☁️","☁️"],rain:["🌧️","🌧️","☔","🌧️","🌧️"]}[cur[1]];
+   const temps=[mid,hi,Math.round((hi+mid)/2),lo+2,lo];
+   const hours=[["今"],["15時"],["18時"],["21時"],["24時"]].map((r,i)=>[r[0],icons[i],temps[i]+"°"]);
+   const WD=["日","月","火","水","木","金","土"];
+   const wk=WXD.slice(idx).map((r,i)=>{ const p=r[0].split("/"); const lab=i===0?"今日":Number(p[0])+"月"+Number(p[1])+"日（"+WD[new Date(2025,Number(p[0])-1,Number(p[1])).getDay()]+"）"; return [lab,r[2],r[3]+"° / "+r[4]+"°"]; });
+   return {md:md, html:'<div style="font-weight:800;font-size:14px;margin-bottom:7px">🕐 時間ごとの予報（大阪）</div>'+
+    hours.map(r=>'<span style="display:inline-block;text-align:center;width:19%;font-size:12.5px;color:#444">'+r[0]+'<br><span style="font-size:19px">'+r[1]+'</span><br><b style="color:#111">'+r[2]+'</b></span>').join("")+
+    '<div style="font-weight:800;font-size:14px;margin:13px 0 5px">📅 週間</div>'+
+    wk.map(r=>'<div style="display:flex;font-size:13.5px;padding:5px 0;border-bottom:1px solid #f4f4f6"><span style="width:112px">'+r[0]+'</span><span>'+r[1]+'</span><b style="margin-left:auto">'+r[2]+'</b></div>').join("")+
+    '<div style="font-size:12px;color:#888;margin-top:9px">🧳 釜山はだいたい大阪より1〜2°低め。海風対策に薄手の上着を。</div>'}; };
   new MutationObserver(()=>{ const t=panel.textContent;
+   const exw=panel.querySelector("#wx-box");
+   if(exw&&exw.dataset.md!==wxMd()){ const wb=wxBuild(); exw.dataset.md=wb.md; exw.innerHTML=wb.html; }
    if(panel.querySelector("#cd-box")||panel.querySelector("#wx-box")) return;
    if(t.includes("カレンダー")&&t.includes("マッチした日")){
     const box=document.createElement("div"); box.id="cd-box";
@@ -5069,13 +5093,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    if(t.includes("天気")&&(t.includes("大阪")||t.includes("°"))){
     const box=document.createElement("div"); box.id="wx-box";
     box.style.cssText="margin-top:12px;background:#fff;border-radius:12px;padding:13px 14px";
-    box.innerHTML='<div style="font-weight:800;font-size:14px;margin-bottom:7px">🕐 時間ごとの予報（大阪）</div>'+
-     [["今","☀️","18°"],["15時","☀️","19°"],["18時","🌆","16°"],["21時","🌙","14°"],["24時","🌙","13°"]]
-     .map(r=>'<span style="display:inline-block;text-align:center;width:19%;font-size:12.5px;color:#444">'+r[0]+'<br><span style="font-size:19px">'+r[1]+'</span><br><b style="color:#111">'+r[2]+'</b></span>').join("")+
-     '<div style="font-weight:800;font-size:14px;margin:13px 0 5px">📅 週間</div>'+
-     [["明日","☀️","20° / 12°"],["明後日","⛅","19° / 12°"],["金曜","🌧","17° / 11°"],["土曜","☀️","21° / 13°"]]
-     .map(r=>'<div style="display:flex;font-size:13.5px;padding:5px 0;border-bottom:1px solid #f4f4f6"><span style="width:52px">'+r[0]+'</span><span>'+r[1]+'</span><b style="margin-left:auto">'+r[2]+'</b></div>').join("")+
-     '<div style="font-size:12px;color:#888;margin-top:9px">🧳 釜山はだいたい大阪より1〜2°低め。海風対策に薄手の上着を。</div>';
+    const wb=wxBuild(); box.dataset.md=wb.md; box.innerHTML=wb.html;
     panel.appendChild(box); }
   }).observe(panel,{childList:true,subtree:true}); })();
 
@@ -12118,7 +12136,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1133"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1134"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -21663,7 +21681,11 @@ window.__v731inject=inject;
 </script>
 
 <script>
-/* ===== v732: nao_ura X profile - follow button + more menu (real-X style) ===== */
+/* ===== v732: nao_ura X profile - owner actions. Owner view (settled in v1111): this is
+   her own account on her own device, so the action row is the owner type - an edit-profile
+   button plus a share-only more menu. No follow button, no notification bell, no
+   mute/block (those were the other-person view). Follower counts, the lock badge, the
+   post count and the public events (v597/v605/v882) are untouched. ===== */
 (function(){
 if(window.__v732) return; window.__v732 = true;
 var $=function(s){return document.querySelector(s);};
@@ -21683,8 +21705,6 @@ function buildSheet(){
  sheet.innerHTML='<div style="background:#fff;border-radius:18px 18px 0 0;padding:8px 0 18px">'
   +'<div style="width:38px;height:4px;border-radius:99px;background:#cfd9de;margin:4px auto 10px"></div>'
   +'<button data-v732m="share" style="display:block;width:100%;background:none;border:none;text-align:left;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;color:#0f1419">プロフィールを共有する</button>'
-  +'<button data-v732m="mute" style="display:block;width:100%;background:none;border:none;text-align:left;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;color:#0f1419">@nao_ura さんをミュートする</button>'
-  +'<button data-v732m="block" style="display:block;width:100%;background:none;border:none;text-align:left;padding:13px 20px;font-size:15px;font-family:inherit;cursor:pointer;color:#f4212e">@nao_ura さんをブロックする</button>'
   +'<button data-v732m="cancel" style="display:block;width:calc(100% - 32px);margin:10px 16px 0;background:#eff3f4;border:none;border-radius:999px;padding:12px 0;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;color:#0f1419">キャンセル</button>'
   +'</div>';
  vx.appendChild(sheet);
@@ -21692,8 +21712,6 @@ function buildSheet(){
  sheet.querySelectorAll("[data-v732m]").forEach(function(b){ b.addEventListener("click",function(){
   var k=b.getAttribute("data-v732m");
   if(k==="share") toast_("リンクをコピーしました");
-  else if(k==="mute"){ muted=!muted; b.textContent=muted?"@nao_ura さんのミュートを解除する":"@nao_ura さんをミュートする"; toast_(muted?"@nao_ura さんをミュートしました":"ミュートを解除しました"); }
-  else if(k==="block") toast_("ブロックするとこのアカウントは見られなくなるよ（この物語では固定だよ）");
   sheet.style.display="none";
  });});
 }
@@ -21709,32 +21727,15 @@ function inject(){
  buildSheet();
  var row=document.createElement("div"); row.id="v732-actions";
  row.style.cssText="float:right;display:flex;gap:8px;align-items:center;margin-top:10px";
- var bell=document.createElement("button"); bell.id="v732-bell";
- bell.style.cssText="width:34px;height:34px;border-radius:50%;border:1px solid #cfd9de;background:#fff;cursor:pointer;display:"+(following?"flex":"none")+";align-items:center;justify-content:center;padding:0";
- bell.innerHTML=BELL;
- bell.addEventListener("click",function(){ notify=!notify; bell.style.background=notify?"#e8f5fe":"#fff"; toast_(notify?"@nao_ura のポスト通知をオンにしました":"ポスト通知をオフにしました"); });
  var more=document.createElement("button"); more.id="v732-more";
  more.style.cssText="width:34px;height:34px;border-radius:50%;border:1px solid #cfd9de;background:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0";
  more.innerHTML=DOTS;
  more.addEventListener("click",function(){ if(sheet) sheet.style.display="flex"; });
- var fb=document.createElement("button"); fb.id="v732-follow";
- fb.style.cssText="border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:700;font-family:inherit;cursor:pointer";
- styleFollow(fb);
- fb.addEventListener("click",function(){
-  var pub=false; try{ pub=!!(typeof state!=="undefined" && (state._subPublic || state._subOpened)); }catch(e){}
-  if(!pub && !following){
-   requested=!requested; styleFollow(fb);
-   toast_(requested?"@nao_ura さんにフォローリクエストを送信しました":"フォローリクエストを取り消しました");
-   return;
-  }
-  following=!following; styleFollow(fb); shiftFol(following?1:-1);
-  bell.style.display=following?"flex":"none";
-  if(!following){ notify=false; bell.style.background="#fff"; }
-  toast_(following?"@nao_ura をフォローしました":"@nao_ura のフォローを解除しました");
- });
- row.appendChild(bell); row.appendChild(more); row.appendChild(fb);
+ var eb=document.createElement("button"); eb.id="v732-edit"; eb.textContent="プロフィールを編集";
+ eb.style.cssText="background:#fff;border:1px solid #cfd9de;color:#0f1419;border-radius:999px;padding:7px 16px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit";
+ eb.addEventListener("click",function(){ toast_("✏️ プロフィール編集（この物語では固定だよ）"); });
+ row.appendChild(more); row.appendChild(eb);
  av.parentNode.insertBefore(row, av.nextSibling);
- if(following) shiftFol(1);
 }
 setInterval(inject, 700);
 window.__v732inject=inject;
