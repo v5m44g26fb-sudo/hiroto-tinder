@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1145</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1146</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -3241,7 +3241,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    if(!posts.length){ saved.innerHTML='<div class="empty">保存した投稿はまだないよ<br>投稿の 🔖 で保存できる</div>'; return; }
    posts.forEach(p=>{ const im=p.querySelector("img.pimg"); if(!im) return;
     const cell=document.createElement("span"); cell.className="sv-cell";
-    const i=document.createElement("img"); i.src=im.getAttribute("src"); i.alt="";
+    const i=document.createElement("img"); i.src=im.getAttribute("src")||im.getAttribute("data-lz")||im.getAttribute("data-v575src")||""; i.alt="";
     cell.appendChild(i);
     if(+p.dataset.carousel>1){ const bd=document.createElement("i"); bd.className="car-badge"; bd.textContent="⧉ "+p.dataset.carousel; cell.appendChild(bd); }
     cell.addEventListener("click",()=>{ const view=p.closest("#v-hisig,#v-ig"); show(view.id==="v-hisig"?"hisig":"ig");
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1145"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1146"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -33415,10 +33415,71 @@ function fScandal(key){ const fc=FCHATS[key]; if(!fc||fc._scandalShown) return; 
  var KEY="hiroto_igsave_v1";
  function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x;}):[]; }catch(e){ return []; } }
  function store(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,60))); }catch(e){} }
- function postImg(btn){ var post=btn.closest(".ig-post"); if(!post) return ""; var im=post.querySelector("img:not(.avatar)"); return im?(im.getAttribute("src")||"").split("/").pop():""; }
- function apply(){ var set={}; load().forEach(function(x){ set[x]=1; }); document.querySelectorAll(".save-btn").forEach(function(s){ var f=postImg(s); if(f&&set[f]&&!s.classList.contains("save-on")){ s.classList.add("save-on"); if(!s.querySelector("svg")) s.textContent="\u{1F4CC}"; } }); }
+ function postImg(btn){ var post=btn.closest(".ig-post"); if(!post) return ""; var im=post.querySelector("img.pimg")||post.querySelector("img:not(.avatar)"); return im?((im.getAttribute("src")||im.getAttribute("data-lz")||im.getAttribute("data-v575src")||"").split("/").pop()):""; }
+ function apply(){ var set={}; load().forEach(function(x){ set[x]=1; }); document.querySelectorAll(".save-btn").forEach(function(s){ var f=postImg(s); if(f&&set[f]){ if(!s.classList.contains("save-on")){ s.classList.add("save-on"); if(!s.querySelector("svg")) s.textContent="\u{1F4CC}"; } var _p=s.closest(".ig-post"); if(_p&&!_p.classList.contains("my-saved")) _p.classList.add("my-saved"); var _svg=s.querySelector("svg"); if(_svg&&_svg.getAttribute("fill")!=="currentColor") _svg.setAttribute("fill","currentColor"); } }); }
  document.addEventListener("click",function(e){ var s=e.target.closest?e.target.closest(".save-btn"):null; if(!s) return; setTimeout(function(){ var f=postImg(s); if(!f) return; var a=load(); var on=s.classList.contains("save-on"); if(on&&a.indexOf(f)<0){ a.unshift(f); store(a); } if(!on){ var i=a.indexOf(f); if(i>=0){ a.splice(i,1); store(a); } } },0); },true);
  var tries=0; var iv=setInterval(function(){ tries++; apply(); if(tries>=10) clearInterval(iv); },900);
+})();
+</script>
+<script>
+/* ===== REG3: persist IG likes (localStorage hiroto_iglike_v1) - restore replays the real click so counts match the original handlers ===== */
+(function(){
+ var KEY="hiroto_iglike_v1";
+ function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x;}):[]; }catch(e){ return []; } }
+ function store(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,60))); }catch(e){} }
+ function fname(post){ if(!post) return ""; var im=post.querySelector("img.pimg")||post.querySelector("img:not(.avatar)"); return im?((im.getAttribute("src")||im.getAttribute("data-lz")||im.getAttribute("data-v575src")||"").split("/").pop()):""; }
+ document.addEventListener("click",function(e){ var b=e.target.closest?e.target.closest(".like-btn"):null; if(!b) return; var post=b.closest(".ig-post"); if(!post||!post.closest("#v-ig,#v-hisig")) return; setTimeout(function(){ var f=fname(post); if(!f) return; var a=load(); var on=b.classList.contains("liked"); if(on&&a.indexOf(f)<0){ a.unshift(f); store(a); } if(!on){ var i=a.indexOf(f); if(i>=0){ a.splice(i,1); store(a); } } },0); },true);
+ function apply(){ var set={}; load().forEach(function(x){ set[x]=1; }); document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(function(p){ var f=fname(p); if(!f||!set[f]) return; var b=p.querySelector(".like-btn"); if(b&&!b.classList.contains("liked")) b.click(); }); }
+ var tries=0; var iv=setInterval(function(){ tries++; apply(); if(tries>=12) clearInterval(iv); },900);
+})();
+</script>
+<script>
+/* ===== REG3: persist IG user comments (localStorage hiroto_igcmt_v1) - only nao_0324 comments added after load are recorded; story comments are untouched ===== */
+(function(){
+ var KEY="hiroto_igcmt_v1";
+ function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return x&&typeof x.f==="string"&&typeof x.t==="string"&&x.t;}):[]; }catch(e){ return []; } }
+ function store(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(-60))); }catch(e){} }
+ function fname(post){ if(!post) return ""; var im=post.querySelector("img.pimg")||post.querySelector("img:not(.avatar)"); return im?((im.getAttribute("src")||im.getAttribute("data-lz")||im.getAttribute("data-v575src")||"").split("/").pop()):""; }
+ function isUser(c){ var b=c.querySelector("b"); return !!(b&&b.textContent.trim()==="nao_0324"); }
+ function cmtText(c){ var cl=c.cloneNode(true); cl.querySelectorAll("b,.tm,.ava-txt,.cmt-like").forEach(function(x){ x.remove(); }); return (cl.textContent||"").trim(); }
+ document.querySelectorAll("#v-ig .cmt, #v-hisig .cmt").forEach(function(c){ if(isUser(c)) c.setAttribute("data-reg3base","1"); });
+ function record(c){ if(c.hasAttribute("data-reg3base")||c.hasAttribute("data-reg3r")||c.hasAttribute("data-reg3rec")) return; if(!isUser(c)) return; var post=c.closest(".ig-post"); if(!post) return; var f=fname(post); if(!f) return; var t=cmtText(c); if(!t) return; c.setAttribute("data-reg3rec","1"); var a=load(); a.push({f:f,t:t}); store(a); }
+ var mo=new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){ if(n.nodeType!==1) return; if(n.classList&&n.classList.contains("cmt")) record(n); if(n.querySelectorAll) n.querySelectorAll(".cmt").forEach(record); }); }); });
+ ["#v-ig","#v-hisig"].forEach(function(sel){ var v=document.querySelector(sel); if(v) mo.observe(v,{childList:true,subtree:true}); });
+ function mkCmt(t){ var d=document.createElement("div"); d.className="cmt"; d.setAttribute("data-reg3r","1"); d.innerHTML="<b>nao_0324</b> "; d.appendChild(document.createTextNode(t)); var tm=document.createElement("span"); tm.className="tm"; tm.textContent="今"; d.appendChild(tm); return d; }
+ function deriveBase(p){ if(p.dataset.v272base!==undefined) return parseInt(p.dataset.v272base,10)||0; var n=0; var acts=p.querySelector(".acts"); if(acts){ for(var i=0;i<acts.children.length;i++){ var m=(acts.children[i].textContent||"").match(/💬\s*([\d,]+)/); if(m){ n=parseInt(m[1].replace(/,/g,""),10); break; } } } if(!n){ var m2=(p.textContent||"").match(/コメント\s*([\d,]+)\s*件/); if(m2) n=parseInt(m2[1].replace(/,/g,""),10); } if(!n) n=p.querySelectorAll(".cmt").length; return n; }
+ function apply(){ var by={}; load().forEach(function(x){ (by[x.f]=by[x.f]||[]).push(x.t); }); document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(function(p){ var f=fname(p); if(!f||!by[f]) return; var want=by[f]; var have=0; p.querySelectorAll(".cmt").forEach(function(c){ if(isUser(c)&&!c.hasAttribute("data-reg3base")) have++; }); if(have>=want.length) return; var missing=want.slice(have); var his=!!p.closest("#v-hisig"); var legacy=p.querySelector("#ig-cmts");
+  missing.forEach(function(t){ if(his){ p.dataset.v272base=String(deriveBase(p)+1); var box=p.querySelector("#his-cmts")||p; box.appendChild(mkCmt(t)); var acts=p.querySelector(".acts"); if(acts){ for(var i=0;i<acts.children.length;i++){ var s=acts.children[i]; if((s.textContent||"").indexOf("💬")>=0){ var m=s.textContent.match(/([\d,]+)/); if(m) s.textContent="💬 "+(parseInt(m[1].replace(/,/g,""),10)+1).toLocaleString("ja-JP"); } } } }
+   else if(legacy){ legacy.insertBefore(mkCmt(t), legacy.firstChild); }
+   else { p.appendChild(mkCmt(t)); } }); }); }
+ var tries=0; var iv=setInterval(function(){ tries++; apply(); if(tries>=12) clearInterval(iv); },900);
+})();
+</script>
+<script>
+/* ===== REG3: unified IG follow state (localStorage hiroto_igfol_v1) - his profile, his reels and friend profiles share one store ===== */
+(function(){
+ var KEY="hiroto_igfol_v1";
+ var DEF={hiroto:true,yui_s:true,misaki_s2:true,rina_s:true};
+ function load(){ var st={}; for(var k in DEF) st[k]=DEF[k]; try{ var a=JSON.parse(localStorage.getItem(KEY)||"{}"); if(a&&typeof a==="object") for(var k2 in DEF) if(typeof a[k2]==="boolean") st[k2]=a[k2]; }catch(e){} return st; }
+ var S=load();
+ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+ function delta(k){ return S[k]===DEF[k]?0:(S[k]?1:-1); }
+ var hisBtn=null;
+ (function(){ var prof=document.querySelector("#v-hisig .ig-prof"); if(!prof) return; var row=prof.nextElementSibling; while(row&&row.querySelectorAll("button").length<2) row=row.nextElementSibling; if(row){ hisBtn=row.querySelectorAll("button")[0]; if(hisBtn) hisBtn.setAttribute("data-reg3fol","hiroto"); } })();
+ function paintHisBtn(){ if(!hisBtn) return; var on=S.hiroto; var t=on?"フォロー中":"フォローする"; if(hisBtn.textContent!==t) hisBtn.textContent=t; hisBtn.style.background=on?"#efefef":"#0095f6"; hisBtn.style.color=on?"#262626":"#fff"; }
+ function paintReels(){ var b=document.querySelector("#v-hisig .igr .igr-fol"); if(!b) return; var t=S.hiroto?"フォロー中":"フォロー"; if(b.textContent!==t) b.textContent=t; }
+ var fpBase={}, fpHandle=null;
+ function paintFP(){ var p=document.querySelector("#fprof"); if(!p) return; if(!p.classList.contains("on")){ fpHandle=null; return; } var hEl=p.querySelector("#fprof-handle"); if(!hEl) return; var h=hEl.textContent.trim(); if(!(h in DEF)) return; var b=p.querySelector("#fprof-follow"); if(b){ var on=S[h]; var t=on?"フォロー中":"フォローする"; if(b.textContent!==t) b.textContent=t; b.classList.toggle("fol-on",!on); } var fEl=p.querySelector("#fprof-fol"); if(fEl){ if(h!==fpHandle){ fpHandle=h; var cur=parseInt((fEl.textContent||"").replace(/[^\d]/g,""),10); if(!isNaN(cur)) fpBase[h]=cur; } if(fpBase[h]!==undefined){ var want=String(fpBase[h]+delta(h)); if(fEl.textContent!==want) fEl.textContent=want; } } }
+ function paintAll(){ paintHisBtn(); paintReels(); paintFP(); }
+ function setF(k,on){ if(!(k in DEF)) return; S[k]=on; save(); paintAll(); }
+ window.__igfol={get:function(k){ return !!S[k]; }, set:function(k,on){ setF(k,!!on); }};
+ document.addEventListener("click",function(e){ var t=e.target; if(!t||!t.closest) return;
+  if(t.closest("[data-reg3fol='hiroto']")){ e.stopPropagation(); e.preventDefault(); setF("hiroto",!S.hiroto); if(typeof toast==="function") toast(S.hiroto?"✔ <b>193.hiroto_jixiang</b> をフォロー中":"フォローを外しました（物語には影響しません）"); return; }
+  if(t.closest("#v-hisig .igr .igr-fol")){ e.stopPropagation(); e.preventDefault(); setF("hiroto",!S.hiroto); return; }
+  if(t.closest("#fprof-follow")){ var p=document.querySelector("#fprof"); var hEl=p?p.querySelector("#fprof-handle"):null; var h=hEl?hEl.textContent.trim():""; if(h in DEF){ e.stopPropagation(); e.preventDefault(); paintFP(); setF(h,!S[h]); } return; }
+ },true);
+ var tries=0; var iv=setInterval(function(){ tries++; paintAll(); if(tries>=40) clearInterval(iv); },800);
+ setInterval(function(){ paintFP(); paintReels(); },1200);
 })();
 </script>
 <style id="v1073-motion">
@@ -35201,7 +35262,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    card.querySelector(".fc-like").addEventListener("click",function(e){ e.stopPropagation(); var lb=d.post.querySelector(".like-btn"); if(lb) lb.click(); setTimeout(function(){ syncCard(card,d); },40); });
    card.querySelector(".fc-save").addEventListener("click",function(e){ e.stopPropagation(); var sb=d.post.querySelector(".save-btn"); if(sb) sb.click(); setTimeout(function(){ syncCard(card,d); },40); });
    card.querySelector(".fc-share").addEventListener("click",function(e){ e.stopPropagation(); var pl=findPlane(d.post); if(pl) pl.click(); });
-   card.querySelector(".fc-cmt").addEventListener("click",function(e){ e.stopPropagation(); goPost(d.owner,d.img); });
+   card.querySelector(".fc-cmt").addEventListener("click",function(e){ e.stopPropagation(); goPost(d.owner,d.img); var _bn=(d.img||"").split("/").pop(); var _t=0; var _iv=setInterval(function(){ _t++; var _view=d.owner==="his"?document.querySelector("#v-hisig"):document.querySelector("#v-ig"); if(_view&&_view.classList.contains("on")){ var _p=null; var _ps=_view.querySelectorAll(".ig-post"); for(var _i=0;_i<_ps.length;_i++){ var _im=_ps[_i].querySelector("img.pimg")||_ps[_i].querySelector("img:not(.avatar)"); if(!_im) continue; var _src=_im.getAttribute("src")||_im.getAttribute("data-lz")||_im.getAttribute("data-v575src")||""; if(_src.split("/").pop()===_bn){ _p=_ps[_i]; break; } } if(_p&&_p.offsetParent!==null){ var _ic=_p.querySelector(".v254-cmtic,.v254-vc,.v272-cmtic,.v272-vc"); if(_ic){ clearInterval(_iv); _ic.click(); } } } if(_t>=16) clearInterval(_iv); },250); });
    card.addEventListener("click",function(){ goPost(d.owner,d.img); });
    box.appendChild(card);
   });
