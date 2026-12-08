@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1144</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1145</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1144"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1145"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -35319,6 +35319,143 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   return !!pages.querySelector('[data-sf="article"]');
  }
  if(!build()){ var iv=setInterval(function(){ if(build()) clearInterval(iv); },600); }
+})();
+</script>
+
+<script>
+/* ===== DMCAM1: her IG DM thread's camera button (.v628-cam) was the
+   last (c) candidate in the input bar - no capture UI existed. This
+   layer adds one in the real IG DM camera idiom: full-bleed preview,
+   close at top-left, flash at top-right (the top row is padded 60px
+   down, below the phone's 52px status bar - the game's notification
+   centre opens from that strip, and the real IG camera also keeps its
+   controls under the status bar), and a bottom row of gallery
+   thumbnail / ring shutter / flip, borrowing the v436 camera app's
+   surface language where the idioms agree (white ring shutter with an
+   inner disc, #ffd60a as the lit-state colour). The preview is an
+   existing photo from her album (#ph-grid figure img, the permitted
+   set - the same source DMIMG1's picker uses); the thumbnail steps to
+   the next album photo and flip mirrors the preview only. The shutter
+   sends through the thread's own send path, exactly the DMIMG1
+   pattern - fill the field with the camera glyph and click #dm-send,
+   then swap the freshly appended .dm-bub.me bubble's text for the
+   photo before it can paint - so yui keeps its scandal-gated replies,
+   friend shells keep their pool and rotation, stranger shells stay
+   reply-less (v217). An unsent draft in the field is saved before the
+   glyph trick and restored after it. Mic and sticker buttons are
+   untouched, as are the heart (v1132) and image (DMIMG1) wirings. ===== */
+(function(){
+ if(window.__dmcam1) return; window.__dmcam1=true;
+ var th=document.querySelector("#dm-thread"); if(!th) return;
+ var css=document.createElement("style");
+ css.textContent="#dmcam{position:absolute;inset:0;z-index:150;background:#000;display:none}"
+ +"#dmcam.on{display:block}"
+ +"#dmcam-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}"
+ +"#dmcam-img.mir{transform:scaleX(-1)}"
+ +"#dmcam-fx{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:4}"
+ +".dmcam-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;align-items:flex-start;padding:60px 16px 0}"
+ +".dmcam-ibtn{background:transparent;border:none;padding:4px;cursor:pointer;display:inline-flex;filter:drop-shadow(0 1px 4px rgba(0,0,0,.55))}"
+ +"#dmcam-flashbtn.act svg{fill:#ffd60a;stroke:#ffd60a}"
+ +".dmcam-bot{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:0 36px 32px}"
+ +"#dmcam-shutter{width:72px;height:72px;border-radius:50%;border:4px solid #fff;background:transparent;position:relative;cursor:pointer;padding:0;transition:transform .15s}"
+ +"#dmcam-shutter::after{content:'';position:absolute;inset:4px;border-radius:50%;background:#fff}"
+ +"#dmcam-shutter:active{transform:scale(.94)}"
+ +"#dmcam-thumb{width:46px;height:46px;border-radius:10px;border:2px solid #fff;overflow:hidden;padding:0;background:#222;cursor:pointer;flex:none}"
+ +"#dmcam-thumb img{width:100%;height:100%;object-fit:cover;display:block}"
+ +"#dmcam-flip{flex:none}";
+ document.head.appendChild(css);
+ var ov=document.createElement("div"); ov.id="dmcam";
+ ov.innerHTML='<img id="dmcam-img" alt="">'
+ +'<div class="dmcam-top">'
+ +'<button type="button" class="dmcam-ibtn" id="dmcam-x"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button>'
+ +'<button type="button" class="dmcam-ibtn" id="dmcam-flashbtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.8 22 19 10h-6.5L13 2Z"/></svg></button>'
+ +'</div>'
+ +'<div class="dmcam-bot">'
+ +'<button type="button" id="dmcam-thumb"><img alt=""></button>'
+ +'<button type="button" id="dmcam-shutter"></button>'
+ +'<button type="button" class="dmcam-ibtn" id="dmcam-flip"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 3v4h-4"/></svg></button>'
+ +'</div>'
+ +'<div id="dmcam-fx"></div>';
+ th.appendChild(ov);
+ var img=ov.querySelector("#dmcam-img"), fx=ov.querySelector("#dmcam-fx"),
+     thumbImg=ov.querySelector("#dmcam-thumb img"),
+     flashBtn=ov.querySelector("#dmcam-flashbtn");
+ var idx=0, list=[];
+ function photos(){
+  var out=[], seen={};
+  document.querySelectorAll("#ph-grid figure img").forEach(function(im){
+   var s=im.getAttribute("src"); if(s&&!seen[s]){ seen[s]=1; out.push(s); }
+  });
+  return out;
+ }
+ function show(){
+  var s=list[idx%list.length];
+  img.src=s; thumbImg.src=s;
+ }
+ function openCam(){
+  list=photos(); if(!list.length) return;
+  if(idx>=list.length) idx=0;
+  show();
+  ov.classList.add("on");
+ }
+ function closeCam(){ ov.classList.remove("on"); }
+ ov.querySelector("#dmcam-x").addEventListener("click",closeCam);
+ flashBtn.addEventListener("click",function(){ flashBtn.classList.toggle("act"); });
+ ov.querySelector("#dmcam-thumb").addEventListener("click",function(){
+  if(list.length<2) return;
+  idx=(idx+1)%list.length; show();
+ });
+ ov.querySelector("#dmcam-flip").addEventListener("click",function(){ img.classList.toggle("mir"); });
+ var bk=th.querySelector("#dm-back");
+ if(bk) bk.addEventListener("click",closeCam);
+ new MutationObserver(function(){
+  if(!th.classList.contains("on")&&ov.classList.contains("on")) closeCam();
+ }).observe(th,{attributes:true,attributeFilter:["class"]});
+ function sendPhoto(src){
+  var inp=th.querySelector("#dm-text"), send=th.querySelector("#dm-send"), sc=th.querySelector("#dm-scroll");
+  if(!inp||!send||!sc) return;
+  var draft=inp.value;
+  var before=new Set(sc.querySelectorAll(".dm-bub.me"));
+  inp.value="\uD83D\uDCF7";
+  inp.dispatchEvent(new Event("input",{bubbles:true}));
+  send.click();
+  var bub=null;
+  sc.querySelectorAll(".dm-bub.me").forEach(function(b){ if(!before.has(b)) bub=b; });
+  if(bub){
+   bub.textContent="";
+   bub.style.setProperty("background","none","important");
+   bub.style.setProperty("padding","0","important");
+   var im=document.createElement("img"); im.src=src; im.alt="";
+   im.style.cssText="display:block;width:210px;max-width:100%;border-radius:18px";
+   bub.appendChild(im);
+   im.addEventListener("load",function(){ sc.scrollTop=sc.scrollHeight; });
+   sc.scrollTop=sc.scrollHeight;
+  }
+  if(inp.value!==draft) inp.value=draft;
+  setTimeout(function(){ inp.dispatchEvent(new Event("input",{bubbles:true})); },80);
+ }
+ var busy=false;
+ ov.querySelector("#dmcam-shutter").addEventListener("click",function(){
+  if(busy||!list.length) return;
+  busy=true;
+  var src=list[idx%list.length];
+  fx.style.transition="none"; fx.style.opacity="0.9";
+  requestAnimationFrame(function(){
+   fx.style.transition="opacity .45s"; fx.style.opacity="0";
+  });
+  setTimeout(function(){
+   closeCam();
+   sendPhoto(src);
+   busy=false;
+  },120);
+ });
+ document.addEventListener("click",function(e){
+  if(!th.classList.contains("on")) return;
+  var cam=th.querySelector(".v628-cam");
+  if(!cam) return;
+  if(e.target!==cam&&!cam.contains(e.target)) return;
+  openCam();
+ },true);
 })();
 </script>
 </body>
