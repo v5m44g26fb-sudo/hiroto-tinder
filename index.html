@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1148</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1149</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1148"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1149"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -35626,6 +35626,144 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(e.key!=="Enter") return;
   var t=e.target; if(t&&t.id==="sr-text"&&view.contains(t)) onSend();
  },true);
+})();
+</script>
+
+<script>
+/* ===== POST1: post detail layer - grid taps open the real post node in its
+   own screen (moved, never cloned); back returns it to its placeholder ===== */
+(function(){ if(window.__post1) return; window.__post1=true;
+ var CHEV_L='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+ var CHEV_R='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>';
+ var CHEV_LS='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#262626" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
+ var layer=document.createElement("div"); layer.id="post1-layer";
+ layer.style.cssText="position:absolute;inset:0;z-index:240;background:#fff;color:#262626;display:none;flex-direction:column;font-family:inherit";
+ layer.innerHTML=
+  '<div style="padding:56px 8px 6px;border-bottom:1px solid #efefef;display:flex;align-items:center;gap:4px;background:#fff">'
+  +'<button id="post1-back" aria-label="戻る" style="background:none;border:none;padding:6px;cursor:pointer;color:#262626;line-height:0">'+CHEV_L+'</button>'
+  +'<div style="flex:1;text-align:center;min-width:0"><div style="font-size:15px;font-weight:700;color:#262626">投稿</div><div id="post1-user" style="font-size:12px;color:#8e8e93"></div></div>'
+  +'<button id="post1-prev" aria-label="前の投稿" style="background:none;border:none;padding:6px;cursor:pointer;color:#262626;line-height:0">'+CHEV_LS+'</button>'
+  +'<button id="post1-next" aria-label="次の投稿" style="background:none;border:none;padding:6px;cursor:pointer;color:#262626;line-height:0">'+CHEV_R+'</button>'
+  +'</div>'
+  +'<div id="post1-body" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;background:#fff"><div id="post1-slot"></div></div>';
+ var slot=layer.querySelector("#post1-slot"), body=layer.querySelector("#post1-body"),
+     userEl=layer.querySelector("#post1-user"),
+     prevB=layer.querySelector("#post1-prev"), nextB=layer.querySelector("#post1-next");
+ var USERS={"v-ig":"nao_0324","v-hisig":"193.hiroto_jixiang","v-subig":"nao_ura"};
+ var cur=null; /* {view,list,idx,post,ph,origDisp,scroller,scrollTop} */
+ function baseOf(im){ if(!im) return ""; var v=im.getAttribute("src")||im.getAttribute("data-lz")||im.getAttribute("data-v575src")||""; return v.split("/").pop(); }
+ function postImgOf(p,view){ if(view.id==="v-subig") return p.querySelector("img.v587-img"); return p.querySelector("img.pimg")||p.querySelector("img:not(.avatar)"); }
+ function visCell(el){ return !!(el&&el.offsetParent!==null); }
+ function buildList(view){
+  var list=[], seen=[];
+  function push(p){ if(p&&seen.indexOf(p)<0){ seen.push(p); list.push(p); } }
+  if(view.id==="v-ig"){
+   var posts=[...view.querySelectorAll(".ig-post")];
+   view.querySelectorAll("#nao-grid .ng-cell").forEach(function(cell){
+    if(!visCell(cell)) return;
+    var b=baseOf(cell.querySelector("img")); if(!b) return;
+    push(posts.find(function(p){ return baseOf(postImgOf(p,view))===b; }));
+   });
+  } else if(view.id==="v-hisig"){
+   var hposts=[...view.querySelectorAll(".ig-post")].filter(function(p){ return !p.closest("#v575-park"); });
+   view.querySelectorAll(".ig-grid > img").forEach(function(im){
+    if(!visCell(im)) return;
+    var b=baseOf(im); if(!b) return;
+    push(hposts.find(function(p){ return baseOf(postImgOf(p,view))===b; }));
+   });
+  } else if(view.id==="v-subig"){
+   var sposts=[...view.querySelectorAll(".v587-post")];
+   view.querySelectorAll(".v587-tile").forEach(function(t){
+    if(!visCell(t)) return;
+    var p=sposts[+t.dataset.i];
+    if(!p){ var b=baseOf(t.querySelector("img")); p=sposts.find(function(x){ return baseOf(postImgOf(x,view))===b; }); }
+    push(p);
+   });
+  }
+  return list;
+ }
+ function scrollerOf(view){
+  if(view.id==="v-ig") return view.querySelector("#ig-scroll");
+  if(view.id==="v-subig") return view.querySelector("#subig-scroll")||view.querySelector(".scroll");
+  return view.querySelector(".scroll");
+ }
+ function mount(post){
+  var ph=document.createElement("span"); ph.className="post1-ph"; ph.style.display="none";
+  post.parentNode.insertBefore(ph,post);
+  cur.ph=ph; cur.origDisp=post.style.display; cur.post=post;
+  post.style.display=""; slot.appendChild(post);
+ }
+ function unmount(){
+  if(!cur||!cur.post) return;
+  var post=cur.post, ph=cur.ph;
+  post.style.display=cur.origDisp;
+  if(ph&&ph.parentNode) ph.parentNode.replaceChild(post,ph);
+  else if(post.parentNode===slot) slot.removeChild(post);
+  cur.post=null; cur.ph=null;
+ }
+ function navState(){
+  var dis=function(b,off){ b.style.opacity=off?".25":"1"; b.style.pointerEvents=off?"none":"auto"; };
+  dis(prevB, !cur||cur.idx<=0); dis(nextB, !cur||cur.idx>=cur.list.length-1);
+ }
+ function open(view,post){
+  if(cur) close();
+  var list=buildList(view); var idx=list.indexOf(post);
+  if(idx<0){ list=[post]; idx=0; }
+  var sc=scrollerOf(view);
+  cur={view:view,list:list,idx:idx,post:null,ph:null,origDisp:"",scroller:sc,scrollTop:sc?sc.scrollTop:0};
+  userEl.textContent=USERS[view.id]||"";
+  view.appendChild(layer);
+  mount(post); navState();
+  layer.style.display="flex"; body.scrollTop=0;
+ }
+ function step(d){
+  if(!cur) return; var n=cur.idx+d;
+  if(n<0||n>=cur.list.length) return;
+  unmount(); cur.idx=n; mount(cur.list[n]); navState(); body.scrollTop=0;
+ }
+ function close(){
+  if(!cur) return;
+  var sc=cur.scroller, st=cur.scrollTop;
+  unmount(); cur=null; layer.style.display="none";
+  if(sc) requestAnimationFrame(function(){ sc.scrollTop=st; });
+ }
+ layer.querySelector("#post1-back").addEventListener("click",function(){ close(); });
+ prevB.addEventListener("click",function(){ step(-1); });
+ nextB.addEventListener("click",function(){ step(1); });
+ window.__post1Close=close;
+ /* safety: if the underlying view is switched away while open, restore first */
+ setInterval(function(){
+  if(cur&&!cur.view.classList.contains("on")) close();
+ },900);
+ function guard(viewSel,gridHit){
+  var view=document.querySelector(viewSel); if(!view) return;
+  view.addEventListener("click",function(e){
+   if(layer.style.display!=="none") return;
+   var hit=gridHit(e.target); if(!hit) return;
+   e.stopPropagation(); e.preventDefault();
+   open(view,hit);
+  },true);
+ }
+ guard("#v-ig",function(t){
+  var cell=t.closest?t.closest(".ng-cell"):null;
+  if(!cell||!cell.closest("#nao-grid")) return null;
+  var b=baseOf(cell.querySelector("img")); if(!b) return null;
+  return [...document.querySelectorAll("#v-ig .ig-post")].find(function(p){ return baseOf(postImgOf(p,document.querySelector("#v-ig")))===b; })||null;
+ });
+ guard("#v-hisig",function(t){
+  var im=t.closest?t.closest("img"):null;
+  if(!im||!im.parentElement||!im.parentElement.classList.contains("ig-grid")) return null;
+  var b=baseOf(im); if(!b) return null;
+  return [...document.querySelectorAll("#v-hisig .ig-post")].filter(function(p){ return !p.closest("#v575-park"); }).find(function(p){ return baseOf(postImgOf(p,document.querySelector("#v-hisig")))===b; })||null;
+ });
+ guard("#v-subig",function(t){
+  var tile=t.closest?t.closest(".v587-tile"):null;
+  if(!tile) return null;
+  var posts=[...document.querySelectorAll("#v-subig .v587-post")];
+  var p=posts[+tile.dataset.i];
+  if(!p){ var b=baseOf(tile.querySelector("img")); p=posts.find(function(x){ return baseOf(postImgOf(x,document.querySelector("#v-subig")))===b; }); }
+  return p||null;
+ });
 })();
 </script>
 </body>
