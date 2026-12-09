@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1154</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1155</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12141,7 +12141,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1154"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1155"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -36555,6 +36555,124 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  renderDm(); paintAll();
 })();
 </script>
+
+<style id="reels1-css">
+.igr .igr1-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;background:#000}
+.igr .igr1-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.28);z-index:5;display:none}
+.igr .igr1-prog i{display:block;height:100%;width:0;background:#fff}
+.igr .igr1-mute{position:absolute;top:102px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);border:none;color:#fff;cursor:pointer;z-index:5;display:none;align-items:center;justify-content:center;padding:0}
+.igr .igr1-flash{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;display:none;align-items:center;justify-content:center;z-index:5;pointer-events:none}
+.igr .r-rp.on{color:#00c853}
+</style>
+<script>
+/* ===== REELS1: video reels (TikTok-corresponding posts only), vertical
+   swipe, persisted reposts, POST1 detail swipe. One appended layer;
+   v259 reels / POST1 themselves are not edited. ===== */
+(function(){ if(window.__reels1) return; window.__reels1=true;
+ var MAP={"ig-gen-studio.jpg":"assets/tt-steady.mp4"};
+ var RPKEY="hiroto_igrp_v1";
+ var SPK_ON='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="#fff" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9.5 9.5 0 0 1 0 13.2"/></svg>';
+ var SPK_OFF='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="#fff" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>';
+ var PLAY_SVG='<svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg>';
+ var PAUSE_SVG='<svg width="30" height="30" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="#fff"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#fff"/></svg>';
+ function $$(q,r){ return Array.prototype.slice.call((r||document).querySelectorAll(q)); }
+ function base(s){ return (s||"").split("/").pop().split("?")[0]; }
+ function hash(s){ var h=0; s=String(s||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+ function loadRP(){ try{ var a=JSON.parse(localStorage.getItem(RPKEY)||"[]"); return new Set(Array.isArray(a)?a:[]); }catch(e){ return new Set(); } }
+ var rpSet=loadRP();
+ function saveRP(){ try{ localStorage.setItem(RPKEY, JSON.stringify(Array.from(rpSet).slice(-60))); }catch(e){} }
+ function fnameOfPost(post){ if(!post) return ""; var im=post.querySelector(".pimg")||post.querySelector("img:not(.avatar)"); if(!im) return ""; return base(im.getAttribute("src")||im.getAttribute("data-lz")||im.getAttribute("data-v575src")||""); }
+ function rpSpan(post){ if(!post) return null; var acts=post.querySelector(".acts"); if(!acts) return null;
+  var spans=$$(":scope > span",acts);
+  for(var i=0;i<spans.length;i++){ var sp=spans[i]; if(sp.classList.contains("like-btn")||sp.classList.contains("save-btn")) continue;
+   var h=sp.innerHTML||""; if(h.indexOf('d="M17 1.5')>=0||h.indexOf('d="M4 8.5')>=0||(sp.textContent||"").indexOf("\uD83D\uDD01")>=0) return sp; }
+  return null; }
+ function rpBase(post){ var im=post.querySelector(".pimg"); return 2+hash(im?im.src:"")%48; }
+ function applyPostRp(post){ var sp=rpSpan(post); if(!sp) return; var b=sp.querySelector("b"); if(!b) return;
+  var on=rpSet.has(fnameOfPost(post)); var want=String(rpBase(post)+(on?1:0));
+  if(b.textContent!==want) b.textContent=want;
+  var c=on?"#00a35c":""; if(sp.style.color!==c) sp.style.color=c; }
+ function applyAllRp(){ $$(".ig-post").forEach(applyPostRp); }
+ function curPost(ov){ var img=ov.querySelector(".igr-img"); if(!img) return null; var src=img.getAttribute("src")||""; if(!src) return null;
+  var view=ov.parentElement; if(!view) return null; var posts=$$(".ig-post",view);
+  for(var i=0;i<posts.length;i++){ var im=posts[i].querySelector(".pimg"); if(im&&(im.getAttribute("src")||"")===src) return posts[i]; } return null; }
+ function applyReelRp(ov){ var btn=ov.querySelector(".r-rp"); if(!btn) return; var sp=btn.querySelector("span"); if(!sp) return;
+  var post=curPost(ov); if(!post) return; var on=rpSet.has(fnameOfPost(post));
+  var bse=rpSpan(post)?rpBase(post):0; var want=String(bse+(on?1:0));
+  if(sp.textContent!==want) sp.textContent=want;
+  if(btn.classList.contains("on")!==on) btn.classList.toggle("on",on); }
+ function toggleRp(post){ if(!post) return; var fn=fnameOfPost(post); if(!fn) return;
+  var on=!rpSet.has(fn); if(on) rpSet.add(fn); else rpSet.delete(fn); saveRP();
+  applyPostRp(post); $$(".igr").forEach(applyReelRp);
+  if(on&&window.toast) toast("\uD83D\uDD01 リポストしました"); }
+ /* feed-level repost spans: v259's own handler keeps running (toast and
+    its closure); this layer owns the persisted state and the display. */
+ document.addEventListener("click",function(e){ var t=e.target; if(!t||!t.closest) return;
+  var post=t.closest(".ig-post"); if(!post) return; var sp=rpSpan(post); if(!sp||!sp.contains(t)) return;
+  var fn=fnameOfPost(post); if(!fn) return; var on=!rpSet.has(fn);
+  if(on) rpSet.add(fn); else rpSet.delete(fn); saveRP();
+  setTimeout(function(){ applyPostRp(post); $$(".igr").forEach(applyReelRp); },0);
+ },true);
+ /* ---------- per-overlay video + swipe + repost ---------- */
+ function wireReel(ov){ if(ov.dataset.reels1) return; ov.dataset.reels1="1";
+  var vid=document.createElement("video"); vid.className="igr1-vid";
+  vid.setAttribute("playsinline",""); vid.loop=true; vid.muted=true; vid.preload="metadata"; vid.style.display="none";
+  ov.insertBefore(vid, ov.firstChild);
+  var prog=document.createElement("div"); prog.className="igr1-prog"; prog.innerHTML="<i></i>"; ov.appendChild(prog);
+  var mute=document.createElement("button"); mute.className="igr1-mute"; mute.setAttribute("aria-label","ミュート切替"); mute.innerHTML=SPK_OFF; ov.appendChild(mute);
+  var flash=document.createElement("div"); flash.className="igr1-flash"; ov.appendChild(flash);
+  var st={cur:"", userPaused:false, muted:true, ft:0};
+  function setFlash(play){ flash.innerHTML=play?PLAY_SVG:PAUSE_SVG; flash.style.display="flex";
+   clearTimeout(st.ft); st.ft=setTimeout(function(){ flash.style.display="none"; },480); }
+  function sync(){ var view=ov.parentElement;
+   var open=ov.classList.contains("on")&&(!view||view.classList.contains("on"))&&!document.hidden;
+   if(open) applyReelRp(ov);
+   var img=ov.querySelector(".igr-img"); var fn=img?base(img.getAttribute("src")||""):""; var vsrc=MAP[fn]||"";
+   if(!open||!vsrc){ if(!vid.paused) vid.pause(); if(vid.style.display!=="none") vid.style.display="none";
+    if(prog.style.display!=="none") prog.style.display="none"; if(mute.style.display!=="none") mute.style.display="none"; st.cur=""; return; }
+   if(st.cur!==vsrc){ st.cur=vsrc; st.userPaused=false;
+    if(vid.getAttribute("src")!==vsrc){ vid.src=vsrc; vid.poster=img.getAttribute("src")||""; }
+    try{ vid.currentTime=0; }catch(e){} }
+   if(vid.style.display!=="block") vid.style.display="block";
+   if(prog.style.display!=="block") prog.style.display="block";
+   if(mute.style.display!=="flex") mute.style.display="flex";
+   if(vid.muted!==st.muted) vid.muted=st.muted;
+   if(!st.userPaused&&vid.paused){ var p=vid.play(); if(p&&p.catch) p.catch(function(){}); }
+   var fill=prog.firstChild;
+   if(vid.duration&&isFinite(vid.duration)){ var w=(vid.currentTime/vid.duration*100)+"%"; if(fill.style.width!==w) fill.style.width=w; } }
+  vid.addEventListener("click",function(){ if(vid.paused){ st.userPaused=false; var p=vid.play(); if(p&&p.catch) p.catch(function(){}); setFlash(true); }
+   else { st.userPaused=true; vid.pause(); setFlash(false); } });
+  mute.addEventListener("click",function(e){ e.stopPropagation(); st.muted=!st.muted; vid.muted=st.muted; mute.innerHTML=st.muted?SPK_OFF:SPK_ON; });
+  ov.addEventListener("click",function(e){ var b=e.target&&e.target.closest?e.target.closest(".r-rp"):null;
+   if(!b||!ov.contains(b)) return; e.stopPropagation(); e.preventDefault(); toggleRp(curPost(ov)); },true);
+  var tx=0,ty=0,ttm=0;
+  ov.addEventListener("touchstart",function(e){ var t=e.changedTouches[0]; tx=t.clientX; ty=t.clientY; ttm=Date.now(); },{passive:true});
+  ov.addEventListener("touchend",function(e){ var t=e.changedTouches[0]; var dx=t.clientX-tx, dy=t.clientY-ty;
+   if(Math.abs(dy)>=56&&Math.abs(dy)>Math.abs(dx)*1.3&&(Date.now()-ttm)<900){ e.preventDefault();
+    var b=ov.querySelector(dy<0?".igr-next":".igr-prev"); if(b) b.click(); } },{passive:false});
+  new MutationObserver(function(){ sync(); }).observe(ov,{attributes:true,attributeFilter:["class"]});
+  var imgEl=ov.querySelector(".igr-img");
+  if(imgEl) new MutationObserver(function(){ sync(); }).observe(imgEl,{attributes:true,attributeFilter:["src"]});
+  document.addEventListener("visibilitychange",function(){ sync(); });
+  setInterval(sync,300);
+  sync();
+ }
+ function wireAll(){ $$(".igr").forEach(wireReel); }
+ wireAll(); setInterval(wireAll,1500);
+ applyAllRp(); setInterval(applyAllRp,1200);
+ /* ---------- POST1 detail: horizontal swipe ---------- */
+ function wirePost1(){ var layer=document.querySelector("#post1-layer"); if(!layer||layer.dataset.reels1sw) return;
+  layer.dataset.reels1sw="1"; var sx=0,sy=0,stm=0,car=false;
+  layer.addEventListener("touchstart",function(e){ var t=e.changedTouches[0]; sx=t.clientX; sy=t.clientY; stm=Date.now();
+   car=!!(e.target&&e.target.closest&&e.target.closest(".ig-car-track")); },{passive:true});
+  layer.addEventListener("touchend",function(e){ if(car) return; var t=e.changedTouches[0]; var dx=t.clientX-sx, dy=t.clientY-sy;
+   if(Math.abs(dx)>=48&&Math.abs(dx)>Math.abs(dy)*1.4&&(Date.now()-stm)<900){ e.preventDefault();
+    var b=layer.querySelector(dx<0?"#post1-next":"#post1-prev"); if(b) b.click(); } },{passive:false});
+ }
+ setInterval(wirePost1,800);
+})();
+</script>
+
 </body>
 
 
