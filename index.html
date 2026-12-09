@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1150</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1151</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1150"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1151"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -35791,6 +35791,207 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    if(node.querySelectorAll) node.querySelectorAll(".ig-post").forEach(schedule); }
  var mo=new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(scan); }); });
  ["#v-ig","#v-hisig"].forEach(function(sel){ var v=document.querySelector(sel); if(v) mo.observe(v,{childList:true,subtree:true}); });
+})();
+</script>
+<script>
+/* ===== DM1: Instagram DM persistence (details in DM1_AUDIT.md) ===== */
+(function(){
+ if(window.__dm1) return; window.__dm1=true;
+ var REQK="hiroto_igreq_v1", HISTK="hiroto_igdm_v1";
+ var FRIENDS={"yui_s":1,"misaki_s2":1,"rina_s":1};
+ function rank(){ try{ if(typeof state==="undefined") return 0; if(state.act2) return 7; if(state.phase==="scandal"||state.started) return 6; return state.chapter||0; }catch(e){ return 0; } }
+ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+ function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+
+ /* ---------- (1) message-request approval state ---------- */
+ var req={acc:[],del:[]};
+ try{ var rj=JSON.parse(lsGet(REQK)||"null"); if(rj){ if(Array.isArray(rj.acc)) req.acc=rj.acc; if(Array.isArray(rj.del)) req.del=rj.del; } }catch(e){}
+ function saveReq(){ lsSet(REQK,JSON.stringify(req)); }
+ function has(a,v){ return a.indexOf(v)>=0; }
+ function put(a,v){ if(!has(a,v)) a.push(v); }
+ function drop(a,v){ var i=a.indexOf(v); if(i>=0) a.splice(i,1); }
+ function rowName(row){ var nm=row&&row.querySelector(".nm"); return nm?nm.textContent.trim():""; }
+ var seenDms={};
+ function threadBusy(){
+  var th=document.querySelector("#dm-thread");
+  if(th&&th.classList.contains("on")) return true;
+  var det=document.querySelector("#ig-req-detail");
+  if(det&&det.style.display==="flex") return true;
+  return false;
+ }
+ function replayAccept(row){
+  try{
+   row.click();
+   var acc=document.querySelector("#ig-req-accept"); if(acc) acc.click();
+   var bk=document.querySelector("#dm-back"); if(bk) bk.click();
+   var det=document.querySelector("#ig-req-detail"); if(det) det.style.display="none";
+  }catch(e){}
+ }
+ function replayDelete(row){
+  try{
+   row.remove();
+   if(typeof state!=="undefined"&&state.igDm>0){ state.igDm--; var nEl=document.querySelector("#ig-dm-n"); if(nEl) nEl.textContent=String(state.igDm); }
+   var dms=document.querySelector("#ig-dms");
+   if(dms&&!dms.querySelector(".dmrow")&&!dms.querySelector("#ig-dm-empty")){
+    var e=document.createElement("div"); e.id="ig-dm-empty";
+    e.style.cssText="padding:8px 14px 20px;color:#8e8e93;font-size:13px"; e.textContent="リクエストはまだない。"; dms.appendChild(e);
+   }
+  }catch(e){}
+ }
+ function reqTick(){
+  var dms=document.querySelector("#ig-dms"); if(!dms) return;
+  var changed=false;
+  var inInbox={};
+  [].forEach.call(document.querySelectorAll("#ig-inbox-rows .dmrow"),function(row){
+   var nm=rowName(row); if(!nm) return; inInbox[nm]=1;
+   if(!FRIENDS[nm]&&!has(req.acc,nm)){ put(req.acc,nm); drop(req.del,nm); changed=true; }
+  });
+  var present={};
+  [].forEach.call(dms.querySelectorAll(".dmrow"),function(row){
+   var nm=rowName(row); if(!nm||FRIENDS[nm]) return; present[nm]=1; seenDms[nm]=1;
+   if(has(req.acc,nm)){ if(!threadBusy()) replayAccept(row); }
+   else if(has(req.del,nm)){ replayDelete(row); }
+  });
+  Object.keys(seenDms).forEach(function(nm){
+   if(present[nm]||inInbox[nm]) return;
+   if(!has(req.acc,nm)&&!has(req.del,nm)){ put(req.del,nm); changed=true; }
+   delete seenDms[nm];
+  });
+  if(changed) saveReq();
+ }
+
+ /* ---------- (2) per-partner history ---------- */
+ var hist={seq:0,th:{}};
+ try{ var hj=JSON.parse(lsGet(HISTK)||"null"); if(hj&&hj.th){ hist.seq=hj.seq||0; hist.th=hj.th; } }catch(e){}
+ var deadIds={};
+ var knownSet=new WeakSet();
+ function totalEntries(){ var n=0; for(var k in hist.th) n+=hist.th[k].length; return n; }
+ function trimGlobal(){ var guard=0;
+  while(totalEntries()>300&&guard++<400){ var bk=null,bt=null;
+   for(var k in hist.th){ var a=hist.th[k]; if(a&&a.length&&(!bt||a[0].t<bt)){ bt=a[0].t; bk=k; } }
+   if(!bk) break; hist.th[bk].shift(); } }
+ function saveHist(){ trimGlobal();
+  if(!lsSet(HISTK,JSON.stringify(hist))){
+   for(var k in hist.th){ var a=hist.th[k]; if(a) hist.th[k]=a.slice(Math.floor(a.length/2)); }
+   lsSet(HISTK,JSON.stringify(hist)); } }
+ function nextId(){ hist.seq=(hist.seq||0)+1; return "d1-"+hist.seq.toString(36)+Date.now().toString(36); }
+ function findEntry(k,id){ var a=hist.th[k]; if(!a) return null; for(var i=0;i<a.length;i++) if(a[i].id===id) return a[i]; return null; }
+ function pushEntry(k,e){ if(!hist.th[k]) hist.th[k]=[]; hist.th[k].push(e); var a=hist.th[k]; if(a.length>60) hist.th[k]=a.slice(a.length-60); }
+ function pruneAbove(limit,dropDom){
+  var dropped=[], changed=false;
+  for(var k in hist.th){ var a=hist.th[k]; if(!a) continue; var kept=[];
+   for(var i=0;i<a.length;i++){ if(typeof a[i].rk==="number"&&a[i].rk>limit){ deadIds[a[i].id]=1; dropped.push(a[i].id); changed=true; } else kept.push(a[i]); }
+   hist.th[k]=kept; }
+  if(changed){ saveHist();
+   if(dropDom) dropped.forEach(function(id){ var el=document.querySelector('[data-dm1="'+id+'"]'); if(el) el.remove(); }); }
+  return dropped;
+ }
+ /* load-time gate, mirroring NOTI1: the resume snapshot is the authority
+    on where the timeline resumes, so anything tagged newer is future. */
+ try{ var snap=JSON.parse(lsGet("r5-resume-v1")||"null");
+  if(snap){ var sr=snap.at==="act2"?7:snap.at==="scandal"?6:(snap.n||0); pruneAbove(sr,false); } }catch(e){}
+
+ function cleanShell(b){ var c=b.cloneNode(true);
+  var rx=c.querySelectorAll(".v770-rxn"); for(var i=0;i<rx.length;i++) rx[i].remove();
+  c.classList.remove("v770-has"); return c.outerHTML; }
+ function cleanHis(b){ var c=b.cloneNode(true);
+  var rx=c.querySelectorAll(".v857-rxn"); for(var i=0;i<rx.length;i++) rx[i].remove();
+  c.classList.remove("v857-bub"); c.classList.remove("v857-has"); return c.outerHTML; }
+ function restoreInto(container,key){
+  var list=hist.th[key]; if(!list||!list.length||!container) return;
+  var present={};
+  [].forEach.call(container.querySelectorAll("[data-dm1]"),function(el){ present[el.getAttribute("data-dm1")]=1; });
+  list.forEach(function(e){
+   if(present[e.id]) return;
+   var w=document.createElement("div"); w.innerHTML=e.html; var node=w.firstElementChild; if(!node) return;
+   knownSet.add(node); container.appendChild(node);
+  });
+  container.scrollTop=container.scrollHeight;
+ }
+ function captureInto(key,bubs,cleanFn){
+  var changed=false;
+  bubs.forEach(function(b){
+   var id=b.getAttribute("data-dm1");
+   if(id){
+    if(deadIds[id]) return;
+    var e=findEntry(key,id);
+    if(!e){ pushEntry(key,{id:id,html:cleanFn(b),rk:rank(),t:Date.now()}); changed=true; }
+    else { var h=cleanFn(b); if(e.html!==h){ e.html=h; changed=true; } }
+    knownSet.add(b); return;
+   }
+   if(knownSet.has(b)) return;
+   var nid=nextId(); b.setAttribute("data-dm1",nid);
+   pushEntry(key,{id:nid,html:cleanFn(b),rk:rank(),t:Date.now()});
+   knownSet.add(b); changed=true;
+  });
+  if(changed) saveHist();
+ }
+
+ /* shared shell (#dm-thread): partner = the head handle */
+ var th=document.querySelector("#dm-thread"), sc=th?th.querySelector("#dm-scroll"):null;
+ var curPartner=null, postSwap=true;
+ function partnerNow(){
+  if(!th) return null;
+  var t=th.querySelector(".line-head .t"); var nm=t?t.textContent.trim():"";
+  if(!nm) return null;
+  return FRIENDS[nm]?nm:("req:"+nm);
+ }
+ function scanShell(){
+  if(!sc) return;
+  var key=partnerNow(); if(!key) return;
+  if(key!==curPartner){ curPartner=key; postSwap=true; }
+  if(postSwap){ postSwap=false;
+   [].forEach.call(sc.querySelectorAll(".dm-bub"),function(b){ knownSet.add(b); });
+   restoreInto(sc,key);
+  }
+  captureInto(key,[].slice.call(sc.querySelectorAll(".dm-bub")),cleanShell);
+ }
+
+ /* his DM (#hdm-msgs): children present at first scan are the v123 seeds */
+ var hbox=document.querySelector("#hdm-msgs");
+ var hisInit=false;
+ function hisBubs(){ if(!hbox) return []; var out=[];
+  for(var i=0;i<hbox.children.length;i++){ var el=hbox.children[i];
+   if(el.id==="v822-seen") continue;
+   if(el.style&&(el.style.alignSelf==="flex-start"||el.style.alignSelf==="flex-end")) out.push(el); }
+  return out; }
+ function scanHis(){
+  if(!hbox) return;
+  if(!hisInit){ hisInit=true;
+   hisBubs().forEach(function(b){ knownSet.add(b); });
+   restoreInto(hbox,"his");
+  }
+  captureInto("his",hisBubs(),cleanHis);
+ }
+
+ var sT=null, hT=null;
+ function schedShell(){ if(sT) return; sT=setTimeout(function(){ sT=null; try{ scanShell(); }catch(e){} },300); }
+ function schedHis(){ if(hT) return; hT=setTimeout(function(){ hT=null; try{ scanHis(); }catch(e){} },300); }
+ if(sc){
+  new MutationObserver(function(ms){
+   ms.forEach(function(m){
+    if(m.removedNodes&&m.removedNodes.length){ var rem=[].slice.call(m.removedNodes);
+     if(rem.length>=2||rem.some(function(n){ return n.nodeType===1&&n.classList&&n.classList.contains("dm-bub"); })) postSwap=true; }
+   });
+   schedShell();
+  }).observe(sc,{childList:true});
+  new MutationObserver(schedShell).observe(th,{attributes:true,attributeFilter:["class"]});
+ }
+ if(hbox) new MutationObserver(schedHis).observe(hbox,{childList:true});
+
+ /* chapter-select rewind: drop what the rewound timeline has not reached
+    (same guard as NOTI1), including any stamped nodes on screen */
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var b=t.closest("#chap-ov button[data-ch]"); if(!b) return;
+  var n=parseInt(b.dataset.ch,10)||0;
+  try{ if(typeof state!=="undefined"&&state.phase==="prologue"&&n>=2&&n<=5&&n<(state.chapter||0)) pruneAbove(n,true); }catch(err){}
+ },true);
+
+ setInterval(function(){ try{ reqTick(); }catch(e){} },1400);
+ setInterval(function(){ try{ if(th&&th.classList.contains("on")) scanShell(); if(hbox) scanHis(); }catch(e){} },4000);
+ setTimeout(function(){ try{ reqTick(); scanShell(); scanHis(); }catch(e){} },1500);
+ try{ scanHis(); }catch(e){}
 })();
 </script>
 </body>
