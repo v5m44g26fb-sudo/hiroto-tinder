@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1146</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1147</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1146"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1147"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -35128,7 +35128,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  +".feed-card .fc-cap{padding:7px 12px 0;font-size:13px;line-height:1.55;color:#262626}"
  +".feed-card .fc-likes{font-weight:700}"
  +"#igf-fstory{position:absolute;inset:0;background:#000;z-index:150;display:none;flex-direction:column;color:#fff}"
- +"#igf-fstory .fsbar{display:flex;padding:52px 10px 8px}"
+ +"#igf-fstory .fsbar{display:flex;gap:4px;padding:52px 10px 8px}"
  +"#igf-fstory .fsbar i{display:block;height:2.5px;flex:1;background:rgba(255,255,255,.35);border-radius:2px;overflow:hidden}"
  +"#igf-fstory .fsbar i b{display:block;height:100%;width:0;background:#fff}"
  +"#igf-fstory .fshd{display:flex;align-items:center;gap:9px;padding:2px 12px;font-size:13.5px}"
@@ -35163,31 +35163,40 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  });
  /* friend stories: a simple full-screen viewer over their existing photos */
  var FRIENDS=[
-  {key:"yui_s",btn:"fs-yui",ava:"assets/fr-yui.jpg",img:"assets/grp-itsumen.jpg",when:"2時間前"},
-  {key:"misaki_s2",btn:"fs-misaki",ava:"assets/fr-misaki.jpg",img:"assets/cafe.jpg",when:"4時間前"},
-  {key:"rina_s",btn:"fs-rina",ava:"assets/fr-rina.jpg",img:"assets/takoyaki.jpg",when:"6時間前"}
+  {key:"yui_s",btn:"fs-yui",ava:"assets/fr-yui.jpg",g1:"assets/story-yui1.jpg",g2:"assets/story-yui2.jpg",g3:"assets/story-yui3.jpg",old:"assets/grp-itsumen.jpg",when:"2時間前"},
+  {key:"misaki_s2",btn:"fs-misaki",ava:"assets/fr-misaki.jpg",g1:"assets/story-misaki1.jpg",g2:"assets/story-misaki2.jpg",g3:"assets/story-misaki3.jpg",old:"assets/cafe.jpg",when:"4時間前"},
+  {key:"rina_s",btn:"fs-rina",ava:"assets/fr-rina.jpg",g1:"assets/story-rina1.jpg",g2:"assets/story-rina2.jpg",g3:"assets/story-rina3.jpg",old:"assets/takoyaki.jpg",when:"6時間前"}
  ];
  var fov=document.createElement("div"); fov.id="igf-fstory";
  fov.innerHTML='<div class="fsbar"><i><b></b></i></div><div class="fshd"><img alt=""><b></b><span></span><button type="button" id="igf-fs-x">✕</button></div><div class="fsph"><img alt=""></div>';
  vig.appendChild(fov);
- var fsIdx=0, fsTimer=null;
- function closeFs(){ fov.style.display="none"; clearTimeout(fsTimer); var b=fov.querySelector(".fsbar i b"); if(b){ b.style.transition="none"; b.style.width="0"; } }
- function showFs(i){ fsIdx=Math.max(0,Math.min(FRIENDS.length-1,i)); var f=FRIENDS[fsIdx];
+ var fsIdx=0, fsSl=0, fsTimer=null, fsCur=[];
+ function fsStage(){ try{ if(typeof state==="undefined") return 0;
+   if(state.act2||state.phase!=="prologue"||(state.chapter||0)>=5) return 2;
+   if((state.chapter||0)>=2) return 1; return 0; }catch(e){ return 0; } }
+ function fsSlides(f){ var st=fsStage(); return st===2?[f.g3,f.g2,f.g1,f.old]:(st===1?[f.g2,f.g1,f.old]:[f.g1,f.old]); }
+ function closeFs(){ fov.style.display="none"; clearTimeout(fsTimer); fov.querySelectorAll(".fsbar i b").forEach(function(b){ b.style.transition="none"; b.style.width="0"; }); }
+ function fsAdvance(){ if(fsSl<fsCur.length-1) showFs(fsIdx,fsSl+1); else if(fsIdx<FRIENDS.length-1) showFs(fsIdx+1,0); else closeFs(); }
+ function showFs(i,sl){ fsIdx=Math.max(0,Math.min(FRIENDS.length-1,i)); var f=FRIENDS[fsIdx];
+  fsCur=fsSlides(f); fsSl=Math.max(0,Math.min(fsCur.length-1,sl||0));
   fov.querySelector(".fshd img").src=f.ava;
   fov.querySelector(".fshd b").textContent=f.key;
   fov.querySelector(".fshd span").textContent=f.when;
-  fov.querySelector(".fsph img").src=f.img;
+  fov.querySelector(".fsph img").src=fsCur[fsSl];
   fov.style.display="flex";
   markSeen(f.btn);
-  var bar=fov.querySelector(".fsbar i b");
-  bar.style.transition="none"; bar.style.width="0";
-  requestAnimationFrame(function(){ requestAnimationFrame(function(){ bar.style.transition="width 5s linear"; bar.style.width="100%"; }); });
+  var bar=fov.querySelector(".fsbar"); bar.innerHTML="";
+  fsCur.forEach(function(_,j){ var seg=document.createElement("i"); var b=document.createElement("b"); if(j<fsSl) b.style.width="100%"; seg.appendChild(b); bar.appendChild(seg); });
+  var cur=bar.querySelectorAll("i b")[fsSl];
+  if(cur){ cur.style.transition="none"; cur.style.width="0";
+   requestAnimationFrame(function(){ requestAnimationFrame(function(){ cur.style.transition="width 5s linear"; cur.style.width="100%"; }); }); }
   clearTimeout(fsTimer);
-  fsTimer=setTimeout(function(){ if(fsIdx<FRIENDS.length-1) showFs(fsIdx+1); else closeFs(); },5000);
+  fsTimer=setTimeout(fsAdvance,5000);
  }
  fov.querySelector("#igf-fs-x").addEventListener("click",closeFs);
  fov.querySelector(".fsph").addEventListener("click",function(e){ var r=fov.getBoundingClientRect();
-  if(e.clientX-r.left<r.width*0.35) showFs(fsIdx-1); else if(fsIdx<FRIENDS.length-1) showFs(fsIdx+1); else closeFs(); });
+  if(e.clientX-r.left<r.width*0.35){ if(fsSl>0) showFs(fsIdx,fsSl-1); else if(fsIdx>0) showFs(fsIdx-1,0); else showFs(fsIdx,0); }
+  else fsAdvance(); });
  FRIENDS.forEach(function(f,i){ feed.querySelector("#"+f.btn).addEventListener("click",function(){ showFs(i); }); });
  /* ---- feed cards: re-presentations of the existing posts ---- */
  function srcOf(img){ return img?(img.getAttribute("src")||img.getAttribute("data-lz")||img.getAttribute("data-v575src")||""):""; }
@@ -35517,6 +35526,27 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(e.target!==cam&&!cam.contains(e.target)) return;
   openCam();
  },true);
+})();
+</script>
+<script>
+/* ===== STORY1: his story gains the generated slides (no captions, no new story text), turning over with the story progress like the friends' pools: before chapter 2 only the studio back-shot (assets/story-hiroto1.jpg); in chapters 2-4 the convenience-store shot (assets/story-hiroto2.jpg) leads the studio one; from chapter 5 on, the Maron walk shot (assets/story-hiroto3.jpg) leads both. Implemented by wrapping openHisStory so the existing gates, buildSegs() sets and story flow stay exactly as they are: the slides are inserted after the opening photo slide when the set starts with one, otherwise appended at the end, and never duplicated. The v382 seen-ring keeps working off buildSegs(), unchanged. ===== */
+(function(){ if(window.__story1) return; window.__story1=true;
+ var _ohs=window.openHisStory; if(typeof _ohs!=="function") return;
+ function stage(){ try{ if(typeof state==="undefined") return 0;
+   if(state.act2||state.phase!=="prologue"||(state.chapter||0)>=5) return 2;
+   if((state.chapter||0)>=2) return 1; return 0; }catch(e){ return 0; } }
+ window.openHisStory=function(){
+  _ohs();
+  try{
+   if(typeof storySegs==="undefined"||!storySegs||!storySegs.length) return;
+   var st=stage(); var want=st===2?["assets/story-hiroto3.jpg","assets/story-hiroto2.jpg","assets/story-hiroto1.jpg"]:(st===1?["assets/story-hiroto2.jpg","assets/story-hiroto1.jpg"]:["assets/story-hiroto1.jpg"]);
+   var fresh=want.filter(function(u){ return !storySegs.some(function(x){ return x&&x.img===u; }); });
+   if(!fresh.length) return;
+   var segs=fresh.map(function(u){ return {img:u,txt:""}; });
+   if(storySegs[0]&&storySegs[0].img) storySegs.splice.apply(storySegs,[1,0].concat(segs)); else storySegs.push.apply(storySegs,segs);
+   if(typeof storyShow==="function") storyShow(0);
+  }catch(e){}
+ };
 })();
 </script>
 </body>
