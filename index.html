@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1168</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1169</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12141,7 +12141,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1168"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1169"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -14380,7 +14380,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
 (function(){
  if(window.__v417) return; window.__v417=true;
  window.__notiHist=[];
- try{ var saved=JSON.parse(localStorage.getItem("r5-noti")||"[]"); if(Array.isArray(saved)&&localStorage.getItem("r5-resume-v1")) window.__notiHist=saved.slice(0,30).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,cb:null,tm:n.tm}; }); }catch(e){}
+ try{ var saved=JSON.parse(localStorage.getItem("r5-noti")||"[]"); if(Array.isArray(saved)&&localStorage.getItem("r5-resume-v1")) window.__notiHist=saved.slice(0,30).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,cb:null,tm:n.tm,id:n.id||null,read:!!n.read,dest:n.dest||null}; }); }catch(e){}
  var ov=document.createElement("div"); ov.id="nc-ov";
  ov.innerHTML='<h3>通知センター</h3><div id="nc-list" style="overflow-y:auto"></div><button id="nc-close">閉じる</button>';
  document.body.appendChild(ov);
@@ -14390,10 +14390,10 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    if(!window.__notiHist.length){ L.innerHTML='<div style="color:#dfe3e8;font-size:13.5px;padding:8px 4px">通知はまだ届いてない</div>'; return; }
    L.innerHTML="";
    window.__notiHist.forEach(function(n){
-     var d=document.createElement("div"); d.className="nc-item";
+     var d=document.createElement("div"); d.className="nc-item"; d.classList.add(n.read?"nc-read":"nc-unread"); if(n.id) d.dataset.nid=n.id;
      d.innerHTML='<span class="nc-ic" style="background:'+n.color+'">'+n.icon+'</span><span style="min-width:0"><span class="a">'+n.app+'</span><div class="t"></div><div class="b"></div></span><span class="tm">'+n.tm+'</span>';
      d.querySelector(".t").textContent=n.title; d.querySelector(".b").textContent=n.body;
-     d.addEventListener("click",function(){ ov.classList.remove("on"); if(n.cb){ try{n.cb();}catch(e){} } });
+     d.addEventListener("click",function(){ ov.classList.remove("on"); if(window.__noti4Tap){ window.__noti4Tap(n); } else if(n.cb){ try{n.cb();}catch(e){} } });
      L.appendChild(d);
    });
  }
@@ -14403,9 +14403,9 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
  if(typeof push==="function"&&!push.__v417){
    var orig=push;
    var wrapped=function(app,color,icon,title,body,cb){
-     window.__notiHist.unshift({app:app,color:color,icon:icon,title:title,body:body,cb:cb||null,tm:nowT()});
+     window.__notiHist.unshift({app:app,color:color,icon:icon,title:title,body:body,cb:cb||null,tm:nowT(),id:(window.__noti4Id?window.__noti4Id():null),read:false,dest:((cb&&cb.__dest)||(window.__noti4Pending?window.__noti4Pending(title,body):null)||null)});
      if(window.__notiHist.length>30) window.__notiHist.length=30;
-     try{ localStorage.setItem("r5-noti", JSON.stringify(window.__notiHist.map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm}; }))); }catch(e){}
+     try{ localStorage.setItem("r5-noti", JSON.stringify(window.__notiHist.map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm,id:n.id||null,read:!!n.read,dest:n.dest||null}; }))); }catch(e){}
      return orig(app,color,icon,title,body,cb);
    };
    wrapped.__v417=true;
@@ -14459,12 +14459,12 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
  function sync(){
    if(!badge) return;
    var total=(window.__notiHist||[]).length;
-   var unseen=Math.max(0,total-seenGet());
+   var unseen=(typeof window.__noti4Unread==="function")?window.__noti4Unread():Math.max(0,total-seenGet());
    if(unseen>0){ badge.textContent=unseen>99?"99+":unseen; badge.classList.add("on"); }
    else badge.classList.remove("on");
  }
  var nc=document.querySelector("#nc-ov");
- if(nc&&window.MutationObserver) new MutationObserver(function(){ if(nc.classList.contains("on")){ seenSet((window.__notiHist||[]).length); setTimeout(sync,60); } }).observe(nc,{attributes:true,attributeFilter:["class"]});
+ if(nc&&window.MutationObserver) new MutationObserver(function(){ if(nc.classList.contains("on")){ setTimeout(sync,60); } }).observe(nc,{attributes:true,attributeFilter:["class"]});
  setInterval(sync,1500); setTimeout(sync,800);
 })();
 </script>
@@ -14488,7 +14488,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
      window.__notiHist=[];
      try{ localStorage.removeItem("r5-noti"); localStorage.setItem("r5-noti-seen","0"); }catch(e){}
      ov.classList.remove("on");
-     var c=document.querySelector("#clock"); if(c) setTimeout(function(){ c.dispatchEvent(new MouseEvent("click",{bubbles:true})); },80);
+     /* NOTI4: clear-all used to re-open the center via a synthetic clock tap; removed - the center stays closed with an empty list. */
    });
    clearInterval(iv);
  },1200);
@@ -14555,15 +14555,13 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  function unread(){
    var total=(window.__notiHist||[]).length;
    var seen=0; try{ seen=parseInt(localStorage.getItem("r5-noti-seen")||"0",10)||0; }catch(e){}
-   return Math.max(0,total-seen);
+   return (typeof window.__noti4Unread==="function")?window.__noti4Unread():Math.max(0,total-seen);
  }
  setInterval(function(){
    var row=document.querySelector("#v417-nc-row span");
    if(row){ var u=unread(); var t="🔔 通知センター"+(u?"（未読"+u+"）":""); if(row.textContent!==t) row.textContent=t; }
    var ov=document.querySelector("#nc-ov");
-   if(ov&&ov.classList.contains("on")){
-     try{ var total=(window.__notiHist||[]).length; if((parseInt(localStorage.getItem("r5-noti-seen")||"0",10)||0)!==total) localStorage.setItem("r5-noti-seen",String(total)); }catch(e){}
-   }
+   if(ov&&ov.classList.contains("on")&&typeof window.__noti4Mirror==="function"){ window.__noti4Mirror(); }
  },1600);
 })();
 </script>
@@ -15906,7 +15904,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  function runFlood(){
    FLOOD.forEach(function(f,i){
      setTimeout(function(){
-       try{ push(f[0],f[1],f[2],f[3],f[4],function(){ show(f[5]); }); }catch(e){}
+       try{ (window.__notiDestLog=window.__notiDestLog||[]).push({title:f[3],body:f[4],dest:{v:f[5]}}); push(f[0],f[1],f[2],f[3],f[4],function(){ show(f[5]); }); }catch(e){}
        try{ if(navigator.vibrate) navigator.vibrate(30); }catch(e){}
      }, 2400 + i*820 + Math.floor(Math.random()*260));
    });
@@ -35019,7 +35017,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  function rank(){ try{ if(typeof state==="undefined") return 0; if(state.act2) return 7; if(state.phase==="scandal"||state.started) return 6; return state.chapter||0; }catch(e){ return 0; } }
  function loadRk(){ try{ var a=JSON.parse(localStorage.getItem(RK)||"null"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
  function saveRk(){ try{ localStorage.setItem(RK, JSON.stringify(rk)); }catch(e){} }
- function saveHist(){ try{ localStorage.setItem("r5-noti", JSON.stringify((window.__notiHist||[]).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm}; }))); }catch(e){} }
+ function saveHist(){ try{ localStorage.setItem("r5-noti", JSON.stringify((window.__notiHist||[]).map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm,id:n.id||null,read:!!n.read,dest:n.dest||null}; }))); }catch(e){} }
  function clampSeen(){ try{ var t=(window.__notiHist||[]).length; var s=parseInt(localStorage.getItem("r5-noti-seen")||"0",10)||0; if(s>t) localStorage.setItem("r5-noti-seen",String(t)); }catch(e){} }
  var rk=loadRk();
  function syncLen(){ var h=window.__notiHist||[]; while(rk.length>h.length) rk.pop(); while(rk.length<h.length) rk.push(null); }
@@ -36158,7 +36156,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   st.nt.unshift({t:title,b:body}); if(st.nt.length>30) st.nt.length=30;
   save(); paintKey(key); paintHisRow();
   var row=rowFor(key); if(row){ var tx=row.querySelector(".tx"); if(tx&&tx.textContent!==body) tx.textContent=body; }
-  try{ if(typeof push==="function") push("Instagram",IGC,"💬",title,body,null); }catch(err){}
+  try{ (window.__notiDestLog=window.__notiDestLog||[]).push({title:title,body:body,dest:{k:"igdm",id:key}}); if(typeof push==="function") push("Instagram",IGC,"💬",title,body,null); }catch(err){}
  }
 
  /* tombstone guard: an unsent bubble must never come back, even when
@@ -37283,7 +37281,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  wrap("fPush",function(key,text){
   fcInit(); fcSweep();
   if(!fcOpen(key)){
-   try{ var f=FCHATS[key]; push("LINE","#06c755","💬",f?f.name:key,text,function(){ show("line"); openFChat(key); }); }catch(e){}
+   try{ var f=FCHATS[key]; (window.__notiDestLog=window.__notiDestLog||[]).push({title:f?f.name:key,body:text,dest:{k:"line",t:"fc",id:key}}); push("LINE","#06c755","💬",f?f.name:key,text,function(){ show("line"); openFChat(key); }); }catch(e){}
   }
   renderUn(); save();
  });
@@ -37295,7 +37293,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    clearTimeout(grpT);
    grpT=setTimeout(function(){
     if(grpPend&&!grpOpen()){
-     try{ push("LINE","#06c755","💬","いつメン🍻",grpPend.name+"："+grpPend.text,function(){ show("line"); openGroup(); }); }catch(e){}
+     try{ (window.__notiDestLog=window.__notiDestLog||[]).push({title:"いつメン🍻",body:grpPend.name+"："+grpPend.text,dest:{k:"line",t:"grp"}}); push("LINE","#06c755","💬","いつメン🍻",grpPend.name+"："+grpPend.text,function(){ show("line"); openGroup(); }); }catch(e){}
     }
     grpPend=null;
    },3500);
@@ -37368,6 +37366,202 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 })();
 </script>
 
+
+<style>
+#nc-list .nc-item{position:relative}
+#nc-list .nc-item.nc-unread{box-shadow:inset 3px 0 0 #0a84ff}
+#nc-list .nc-item.nc-unread .t{font-weight:800}
+#nc-list .nc-item.nc-read{opacity:.6}
+</style>
+<script>
+/* ===== NOTI4: notification center rework.
+   - Read state is a per-entry flag (entry.read), persisted inside r5-noti
+     alongside a stable entry id and an id-based destination (entry.dest).
+     The legacy count key r5-noti-seen is kept only as a mirror
+     (= number of read entries) for older readers; v421/v430 no longer
+     mark everything seen on open, and their unread counts come from
+     window.__noti4Unread().
+   - Migration: on first run, the legacy seen count is converted to flags
+     (the newest (total-seen) entries are unread, the rest read), so read
+     state never rolls back.
+   - An entry becomes read only when it is tapped, or while the center is
+     open and it stays >=50% visible for 900ms (IntersectionObserver,
+     the NOTI3 rule), or when the matching conversation is read elsewhere
+     (LINE talks / IG DM linkage below).
+   - Destinations: push() cbs are closures and cannot be saved, so at push
+     time this layer classifies the cb into a serialisable dest:
+       {v:"<view>"}                    plain show(view)
+       {k:"line",t:"him"|"grp"}       show("line") + openChat/openGroup
+       {k:"line",t:"fc",id:<key>}      show("line") + openFChat(key)
+       {k:"igdm",id:<dm key>}          IG DM thread (incl. "his", "req:*")
+       {k:"call"}                      incoming-call push (stage re-checked)
+     Call sites whose cb hides its target in a variable (v455 flood,
+     LINE1 fPush/group, DM2 arrive) register their dest in
+     window.__notiDestLog just before pushing; the registry wins.
+     Unclassifiable cbs (ending box, scandal starter) fall back to the
+     closest safe view; the live cb is always preferred while it exists.
+   - Rank rule (NOTI1 / r5-noti-rk) is untouched: flags and dests live
+     inside the entry objects, so NOTI1's dropAfter keeps them aligned. */
+(function(){
+ if(window.__noti4) return; window.__noti4=true;
+ var MIG="r5-noti4-mig";
+ function hist(){ return window.__notiHist||[]; }
+ var idSeq=0;
+ window.__noti4Id=function(){ return "n"+Date.now().toString(36)+"-"+(++idSeq)+"-"+Math.floor(Math.random()*1679616).toString(36); };
+ function save(){ try{ localStorage.setItem("r5-noti", JSON.stringify(hist().map(function(n){ return {app:n.app,color:n.color,icon:n.icon,title:n.title,body:n.body,tm:n.tm,id:n.id||null,read:!!n.read,dest:n.dest||null}; }))); }catch(e){} }
+ window.__noti4Save=save;
+ window.__noti4Unread=function(){ var c=0; hist().forEach(function(n){ if(!n.read) c++; }); return c; };
+ window.__noti4Mirror=function(){ try{ var c=0; hist().forEach(function(n){ if(n.read) c++; }); localStorage.setItem("r5-noti-seen",String(c)); }catch(e){} };
+ function markRead(n){ if(n&&!n.read){ n.read=true; save(); window.__noti4Mirror(); paintItem(n); } }
+ function paintItem(n){ if(!n||!n.id) return; var el=document.querySelector('#nc-list .nc-item[data-nid="'+n.id+'"]'); if(el){ el.classList.remove("nc-unread"); el.classList.add("nc-read"); } }
+
+ /* ---------- destination classification ---------- */
+ var pendSlot=null;
+ window.__noti4Pending=function(title,body){ if(pendSlot&&pendSlot.title===title&&pendSlot.body===body){ var d=pendSlot.dest; pendSlot=null; return d; } return null; };
+ function consumeReg(title,body){ var log=window.__notiDestLog||[]; for(var i=0;i<log.length;i++){ if(log[i].title===title&&log[i].body===body){ var d=log[i].dest; log.splice(i,1); return d; } } return undefined; }
+ function classify(app,title,body,cb){
+   var reg=consumeReg(title,body); if(reg!==undefined) return reg;
+   if(cb&&cb.__dest) return cb.__dest;
+   if(!cb){
+     if(app==="Instagram"){ return title==="nao_ura"? {v:"subig"} : {v:"ig"}; }
+     return null;
+   }
+   var s=""; try{ s=cb.toString(); }catch(e){}
+   if(s.indexOf("showIncomingCall")>=0) return {k:"call"};
+   if(s.indexOf("openFChat")>=0) return null; /* target id lives in a closure; the one real call site registers its dest */
+   if(s.indexOf("openGroup")>=0) return {k:"line",t:"grp"};
+   if(s.indexOf("openChat")>=0) return {k:"line",t:"him"};
+   if(s.indexOf("showEnding")>=0) return {v:"home"};
+   var m=s.match(/show\("([a-z0-9]+)"\)/);
+   if(m) return {v:m[1]};
+   return null;
+ }
+ if(typeof push==="function"&&!push.__noti4){
+   var _p=push;
+   var w=function(app,color,icon,title,body,cb){
+     try{
+       var d=classify(app,title,body,cb);
+       if(typeof cb==="function"){ if(d) cb.__dest=d; }
+       else if(d){ pendSlot={title:title,body:body,dest:d}; }
+     }catch(e){}
+     return _p.apply(this,arguments);
+   };
+   w.__noti4=true; push=w;
+ }
+
+ /* ---------- destination resolution (restored entries have no cb) ---------- */
+ function openIgDm(key){
+   try{
+     if(key==="his"){ show("hisig"); setTimeout(function(){ var b=document.querySelector("#his-dm-btn"); if(b) b.click(); },180); return; }
+     show("ig");
+     setTimeout(function(){ var pl=document.querySelector("#v258-plane"); if(pl) pl.click();
+       setTimeout(function(){
+         if(key.indexOf("req:")===0){ var nm=key.slice(4); var rows=document.querySelectorAll("#ig-inbox-rows .dmrow");
+           for(var i=0;i<rows.length;i++){ var n=rows[i].querySelector(".nm"); if(n&&n.textContent.trim()===nm){ rows[i].click(); break; } } }
+         else { var r=document.querySelector('.v628-frow[data-k="'+key+'"]'); if(r) r.click(); }
+       },220);
+     },140);
+   }catch(e){}
+ }
+ function resolveDest(d){
+   try{
+     if(!d){ show("home"); return; }
+     if(d.k==="line"){ show("line");
+       if(d.t==="him"&&typeof openChat==="function") openChat();
+       else if(d.t==="grp"&&typeof openGroup==="function") openGroup();
+       else if(d.t==="fc"&&d.id&&typeof openFChat==="function") openFChat(d.id);
+       return; }
+     if(d.k==="igdm"){ openIgDm(d.id); return; }
+     if(d.k==="call"){ try{ if(typeof state!=="undefined"&&state._interludeStage==="ring"){ state._interludeStage="call"; state._interludeCall=true; showIncomingCall("hiroto"); return; } }catch(e){} show("home"); return; }
+     if(d.v){ show(d.v); return; }
+     show("home");
+   }catch(e){}
+ }
+ window.__noti4Tap=function(n){
+   markRead(n);
+   if(n&&n.cb){ try{ n.cb(); }catch(e){} return; }
+   resolveDest(n?n.dest:null);
+ };
+
+ /* ---------- migration from the count-based seen key ---------- */
+ function migrate(){
+   var h=hist(); if(!h.length) return;
+   var dirty=false;
+   h.forEach(function(n){ if(!n.id){ n.id=window.__noti4Id(); dirty=true; } });
+   try{
+     if(!localStorage.getItem(MIG)){
+       /* Pre-NOTI4 saves carry no usable flags (the v417 restore defaults
+          read to false), so the count conversion is applied to every entry
+          unconditionally on this one-time pass: the newest (total-seen)
+          entries are unread, the rest read. The flag is set even for an
+          empty history so NOTI4-written saves are never re-converted. */
+       var total=h.length, seen=parseInt(localStorage.getItem("r5-noti-seen")||"0",10)||0;
+       if(seen<0) seen=0; if(seen>total) seen=total;
+       var unreadN=total-seen;
+       h.forEach(function(n,i){ n.read=(i>=unreadN); dirty=true; });
+       localStorage.setItem(MIG,"1");
+     }
+   }catch(e){}
+   if(dirty) save();
+   window.__noti4Mirror();
+ }
+ migrate();
+ setInterval(function(){ /* entries restored late (resume) still need ids */
+   var h=hist(), dirty=false;
+   h.forEach(function(n){ if(!n.id){ n.id=window.__noti4Id(); dirty=true; } });
+   if(dirty) save();
+ },2500);
+
+ /* ---------- visible-range read marking (NOTI3 rule) ---------- */
+ var io=null, dwell={};
+ function stopObserve(){ if(io){ io.disconnect(); io=null; } for(var k in dwell){ clearTimeout(dwell[k]); } dwell={}; }
+ function startObserve(){
+   stopObserve();
+   var list=document.querySelector("#nc-list"); if(!list||!window.IntersectionObserver) return;
+   io=new IntersectionObserver(function(es){
+     es.forEach(function(en){
+       var el=en.target, nid=el.dataset?el.dataset.nid:null; if(!nid) return;
+       if(en.intersectionRatio>=0.5){
+         if(!dwell[nid]) dwell[nid]=setTimeout(function(){ delete dwell[nid];
+           var h=hist(); for(var i=0;i<h.length;i++){ if(h[i].id===nid){ markRead(h[i]); break; } }
+         },900);
+       } else if(dwell[nid]){ clearTimeout(dwell[nid]); delete dwell[nid]; }
+     });
+   },{root:list,threshold:[0.5]});
+   list.querySelectorAll(".nc-item").forEach(function(el){ io.observe(el); });
+ }
+ var ncOv=document.querySelector("#nc-ov");
+ if(ncOv&&window.MutationObserver) new MutationObserver(function(){
+   if(ncOv.classList.contains("on")){ syncDmLink(); setTimeout(startObserve,60); }
+   else stopObserve();
+ }).observe(ncOv,{attributes:true,attributeFilter:["class"]});
+
+ /* ---------- read linkage: LINE talks ---------- */
+ function markLine(t,id){
+   var changed=false;
+   hist().forEach(function(n){ var d=n.dest; if(d&&d.k==="line"&&d.t===t&&(t!=="fc"||d.id===id)&&!n.read){ n.read=true; changed=true; paintItem(n); } });
+   if(changed){ save(); window.__noti4Mirror(); }
+ }
+ function wrapG(name,fn){
+   var o=window[name]; if(typeof o!=="function"||o.__noti4w) return;
+   var w=function(){ var r=o.apply(this,arguments); try{ fn.apply(null,arguments); }catch(e){} return r; };
+   w.__noti4w=true; window[name]=w;
+ }
+ wrapG("openChat",function(){ markLine("him"); });
+ wrapG("openGroup",function(){ markLine("grp"); });
+ wrapG("openFChat",function(key){ markLine("fc",key); });
+
+ /* ---------- read linkage: IG DM (DM2's unread map is the truth) ---------- */
+ function syncDmLink(){
+   var st=null; try{ st=JSON.parse(localStorage.getItem("hiroto_dm2_v1")||"null"); }catch(e){}
+   if(!st||!st.un) return;
+   var changed=false;
+   hist().forEach(function(n){ var d=n.dest; if(d&&d.k==="igdm"&&!n.read){ var u=st.un[d.id]; if(!u||!(u.n>0)){ n.read=true; changed=true; paintItem(n); } } });
+   if(changed){ save(); window.__noti4Mirror(); }
+ }
+ setInterval(syncDmLink,2000);
+})();
+</script>
 </body>
 
 
