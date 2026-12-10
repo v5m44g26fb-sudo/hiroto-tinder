@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1180</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1181</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12143,7 +12143,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1180"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1181"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -37975,6 +37975,62 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  }
  setInterval(addRows, 800);
  addRows();
+})();
+</script>
+<script>
+/* ===== REG4FIX1: a chapter-select rewind now moves the resume point.
+   enterChapter (v412) only ADDS the target chapter's progression flags;
+   the flags of the chapters above it, left behind by the previous
+   timeline, survived - and the v307 snapshot writer derives the resume
+   chapter from exactly those flags (ch2b done -> 3, ch3b done -> 4,
+   norm-interlude / dating-mid done -> 5), so after a rewind to chapter
+   2 the writer kept re-deriving chapter 5 and r5-resume-v1 never
+   moved. Every snapshot-ranked prune (NOTI1 restore, DM1/DM2 load
+   gates, LINE1 restore, the REWIND1 IG sidecar prune) then kept the
+   future alive across a reload, the resume re-entered at chapter 5,
+   and LINE1's restored-unread re-push resurrected the future
+   notifications. This layer runs on the same rewind click the other
+   layers watch (bubble phase, so v412's handler has run): it clears
+   the segment flags above the target chapter - the chapter() wrappers
+   re-set each flag when the replay actually finishes that segment -
+   and rewrites the resume snapshot once chapter(n) has landed, using
+   the v307 writer's own promotion rules. See REG4FIX1_AUDIT.md. ===== */
+(function(){
+ if(window.__reg4fix1) return; window.__reg4fix1=true;
+ function computeSnap(){
+  try{
+   if(typeof state==="undefined") return null;
+   if(state.act2) return {at:"act2", ending:state.ending||"wait", route:state._route||""};
+   if(state.phase==="scandal") return {at:"scandal", route:state._route||"", routeQ:!!state._routeQ, interlude:!!state._interludeDone, normlx:!!state._normInterludeDone, mem:state._mem||[]};
+   var n=state.chapter||0;
+   var sus=!!(state._susLineDone||state._susLineRun), c2b=!!(state._ch2bDone||state._ch2bRun), c3b=!!(state._ch3bDone||state._ch3bRun), dm=!!(state._datingMidDone||state._datingMidRun);
+   if(sus&&n<2) n=2;
+   if(c2b&&n===2) n=3;
+   if(c3b&&n===3) n=4;
+   if((state._normInterludeDone||dm)&&n===4) n=5;
+   if(n>=2) return {at:"chapter", n:n, route:state._route||"", routeQ:!!state._routeQ, interlude:!!state._interludeDone, normlx:!!state._normInterludeDone, mem:state._mem||[], ftN:state._ftN||0, tinderCall:!!state._tinderCall, sus:sus, ch2b:c2b, ch3b:c3b, dm:dm};
+   return null;
+  }catch(e){ return null; }
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var b=t.closest("#chap-ov button[data-ch]"); if(!b) return;
+  var n=parseInt(b.dataset.ch,10)||0;
+  try{
+   if(typeof state==="undefined"||state.phase!=="prologue"||n<2||n>5||n>=(state.chapter||0)) return;
+   if(n<3){ state._ch2bDone=false; state._ch2bRun=false; }
+   if(n<4){ state._ch3bDone=false; state._ch3bRun=false; state._normInterludeDone=false; state._route=""; state._routeQ=false; }
+   if(n<5){ state._datingMidDone=false; state._datingMidRun=false; }
+   setTimeout(function(){
+    try{
+     if(window.__resumeOff) return;
+     if(localStorage.getItem("r5-fullreset")==="1") return;
+     if(typeof state==="undefined"||state.phase!=="prologue"||(state.chapter||0)!==n) return;
+     var s=computeSnap(); if(s) localStorage.setItem("r5-resume-v1", JSON.stringify(s));
+    }catch(err){}
+   },900);
+  }catch(err){}
+ },false);
 })();
 </script>
 </body>
