@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1178</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1179</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12138,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1178"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1179"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -37841,6 +37841,88 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  setInterval(applyAll,900);
  setTimeout(applyAll,800);
  setTimeout(applyAll,2500);
+})();
+</script>
+<script>
+/* ===== NOTISWIPE1: the push banner learns the real iOS gesture.
+   Until now #push (the one shared banner element behind push())
+   could only be tapped away or waited out (7000ms) - on a real
+   iPhone you flick it up and it is gone. This layer adds exactly
+   that, and nothing else:
+   - pointer drag on the banner follows the finger vertically;
+     downward travel is resisted to a small spring (26px max),
+     upward travel is 1:1.
+   - release at -42px or beyond, or an upward flick (velocity
+     < -0.35 px/ms with at least -12px of travel), dismisses:
+     the banner slides the rest of the way out, the pending
+     auto-dismiss timer is cleared and .in is dropped once it is
+     off-screen. If a *different* banner was pushed during that
+     slide-out, only the inline styles are cleaned and the new
+     banner is left alone.
+   - release short of the threshold springs back to rest.
+   - a real drag (>10px) swallows the click that follows
+     pointerup, so a swipe never triggers the tap-through; a
+     plain tap still reaches the existing click handler
+     (dismiss + pushCb) untouched. The incoming-call guard in
+     that handler is unaffected.
+   push(), its texts, the 7000ms timer and the NC mirror are
+   not touched. ===== */
+(function(){
+ if(window.__notiswipe1) return; window.__notiswipe1=1;
+ var p=document.querySelector("#push"); if(!p) return;
+ var st=document.createElement("style");
+ st.textContent="#push{touch-action:none}";
+ document.head.appendChild(st);
+ var TH=42, drag=null, suppress=false;
+ function clearInline(){ p.style.transition=""; p.style.transform=""; }
+ function setY(y,anim){
+  p.style.transition=anim? "transform .34s cubic-bezier(.2,.9,.25,1)" : "none";
+  p.style.transform="translateY("+y+"px)";
+ }
+ function texts(){
+  var t=document.querySelector("#push-title"), b=document.querySelector("#push-body");
+  return ((t&&t.textContent)||"")+"|"+((b&&b.textContent)||"");
+ }
+ function dismiss(){
+  try{ if(window.push&&window.push._t) clearTimeout(window.push._t); }catch(e){}
+  var sig=texts();
+  setY(-(p.offsetTop+p.offsetHeight+30), true);
+  setTimeout(function(){
+   if(texts()===sig) p.classList.remove("in");
+   clearInline();
+  },360);
+ }
+ p.addEventListener("pointerdown",function(e){
+  if(!p.classList.contains("in")) return;
+  drag={id:e.pointerId,y0:e.clientY,dy:0,max:0,pts:[{t:Date.now(),y:e.clientY}]};
+  try{ p.setPointerCapture(e.pointerId); }catch(err){}
+ });
+ p.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id) return;
+  if(!p.classList.contains("in")){ drag=null; clearInline(); return; }
+  var dy=e.clientY-drag.y0;
+  drag.pts.push({t:Date.now(),y:e.clientY});
+  if(drag.pts.length>6) drag.pts.shift();
+  drag.dy=dy; if(Math.abs(dy)>drag.max) drag.max=Math.abs(dy);
+  setY(dy<0? dy : Math.min(dy*0.35,26), false);
+ });
+ function endDrag(e){
+  if(!drag||e.pointerId!==drag.id) return;
+  var d=drag; drag=null;
+  if(d.max>10){ suppress=true; setTimeout(function(){ suppress=false; },400); }
+  var v=0, pts=d.pts;
+  if(pts.length>1){ var a=pts[0], b=pts[pts.length-1]; if(b.t>a.t) v=(b.y-a.y)/(b.t-a.t); }
+  if(d.dy<=-TH || (v<-0.35 && d.dy<=-12)){ dismiss(); return; }
+  if(p.classList.contains("in")){ setY(0,true); setTimeout(function(){ if(!drag) clearInline(); },360); }
+  else clearInline();
+ }
+ p.addEventListener("pointerup",endDrag);
+ p.addEventListener("pointercancel",endDrag);
+ document.addEventListener("click",function(e){
+  if(suppress && e.target && e.target.closest && e.target.closest("#push")){
+   suppress=false; e.stopPropagation(); e.preventDefault();
+  }
+ },true);
 })();
 </script>
 </body>
