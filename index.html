@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1177</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1178</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2779,20 +2779,12 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   wb.title="壁紙を変える";
   wb.addEventListener("click",()=>{ wi=(wi+1)%wps.length; document.querySelector("#line-chat").style.background=wps[wi]; toast(wi===0?"壁紙：デフォルト":wi===1?"壁紙：さくら":wi===2?"壁紙：そら":"壁紙：よる"); });
   const callBtn=document.querySelector("#line-call-btn"); if(callBtn) head.insertBefore(wb,callBtn); }
- const plus=document.querySelector("#line-chat .line-input > span");
- const inputBar=document.querySelector("#line-chat .line-input");
- if(plus&&inputBar){ plus.style.cursor="pointer";
-  const bar=document.createElement("div"); bar.id="stamp-bar";
-  ["❤️","😆","🥺","👍","😴","🍮"].forEach(em=>{ const b=document.createElement("button"); b.textContent=em;
-   b.addEventListener("click",()=>{ bar.classList.remove("on");
-    const d=document.createElement("div"); d.className="msg me";
-    d.innerHTML='<span style="font-size:38px;line-height:1.1">'+em+'</span><span class="meta pr" data-t="'+nowTime()+'">'+nowTime()+'</span>';
-    chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
-    const pv=document.querySelector("#line-preview"); if(pv) pv.textContent=em;
-    clearTimeout(state._replyT); state._replyT=setTimeout(()=>himReply(em),1100);
-   }); bar.appendChild(b); });
-  inputBar.parentNode.insertBefore(bar,inputBar);
-  plus.addEventListener("click",()=>bar.classList.toggle("on")); }
+ /* LINEFIX1 (L1): the v60 stamp bar that the "+" button toggled is retired.
+    v800's design note already moved stamps to the smiley button inside
+    the input (the .stk-panel path) and left the "+" as attachments only
+    (v793); the leftover v60 listener made one tap open both panels at
+    once. The #stamp-bar element is no longer created, and stamps keep
+    working from the smiley button exactly as before. */
  const act=document.querySelector("#call-active");
  if(act){ const pip=document.createElement("img"); pip.id="call-pip"; pip.src="assets/nao-avatar4.jpg"; pip.alt=""; document.querySelector("#v-call").appendChild(pip);
   const btns=act.querySelector(".call-btns");
@@ -12146,7 +12138,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1177"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1178"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12761,7 +12753,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   var KEYS=["r5-resume-v1","r5-noti","r5-noti-rk","r5-noti-seen","r5-noti4-mig","r5-mynotes",
    "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1",
    "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1",
-   "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","hiroto_tunread_v1"];
+   "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
   for(var i=0;i<KEYS.length;i++){ try{ localStorage.removeItem(KEYS[i]); }catch(e){} }
   for(var j=localStorage.length-1;j>=0;j--){ var k=localStorage.key(j); if(k&&k.indexOf("r5-slot-")===0){ try{ localStorage.removeItem(k); }catch(e){} } }
  }catch(e){}
@@ -37761,6 +37753,94 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  }
  bind();
  var iv=setInterval(bind,800); setTimeout(function(){ clearInterval(iv); },20000);
+})();
+</script>
+
+<script>
+/* ===== LINEFIX1 (L2): group-chat reactions gain the persistence his chat
+   got in v773. v28's attachRxn only ever touched the DOM, and LINE1's
+   cleanHtml strips .rxn from saved history by design, so a group
+   reaction vanished on reload while his survived. This layer wraps the
+   shared global attachRxn: calls whose bubble lives in #gchat (the v28
+   picker and the afterGroup friend auto-reactions) are recorded in a
+   v773-style store and re-applied to the live bubbles - including the
+   nodes LINE1 restores - on the same reconciliation rhythm v773 uses
+   (an early pass plus a 900ms interval). Calls for other rooms pass
+   through unrecorded: #fchat has its own v856 picker on the same
+   global, and the v60 double-tap shortcut on #chat is shadowed by
+   v773's capture-phase handler, which this layer does not touch.
+   Keys mirror REACT1: the LINE1 message id (data-l1 on the .msg) when
+   present, else scope + text + same-text occurrence, with the text key
+   kept as a read fallback until the id key exists (the v773 lookup
+   pattern). There is no legacy data to migrate - group reactions were
+   never persisted before. The store key sits in the REWIND1 reset
+   list, so a fresh start clears it together with v773-linerxn. ===== */
+(function(){
+ if(window.__linefix1) return; window.__linefix1=1;
+ var LSKEY="v28-grprxn";
+ var store={};
+ try{ store=JSON.parse(localStorage.getItem(LSKEY)||"{}")||{}; }catch(e){ store={}; }
+ function save(){ try{ localStorage.setItem(LSKEY,JSON.stringify(store)); }catch(e){} }
+ function gchatEl(){ return document.getElementById("gchat"); }
+ function bubbles(){ var c=gchatEl(); return c? [].slice.call(c.querySelectorAll(".msg .bub")) : []; }
+ function ownText(bub){
+  var t="";
+  [].forEach.call(bub.childNodes,function(n){
+   if(n.nodeType===3) t+=n.textContent;
+   else if(n.nodeType===1 && !n.classList.contains("rxn")) t+=n.textContent;
+  });
+  return t.slice(0,24);
+ }
+ function textKey(bub){
+  var t=ownText(bub), occ=0, list=bubbles();
+  for(var i=0;i<list.length;i++){ if(list[i]===bub) break; if(ownText(list[i])===t) occ++; }
+  return "grp|t:"+t+"#"+occ;
+ }
+ function idKey(bub){
+  var m=bub.closest? bub.closest(".msg") : null;
+  var id=m? m.getAttribute("data-l1") : null;
+  return id? "grp|i:"+id : null;
+ }
+ function lookup(bub){
+  var ik=idKey(bub);
+  if(ik){ var v=store[ik]; if(v!==undefined) return v; }
+  return store[textKey(bub)]||"";
+ }
+ function setRxn(bub,em){
+  var ik=idKey(bub), tk=textKey(bub);
+  if(ik){ store[ik]=em; delete store[tk]; }
+  else store[tk]=em;
+ }
+ function applyOne(bub){
+  var want=lookup(bub);
+  var badge=bub.querySelector(".rxn");
+  var msg=bub.closest(".msg");
+  if(!want){ if(badge) badge.remove(); if(msg) msg.classList.remove("rxn-on"); return; }
+  if(!badge){ badge=document.createElement("span"); badge.className="rxn"; bub.appendChild(badge); }
+  if(badge.textContent!==want) badge.textContent=want;
+  if(msg) msg.classList.add("rxn-on");
+ }
+ var applying=false;
+ function applyAll(){
+  if(applying) return; applying=true;
+  try{ bubbles().forEach(applyOne); } finally{ applying=false; }
+ }
+ var orig=window.attachRxn;
+ if(typeof orig==="function" && !orig.__linefix1){
+  var wrapped=function(bub,emoji){
+   var r=orig.apply(this,arguments);
+   try{
+    var gc=gchatEl();
+    if(bub&&gc&&gc.contains(bub)){ setRxn(bub,emoji); save(); applyOne(bub); }
+   }catch(e){}
+   return r;
+  };
+  wrapped.__linefix1=1;
+  window.attachRxn=wrapped;
+ }
+ setInterval(applyAll,900);
+ setTimeout(applyAll,800);
+ setTimeout(applyAll,2500);
 })();
 </script>
 </body>
