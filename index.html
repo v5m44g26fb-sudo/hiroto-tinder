@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1167</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1168</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12141,7 +12141,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1167"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1168"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -37319,6 +37319,52 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   fcSweep(); renderUn();
  },1500);
  renderUn();
+})();
+</script>
+
+<script>
+/* ===== FOL2: her follow / follower list panel (#ig-fl-panel) wired to the REG3 store (hiroto_igfol_v1) =====
+   The v83 panel built its rows with a naive per-button toggle (class + label
+   only), so list-panel follows never reached the shared store: toggling a
+   friend in the list disagreed with her friend profile, his profile button
+   and his reels button, and nothing persisted across reloads. The four
+   store accounts appear in this panel as rows - yui_s / misaki_s2 / rina_s
+   in both tabs, 193.hiroto_jixiang in the following tab - so this layer
+   (a) intercepts clicks on those rows' buttons in the capture phase (the
+   naive row listener and the v22 global .fb follow-back handler never see
+   them) and routes them through window.__igfol.set, which repaints his
+   profile button, his reels button and the friend profile via REG3's own
+   paintAll; (b) repaints the panel's target-row buttons from the store
+   whenever the panel is open (rows are rebuilt on every open with the
+   hardcoded followed look); (c) moves her own following count by the four
+   accounts' delta against their defaults only - the story baseline (211)
+   is never rewritten, and the adjustment is applied as a diff of the
+   summed delta so it composes with v977's independent +/-1 edits of the
+   same cell for the sauna_m follow-back button (not a store account).
+   Non-target rows (sauna_m, scandal-phase strangers) keep their existing
+   local behaviour; his panel (#his-fl-panel) contains no store-account
+   rows (its only DEF-adjacent row is nao_0324 herself, whose button v219
+   replaces with a plain label), so there is nothing to wire there. No
+   story numbers, text, choices or gates are touched. */
+(function(){
+ if(window.__fol2) return; window.__fol2=true;
+ if(!window.__igfol) return;
+ var MAP={"193.hiroto_jixiang":"hiroto","yui_s":"yui_s","misaki_s2":"misaki_s2","rina_s":"rina_s"};
+ var DEF={hiroto:true,yui_s:true,misaki_s2:true,rina_s:true};
+ function keyOfRow(row){ if(!row) return null; var b=row.querySelector("b"); var h=b?b.textContent.trim():""; return MAP[h]||null; }
+ function paintBtn(fb,on){ if(!fb) return; var t=on?"\u30d5\u30a9\u30ed\u30fc\u4e2d":"\u30d5\u30a9\u30ed\u30fc\u3059\u308b"; if(fb.textContent!==t) fb.textContent=t; fb.classList.toggle("on",on); fb.classList.remove("fb-on"); if(fb.style.background) fb.style.background=""; if(fb.style.color) fb.style.color=""; }
+ function folwEl(){ var ls=document.querySelectorAll("#v-ig .ig-stats .l"); for(var i=0;i<ls.length;i++){ if(ls[i].textContent.trim()==="\u30d5\u30a9\u30ed\u30fc\u4e2d") return ls[i].previousElementSibling; } return null; }
+ function sumDelta(){ var d=0; for(var k in DEF){ var on=window.__igfol.get(k); if(on!==DEF[k]) d+=on?1:-1; } return d; }
+ var lastDelta=null;
+ function paintCount(){ var el=folwEl(); if(!el) return; var cur=parseInt((el.textContent||"").replace(/[^\d]/g,""),10); if(isNaN(cur)) return; var d=sumDelta();
+  if(lastDelta===null){ if(d!==0) el.textContent=String(Math.max(0,cur+d)); lastDelta=d; return; }
+  if(d!==lastDelta){ el.textContent=String(Math.max(0,cur+(d-lastDelta))); lastDelta=d; } }
+ function paintPanel(){ var p=document.querySelector("#ig-fl-panel"); if(!p||p.style.display==="none") return; p.querySelectorAll(".fl-list .lb-row").forEach(function(row){ var k=keyOfRow(row); if(!k) return; paintBtn(row.querySelector(".fb"), window.__igfol.get(k)); }); }
+ function hookPanel(){ var p=document.querySelector("#ig-fl-panel"); if(!p||p.__fol2hooked) return; p.__fol2hooked=true; new MutationObserver(function(){ paintPanel(); }).observe(p,{attributes:true,attributeFilter:["style"]}); }
+ function paintAll2(){ hookPanel(); paintPanel(); paintCount(); }
+ document.addEventListener("click",function(e){ var t=e.target; if(!t||!t.closest) return; var fb=t.closest("#ig-fl-panel .fl-list .fb"); if(!fb) return; var k=keyOfRow(fb.closest(".lb-row")); if(!k) return; e.stopPropagation(); e.preventDefault(); window.__igfol.set(k,!window.__igfol.get(k)); paintAll2(); },true);
+ var tries=0; var iv=setInterval(function(){ tries++; paintAll2(); if(tries>=40) clearInterval(iv); },800);
+ setInterval(paintAll2,700);
 })();
 </script>
 
