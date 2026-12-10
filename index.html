@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1166</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1167</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1438,7 +1438,7 @@ function gMsg(name,text){ const f=FRIENDS[name]; const FRG={"ゆい":"assets/fr-
   if(_prev&&_prev.querySelector(".gname")&&_prev.querySelector(".gname").textContent===name){ const _gn=d.querySelector(".gname"); if(_gn) _gn.style.display="none"; if(d.firstElementChild) d.firstElementChild.style.visibility="hidden"; d.style.marginTop="-5px"; }
   $("#gchat").appendChild(d); $("#g-preview").textContent=name+"："+text; $("#gchat").scrollTop=$("#gchat").scrollHeight;
   if($("#group-chat").style.display==="none"){ state.gUnread=(state.gUnread||0)+1; const u=$("#g-unread"); u.style.display="inline-flex"; u.textContent=state.gUnread; bump("line"); } }
-function gMe(text){ const d=document.createElement("div"); d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${nowTime()}</span>`; d.querySelector(".bub").textContent=text; $("#gchat").appendChild(d); $("#gchat").scrollTop=$("#gchat").scrollHeight }
+function gMe(text){ const d=document.createElement("div"); d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${nowTime()}</span>`; d.querySelector(".bub").textContent=text; $("#gchat").appendChild(d); $("#g-preview").textContent="あなた："+text; $("#gchat").scrollTop=$("#gchat").scrollHeight }
 const FRIEND_REPLIES=["ちょ、詳しく聞かせて","それ大丈夫なやつ！？","今から電話する？","まずお茶飲んで深呼吸","なおの味方やからね、われら"];
 function sendGroup(){ pop(); const inp=$("#g-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; gMe(v);
   const R=[[/旅行|釜山|韓国|ホテル|飛行機|予約/,"ゆい",["任せて、日程とホテル候補まとめるわ","釜山やろ？　店のリストも作っとく"],["行きたい","候補見るの楽しみ"]],[/炎上|ニュース|記事|報道/,"ゆい",["記事は最後まで読んだ。大丈夫、変な飛び火はないか見てる","情報は追えてる。なおは今、ネット見んでいいよ"],["うん…","なおは見んでいいよ"]],[/不安|悩|どうしよ|しんど|疲れ|泣|つら/,"みさき",["深呼吸。まず、温かいもの飲も","無理に答え出さんでいいと思う。ゆっくりでいいよ"],["聞いてる","そばにおるから"]],[/ありがと/,"りな",["ええって！　いつでも言うて","こういう時のための、いつメンやろ"],["いつメン！","うんうん"]],[/ごめん/,"みさき",["謝らんでいいって。ほんまに","ごめんは要らん。味方やで"],["ほんまに","うん"]],[/見て|かわいい|やばい|すごい|笑/,"りな",["見た見た！　やばくない！？","それはテンション上がるやつ！"],["やばい","分かる"]]];
@@ -2137,7 +2137,7 @@ function closeFChat(){ $("#friend-chat").style.display="none"; fCur=null; const 
 ["yui","misaki","rina"].forEach(k=>{ const r=$("#talk-"+k); if(r) r.addEventListener("click",()=>openFChat(k)); });
 $("#f-back").addEventListener("click",closeFChat);
 function fSend(){ const inp=$("#f-text"); const v=inp.value.trim(); if(!v||!fCur) return; inp.value=""; const fc=FCHATS[fCur]; const key=fCur;
-  fc.log.push(["me",v,nowTime()]); $("#fv-"+key).textContent="あなた："+v; fRender();
+  fc.log.push(["me",v,nowTime()]); $("#fv-"+key).textContent="あなた："+v; const _l1row=$("#talk-"+key); if(_l1row){ const _l1tm=_l1row.querySelector(".tm"); if(_l1tm) _l1tm.textContent=nowTime(); } fRender();
   later(()=>{ $("#f-typing").style.display="flex"; $("#fchat").scrollTop=$("#fchat").scrollHeight; },700);
   later(()=>{ $("#f-typing").style.display="none"; const pool=(state.started&&!state.act2&&!state.ended)?fc.scandal:fc.calm; let rep=null;
   const CX=[[/疲れ|仕事|しんど|残業/,["おつかれさま。無理せんと早よ寝なよ","仕事おつかれ。今日はもう休みな"]],[/ありがと/,["ええって。いつでも言うて","気にせんとって。味方やから"]],[/炎上|ニュース|記事|大丈夫/,["大丈夫。私らは変わらんから","ニュースは気にせんでいい。味方やで"]],[/ごめん/,["謝らんでいい。あんたは悪くない","ごめんは要らんって。ほんまに"]]];
@@ -12141,7 +12141,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1166"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1167"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -37068,6 +37068,260 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  },900);
 })();
 </script>
+
+<script>
+/* ===== LINE1: LINE history + per-talk unread persistence (details in LINE1_AUDIT.md).
+   Mirrors DM1: story-seeded content is the baseline and is never stored; only
+   runtime additions are captured, tagged with the chapter rank, and restored
+   idempotently. Unread becomes per-talk (his / group / each friend) and the
+   LINE badge is the sum, recomputed in renderUn(). ===== */
+(function(){
+ if(window.__line1) return; window.__line1=true;
+ var KEY="hiroto_line1_v1";
+ function $(s){ return document.querySelector(s); }
+ function rank(){ try{ if(typeof state==="undefined") return 0; if(state.act2) return 7; if(state.phase==="scandal"||state.started) return 6; return state.chapter||0; }catch(e){ return 0; } }
+ function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+ function lsSet(k,v){ try{ localStorage.setItem(k,v); return true; }catch(e){ return false; } }
+
+ var store={seq:0,th:{him:[],grp:[]},fc:{yui:[],misaki:[],rina:[]},un:{him:0,grp:0,yui:0,misaki:0,rina:0},dead:[]};
+ try{ var j=JSON.parse(lsGet(KEY)||"null");
+  if(j){ if(typeof j.seq==="number") store.seq=j.seq;
+   if(j.th){ if(Array.isArray(j.th.him)) store.th.him=j.th.him; if(Array.isArray(j.th.grp)) store.th.grp=j.th.grp; }
+   if(j.fc) for(var fk in store.fc){ if(Array.isArray(j.fc[fk])) store.fc[fk]=j.fc[fk]; }
+   if(j.un) for(var uk in store.un){ if(typeof j.un[uk]==="number") store.un[uk]=j.un[uk]; }
+   if(Array.isArray(j.dead)) store.dead=j.dead;
+  } }catch(e){}
+
+ function allLists(){ return [store.th.him,store.th.grp,store.fc.yui,store.fc.misaki,store.fc.rina]; }
+ function totalEntries(){ var n=0; allLists().forEach(function(a){ n+=a.length; }); return n; }
+ function trimGlobal(){ var guard=0;
+  while(totalEntries()>300&&guard++<400){ var bl=null,bt=null;
+   allLists().forEach(function(a){ if(a.length&&(!bl||a[0].t<bt)){ bt=a[0].t; bl=a; } });
+   if(!bl) break; bl.shift(); } }
+ function grpUn(){ try{ return state.gUnread||0; }catch(e){ return 0; } }
+ function fcUn(k){ try{ var f=FCHATS[k]; return f?(f.unread||0):0; }catch(e){ return 0; } }
+ function syncUnOut(){ store.un.grp=grpUn(); ["yui","misaki","rina"].forEach(function(k){ store.un[k]=fcUn(k); }); }
+ function save(){ trimGlobal(); syncUnOut();
+  if(!lsSet(KEY,JSON.stringify(store))){
+   allLists().forEach(function(a){ if(a.length>1) a.splice(0,Math.floor(a.length/2)); });
+   lsSet(KEY,JSON.stringify(store)); } }
+ function nextId(){ store.seq=(store.seq||0)+1; return "l1-"+store.seq.toString(36)+Date.now().toString(36); }
+ function isDead(id){ return store.dead.indexOf(id)>=0; }
+
+ /* load-time gate (DM1/NOTI1 rule): the resume snapshot is the authority on
+    where the timeline resumes; anything ranked above it is future. */
+ var snapRank=null;
+ try{ var snap=JSON.parse(lsGet("r5-resume-v1")||"null");
+  if(snap) snapRank = snap.at==="act2"?7 : snap.at==="scandal"?6 : (snap.n||0); }catch(e){}
+ if(snapRank!==null){
+  var pruned=false;
+  allLists().forEach(function(a){ for(var i=a.length-1;i>=0;i--){ if(typeof a[i].rk==="number"&&a[i].rk>snapRank){ a.splice(i,1); pruned=true; } } });
+  if(pruned) save();
+ }
+
+ /* ---------------- per-talk unread rendering (B4 / B2) ---------------- */
+ function lineOn(){ var v=$("#v-line"); return !!(v&&v.classList.contains("on")); }
+ function himOpen(){ var c=$("#line-chat"); return lineOn()&&!!c&&c.style.display!=="none"; }
+ function grpOpen(){ var c=$("#group-chat"); return lineOn()&&!!c&&c.style.display!=="none"; }
+ function fcOpen(k){ var c=$("#friend-chat"); if(!lineOn()||!c||c.style.display==="none") return false;
+  try{ return typeof fCur!=="undefined"&&fCur===k; }catch(e){ return false; } }
+ function setRowBadge(sel,n){ var u=$(sel); if(!u) return;
+  if(n>0){ if(u.style.display!=="inline-flex") u.style.display="inline-flex"; if(u.textContent!==String(n)) u.textContent=n; }
+  else if(u.style.display!=="none") u.style.display="none"; }
+ function renderUn(){
+  var tot=(store.un.him||0)+grpUn()+fcUn("yui")+fcUn("misaki")+fcUn("rina");
+  try{ state.lineUnread=tot; }catch(e){}
+  setRowBadge("#line-unread", store.un.him||0);
+  setRowBadge("#g-unread", grpUn());
+  ["yui","misaki","rina"].forEach(function(k){ setRowBadge("#fu-"+k, fcUn(k)); });
+  if(!lineOn()){ try{ setBadge("line",tot); }catch(e){} }
+ }
+
+ /* ---------------- DOM history capture (his chat / group) ---------------- */
+ function cleanHtml(b){
+  var c=b.cloneNode(true);
+  [].forEach.call(c.querySelectorAll(".rxn"),function(x){ x.remove(); });
+  c.classList.remove("rxn-on");
+  c.removeAttribute("data-l1");
+  return c.outerHTML;
+ }
+ function makeCap(box,listKey){
+  var known=new WeakSet();
+  function entries(){ return store.th[listKey]; }
+  function findById(id){ var a=entries(); for(var i=0;i<a.length;i++) if(a[i].id===id) return a[i]; return null; }
+  function presentIds(){ var s={}; [].forEach.call(box.querySelectorAll("[data-l1]"),function(el){ s[el.getAttribute("data-l1")]=1; }); return s; }
+  function restorePass(phase){
+   var a=entries(); if(!a.length) return;
+   if(phase===2) sweep();
+   var pres=presentIds(), added=false;
+   a.forEach(function(e){
+    if(e.dead||pres[e.id]) return;
+    if(phase===1){ if(snapRank===null||!(e.rk<snapRank)) return; }
+    else { if(snapRank===null) return; if(e.rk>Math.max(snapRank,rank())) return; }
+    var w=document.createElement("div"); w.innerHTML=e.html; var node=w.firstElementChild; if(!node) return;
+    node.setAttribute("data-l1",e.id); known.add(node); box.appendChild(node); pres[e.id]=1; added=true;
+   });
+   if(added) box.scrollTop=box.scrollHeight;
+  }
+  function capture(node){
+   if(known.has(node)) return "old";
+   known.add(node);
+   var id=node.getAttribute("data-l1");
+   if(id){
+    if(isDead(id)) return "old";
+    var e0=findById(id);
+    if(e0){ var h=cleanHtml(node); if(e0.html!==h){ e0.html=h; save(); } return "old"; }
+    /* entry was trimmed away; fall through and store under a fresh id */
+   }
+   if(node.querySelector&&node.querySelector(".vbub")) return "new"; /* voice: audio src lives in a closure, cannot be restored faithfully */
+   var h=cleanHtml(node);
+   /* adoption: a replayed story node re-links to its stored entry when the
+      html match is unique and that entry is not currently in the DOM */
+   var pres=presentIds(), match=null, cnt=0;
+   entries().forEach(function(e){ if(!e.dead&&!pres[e.id]&&e.html===h){ match=e; cnt++; } });
+   if(match&&cnt===1){ node.setAttribute("data-l1",match.id); if(match.rk>rank()){ match.rk=rank(); save(); } return "old"; }
+   var nid=nextId(); node.setAttribute("data-l1",nid);
+   var a=entries(); a.push({id:nid,html:cleanHtml(node),rk:rank(),t:Date.now()});
+   if(a.length>60) a.splice(0,a.length-60);
+   save();
+   return "new";
+  }
+  function sweep(){ [].forEach.call(box.querySelectorAll(".msg"),function(n){ capture(n); }); }
+  function tombstone(id){
+   var a=entries();
+   for(var i=0;i<a.length;i++){ if(a[i].id===id){ a.splice(i,1); if(!isDead(id)){ store.dead.push(id); if(store.dead.length>120) store.dead.splice(0,store.dead.length-120); } save(); return; } }
+  }
+  return {known:known,capture:capture,sweep:sweep,restorePass:restorePass,tombstone:tombstone};
+ }
+ function watch(box,listKey,isHim){
+  if(!box) return null;
+  var cap=makeCap(box,listKey);
+  [].forEach.call(box.querySelectorAll(".msg"),function(n){ cap.known.add(n); }); /* baseline: never stored */
+  cap.restorePass(1);
+  new MutationObserver(function(ms){
+   var dirty=false, himInc=false;
+   ms.forEach(function(m){
+    [].forEach.call(m.addedNodes,function(n){
+     if(n.nodeType!==1) return;
+     var nodes=[];
+     if(n.classList&&n.classList.contains("msg")) nodes.push(n);
+     if(n.querySelectorAll) [].forEach.call(n.querySelectorAll(".msg"),function(x){ nodes.push(x); });
+     nodes.forEach(function(node){
+      var st=cap.capture(node);
+      if(isHim&&st==="new"&&node.classList.contains("him")&&!himOpen()){ store.un.him=(store.un.him||0)+1; himInc=true; }
+      dirty=true;
+     });
+    });
+    [].forEach.call(m.removedNodes,function(n){
+     if(n.nodeType!==1) return;
+     var ids=[];
+     if(n.getAttribute&&n.getAttribute("data-l1")) ids.push(n.getAttribute("data-l1"));
+     if(n.querySelectorAll) [].forEach.call(n.querySelectorAll("[data-l1]"),function(x){ ids.push(x.getAttribute("data-l1")); });
+     ids.forEach(function(id){ cap.tombstone(id); });
+    });
+   });
+   if(himInc) save();
+   if(dirty) renderUn();
+  }).observe(box,{childList:true});
+  return cap;
+ }
+ var capHim=watch($("#chat"),"him",true);
+ var capGrp=watch($("#gchat"),"grp",false);
+
+ /* ---------------- friend chats (FCHATS log capture) ---------------- */
+ var fcReady=false, fcSeen={yui:0,misaki:0,rina:0};
+ function fcInit(){
+  if(fcReady) return; fcReady=true;
+  ["yui","misaki","rina"].forEach(function(k){
+   var f; try{ f=FCHATS[k]; }catch(e){} if(!f) return;
+   /* restore: occurrence-count dedupe against what the log already holds
+      (seed lines and the v29 enrichment re-appear on every load) */
+   var logCnt={}, seenStored={};
+   f.log.forEach(function(en){ var kk=en[0]+"|"+en[1]; logCnt[kk]=(logCnt[kk]||0)+1; });
+   store.fc[k].forEach(function(e){
+    if(e.dead||e.fl) return; /* scandal-flagged lines are re-fed by fScandal itself */
+    var kk=e.w+"|"+e.x, occ=seenStored[kk]||0; seenStored[kk]=occ+1;
+    if(occ<(logCnt[kk]||0)) return;
+    var arr=[e.w,e.x,e.tm||"",0]; arr._l1=e.id; f.log.push(arr);
+   });
+   fcSeen[k]=f.log.length;
+  });
+  try{ state.gUnread=store.un.grp||0; }catch(e){}
+  ["yui","misaki","rina"].forEach(function(k){ var f; try{ f=FCHATS[k]; }catch(e){} if(f) f.unread=store.un[k]||0; });
+  renderUn(); save();
+ }
+ function fcSweep(){
+  if(!fcReady) return;
+  var changed=false;
+  ["yui","misaki","rina"].forEach(function(k){
+   var f; try{ f=FCHATS[k]; }catch(e){} if(!f) return;
+   for(var i=fcSeen[k];i<f.log.length;i++){
+    var en=f.log[i];
+    if(en._l1){ continue; }
+    if(en[3]===1){ /* fScandal re-feed after a reload: do not store twice */
+     var dup=store.fc[k].some(function(e){ return e.fl&&e.w===en[0]&&e.x===en[1]; });
+     if(dup){ en._l1="skip"; continue; }
+    }
+    var id=nextId(); en._l1=id;
+    store.fc[k].push({id:id,w:en[0],x:en[1],tm:en[2]||"",fl:en[3]?1:0,rk:rank(),t:Date.now()});
+    if(store.fc[k].length>60) store.fc[k].splice(0,store.fc[k].length-60);
+    changed=true;
+   }
+   fcSeen[k]=f.log.length;
+  });
+  if(changed) save();
+ }
+ /* the v29 enrichment pushes one seed line per friend at +600ms on every
+    load; take the baseline after it has landed */
+ setTimeout(fcInit,1600);
+
+ /* ---------------- wraps: notifications (B1), read clearing, sweeps ---------------- */
+ function wrap(name,fn){
+  var o=window[name]; if(typeof o!=="function") return;
+  window[name]=function(){ var r=o.apply(this,arguments); try{ fn.apply(null,arguments); }catch(e){} return r; };
+ }
+ wrap("fPush",function(key,text){
+  fcInit(); fcSweep();
+  if(!fcOpen(key)){
+   try{ var f=FCHATS[key]; push("LINE","#06c755","💬",f?f.name:key,text,function(){ show("line"); openFChat(key); }); }catch(e){}
+  }
+  renderUn(); save();
+ });
+ wrap("fSend",function(){ fcInit(); fcSweep(); renderUn(); });
+ var grpPend=null, grpT=null;
+ wrap("gMsg",function(name,text){
+  if(!grpOpen()){
+   grpPend={name:name,text:text};
+   clearTimeout(grpT);
+   grpT=setTimeout(function(){
+    if(grpPend&&!grpOpen()){
+     try{ push("LINE","#06c755","💬","いつメン🍻",grpPend.name+"："+grpPend.text,function(){ show("line"); openGroup(); }); }catch(e){}
+    }
+    grpPend=null;
+   },3500);
+  }
+  renderUn(); save();
+ });
+ wrap("openChat",function(){ if(store.un.him){ store.un.him=0; } renderUn(); save(); });
+ wrap("openGroup",function(){ renderUn(); save(); });
+ wrap("openFChat",function(){ renderUn(); save(); });
+ wrap("closeChat",function(){ renderUn(); });
+ wrap("closeGroup",function(){ renderUn(); });
+ wrap("closeFChat",function(){ renderUn(); });
+
+ /* ---------------- pass 2 + periodic reconciliation ---------------- */
+ function pass2(){ if(capHim) capHim.restorePass(2); if(capGrp) capGrp.restorePass(2); }
+ if(snapRank!==null){ setTimeout(pass2,30000); setTimeout(pass2,90000); }
+ var lastRank=rank();
+ setInterval(function(){
+  var r=rank();
+  if(r!==lastRank){ lastRank=r; pass2(); }
+  fcSweep(); renderUn();
+ },1500);
+ renderUn();
+})();
+</script>
+
 </body>
 
 
