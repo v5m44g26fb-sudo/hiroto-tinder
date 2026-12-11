@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1185</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1186</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12147,7 +12147,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1185"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1186"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -38340,6 +38340,370 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  apply();
  setInterval(apply, 900);
  setInterval(syncUnread, 600);
+})();
+</script>
+
+<!-- ===== LINEHOME1: LINE home / talk tabs face the real app (2025 layout) =====
+     The talk tab gets the real top furniture - a [talk / friends] switch
+     pill at the left, the header actions gathered into one icon pill at
+     the right, the search as a full pill - and the real list rows (56px
+     avatars, red round unread badges). The home tab (#line-tab-panel,
+     whose rich home page is built by the v896-v899 layers) gains the
+     real top row (profile pill + icon pill) in its header and the real
+     aggregate rows (friends / group, 4-split avatars, live in-game
+     counts read from the v897 friend / group sections); the points
+     card, the sections and every row keep their elements, wiring and
+     gates. The bottom bar becomes the
+     real floating pill with the real five tabs; VOOM and the wallet
+     keep their routes from the app tab's service page via hidden
+     proxy buttons, and settings keeps its route on the app page and
+     the home gear. No text, preview, time, badge count, search
+     behaviour, story flag or save field is touched. ===== -->
+<style id="lh1-css">
+/* --- bottom tab bar: floating pill, the real five tabs --- */
+#line-tabbar{left:10px!important;right:10px!important;bottom:10px!important;height:62px!important;padding:0 4px!important;background:rgba(255,255,255,.96)!important;border:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;z-index:70!important}
+#line-tabbar .lh1-tab{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a2a2a9;border-radius:999px;padding:0;min-width:0}
+#line-tabbar .lh1-tab .lh1-ic{display:flex;position:relative}
+#line-tabbar .lh1-tab .lh1-lb{font-size:10px!important;line-height:1.15;color:#a2a2a9!important}
+#line-tabbar .lh1-tab.on{color:#111}
+#line-tabbar .lh1-tab.on .lh1-lb{color:#111!important;font-weight:700}
+#lh1-tbadge{position:absolute;top:-5px;right:-11px;min-width:17px;height:17px;border-radius:999px;background:#ff3b30;color:#fff;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box}
+/* --- talk tab header: switch pill left, icon pill right --- */
+#line-head-list{padding:52px 12px 6px!important;gap:8px!important;border-bottom:none!important;background:#fff!important}
+#line-head-list .t{display:none!important}
+#line-head-list .back{flex:none}
+.lh1-switch{display:flex;background:#fff;border:1px solid #e9e9ee;border-radius:999px;padding:3px;flex:none;box-shadow:0 1px 4px rgba(0,0,0,.05)}
+.lh1-sw{border:none;background:none;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;color:#3a3a3c;padding:6px 13px;border-radius:999px;display:flex;align-items:center;gap:2px}
+.lh1-sw.on{background:#06c755;color:#fff;font-weight:700}
+.lh1-iconpill{margin-left:auto;display:flex;align-items:center;gap:1px;background:#fff;border:1px solid #e9e9ee;border-radius:999px;padding:3px 7px;box-shadow:0 1px 4px rgba(0,0,0,.05);flex:none}
+#line-head-list .hd-act{margin:0!important;padding:5px!important;display:flex!important;align-items:center;color:#111}
+#line-head-list #v904-newchat{margin:0!important;padding:5px!important}
+.lh1-hbtn{background:none;border:none;cursor:pointer;display:flex;align-items:center;padding:5px;color:#111}
+/* --- search: the real full pill --- */
+#line-search-wrap{padding:2px 14px 10px!important;background:#fff!important;position:relative}
+#line-search{background:#f2f2f7!important;border-radius:999px!important;padding:10px 14px 10px 37px!important;font-size:16px!important}
+.lh1-mag{position:absolute;left:27px;bottom:20px;color:#9a9aa0;display:flex;pointer-events:none}
+/* --- talk rows: the real list rows --- */
+#line-list>#my-prof{display:none!important}
+#line-list .talkrow{padding:10px 16px!important;gap:12px!important}
+#line-list .talkrow .avatar,#line-list .talkrow .ava-txt{width:56px!important;height:56px!important}
+#line-list .talkrow .ava-txt{font-size:22px!important}
+#line-list .talkrow .nm{font-size:16px!important}
+#line-list .talkrow .pv{color:#8e8e93!important}
+#line-list .talkrow .tm{color:#b1b1b8!important}
+#line-list .talkrow .ubadge{background:#ff3b30!important}
+/* --- home tab: real top row, aggregate rows --- */
+#line-tab-panel>div:first-child>b{display:none}
+#line-tab-panel.lh1-home #ltp-x{display:none!important}
+#line-tab-panel.lh1-home .v896-hbtn{display:none!important}
+#line-tab-panel.v894-home>div:nth-child(2)>div.lh1-fsec{margin:0!important;font-size:14px!important;font-weight:400!important}
+.lh1-fsec{margin-top:6px}
+#line-tab-panel>div:nth-child(2){padding-bottom:104px!important}
+#line-tab-panel.v894-home>div:nth-child(2){padding-bottom:104px!important}
+.lh1-toprow{display:flex;align-items:center;gap:10px;width:100%}
+.lh1-profpill{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #e9e9ee;border-radius:999px;padding:4px 14px 4px 4px;cursor:pointer;font-family:inherit;box-shadow:0 1px 4px rgba(0,0,0,.05);min-width:0;text-align:left}
+.lh1-profpill img{width:34px;height:34px;border-radius:50%;flex:none}
+.lh1-profpill .lh1-pn{font-size:14.5px;font-weight:700;color:#111;white-space:nowrap;line-height:1.25}
+.lh1-profpill .lh1-ps{font-size:10.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px;display:block;line-height:1.3}
+.lh1-iconpill2{margin-left:auto;display:flex;align-items:center;gap:1px;background:#fff;border:1px solid #e9e9ee;border-radius:999px;padding:4px 7px;box-shadow:0 1px 4px rgba(0,0,0,.05);flex:none}
+.lh1-ibtn{background:none;border:none;cursor:pointer;display:flex;align-items:center;padding:4px;color:#111}
+#line-tab-panel .lh1-profcard{display:none!important}
+.lh1-fhead{display:flex;align-items:center;cursor:pointer}
+.lh1-fchev{margin-left:auto;color:#c7c7cc;display:flex}
+.lh1-agg{display:flex;align-items:center;gap:12px;padding:10px 16px;cursor:pointer}
+.lh1-split{width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;flex:none;background:#eee}
+.lh1-split img{width:100%;height:100%;object-fit:cover;display:block}
+.lh1-split.s1{grid-template-columns:1fr;grid-template-rows:1fr}
+.lh1-split.s2{grid-template-rows:1fr}
+.lh1-split.s3>img:first-child{grid-row:1/3}
+.lh1-agg .lh1-an{font-size:15.5px;font-weight:700;color:#111}
+.lh1-agg .lh1-as{font-size:12.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;margin-top:1px}
+.lh1-agg .lh1-ac{margin-left:auto;font-size:14.5px;color:#8e8e93;display:flex;align-items:center;gap:1px;flex:none}
+.lh1-friends{display:none}
+.lh1-friends.open{display:block}
+#line-tab-panel .lh1-friends [data-row]{padding:10px 16px!important}
+.lh1-agg .lh1-chev{display:flex;color:#c7c7cc;transition:transform .18s}
+.lh1-agg.open .lh1-chev{transform:rotate(90deg)}
+.lh1-newssec{margin-top:10px}
+.lh1-nhead{font-size:15.5px;font-weight:800;margin:14px 16px 4px;color:#111}
+.lh1-newsrow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;cursor:pointer;font-family:inherit;padding:10px 16px;font-size:14.5px;color:#111;text-align:left}
+.lh1-newsrow .lh1-nchev{margin-left:auto;color:#c7c7cc;font-size:19px}
+.lh1-approw{display:flex;align-items:center;gap:12px;padding:11px 2px;cursor:pointer}
+.lh1-appic{width:44px;height:44px;border-radius:12px;background:#f2f2f7;display:flex;align-items:center;justify-content:center;color:#111;flex:none}
+.lh1-approw .lh1-apn{font-size:15.5px;font-weight:600;color:#111}
+.lh1-approw .lh1-apchev{margin-left:auto;color:#c7c7cc;font-size:19px}
+</style>
+<script>
+(function(){
+ if(window.__lh1) return; window.__lh1=1;
+ var $=function(s){ return document.querySelector(s); };
+ var $$=function(s){ return Array.from(document.querySelectorAll(s)); };
+ function svg(paths, size, fill){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(fill?"currentColor":"none")+'" stroke="'+(fill?"none":"currentColor")+'" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+paths+'</svg>';
+ }
+ var P={
+  home:'<path d="M3.5 11 12 3.5 20.5 11"/><path d="M6 9.3V20h12V9.3"/>',
+  talk:'<path d="M12 4c-4.7 0-8.5 3.1-8.5 7 0 2.5 1.6 4.6 4 5.8-.1 1-.5 2-1.2 2.9-.2.25 0 .6.3.5 1.9-.3 3-1.1 3.9-1.8.5.06 1 .1 1.5.1 4.7 0 8.5-3.1 8.5-7s-3.8-7-8.5-7Z"/>',
+  bag:'<path d="M5.3 7.8h13.4l-1.1 12.2a1.8 1.8 0 0 1-1.8 1.6H8.2a1.8 1.8 0 0 1-1.8-1.6L5.3 7.8Z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/>',
+  news:'<rect x="3.5" y="5" width="13" height="14" rx="1.6"/><path d="M6.8 9h6.4M6.8 12h6.4M6.8 15h4"/><path d="M16.5 8.5H19a1.5 1.5 0 0 1 1.5 1.5v7a2 2 0 0 1-2 2H16.5"/>',
+  grid:'<rect x="4" y="4" width="7" height="7" rx="1.8"/><rect x="13" y="4" width="7" height="7" rx="1.8"/><rect x="4" y="13" width="7" height="7" rx="1.8"/><rect x="13" y="13" width="7" height="7" rx="1.8"/>',
+  search:'<circle cx="11" cy="11" r="6.8"/><path d="M20.2 20.2 16.4 16.4"/>',
+  cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.8h17M8 2.8V6M16 2.8V6"/>',
+  plus:'<path d="M12 5v14M5 12h14"/>',
+  dots:'<circle cx="7" cy="7" r="2.4"/><circle cx="17" cy="7" r="2.4"/><circle cx="7" cy="17" r="2.4"/><circle cx="17" cy="17" r="2.4"/>',
+  bell:'<path d="M6.2 16.2v-4.7a5.8 5.8 0 0 1 11.6 0v4.7l1.4 3H4.8l1.4-3Z"/><path d="M10.2 21a2 2 0 0 0 3.6 0"/>',
+  gear:'<circle cx="12" cy="12" r="3.1"/><path d="M12 3v2.6M12 18.4V21M3 12h2.6M18.4 12H21M5.6 5.6l1.9 1.9M16.5 16.5l1.9 1.9M18.4 5.6l-1.9 1.9M7.5 16.5l-1.9 1.9"/>',
+  ai:'<rect x="4" y="5" width="16" height="14" rx="4.5"/><circle cx="9.4" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.6" cy="12" r="1.25" fill="currentColor" stroke="none"/>',
+  play:'<circle cx="12" cy="12" r="8.6"/><path d="M10.2 8.8v6.4L15.4 12z" fill="currentColor" stroke="none"/>',
+  wallet:'<path d="M4.5 7.2V6.4A1.9 1.9 0 0 1 6.4 4.5h11.4"/><rect x="3.5" y="7" width="17" height="12.5" rx="3"/><circle cx="16.4" cy="13.2" r="1.15" fill="currentColor" stroke="none"/>',
+  chevR:'<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+  chevU:'<path d="M5.5 14.5 12 8l6.5 6.5"/>'
+ };
+ var caret='<svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M6 9.5 12 15.5 18 9.5z"/></svg>';
+
+ /* ---------- bottom tab bar: the real five, floating pill ---------- */
+ var cur="talk";
+ function setActive(k){
+  cur=k;
+  $$("#line-tabbar .lh1-tab").forEach(function(b){ b.classList.toggle("on", b.dataset.lh1===k); });
+ }
+ function tabBtn(k, label, icon, badge){
+  return '<button type="button" class="lh1-tab" data-lh1="'+k+'"><span class="lh1-ic">'+icon+(badge?'<span id="lh1-tbadge"></span>':"")+'</span><div class="lh1-lb">'+label+'</div></button>';
+ }
+ function buildBar(){
+  var bar=$("#line-tabbar"); if(!bar||bar.dataset.lh1) return false;
+  bar.dataset.lh1="1";
+  bar.innerHTML=
+    tabBtn("home","ホーム",svg(P.home,23))+
+    tabBtn("talk","トーク",svg(P.talk,23),true)+
+    tabBtn("shop","ショッピング",svg(P.bag,23))+
+    tabBtn("news","ニュース",svg(P.news,23))+
+    tabBtn("app","アプリ",svg(P.grid,23))+
+    '<button type="button" data-cand1tab="voom" style="display:none"><div>VOOM</div></button>'+
+    '<button type="button" data-cand1tab="wallet" style="display:none"><div>ウォレット</div></button>';
+  setActive("talk");
+  return true;
+ }
+ document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest? e.target.closest("#line-tabbar button"):null; if(!b) return;
+  var k=b.dataset.lh1; if(!k) return;
+  if(k==="home") setActive("home");
+  else if(k==="talk") setActive("talk");
+  else if(k==="news"){ setActive("news"); var p=$("#line-tab-panel"); if(p) p.style.display="none"; }
+  else if(k==="shop"){ toast("ショッピングは物語の中だけ"); }
+  else if(k==="app"){ setActive("app"); openAppPage(); }
+ },true);
+ function proxyClick(kind){
+  var p=$('#line-tabbar [data-cand1tab="'+kind+'"]'); if(p) p.click();
+ }
+ function openAppPage(){
+  var panel=$("#line-tab-panel"); if(!panel) return;
+  function row(k, icon, name){
+   return '<div class="lh1-approw" data-app="'+k+'"><span class="lh1-appic">'+icon+'</span><span class="lh1-apn">'+name+'</span><span class="lh1-apchev">›</span></div>';
+  }
+  panel.innerHTML='<div style="padding:58px 16px 10px;border-bottom:1px solid #eee;display:flex;align-items:center"><b style="font-size:16.5px">アプリ</b><button id="lh1-app-x" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div>'
+   +'<div style="overflow-y:auto;padding:12px 16px 104px">'
+   + row("voom", svg(P.play,23), "VOOM")
+   + row("wallet", svg(P.wallet,23), "ウォレット")
+   + row("settings", svg(P.gear,23), "設定")
+   +'</div>';
+  panel.style.display="flex";
+  panel.querySelector("#lh1-app-x").addEventListener("click",function(){ panel.style.display="none"; setActive("talk"); });
+  panel.querySelector('[data-app="voom"]').addEventListener("click",function(){ proxyClick("voom"); });
+  panel.querySelector('[data-app="wallet"]').addEventListener("click",function(){ proxyClick("wallet"); });
+  panel.querySelector('[data-app="settings"]').addEventListener("click",function(){ panel.style.display="none"; show("settings"); });
+ }
+
+ /* ---------- talk tab header: switch pill + icon pill ---------- */
+ function adoptIcons(){
+  var head=$("#line-head-list"); if(!head) return;
+  var pill=head.querySelector(".lh1-iconpill"); if(!pill) return;
+  var nc=$("#v904-newchat");
+  if(nc&&pill.firstChild!==nc) pill.insertBefore(nc, pill.firstChild);
+  var cal=pill.querySelector(".lh1-hbtn");
+  if(cal&&cal.parentElement!==pill) pill.appendChild(cal);
+  var acts=Array.from(head.querySelectorAll(".hd-act"));
+  var friend=null, plus=null;
+  acts.forEach(function(a){
+   if((a.textContent||"").trim()==="＋"&&!a.querySelector("svg")) plus=a; else friend=a;
+  });
+  if(friend&&friend.parentElement!==pill) pill.appendChild(friend);
+  if(plus){
+   if(!plus.querySelector("svg")) plus.innerHTML=svg(P.plus,21);
+   if(plus.parentElement!==pill) pill.appendChild(plus);
+  }
+ }
+ function buildHead(){
+  var head=$("#line-head-list"); if(!head||head.dataset.lh1) return false;
+  var t=head.querySelector(".t");
+  var sw=document.createElement("div"); sw.className="lh1-switch";
+  sw.innerHTML='<button type="button" class="lh1-sw on" data-sw="talk">トーク '+caret+'</button><button type="button" class="lh1-sw" data-sw="friends">友だち</button>';
+  head.insertBefore(sw, t||head.firstChild);
+  sw.querySelector('[data-sw="friends"]').addEventListener("click",function(){
+   var hb=$('#line-tabbar [data-lh1="home"]'); if(hb) hb.click();
+  });
+  var pill=document.createElement("div"); pill.className="lh1-iconpill";
+  var cal=document.createElement("button"); cal.type="button"; cal.className="lh1-hbtn"; cal.setAttribute("aria-label","カレンダー");
+  cal.innerHTML=svg(P.cal,21);
+  cal.addEventListener("click",function(){ toast("カレンダーは物語の中だけ"); });
+  pill.appendChild(cal);
+  head.appendChild(pill);
+  adoptIcons();
+  head.dataset.lh1="1";
+  var wrap=$("#line-search-wrap");
+  if(wrap&&!wrap.querySelector(".lh1-mag")){
+   var m=document.createElement("span"); m.className="lh1-mag"; m.innerHTML=svg(P.search,17);
+   wrap.appendChild(m);
+  }
+  return true;
+ }
+
+ /* ---------- group talk row: photo avatar, like the other rows ---------- */
+ function swapGroupAva(){
+  var r=$("#talk-group .ava-txt"); if(!r||r.dataset.lh1) return;
+  r.dataset.lh1="1";
+  var img=document.createElement("img");
+  img.className="avatar"; img.src="assets/grp-itsumen.jpg"; img.width=48; img.height=48; img.alt=""; img.loading="lazy"; img.decoding="async";
+  r.replaceWith(img);
+ }
+
+ /* ---------- home tab: restructure v122's page in place ---------- */
+ function splitImgs(srcs){
+  return srcs.map(function(s){ return '<img src="'+s+'" alt="">'; }).join("");
+ }
+ function aggRow(kind, label){
+  var d=document.createElement("div"); d.className="lh1-agg"; d.dataset.kind=kind;
+  d.innerHTML='<span class="lh1-split"></span><span style="min-width:0"><span class="lh1-an">'+label+'</span><br><span class="lh1-as"></span></span><span class="lh1-ac"><span class="lh1-ac-n"></span><span class="lh1-chev">'+svg(P.chevR,15)+'</span></span>';
+  return d;
+ }
+ var lastSplitKey="";
+ function rowName(r){
+  var mid=r.children[1]; var el=mid&&mid.children[0]? mid.children[0]:null; if(!el) return "";
+  for(var i=0;i<el.childNodes.length;i++){ var nd=el.childNodes[i]; if(nd.nodeType===3){ var t=nd.textContent.trim(); if(t) return t; } }
+  return el.textContent.replace(/★/g,"").trim();
+ }
+ function recount(){
+  var panel=$("#line-tab-panel"); if(!panel) return;
+  var agg=panel.querySelector('.lh1-agg[data-kind="friends"]'); if(!agg) return;
+  var rows=Array.from(panel.querySelectorAll('.v897-sec[data-w="fr"] [data-row]'));
+  var names=rows.map(rowName).filter(Boolean);
+  var cnt=agg.querySelector(".lh1-ac-n");
+  if(cnt&&cnt.textContent!==String(rows.length)) cnt.textContent=String(rows.length);
+  var sub=agg.querySelector(".lh1-as");
+  var subTxt=names.join(", ");
+  if(sub&&sub.textContent!==subTxt) sub.textContent=subTxt;
+  var srcs=rows.map(function(r){ var im=r.querySelector("img"); return im? im.getAttribute("src"):""; }).filter(Boolean);
+  var key=srcs.join("|");
+  if(key!==lastSplitKey){ lastSplitKey=key;
+   var sp=agg.querySelector(".lh1-split");
+   if(sp){ sp.className="lh1-split s"+Math.max(1,Math.min(srcs.length,4)); sp.innerHTML=splitImgs(srcs.slice(0,4)); }
+  }
+  var aggG=panel.querySelector('.lh1-agg[data-kind="group"]');
+  if(aggG){
+   var grows=panel.querySelectorAll('.v897-sec[data-w="grp"] [data-row]');
+   var gc=aggG.querySelector(".lh1-ac-n");
+   if(gc&&gc.textContent!==String(grows.length)) gc.textContent=String(grows.length);
+  }
+ }
+ function homeify(){
+  var panel=$("#line-tab-panel"); if(!panel) return;
+  var pts=panel.querySelector("#pts-card");
+  if(!pts){ panel.classList.remove("lh1-home"); return; }
+  var scroll=pts.parentElement; if(!scroll) return;
+  if(scroll.dataset.lh1home){
+   if(panel.querySelector(".lh1-fsec")){ recount(); return; }
+   delete scroll.dataset.lh1home;
+  }
+  /* wait until the v896-v899 home rebuild has landed (its sections
+     carry the friend / group rows the aggregates read) */
+  if(!panel.querySelector('.v897-sec[data-w="fr"]')) return;
+  scroll.dataset.lh1home="1";
+  panel.classList.add("lh1-home");
+  var header=panel.querySelector(":scope>div:first-child");
+  if(header&&!header.querySelector(".lh1-toprow")){
+   var top=document.createElement("div"); top.className="lh1-toprow";
+   var status=($("#my-status")||{}).textContent||"";
+   top.innerHTML='<button type="button" class="lh1-profpill"><img src="assets/nao-avatar4.jpg" alt=""><span><span class="lh1-pn">なお</span><span class="lh1-ps"></span></span></button>'
+    +'<div class="lh1-iconpill2">'
+    +'<button type="button" class="lh1-ibtn" data-act="ai" aria-label="AI">'+svg(P.ai,21)+'</button>'
+    +'<button type="button" class="lh1-ibtn" data-act="grid" aria-label="サービス">'+svg(P.dots,21,true)+'</button>'
+    +'<button type="button" class="lh1-ibtn" data-act="bell" aria-label="お知らせ">'+svg(P.bell,21)+'</button>'
+    +'<button type="button" class="lh1-ibtn" data-act="gear" aria-label="設定">'+svg(P.gear,21)+'</button>'
+    +'</div>';
+   top.querySelector(".lh1-ps").textContent=status;
+   header.insertBefore(top, header.firstChild);
+   top.querySelector(".lh1-profpill").addEventListener("click",function(){
+    var sc=pts.parentElement; var pr=sc&&sc.querySelector(":scope>div:first-child");
+    if(pr) pr.click();
+   });
+   top.querySelectorAll(".lh1-ibtn").forEach(function(b){
+    b.addEventListener("click",function(){
+     if(b.dataset.act==="gear"){ panel.style.display="none"; show("settings"); }
+     else toast("物語の中だけのボタンだよ");
+    });
+   });
+  }
+  var prof=scroll.querySelector(":scope>div:first-child");
+  if(prof) prof.classList.add("lh1-profcard");
+  var fsec=document.createElement("div"); fsec.className="lh1-fsec";
+  var fhead=document.createElement("div"); fhead.className="lh1-fhead";
+  fhead.style.cssText="font-weight:800;font-size:15.5px;margin:22px 16px 6px;color:#111";
+  fhead.innerHTML='<span>友だちリスト</span>';
+  var ch=document.createElement("span"); ch.className="lh1-fchev"; ch.innerHTML=svg(P.chevU,17);
+  fhead.appendChild(ch);
+  var aggF=aggRow("friends","友だち");
+  var aggG=aggRow("group","グループ");
+  var gSplit=aggG.querySelector(".lh1-split");
+  gSplit.className="lh1-split s4";
+  gSplit.innerHTML=splitImgs(["assets/nao-avatar4.jpg","assets/fr-yui.jpg","assets/fr-misaki.jpg","assets/fr-rina.jpg"]);
+  aggG.querySelector(".lh1-as").textContent="なお, ゆい, みさき, りな";
+  fsec.appendChild(fhead); fsec.appendChild(aggF); fsec.appendChild(aggG);
+  pts.after(fsec);
+  fhead.addEventListener("click",function(){
+   var closed=aggF.style.display==="none";
+   [aggF,aggG].forEach(function(el){ el.style.display=closed?"":"none"; });
+   ch.style.transform=closed?"":"rotate(180deg)";
+  });
+  aggF.addEventListener("click",function(){
+   var sec=panel.querySelector('.v897-sec[data-w="fr"]'); if(!sec) return;
+   if(sec.style.display==="none"){
+    var fh=panel.querySelector('.v897-foldh[data-h="fr"]'); if(fh) fh.click();
+   }
+   sec.scrollIntoView({block:"start"});
+  });
+  aggG.addEventListener("click",function(){
+   var gr=panel.querySelector('.v897-sec[data-w="grp"] [data-row]');
+   if(gr){ gr.click(); return; }
+   panel.style.display="none";
+   var tr=$("#talk-group"); if(tr) tr.click();
+  });
+  recount();
+ }
+
+ /* ---------- boot + observers ---------- */
+ function boot(){ buildBar(); buildHead(); swapGroupAva(); homeify(); }
+ boot();
+ var n=0; var iv=setInterval(function(){ boot(); if(++n>24) clearInterval(iv); },500);
+ var head=$("#line-head-list");
+ if(head&&window.MutationObserver){
+  new MutationObserver(function(){ adoptIcons(); }).observe(head,{childList:true});
+ }
+ var panel=$("#line-tab-panel");
+ if(panel&&window.MutationObserver){
+  new MutationObserver(function(){ homeify(); }).observe(panel,{childList:true,subtree:true});
+ }
+ setInterval(function(){
+  var bd=$("#lh1-tbadge");
+  if(bd){
+   var un=0; try{ un=state.lineUnread||0; }catch(e){}
+   var v=un>0?String(un):"";
+   if(bd.textContent!==v) bd.textContent=v;
+   var d=un>0?"inline-flex":"none";
+   if(bd.style.display!==d) bd.style.display=d;
+  }
+  var p=$("#line-tab-panel");
+  if(p&&p.style.display!=="flex"&&(cur==="home"||cur==="app")) setActive("talk");
+ },700);
 })();
 </script>
 
