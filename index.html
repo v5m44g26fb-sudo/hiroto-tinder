@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1237</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1238</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1106,7 +1106,7 @@ async function ch2main(t){ if(!alive(t))return;
   if(!alive(t))return; await himMsg("なお。口元、ソースついてる",1300); if(!alive(t))return; await himMsg("…取ってええ？",1500);
   later(()=>toast("💓 <b>（指先が、唇の端に触れた。拭う、というより、確かめるみたいな触れ方やった）</b>"),1500);
   if(!alive(t))return; await himMsg("……ごめん、急に触ってもうた",1100); if(!alive(t))return; await himMsg("嫌やったら、言うてな",1100);
-  if(!alive(t))return; await himMsg("この後、まだ行ける？",1600); if(!alive(t))return; await himMsg("…もう一軒、どう？"); if(!alive(t))return; await himMsg("…終わらせたくないねん。今日、まだ",900);
+  if(!alive(t))return; await himMsg("この後、まだ行ける？",1600); if(!alive(t))return; await himMsg("…もう一軒、どう？"); if(!alive(t))return; await himMsg("……今日、まだ帰りたないねん",900);
   if(!alive(t))return; const drinks=async()=>{ if(!alive(t))return;
   later(()=>toast("🍻 <b>（二軒目。個室の隅、さっきより一つ分近い距離。近づいたのは、席だけじゃなかった。彼の手が、テーブルの端で、私のグラスのすぐ横にあった）</b>"),1200);
   await himMsg("なおってな",1400); if(!alive(t))return; await himMsg("ステージの俺、見てきたやろ",1200); if(!alive(t))return; await himMsg("あの顔と、今の俺、全然ちゃうと思うねん",1300); if(!alive(t))return; await himMsg("…今のほう、なおにしか見せてへん",1400); if(!alive(t))return; await himMsg("……見せたいのも、なおだけやねんけど",1300);
@@ -2529,7 +2529,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("……そこ、なおに使いたいねんけど"); await himVoice("assets/nv-b1.mp3","0:04");
     tNote("（一晩しかない空きを、初日に差し出してくる。……軽いのか、本気の顔してるのか、分からん）");
     tChoices("なおの返信を選んで",[
-      {label:"その一晩、私で埋めていいん？", fn:async()=>{ await tThem("埋めて"); await tThem("……埋めてほしい、が正解やな"); await tThem("夜のほうが、素が出るし。……俺も、なおも"); stepWork(); }},
+      {label:"その一晩、私で埋めていいん？", fn:async()=>{ await tThem("ええよ"); await tThem("……いや、俺がそうしたいねん"); await tThem("夜のほうが、素が出るし。……俺も、なおも"); stepWork(); }},
       {label:"焦らすのも、悪くないけど？", fn:async()=>{ await tThem("焦らされたら、余計に考えるけどな"); await tThem("……なおのこと"); stepWork(); }}
     ]);
   }
@@ -2598,8 +2598,8 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("文字だけやと、足りひん");
     await tThem("声、聞きたい");
     await tThem("…顔も、見たい");
-    await tThem("…最初は、軽い気持ちやったんやけどな");
-    await tThem("…今は、だいぶ違うわ");
+    await tThem("最初は、ほんまに軽い気持ちやってん");
+    await tThem("……今は、ちょっと困ってるわ");
     await tThem("なおは、平気なん？ ……こんな時間に、俺と");
     tNote("（『声、聞きたい』で、気づいたらアルバム開いてた。……選ぶのに時間かかった。いちばん見せたいやつ、どれか迷うくらいには）");
     await new Promise(r=>setTimeout(r,900));
@@ -9383,7 +9383,7 @@ setInterval(upd,900); upd();
   toast("💭 <b>（仕事の話も、隠さず当たり前にしてくれる。その自然さに、ちょっと安心した）</b>");
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
    {label:"一日缶詰なんや。……じゃあ、今のうちに充電しとく",fn:async()=>{ await himMsg("充電、な"); await himMsg("……ほな、明日の俺の分まで、今夜もらっとくわ"); res(); }},
-   {label:"収録中、私のこと思い出したらどうするん",fn:async()=>{ await himMsg("……思い出す前提なんや"); await himMsg("本番前、緊張したら開く画面、決まったとこやねん"); await himMsg("なおとのトーク画面。……内緒やで"); toast("💭 <b>（画面越しに見ていた人の、普通の仕事の話を聞いてる。不思議な感じやった）</b>"); res(); }}
+   {label:"収録中、私のこと思い出したらどうするん",fn:async()=>{ await himMsg("……思い出す前提なんや"); await himMsg("本番前、ちょっと緊張しててな"); await himMsg("なんとなく、なおとのトーク開いてたわ"); await himMsg("……なんでやろな"); toast("💭 <b>（画面越しに見ていた人の、普通の仕事の話を聞いてる。不思議な感じやった）</b>"); res(); }}
   ]); }); if(!alive(t))return;
   await himMsg("…ほんまは、もうちょい話してたいねんけど"); if(!alive(t))return;
   await himMsg("ほな、そろそろ寝るわ"); if(!alive(t))return;
@@ -9402,7 +9402,7 @@ setInterval(upd,900); upd();
   await himMsg("返事打つ時間はなかったけど"); if(!alive(t))return;
   await himMsg("……見たよ、ってことだけは伝えたかってん"); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"おつかれさま。本番、どうやった？",fn:async()=>{ await himMsg("最後の曲な、サビで一瞬、なおの顔浮かんで"); await himMsg("振り、半拍遅れかけたわ"); await himMsg("……出来は、悪くなかったと思う"); toast("💭 <b>（何聞いても、ためらわずに答えてくれる。何度も見てきたはずの仕事の話が、本人から聞くと違って聞こえる）</b>"); res(); }},
+   {label:"おつかれさま。本番、どうやった？",fn:async()=>{ await himMsg("最後の曲な、サビで一瞬、なおの顔浮かんで"); await himMsg("振り、半拍遅れかけたわ"); toast("💭 <b>（何聞いても、ためらわずに答えてくれる。何度も見てきたはずの仕事の話が、本人から聞くと違って聞こえる）</b>"); res(); }},
    {label:"おつかれさま。今日はもう、寝とき",fn:async()=>{ await himMsg("ありがとう"); await himMsg("……寝る前に、声だけ聞きたかったけどな"); await himMsg("我慢するわ。……今日は"); res(); }}
   ]); }); if(!alive(t))return;
   toast("💭 <b>（寝る前、放送日だけ調べた。来週の金曜。……気づいたら、カレンダーに印つけてた。昼の既読の時刻まで、覚えてる自分がおった）</b>");
@@ -12156,7 +12156,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1237"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1238"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
