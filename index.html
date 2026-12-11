@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1239</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1240</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12156,7 +12156,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1239"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1240"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -39295,6 +39295,117 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   return p;
  };
  himVoice._vq1=true;
+})();
+</script>
+
+<script>
+/* ===== LINEPLUS1: his LINE room's + gains the real app's attachment
+   panel. The + used to open v793's two-item panel (photo / location);
+   nao's real LINE (her screenshot) opens a 4-column grid of twelve
+   line-icon items in the keyboard position, the + turning into an x.
+   This layer retires v793's panel (element removed, its + listener
+   stripped by a cloneNode swap of the plus span - face, classes and
+   data-lr1 ride along, so LINERESTYLE1 / v877 never notice) and puts
+   the twelve-item panel below the input bar instead. Items are
+   decorative toasts that name the game's real route where one exists
+   (gift -> his profile, calendar -> the home-screen app); location
+   alone keeps v793's shipped free-chat behaviour verbatim (same gate,
+   same reply flow) so the reskin deletes no working feature - the bar
+   keeps its own photo button, so v793's photo item is not lost either.
+   Close: + again, chat tap, send, back, or any item tap. Opening and
+   closing never move the chat scroll unless it was already pinned to
+   the bottom. His room only; group / friend rooms keep their dead +. ===== */
+(function(){
+ if(window.__lineplus1) return; window.__lineplus1=1;
+ var room=document.querySelector("#line-chat"); if(!room) return;
+ var bar=room.querySelector(".line-input"); if(!bar) return;
+ var chatBox=room.querySelector("#chat");
+ var G="#06c755";
+ function svg(inner,stroke){ return '<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="'+(stroke||G)+'" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>'; }
+ var IC={
+  file: svg('<path d="M6.5 3.5h7L18 8v12.5H6.5z"/><path d="M13.5 3.5V8H18"/>'),
+  contact: svg('<rect x="4" y="3.5" width="16" height="17" rx="2"/><circle cx="12" cy="10" r="2.6"/><path d="M7.3 17.2c.9-2.3 2.6-3.4 4.7-3.4s3.8 1.1 4.7 3.4"/>'),
+  pin: svg('<path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/>'),
+  keep: svg('<path d="M7 4h10v16l-5-3.8L7 20z"/>'),
+  gift: svg('<rect x="3.5" y="7.5" width="17" height="3.8"/><path d="M5 11.3V20h14v-8.7M12 7.5V20"/><path d="M12 7.5c-3.8 0-4.6-3.6-2.4-3.6C11.4 3.9 12 7.5 12 7.5z"/><path d="M12 7.5c3.8 0 4.6-3.6 2.4-3.6C12.6 3.9 12 7.5 12 7.5z"/>'),
+  music: svg('<path d="M9.5 18.3V5.8L19.5 4v12"/><circle cx="7" cy="18.3" r="2.5"/><circle cx="17" cy="16" r="2.5"/>'),
+  cal: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.8h17M8 2.8V6M16 2.8V6"/>'),
+  reserve: svg('<path d="M3.5 12V5A1.5 1.5 0 0 1 5 3.5h11A1.5 1.5 0 0 1 17.5 5v7a1.5 1.5 0 0 1-1.5 1.5h-6l-4.5 3.8v-3.8H5A1.5 1.5 0 0 1 3.5 12Z"/><circle cx="17.6" cy="17.6" r="4.1" fill="#fff"/><path d="M17.6 15.2v2.4l1.7 1.1"/>'),
+  pay: svg('<path d="M4 7.5h12.5M13 4l3.5 3.5L13 11"/><path d="M20 16.5H7.5M11 13l-3.5 3.5L11 20"/>', "#e8443a"),
+  vote: svg('<path d="M4 20.5h16.5"/><path d="M7 20.5v-6M12 20.5V6M17 20.5v-9.5"/>'),
+  sched: svg('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.8h17M8 2.8V6M16 2.8V6"/><path d="M9.2 15.4l2 2 3.8-4"/>', "#7c5cd6"),
+  amida: svg('<path d="M6 3.5v17M12 3.5v17M18 3.5v17M6 8h6M12 12.5h6M6 16.5h6"/>')
+ };
+ var ITEMS=[
+  ["file","ファイル","ファイルは送れないよ"],
+  ["contact","連絡先","連絡先は送れないよ"],
+  ["pin","位置情報",null],
+  ["keep","Keepメモ","Keepメモは使えないよ"],
+  ["gift","LINEギフト","ギフトは彼のプロフィールから送れるよ"],
+  ["music","LINE MUSIC","LINE MUSICは開けないよ"],
+  ["cal","カレンダー","カレンダーはホーム画面から開けるよ"],
+  ["reserve","メッセージ予約","メッセージ予約は使えないよ"],
+  ["pay","送る・受け取る","送る・受け取るは使えないよ"],
+  ["vote","投票","投票は作れないよ"],
+  ["sched","日程調整","日程調整は使えないよ"],
+  ["amida","あみだくじ","あみだくじは使えないよ"]
+ ];
+ var css=document.createElement("style");
+ css.textContent=
+  "#lp1-panel{flex:none;background:#fff;border-top:1px solid transparent;max-height:0;overflow:hidden;transition:max-height .3s ease}"+
+  "#lp1-panel.on{max-height:340px;border-top-color:#e9e9ee}"+
+  "#lp1-panel .lp1-grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:19px;padding:17px 14px 27px}"+
+  "#lp1-panel button{background:none;border:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;font-family:inherit;padding:0;color:#333}"+
+  "#lp1-panel .lp1-ic{display:flex;align-items:center;justify-content:center;height:29px}"+
+  "#lp1-panel .lp1-lb{font-size:11px;color:#333;line-height:1.3;text-align:center}"+
+  "#lp1-panel button:active .lp1-ic{opacity:.5}"+
+  "#line-chat.lp1-open .line-input{padding-bottom:8px!important}"+
+  "#line-chat .line-input>span.v878-plusmark{transition:transform .22s ease}"+
+  "#line-chat .line-input>span.lp1-x{transform:rotate(45deg)}";
+ document.head.appendChild(css);
+ var old=document.querySelector("#v793-panel"); if(old) old.remove();
+ var plus=bar.querySelector("span.v878-plusmark"); if(!plus) return;
+ var fresh=plus.cloneNode(true);
+ plus.parentNode.replaceChild(fresh, plus);
+ plus=fresh;
+ var panel=document.createElement("div"); panel.id="lp1-panel";
+ var html='<div class="lp1-grid">';
+ ITEMS.forEach(function(it){
+  html+='<button type="button" id="lp1-it-'+it[0]+'" data-a="'+it[0]+'"><span class="lp1-ic">'+IC[it[0]]+'</span><span class="lp1-lb">'+it[1]+'</span></button>';
+ });
+ html+='</div>';
+ panel.innerHTML=html;
+ if(bar.nextSibling) room.insertBefore(panel, bar.nextSibling); else room.appendChild(panel);
+ var open=false;
+ function atBottom(){ return !chatBox || (chatBox.scrollHeight-chatBox.scrollTop-chatBox.clientHeight<48); }
+ function setOpen(v){
+  if(v===open) return;
+  var was=atBottom(); open=v;
+  panel.classList.toggle("on",v); room.classList.toggle("lp1-open",v); plus.classList.toggle("lp1-x",v);
+  if(was&&chatBox) setTimeout(function(){ chatBox.scrollTop=chatBox.scrollHeight; },340);
+ }
+ plus.addEventListener("click", function(){ setOpen(!open); });
+ if(chatBox) chatBox.addEventListener("click", function(){ setOpen(false); });
+ var sendBtn=room.querySelector("#line-send"); if(sendBtn) sendBtn.addEventListener("click", function(){ setOpen(false); });
+ var backBtn=room.querySelector("#line-back"); if(backBtn) backBtn.addEventListener("click", function(){ setOpen(false); });
+ panel.addEventListener("click", function(e){
+  var b=e.target&&e.target.closest? e.target.closest("button[data-a]") : null; if(!b) return;
+  var a=b.dataset.a;
+  if(a==="pin"){
+   if(typeof state!=="undefined" && (state._vmCalm||state._vmA2) && chatBox){
+    setOpen(false);
+    var d=document.createElement("div"); d.className="msg me";
+    d.innerHTML='<span class="bub" style="background:#fff;border:1px solid #e5e5ea;color:#111;padding:10px 12px"><span style="display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#06c755" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6.5-5.4-6.5-10.4A6.5 6.5 0 0 1 12 4a6.5 6.5 0 0 1 6.5 6.6C18.5 15.6 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.3"/></svg>現在地</span><span style="display:block;font-size:11px;color:#8e8e93;margin-top:3px">位置情報を送信しました</span></span><span class="meta">'+nowTime()+'</span>';
+    chatBox.appendChild(d); chatBox.scrollTop=chatBox.scrollHeight;
+    clearTimeout(state._replyT); state._replyT=setTimeout(function(){ himReply("（位置情報を送った）"); },1300);
+   } else if(window.toast) toast("位置情報はフリートークで送れるよ");
+   setOpen(false);
+   return;
+  }
+  var item=null; for(var i=0;i<ITEMS.length;i++) if(ITEMS[i][0]===a) item=ITEMS[i];
+  if(item&&item[2]&&window.toast) toast(item[2]);
+  setOpen(false);
+ });
 })();
 </script>
 
