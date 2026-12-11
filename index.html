@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1218</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1219</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1349,7 +1349,7 @@ askChoices("なおの返信を選んで",[
 }
 async function lineSequence2(){ if(!state.started||state._seq2) return; state._seq2=true;
   
-if(state._route==="dating"){ await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「プライベートは本人に任せています」や",1400); await himMsg("「交際の事実はない」とは、言わせへんかった",1300); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("今日かける言うてた電話、こんな形になって、ごめんな",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himVoice("assets/nv-s4.mp3","0:04"); await himMsg("…巻き込んだな。……ごめん",1500); } else { await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「交際の事実はない」や",1400); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); await himVoice("assets/vm-t-bye.mp3","0:03"); }
+if(state._route==="dating"){ await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「プライベートは本人に任せています」や",1400); await himMsg("「交際の事実はない」とは、言わせへんかった",1300); await himMsg("アプリの件は、俺自身のこととして説明する",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("今日、電話するって約束してたのに、こんな形になって、ごめんな",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himVoice("assets/nv-s4.mp3","0:04"); await himMsg("…巻き込んだな。……ごめん",1500); } else { await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「交際の事実はない」や",1400); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); await himVoice("assets/vm-t-bye.mp3","0:03"); }
 toast("💭 <b>（『失う』って言葉を、この人が私に向けて使う日が来るとは。……怖いのは、私も同じやった）</b>");
 askChoices("これから、どうする？",[
 {label:"嘘は、つかずにいこう",fn:()=>ending("open")},
@@ -1386,8 +1386,8 @@ half:{h:"エンディング：半年後、遠くのステージ",t:"『遠くか
 state.ending=kind;
 if(kind==="open"){ await himMsg("うん。……嘘つくほうが、しんどいわ"); await himMsg("事務所の文面な、さっき見せてもろた"); await himMsg("あれは、俺の言葉ちゃう"); await himMsg("短くてもええから、自分の名前で出すわ"); }
 else if(kind==="wait"){ await himMsg("うん、静かにしよ。……今は、な"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("投稿に、コーラの写真が載ったらな"); await himMsg("『今日も、元気でおる』ってことや"); await himMsg("コーラは、毎日飲むから。……怪しまれへんやろ"); }
-else if(kind==="away"){ await himMsg("……わかった。もう、連絡はせえへん"); await himMsg("せめて、これだけ言わせて"); await himMsg("次の日曜まで、待ってみるわ"); await himMsg("それ以上は、約束できへんけど"); }
-else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("後ろの席でも、ステージからは見えてるねん"); await himMsg("歌うのは、続けるから"); }
+else if(kind==="away"){ await himMsg("……わかった。もう、連絡はせえへん"); await himMsg("せめて、これだけ言わせて"); await himMsg("次の日曜までは、何も言わずに待ってみるわ"); await himMsg("それ以上は、約束できへんけど"); }
+else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席の後ろのほうでも、ステージからは見えてるねん"); await himMsg("歌うのは、続けるから"); }
 await himMsg("……ほんまに、ありがとう。な");
 await showPOV(3); const main=$("#v-home"); setHeat(kind==="open"?88:kind==="wait"?45:kind==="half"?55:60);
 addNewsRow("assets/stage.jpg",box.news,"続報 ・ たった今",null);
@@ -12150,7 +12150,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1218"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1219"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -20042,8 +20042,8 @@ window.__applySubOpen605=applySubOpen;
 setInterval(function(){ try{ if(typeof state!=="undefined"&&state._subPublic==="dating") applySubOpen();}catch(e){}},2500);
 async function openTogether(){
 await himMsg("なお、ひとつ、決めたことがある");
-await himMsg("例の垢、開けるわ。……ふたりの、やつ");
-await himMsg("事務所は「任せています」って言うただけ。でも、なかったことには、したくないねん");
+await himMsg("例の垢、開けるわ。……ふたりで使ってるやつ");
+await himMsg("事務所は「プライベートは本人に任せています」って言うただけや。でも、なかったことには、したくないねん");
 await himMsg("鍵、外すんは俺がやる。……ええか？");
 await new Promise(function(res){ askChoices("なおの答えは——",[
 {label:"うん、ふたりで開けよ",fn:function(){ res(); }},
