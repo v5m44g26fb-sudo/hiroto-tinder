@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1183</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1184</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12143,7 +12143,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1183"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1184"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -22089,7 +22089,11 @@ window.__v733inject=inject;
   +"#v738-drawer .bk{position:absolute;inset:0;background:rgba(15,20,25,.45)}"
   +"#v738-drawer .pn{position:absolute;top:0;left:0;bottom:0;width:80%;max-width:320px;background:#fff;box-shadow:2px 0 14px rgba(0,0,0,.18);transform:translateX(-102%);transition:transform .25s ease;padding:20px 18px;overflow-y:auto}"
   +"#v738-drawer.on .pn{transform:translateX(0)}"
-  +"#v738-drawer .mrow{display:flex;align-items:center;gap:16px;padding:13px 2px;font-size:16.5px;font-weight:700;color:#0f1419;cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:inherit}"
+  +"#v738-drawer .mrow{display:flex;align-items:center;gap:18px;padding:14px 2px;font-size:19px;font-weight:700;color:#0f1419;cursor:pointer;background:none;border:none;width:100%;text-align:left;font-family:inherit}"
+  +"#v738-drawer .mrow.srow{font-size:15px;font-weight:400;gap:14px;padding:11px 2px}"
+  +"#v738-drawer .dvdr{border-top:1px solid #eff3f4;margin:12px -18px}"
+  +"#v738-drawer .subwrap{position:relative;display:inline-block;line-height:0}"
+  +"#v738-drawer .subbdg{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;border-radius:999px;background:#1d9bf0;color:#fff;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:center;border:2px solid #fff;padding:0 4px;box-sizing:border-box;pointer-events:none;line-height:1}"
   +"#v738-toast{position:absolute;left:50%;bottom:96px;transform:translateX(-50%);background:#0f1419;color:#fff;font-size:12.5px;padding:8px 14px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:470;white-space:nowrap}";
  document.head.appendChild(st);
  var toastEl=document.createElement("div"); toastEl.id="v738-toast"; view.appendChild(toastEl);
@@ -22118,38 +22122,50 @@ window.__v733inject=inject;
   bm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>',
   list:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>',
   gear:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.2 2.7 2.9-.7 1 2.8 2.9.7-.4 3 2.3 1.9-1.9 2.3 1 2.8-2.9.7-1 2.8-2.9-.7L12 21.2l-1.2-2.7-2.9.7-1-2.8-2.9-.7.4-3L2.1 10.8l1.9-2.3-1-2.8 2.9-.7 1-2.8 2.9.7z" stroke-linejoin="round"/></svg>',
-  lock:'<svg width="13" height="13" viewBox="0 0 24 24" fill="#0f1419"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>'
+  lock:'<svg width="13" height="13" viewBox="0 0 24 24" fill="#0f1419"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 1 1 6 0v3H9z"/></svg>',
+  subsc:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3l1.6 1.7 2.3-.4 1 2.1 2.2.8-.3 2.3 1.4 1.9-1.4 1.9.3 2.3-2.2.8-1 2.1-2.3-.4L12 20.9l-1.6-1.7-2.3.4-1-2.1-2.2-.8.3-2.3L3.8 12.5l1.4-1.9-.3-2.3 2.2-.8 1-2.1 2.3.4z"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6" stroke-linecap="round"/></svg>',
+  tel:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linejoin="round"><path d="M5.2 3.8h3.4l1.7 4.3-2.3 1.7a12.5 12.5 0 0 0 6.2 6.2l1.7-2.3 4.3 1.7v3.4a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.2 5.9a2 2 0 0 1 2-2.1z"/></svg>',
+  comm:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.3" r="3.4"/><path d="M3.2 19.6c.8-3.2 3-4.9 5.8-4.9s5 1.7 5.8 4.9"/><path d="M15.8 5.3a3.4 3.4 0 0 1 0 6.1M18.3 15.2c1.4.8 2.3 2.2 2.7 4.4"/></svg>',
+  space:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="2.8" width="6" height="11" rx="3"/><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.6v3.2M9 20.8h6"/></svg>',
+  studio:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linejoin="round"><path d="M12 2.7c2.9 1.9 4.6 5.1 4.6 8.9l-4.6 4.6-4.6-4.6c0-3.8 1.7-7 4.6-8.9z"/><circle cx="12" cy="9.2" r="1.9"/><path d="M7.5 12.6c-1.2 1-2 2.6-2.3 4.5l3-.8M16.5 12.6c1.2 1 2 2.6 2.3 4.5l-3-.8"/><path d="M10.2 18.4c.3 1.1.9 2 1.8 2.8.9-.8 1.5-1.7 1.8-2.8"/></svg>',
+  grok:'<svg width="21" height="21" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2" fill="#0f1419"/><path d="M8.2 15.8L15.8 8.2" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg>',
+  gearS:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8l1.2 2.7 2.9-.7 1 2.8 2.9.7-.4 3 2.3 1.9-1.9 2.3 1 2.8-2.9.7-1 2.8-2.9-.7L12 21.2l-1.2-2.7-2.9.7-1-2.8-2.9-.7.4-3L2.1 10.8l1.9-2.3-1-2.8 2.9-.7 1-2.8 2.9.7z" stroke-linejoin="round"/></svg>',
+  help:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0f1419" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.8"/><path d="M9.5 9.4A2.6 2.6 0 1 1 12 12v1.3"/><circle cx="12" cy="16.9" r=".5" fill="#0f1419" stroke="none"/></svg>'
  };
  function renderDrawer(){
   var un=unlocked();
   var fol=(document.querySelector("#x-fol-n")||{}).textContent||"189";
-  var subTop='<img loading="lazy" decoding="async" id="v738-sub-ava" src="assets/cafe-latte.jpg" width="34" height="34" alt="" style="border-radius:50%;object-fit:cover;cursor:pointer">';
-  var subRow=un?'<button class="mrow" id="v738-sub-row"><img loading="lazy" decoding="async" src="assets/cafe-latte.jpg" width="26" height="26" alt="" style="border-radius:50%;object-fit:cover"><span>サブ垢 @nao_ura</span>'+(state._subPublic?"":IC.lock)+'</button>':"";
+  var subTop='<span class="subwrap"><img loading="lazy" decoding="async" id="v738-sub-ava" src="assets/cafe-latte.jpg" width="34" height="34" alt="" style="border-radius:50%;object-fit:cover;cursor:pointer"><span class="subbdg">1</span></span>';
   drawer.innerHTML='<div class="bk"></div><div class="pn">'
    +'<div style="display:flex;align-items:flex-start">'
-   +'<img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" width="52" height="52" alt="" style="border-radius:50%;object-fit:cover">'
+   +'<img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" width="60" height="60" alt="" style="border-radius:50%;object-fit:cover">'
    +'<span style="margin-left:auto;display:flex;align-items:center;gap:10px">'+subTop
-   +'<button id="v738-dots" style="width:34px;height:34px;border-radius:50%;border:1.6px solid #0f1419;background:#fff;font-size:15px;font-weight:900;cursor:pointer;line-height:1">…</button></span></div>'
-   +'<div style="font-size:18px;font-weight:900;margin-top:10px">なお</div>'
-   +'<div style="color:#536471;font-size:13.5px">@nao_0324</div>'
-   +'<div style="font-size:13.5px;margin-top:9px"><b>96</b> <span style="color:#536471">フォロー中</span>　<b>'+fol+'</b> <span style="color:#536471">フォロワー</span></div>'
-   +'<div style="border-top:1px solid #eff3f4;margin:14px -18px 4px"></div>'
+   +'<button id="v738-dots" style="width:34px;height:34px;border-radius:50%;border:1.6px solid #0f1419;background:#fff;color:#0f1419;font-size:15px;font-weight:900;cursor:pointer;line-height:1">…</button></span></div>'
+   +'<div style="font-size:19px;font-weight:900;margin-top:10px">なお</div>'
+   +'<div style="color:#536471;font-size:14.5px;margin-top:1px">@nao_0324</div>'
+   +'<div style="font-size:14.5px;margin-top:9px"><b>96</b> <span style="color:#536471">フォロー中</span>　<b>'+fol+'</b> <span style="color:#536471">フォロワー</span></div>'
+   +'<div style="margin-top:6px"></div>'
    +'<button class="mrow" id="v738-prof">'+IC.prof+'<span>プロフィール</span></button>'
-   + subRow
-   +'<button class="mrow" id="v738-bm">'+IC.bm+'<span>ブックマーク</span></button>'
+   +'<button class="mrow" id="v738-subsc">'+IC.subsc+'<span>サブスクリプション</span></button>'
+   +'<button class="mrow" id="v738-hist">'+IC.bm+'<span>履歴</span></button>'
+   +'<button class="mrow" id="v738-tel">'+IC.tel+'<span>通話</span></button>'
+   +'<button class="mrow" id="v738-comm">'+IC.comm+'<span>コミュニティ</span></button>'
    +'<button class="mrow" id="v738-list">'+IC.list+'<span>リスト</span></button>'
-   +'<button class="mrow" id="v738-gear">'+IC.gear+'<span>設定とプライバシー</span></button>'
+   +'<button class="mrow" id="v738-space">'+IC.space+'<span>スペース</span></button>'
+   +'<button class="mrow" id="v738-studio">'+IC.studio+'<span>クリエイタースタジオ</span></button>'
+   +'<div class="dvdr"></div>'
+   +'<button class="mrow srow" id="v738-grok">'+IC.grok+'<span>Grok Botをお試しください</span></button>'
+   +'<button class="mrow srow" id="v738-gear">'+IC.gearS+'<span>設定とプライバシー</span></button>'
+   +'<button class="mrow srow" id="v738-help">'+IC.help+'<span>ヘルプセンター</span></button>'
    +'</div>';
   drawer.querySelector(".bk").addEventListener("click", closeDrawer);
   var prof=drawer.querySelector("#v738-prof");
   if(prof) prof.addEventListener("click", function(){ closeDrawer(); var b=view.querySelector('[data-xtab="me"]'); if(b) b.click(); });
-  var sr=drawer.querySelector("#v738-sub-row");
-  if(sr) sr.addEventListener("click", openSub);
   var sa=drawer.querySelector("#v738-sub-ava");
-  if(sa) sa.addEventListener("click", function(){ if(un) openSub(); else toast("🔒 サブ垢はまだ開けないよ"); });
+  if(sa) sa.addEventListener("click", function(){ openSub(); });
   var dots=drawer.querySelector("#v738-dots");
   if(dots) dots.addEventListener("click", function(){ toast("アカウントは2つ（本垢とサブ垢）だよ"); });
-  ["#v738-bm","#v738-list","#v738-gear"].forEach(function(sel){
+  ["#v738-subsc","#v738-hist","#v738-tel","#v738-comm","#v738-space","#v738-studio","#v738-grok","#v738-gear","#v738-help"].forEach(function(sel){
    var b=drawer.querySelector(sel);
    if(b) b.addEventListener("click", function(){ toast("この画面はまだ飾りだよ"); });
   });
