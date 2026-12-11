@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1186</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1187</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2566,7 +2566,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("眠れへん夜に聴く曲、決まってる？");
     await tThem("俺のは、自分の曲ちゃうねん");
     await tThem("……誰にも、言うたことないやつ");
-    tNote("（夜の話題に、わざと寄せてきてる。分かってるのに、乗ってしまう）");
+    tNote("（夜の話題に、わざと寄せてきてる。分かってるのに、部屋の明かり、少し落とした）");
     tChoices("なおの返信を選んで",[
       {label:"大翔の投稿、遡ってる", fn:async()=>{ await tThem("曲やなくて、俺なんや"); await tThem("…遡った先で、手が止まった写真、あるやろ"); stepNight2(); }},
       {label:"じゃあ交換。私の眠れへん夜の曲、送る", fn:async()=>{ await tThem("……交換な"); await tThem("送られたら、俺も送る"); await tThem("俺の、聴いて寝られへんくなっても、知らんで"); stepNight2(); }}
@@ -2584,7 +2584,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("…最初は、軽い気持ちやったんやけどな");
     await tThem("…今は、だいぶ違うわ");
     await tThem("なおは、平気なん？ ……こんな時間に、俺と");
-    tNote("（声が聞きたい、の一言で、気づいたら送る写真を選んでた。……選ぶのに、時間かかった）");
+    tNote("（『声、聞きたい』で、気づいたらアルバム開いてた。……選ぶのに時間かかった。いちばん見せたいやつ、どれか迷うくらいには）");
     await new Promise(r=>setTimeout(r,900));
     (function(){ try{pop();}catch(e){} const d=document.createElement("div"); d.className="t-bub me"; d.style.padding="6px"; d.innerHTML='<img loading="lazy" decoding="async" src="assets/nao-send.jpg" alt="" style="width:190px;max-width:100%;border-radius:12px;display:block">'; const tc=document.getElementById("tchat"); tc.appendChild(d); tc.scrollTop=99999; })();
     await tTyping(2400);
@@ -2594,13 +2594,13 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("……ないって、言って"); await himVoice("assets/nv-s6.mp3","0:03");
     await tThem("…他の誰にも、見せんなよ");
     await tThem("…それ、俺だけにしといて");
-    tNote("（送って、よかった。そう思った。……思ってしまった）");
+    tNote("（送る前に、三回見直した。送信のボタン、指が震えて一回押し損ねた。……それでも、送った）");
     await tTyping(2600);
     await tThem("…俺も、送る");
     await tThem("さっき風呂上がりに、撮ったやつ");
     await tPhoto("assets/hiroto-send.jpg");
     await tThem("…見たら、消してな");
-    tNote("（心臓がうるさい。……保存、した）");
+    tNote("（『見たら消して』って言われて、真っ先に保存した。……伏せた画面の裏で、まだそこにいる気がした）");
     await tTyping(2100);
     await tThem("…いや、やっぱええわ");
     await tThem("なおには、持っといてほしい");
@@ -2616,7 +2616,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("…ほんまは、もっとあるねん");
     await tThem("…今夜は、ここまで。続きは、会えたら");
     await tThem("…会えたら、の続きは、もっと近くで、な");
-    tNote("（『もっと近く』がどういう距離か。分かってて、言ってる。……分かってて、聞いてる）");
+    tNote("（『もっと近く』って、どの距離のことか。聞き返せなかった。……聞き返したら、ほんまの答えが返ってくる気がしたから）");
     tNote("（入力中が、点いて、消えて、また点いた。……『会いたい』って打つだけやのに、そんなに迷うんや、この人）");
     tChoices("なおの返信を選んで",[
       {label:"夜にそれは反則。…もっと、見せて", fn:async()=>{ await tTyping(1800); await tThem("…見せたやろ"); await tThem("次は、なおが見せてな"); stepFirstNight(); }},
@@ -2630,7 +2630,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("…終電、もうない時間やけど");
     await tThem("それでも、来てほしいねん。……今");
     await tThem("…来たら、帰す気ないけどな"); await himVoice("assets/nv-s7.mp3","0:03");
-    tNote("（行くかどうかは、私が決める。……決めるまでもなく、もう支度してた）");
+    tNote("（行くかどうかは、私が決める。……決める前に、もう靴、履いてた）");
     tNote("駅の柱の陰。黒キャップを深く被った男が、私に気づいて、小さく手を上げた");
     await new Promise(r=>setTimeout(r,2100));
     tNote("（目が合った瞬間、分かった。……何百回も画面で見た顔が、ほんまに目の前にいる）");
@@ -2641,19 +2641,19 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await new Promise(r=>setTimeout(r,2100));
     tNote("一軒目に入る前に寄ったコンビニで、彼は迷わずコーラを2本取った。『なおも、こっちやろ』——プロフィールの好物まで、覚えられてた");
     await new Promise(r=>setTimeout(r,2100));
-    tNote("店までの路地、人が来るたび、彼は私を壁側に回した。守るみたいに、囲うみたいに");
+    tNote("店までの路地、人が来るたび、彼は黙って私を壁側に回した。背中に回された手は、触れるか触れへんかのとこで、ずっと止まってた");
     await new Promise(r=>setTimeout(r,2100));
-    tNote("（二軒目、隣に座った彼の膝が、ずっと触れてた。離す気は、どっちにもなかった）");
+    tNote("（二軒目、カウンターの隣同士。彼の膝が当たってた。狭い店やから、って言い訳はあったのに、どっちも離れへんかった）");
     await new Promise(r=>setTimeout(r,2100));
-    tNote("二軒目を出たあと、彼は私の袖口を、帰り道の全部で、離さなかった。手は、繋がへんかったのに");
+    tNote("二軒目を出たあと、彼は私の袖口を掴んだままやった。手は繋がへん。……せやのに、袖口のほうが、ずっと離されへんかった");
     await new Promise(r=>setTimeout(r,1900));
     tNote("終電は、最初からなかった。帰る理由も、もうなかった");
     await new Promise(r=>setTimeout(r,1900));
     tNote("（『帰る』って言葉は、どっちの口からも出てこなかった）");
     await new Promise(r=>setTimeout(r,1900));
-    tNote("（顔が近かった。避けなかった。……それだけは、覚えてる）");
+    tNote("（顔が近かった。彼の手が壁について、逃げ道はなかった。……探しもしなかったけど）");
     await new Promise(r=>setTimeout(r,1900));
-    tNote("（息が届く距離で、彼は少しだけ笑って、『…帰す気、なくなった』って言った）");
+    tNote("（息が届く距離。彼は笑わなかった。私の髪留めに触れた指が、少しだけ震えてて、『…帰す気、なくなった』って、やっと言うた）");
     await new Promise(r=>setTimeout(r,1900));
     tNote("（……気づいたら、朝だった）");
     await new Promise(r=>setTimeout(r,1700));
@@ -2665,7 +2665,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("…起きたら、ベッドの横に、なおの髪留めあった");
     await tThem("返すけどな");
     await tThem("……返すだけじゃ、終わらせへんけど");
-    tNote("（忘れ物ひとつで、次が決まってしまった。……わざとじゃ、ないけど。ほんまに、わざとじゃないけど）");
+    tNote("（髪留め、昨夜のどこかで落ちたんやろな。……わざとじゃ、ないけど。取りに行く理由ができたのは、ほんま）");
     await tThem("…また会いたいねん");
     await tThem("髪留め、預かったままのほうが、俺は落ち着くけど");
     await tThem("…なおは、どうしたい？");
@@ -4028,7 +4028,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    {k:"mgr",t:"何かあったんか"},
    {k:"him",t:"なんもないです"},
    {k:"mono",t:"（なんもないわけ、ないやろ）"},
-   {k:"mono",t:"（椅子から落ちかけてた上着、掛け直した。……こういうことしか、できひん）"},
+   {k:"mono",t:"（椅子から落ちかけてた上着、掛け直した。……肩に触れそうで、寸前で上着だけにした）"},
    {k:"draft",t:"このあと、終電なくなったら、どうする？"},
    {k:"mono",t:"（帰したくない、が本音やった）"},
    {k:"mono",t:"（聞けへんかった。聞いたら、引かれる気がして）"},
@@ -4093,9 +4093,9 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    {k:"note",t:"10月5日（日）2:14"},
    {k:"mono",t:"（眠られへん。……隣で、寝息が聞こえる）"},
    {k:"mono",t:"（近い。……寝返りで、もっと近くなった）"},
-   {k:"mono",t:"（寝言みたいなん、言うた。……聞き取られへんかった）"},
+   {k:"mono",t:"（寝言で、何か言うた。……俺の名前やったら、どうしよ、って思った自分がおった）"},
    {k:"mono",t:"（寝顔、近すぎる。……触れんとこう、って決めたのに）"},
-   {k:"mono",t:"（指先だけ、髪に触れた。……起きひんかった）"},
+   {k:"mono",t:"（指先だけ、髪に触れた。……起きひんかった。起きひんかったのに、手、引くのが遅れた）"},
    {k:"mono",t:"（起こしたら、あかん。……分かってる）"},
    {k:"mono",t:"（この距離のまま、朝まで起きてるのも、悪ないな）"},
    {k:"draft",t:"今日は、ありがとう"},
@@ -4170,7 +4170,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    await himMsg("…なぁ、なお。さっき言いかけたこと"); if(!alive(t))return;
    await himMsg("切る前に言うたら、帰られへんくなるから、やめとく"); if(!alive(t))return;
    await himMsg("…次、会えたときに言うわ"); if(!alive(t))return;
-   const finI=()=>{ toast("🌙 <b>（昼間、あんなに決めたのに。30秒の約束ひとつで、また全部揺らいでしまう夜）</b>"); later(()=>{ if(alive(t)) chapter(4); },2400); };
+   const finI=()=>{ toast("🌙 <b>（切ったあとも、耳が熱かった。最後に聞いた息の音が、なかなか離れへんかった。……30秒の約束は、最初から守る気のない約束やった）</b>"); later(()=>{ if(alive(t)) chapter(4); },2400); };
    askChoices("なおの返信を選んで",[
     {label:"おやすみ。…また明日",fn:async()=>{ if(!alive(t))return; await himMsg("おやすみ。夢に出たら、ごめんな"); finI(); }},
     {label:"切るの、あと少しだけ待って",fn:async()=>{ if(!alive(t))return; await himMsg("…俺もや。切りたいわけ、ないやろ"); if(!alive(t))return; await himMsg("ほな、切る理由が見つかるまで、繋いどく"); if(!alive(t))return; await himMsg("…先に寝たほうが、負けな"); finI(); }},
@@ -4183,7 +4183,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    await himMsg("30秒の約束、今日からやったんやけどな"); if(!alive(t))return;
    await himMsg("…用事は、ないねん。声、聞きたかっただけ"); if(!alive(t))return;
    await himMsg("明日は、出てな。……おやすみ"); if(!alive(t))return;
-   toast("🌙 <b>（出られなかった電話の明かりが、しばらく枕元に残った。約束、したばっかりやったのに）</b>");
+   toast("🌙 <b>（出られなかった電話の明かりが、暗い部屋でしばらく光ってた。……出なかったくせに、消えるまで見てた）</b>");
    later(()=>{ if(alive(t)) chapter(4); },2400);
  };
 
@@ -6182,7 +6182,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
    await himMsg("…おやすみ。……いい夢、見てな"); if(!alive(t))return;
    await himMsg("電話、30秒過ぎてるけど"); if(!alive(t))return;
    await himMsg("…今日は、特別や。明日の前やから"); if(!alive(t))return;
-   toast("🍁 <b>（あの電話の日から、ずっと落ち着かんままや。30秒の約束は、もう名ばかり。それでも明日が、やけに待ち遠しい）</b>");
+   toast("🍁 <b>（明日の服、もう決めた。早いって分かってる。……電話の向こうの『おやすみ』が、今日はやけに近く聞こえた）</b>");
   }
   var _ch=window.chapter;
   window.chapter=async function(n){
@@ -9429,7 +9429,7 @@ setInterval(upd,900); upd();
   await himMsg("12時、駅の柱のとこで"); if(!alive(t))return;
   await himMsg("俺、先に着いて待っとく"); if(!alive(t))return;
   await himMsg("店、個室にしといたで。ゆっくり話せると思って"); if(!alive(t))return;
-  toast("💭 <b>（個室、って。……二人きりで、ゆっくり、ってこと？）</b>");
+  toast("💭 <b>（個室、って言葉だけ、頭に残った。……二人きりで、扉の閉まる部屋ってことやろ、それ）</b>");
   await new Promise(r=>setTimeout(r,2400)); if(!alive(t))return;
   await himMsg("あと、コーラ買っとくわ"); if(!alive(t))return;
   await himMsg("なおの分。……冷えたやつ"); if(!alive(t))return;
@@ -9437,7 +9437,7 @@ setInterval(upd,900); upd();
    {label:"楽しみすぎて、眠れへんかも",fn:async()=>{ await himMsg("…俺もやで",1900); await himMsg("明日、ちゃんと待っとく"); res(); }},
    {label:"柱のとこ、先に見つけるのは私やで",fn:async()=>{ await himMsg("言い切るな笑"); await himMsg("……見つけられたら、俺の負けでええわ"); await himMsg("負けたら、コーラ奢るし"); res(); }}
   ]); }); if(!alive(t))return;
-  toast("💭 <b>（結局、2時を回っても眠れへんかった。明日また会える、ただそれだけで）</b>");
+  toast("💭 <b>（結局、2時を回っても眠れへんかった。明日の服、出しては畳んで、また出して。……保存した写真、もう一回だけ開いた）</b>");
  }
  var _chSus=window.chapter;
  window.chapter=async function(n){
@@ -10471,6 +10471,7 @@ setInterval(upd,900); upd();
   await himMsg("距離を置こう言い出したんは、俺や",1100); if(!alive(t))return;
   await himMsg("せやのに、帰りの電車一本分で、もう覆りかけてる",1400); if(!alive(t))return;
   await himMsg("…近くにおったら、また手、止められへん気がして",1300); if(!alive(t))return;
+   await himMsg("今日も、ポケットの中で、ずっと握ってた",1200); if(!alive(t))return;
   const confess=async()=>{ if(!alive(t))return;
    if(!canDate()){ await himMsg("…ごめんな",1200); if(!alive(t))return;
     await himMsg("今の、なしで",1000); if(!alive(t))return;
@@ -10514,10 +10515,10 @@ setInterval(upd,900); upd();
   await himMsg("誰にも見られへん、はずの場所",1000); if(!alive(t))return;
   await himMsg("…ここやったら、帽子も外せる",1000); if(!alive(t))return;
   later(()=>toast("☕ <b>（雨の昼、映画のあと。個室のカフェ。帽子とマスクを外した彼は、向かいの席から、断りもなく隣に移ってきた）</b>"),2600);
-  later(()=>toast("💭 <b>（隣に座ったら、膝が触れた。彼は気づいてへんふりをして、私は離れるふりをしなかった）</b>"),5200);
+  later(()=>toast("💭 <b>（隣に座ったら、膝が触れた。彼はメニューを開くふりをして、私はコップを取るふりをして、どっちも離れへんかった）</b>"),5200);
   later(()=>toast("💭 <b>（マロンの写真で笑う横顔。…この笑い方、他の誰にも見せたくない）</b>"),8000);
-  later(()=>toast("💭 <b>（席を立つ直前、腕を引かれた。振り向いたら、思ってたよりずっと顔が近かった。……何もしないまま、笑って離れた）</b>"),10900);
-  later(()=>toast("💭 <b>（引かれた腕は、そのまま離されへんかった。……少しだけ、そのままにしといた）</b>"),13600);
+  later(()=>toast("💭 <b>（席を立つ直前、腕を引かれた。振り向いたら、思ってたよりずっと顔が近かった。彼の視線が、一瞬だけ下に落ちて、すぐ逸れた）</b>"),10900);
+  later(()=>toast("💭 <b>（引かれた腕、離すまでが長かった。彼の指が、最後に少しだけ力を抜いて、名残みたいに滑って離れた）</b>"),13600);
   meMsg("あ、そういえば。来週、会社の飲み会入ったわ"); if(!alive(t))return;
   await himMsg("…なあ",2600); if(!alive(t))return;
   await himMsg("その飲み会、男もおるん？",1200); if(!alive(t))return;
@@ -10531,7 +10532,7 @@ setInterval(upd,900); upd();
    {label:"焼きすぎ笑",fn:async()=>{ if(!alive(t))return; await himMsg("笑わんで",900); if(!alive(t))return; await himMsg("…嘘ちゃうねん。心配なんは、ほんまや",1100); fin4(); }}
   ]);
   async function fin4(){ if(!alive(t))return;
-   later(()=>toast("🌆 <b>（夕方の駅前。人混みに紛れて、指だけ絡めた。改札の前で、やっと離した）</b>"),600);
+   later(()=>toast("🌆 <b>（夕方の駅前。人混みに紛れて、指だけ絡めた。改札の前、離すときに彼の小指だけ、最後まで残ってた）</b>"),600);
    later(()=>toast("💭 <b>（行かな、って言いながら、彼は改札から一歩も動かんかった。……私も、動けなかった）</b>"),1250);
    later(()=>toast("💭 <b>（帰りの電車。さっきまで絡めてた指が、膝の上で所在なさそうやった）</b>"),1900);
    await himMsg("今日は、ここで解散",1500); if(!alive(t))return;
@@ -12147,7 +12148,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1186"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1187"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12731,7 +12732,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   await himMsg("今夜は、帰す自信、ないわ",1100); if(!alive(t))return;
   await himMsg("…冗談、半分だけ",900); if(!alive(t))return;
   await himMsg("残り半分は、映画のあとで確かめて",1000); if(!alive(t))return;
-  toast("🎃 <b>（誰にも言えない二週間は、穏やかな顔して、思ったよりずっと近かった）</b>");
+  toast("🎃 <b>（映画は、ほとんど頭に入らんかった。暗い部屋、隣の肩の近さと、マロンの寝息だけ、やけに覚えてる）</b>");
  }
  var _chDm=window.chapter;
  window.chapter=async function(n){
@@ -14612,12 +14613,12 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
   "炎上が日常に変わるまで、一週間かかった。",
   "事務所の「プライベートは本人に任せています」という発表は、今もそのまま。彼のInstagramは、何事もなかったみたいに、通常運転に戻っている。",
   "でも、夜になると、LINEのいちばん上が光る。",
-  "「…おつかれ」「なお、明日も仕事？」——そんな短いやり取りが続く。付き合っても、夜に交わす話は、案外変わらないらしい。",
+  "「…おつかれ」「なお、明日も仕事？」——そんな短いやり取りが続く。変わったのは終わり方で、『おやすみ』を送ったあと、もう一通だけ来る夜が増えた。中身は大したことない。終わらせたくないだけの、一通。",
   "バレる前の二人と、することは変わらない。違うのは、もう「名前のないもの」じゃない、それだけ。",
   "明日は、恋人になって初めての休日。前の夜、彼が短く送ってきた。『傘、明日も持ってくわ』",
   "彼女の傘は、まだ彼の玄関にある。返せば終わってしまう気がして、彼は一度も返そうとしなかった。",
   "『……もう、返さんとこかな』『なんで』『返したら、次に来る理由、考えなあかんやろ』",
-  "会えば、相変わらず帰すのが下手なまま。『…あと少しだけ』が、二人の合言葉みたいになっていた。",
+  "会えば、相変わらず帰すのが下手なまま。改札の前で『…あと少しだけ』、玄関の前で『…あと少しだけ』。その少しが、毎回いちばん長かった。",
   "全部を公表したわけじゃない。それでも、二人の関係を、曖昧なままにする必要はもうなかった。"
  ];
  var ov=document.createElement("div"); ov.id="tep-ov";
