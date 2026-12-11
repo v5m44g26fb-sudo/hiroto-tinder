@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1181</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1182</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12143,7 +12143,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1181"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1182"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12757,7 +12757,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   localStorage.removeItem("r5-fullreset");
   var KEYS=["r5-resume-v1","r5-noti","r5-noti-rk","r5-noti-seen","r5-noti4-mig","r5-mynotes",
    "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1",
-   "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1",
+   "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1","hiroto_xdel_v1","hiroto_xpin_v1",
    "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
   for(var i=0;i<KEYS.length;i++){ try{ localStorage.removeItem(KEYS[i]); }catch(e){} }
   for(var j=localStorage.length-1;j>=0;j--){ var k=localStorage.key(j); if(k&&k.indexOf("r5-slot-")===0){ try{ localStorage.removeItem(k); }catch(e){} } }
@@ -23504,7 +23504,9 @@ try{
   unmute:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.4 6a9 9 0 0 1 0 12"/></svg>',
   block:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M5.8 5.8l12.4 12.4"/></svg>',
   flag:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5c4-2 7 2 14 0v9c-7 2-10-2-14 0"/></svg>',
-  dots:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>'};
+  dots:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>',
+  del:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9.5 7V4.8A1.3 1.3 0 0 1 10.8 3.5h2.4a1.3 1.3 0 0 1 1.3 1.3V7"/><path d="M6.7 7l.9 12.2a1.5 1.5 0 0 0 1.5 1.3h5.8a1.5 1.5 0 0 0 1.5-1.3l.9-12.2"/><path d="M10 11v5.5M14 11v5.5"/></svg>',
+  pin:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3.5h5V10l2.3 3.1a1 1 0 0 1-.8 1.6H8a1 1 0 0 1-.8-1.6L9.5 10z"/><path d="M12 14.7V21"/></svg>'};
  function notify(msg){
   if(typeof toast==="function"){ toast(msg); return; }
   var vx=document.querySelector("#v-x"); if(!vx) return;
@@ -23540,6 +23542,16 @@ try{
    b.innerHTML=icon+"<span></span>"; b.querySelector("span").textContent=label;
    b.addEventListener("click",function(e){ e.stopPropagation(); fn(); });
    card.appendChild(b);
+  }
+  if(curHandle==="@nao_0324"){
+   row(IC.del,"ポストを削除",true,function(){ var p=curPost; closeSheet(); if(p&&typeof window.__xConfirmDelete==="function") window.__xConfirmDelete(p); else if(p) p.remove(); });
+   if(window.__xOwnPin&&window.__xOwnPin.isPinned(curPost)) row(IC.pin,"固定を解除する",false,function(){ var p=curPost; closeSheet(); if(p&&typeof window.__xUnpinPost==="function") window.__xUnpinPost(p); });
+   else row(IC.pin,"プロフィールに固定する",false,function(){ var p=curPost; closeSheet(); if(p&&typeof window.__xPinPost==="function") window.__xPinPost(p); });
+   var c2=document.createElement("button"); c2.id="v761-cancel"; c2.textContent="キャンセル";
+   c2.addEventListener("click",function(e){ e.stopPropagation(); closeSheet(); });
+   card.appendChild(c2);
+   sheet.classList.add("on");
+   return;
   }
   var h=curHandle||"このアカウント";
   if(muted[curHandle]) row(IC.unmute,h+" のミュートを解除",false,function(){ delete muted[curHandle]; applyVisibility(); closeSheet(); notify(h+" のミュートを解除しました"); });
@@ -38031,6 +38043,108 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    },900);
   }catch(err){}
  },false);
+})();
+</script>
+<script>
+/* ===== XOWNMENU1: her own X posts get the real app's own-post menu on every
+   surface. v761 used to give her @nao_0324 posts the other-person sheet
+   (follow / mute / block / report); v761 now branches to an own menu for
+   her handle, and this layer supplies the persistent state behind it.
+   Pin: hiroto_xpin_v1 holds the pinned post's key (handle|text, the v980
+   convention); __xPinPost is replaced with a persistent version and
+   __xUnpinPost / __xOwnPin are added, so the v131 profile menu and the
+   X detail menu (which call the same hooks) gain persistence too. The
+   pinned post is kept at the top of #x-me-posts with a pin label; if it
+   only exists outside the profile, a copy is placed there (the original
+   stays where it was). Delete: __xDeletePost is wrapped so a confirmed
+   delete also records a tombstone in hiroto_xdel_v1, and re-rendered
+   copies (v406 seeds, the timeline seed post, story posts) are removed
+   again on scan - a delete survives reloads. A text that is back in
+   hiroto_xmine_v1 (she posted the same text again) is exempt and its
+   tombstone is dropped. Other-person menus are untouched. ===== */
+(function(){
+ if(window.__xOwnMenu1) return; window.__xOwnMenu1=true;
+ var ME="@nao_0324", DELKEY="hiroto_xdel_v1", PINKEY="hiroto_xpin_v1", MINEKEY="hiroto_xmine_v1";
+ function loadDel(){ try{ var a=JSON.parse(localStorage.getItem(DELKEY)||"[]"); return Array.isArray(a)?a.filter(function(x){ return typeof x==="string"&&x; }):[]; }catch(e){ return []; } }
+ function saveDel(a){ try{ localStorage.setItem(DELKEY, JSON.stringify(a.slice(0,60))); }catch(e){} }
+ function loadPin(){ try{ return localStorage.getItem(PINKEY)||""; }catch(e){ return ""; } }
+ function savePin(k){ try{ if(k) localStorage.setItem(PINKEY,k); else localStorage.removeItem(PINKEY); }catch(e){} }
+ function loadMine(){ try{ var a=JSON.parse(localStorage.getItem(MINEKEY)||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+ function handleOf(post){ var hd=post&&post.querySelector?post.querySelector(".hd"):null; if(!hd) return ""; var m=(hd.textContent||"").match(/@[A-Za-z0-9_.]+/); return m?m[0]:""; }
+ function textOf(post){ var tx=post&&post.querySelector?post.querySelector(".tx"):null; return tx?tx.textContent.trim():""; }
+ function keyOf(post){ if(!post||!post.querySelector) return ""; if(handleOf(post)!==ME) return ""; var t=textOf(post); return t?ME+"|"+t:""; }
+ var PIN_SVG='<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-1px"><path d="M9.5 3.5h5V10l2.3 3.1a1 1 0 0 1-.8 1.6H8a1 1 0 0 1-.8-1.6L9.5 10z"/><path d="M12 14.7V21"/></svg> 固定したポスト';
+ function mkLabel(){ var lb=document.createElement("div"); lb.className="pin-label"; lb.style.cssText="font-size:11.5px;color:#71767b;padding:2px 0"; lb.innerHTML=PIN_SVG; return lb; }
+ function applyPin(){
+  var mine=document.querySelector("#x-me-posts"); if(!mine) return;
+  var key=loadPin(); if(!key) return;
+  var target=null;
+  mine.querySelectorAll(".post").forEach(function(p){ if(!target&&keyOf(p)===key) target=p; });
+  if(target&&!target.hasAttribute("data-xpin-clone")){
+   mine.querySelectorAll("[data-xpin-clone]").forEach(function(x){ if(keyOf(x)===key) x.remove(); });
+  }
+  if(!target){
+   var src=null;
+   document.querySelectorAll("#v-x .post").forEach(function(p){ if(!src&&keyOf(p)===key&&!p.closest("#x-me-posts")) src=p; });
+   if(!src) return;
+   mine.querySelectorAll("[data-xpin-clone]").forEach(function(x){ x.remove(); });
+   target=src.cloneNode(true);
+   target.setAttribute("data-xpin-clone","1");
+   target.removeAttribute("data-v761");
+   var dots=target.querySelector(".v761-dots"); if(dots) dots.remove();
+   var pm=target.querySelector(".post-menu"); if(pm) pm.remove();
+   target.style.display=""; target.style.opacity="";
+   mine.prepend(target);
+  }
+  if(mine.firstElementChild!==target||!target.querySelector(".pin-label")){
+   mine.querySelectorAll(".pin-label").forEach(function(x){ x.remove(); });
+   target.prepend(mkLabel());
+   mine.prepend(target);
+  }
+ }
+ function clearPinVisual(){
+  var mine=document.querySelector("#x-me-posts"); if(!mine) return;
+  mine.querySelectorAll(".pin-label").forEach(function(x){ x.remove(); });
+  mine.querySelectorAll("[data-xpin-clone]").forEach(function(x){ x.remove(); });
+ }
+ window.__xPinPost=function(post){
+  var key=keyOf(post); if(!key) return;
+  savePin(key); applyPin();
+  if(typeof toast==="function") toast("ポストを固定したよ📌");
+ };
+ window.__xUnpinPost=function(){
+  savePin(""); clearPinVisual();
+  if(typeof toast==="function") toast("固定を解除したよ");
+ };
+ window.__xOwnPin={ keyOf:keyOf, isPinned:function(post){ var k=loadPin(); return !!k&&keyOf(post)===k; } };
+ var origDel=window.__xDeletePost;
+ if(typeof origDel==="function"){
+  window.__xDeletePost=function(post){
+   var key=keyOf(post);
+   origDel(post);
+   if(key){
+    var a=loadDel(); if(a.indexOf(key)<0){ a.unshift(key); saveDel(a); }
+    if(loadPin()===key){ savePin(""); clearPinVisual(); }
+   }
+  };
+ }
+ function excluded(p){ return !!(p.closest("#thread-replies")||p.closest("#x-ptab-replies")||p.closest("#xd-replies")); }
+ function applyDel(){
+  var del=loadDel(); if(!del.length) return;
+  var mineTexts={}; loadMine().forEach(function(t){ mineTexts[t]=1; });
+  var set={}; del.forEach(function(k){ set[k]=1; });
+  var changed=false;
+  document.querySelectorAll("#v-x .post").forEach(function(p){
+   if(excluded(p)) return;
+   var key=keyOf(p); if(!key) return;
+   if(mineTexts[textOf(p)]){ if(set[key]){ del=del.filter(function(k){ return k!==key; }); changed=true; } return; }
+   if(set[key]) p.remove();
+  });
+  if(changed) saveDel(del);
+ }
+ function tick(){ applyDel(); applyPin(); }
+ new MutationObserver(function(){ tick(); }).observe(document.body,{childList:true,subtree:true});
+ setInterval(tick,1500); tick();
 })();
 </script>
 </body>
