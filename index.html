@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1192</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1193</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12136,7 +12136,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1192"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1193"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -18949,6 +18949,16 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .sms-bub{background:#e9e9eb;color:#111;border-radius:18px;padding:9px 13px;font-size:14.5px;line-height:1.55;max-width:76%;border-bottom-left-radius:4px}
 .sms-bub.me{background:#2f7cf6;color:#fff;border-bottom-left-radius:18px;border-bottom-right-radius:4px}
 .sms-chip{background:#fff;border:1px solid #d7dce1;border-radius:999px;padding:7px 14px;font-size:13.5px;color:#007aff;cursor:pointer}
+#sms-list{position:relative}
+#sms-rows .sms-row{border-bottom:none;position:relative}
+#sms-rows .sms-row::after{content:"";position:absolute;left:80px;right:0;bottom:0;height:1px;background:#e9e9ee}
+#sms-fmenu{position:absolute;top:104px;right:10px;width:264px;background:rgba(252,252,254,.94);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1px solid rgba(0,0,0,.06);border-radius:24px;box-shadow:0 14px 44px rgba(0,0,0,.20);padding:10px 0;display:none;z-index:80}
+#sms-fmenu.on{display:block}
+.sms-fmi{display:flex;align-items:center;gap:11px;width:100%;background:none;border:none;padding:12px 16px;font-size:16.5px;color:#111;cursor:pointer;text-align:left;font-family:inherit;line-height:1.25}
+.sms-fmi .ck{width:18px;flex:none;display:flex;align-items:center;justify-content:center}
+.sms-fmi .ic{width:25px;flex:none;display:flex;align-items:center;justify-content:center}
+.sms-fmd{height:1px;background:#e4e4ea;margin:7px 16px}
+.sms-fms{font-size:13px;color:#8e8e93;padding:7px 16px 1px 45px}
 </style>
 <script>
 /* ===== v512: the dock's green balloon is the iOS Messages
@@ -18987,9 +18997,19 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
     '<div id="sms-list" style="display:flex;flex-direction:column;height:100%">'+
       '<div style="display:flex;align-items:center;padding:52px 14px 4px;gap:8px">'+
         '<button id="sms-home" style="background:none;border:none;color:#007aff;font-size:24px;cursor:pointer;padding:2px 4px">‹</button>'+
-        '<span style="background:#f2f2f7;border-radius:999px;padding:7px 18px;font-size:15px">編集</span>'+
+        '<button id="sms-edit" style="background:#f2f2f7;border:none;border-radius:999px;padding:7px 18px;font-size:15px;color:#111;cursor:pointer;font-family:inherit">編集</button>'+
         '<span style="flex:1"></span>'+
-        '<span style="width:38px;height:38px;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="19" height="19" stroke="#111" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span>'+
+        '<button id="sms-filter" aria-label="フィルタ" style="width:38px;height:38px;border:none;border-radius:50%;background:#f2f2f7;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0"><svg viewBox="0 0 24 24" width="19" height="19" stroke="#111" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>'+
+      '</div>'+
+'<div id="sms-fmenu">'+
+        '<button class="sms-fmi" data-fm="all"><span class="ck"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.8l4.8 4.8L19.5 7"/></svg></span><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="9.8" r="5.4"/><path d="M5.9 14.1c-.4 1.1-1 2.1-1.9 2.9 1.2.1 2.5-.3 3.5-1"/><circle cx="15.3" cy="14.6" r="5.4"/><path d="M18.6 18.9c.4 1.1 1 2.1 1.9 2.9-1.2.1-2.5-.3-3.5-1"/></svg></span><span>メッセージ</span></button>'+
+        '<button class="sms-fmi" data-fm="spam"><span class="ck"></span><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.6 5.4h16.8l-1.7 4.1H5.3z"/><path d="M5.3 9.5h13.4v7.2a1.8 1.8 0 0 1-1.8 1.8H7.1a1.8 1.8 0 0 1-1.8-1.8z"/><path d="M10.3 12.7l3.4 3.4M13.7 12.7l-3.4 3.4"/></svg></span><span>迷惑メッセージ</span></button>'+
+        '<button class="sms-fmi" data-fm="del"><span class="ck"></span><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 6.8h14.8M9.8 6.8V5.1A1.1 1.1 0 0 1 10.9 4h2.2a1.1 1.1 0 0 1 1.1 1.1v1.7M6.7 6.8l.7 11.4A1.8 1.8 0 0 0 9.2 20h5.6a1.8 1.8 0 0 0 1.8-1.8l.7-11.4M10.1 10.8v5.4M13.9 10.8v5.4"/></svg></span><span>最近削除した項目</span></button>'+
+        '<div class="sms-fmd"></div>'+
+        '<div class="sms-fms">フィルタリング</div>'+
+        '<button class="sms-fmi" data-fm="draft"><span class="ck"></span><span class="ic"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5.2c4.4 0 8 2.9 8 6.5 0 3.6-3.6 6.5-8 6.5-1 0-1.9-.2-2.8-.5-1.1.8-2.5 1.3-3.9 1.4.7-.9 1.2-2 1.4-3.1C5.2 14.7 4 13.3 4 11.7c0-3.6 3.6-6.5 8-6.5z"/><circle cx="8.2" cy="11.7" r="1.15" fill="#111" stroke="none"/><circle cx="12" cy="11.7" r="1.15" fill="#111" stroke="none"/><circle cx="15.8" cy="11.7" r="1.15" fill="#111" stroke="none"/></svg></span><span>下書き</span></button>'+
+        '<div class="sms-fmd"></div>'+
+        '<button class="sms-fmi" data-fm="manage"><span class="ck"></span><span>フィルタリングを管理</span></button>'+
       '</div>'+
       '<div style="font-size:32px;font-weight:800;padding:8px 20px 6px">メッセージ</div>'+
       '<div id="sms-rows" style="flex:1;overflow-y:auto;padding-bottom:86px"></div>'+
@@ -19005,6 +19025,24 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
     phone.appendChild(sec);
     renderRows("");
     $("#sms-home").addEventListener("click", ()=>{ if(window.show) show("home"); });
+    $("#sms-edit").addEventListener("click", ()=>toast("編集できる会話はないよ"));
+    const fmenu=$("#sms-fmenu");
+    if(fmenu){
+      const closeFm=()=>fmenu.classList.remove("on");
+      $("#sms-filter").addEventListener("click", e=>{ e.stopPropagation(); fmenu.classList.toggle("on"); });
+      fmenu.querySelectorAll("[data-fm]").forEach(b=>b.addEventListener("click", ()=>{
+        const k=b.getAttribute("data-fm"); closeFm();
+        if(k==="spam") toast("迷惑メッセージはないよ");
+        else if(k==="del") toast("最近削除した項目は空っぽだよ");
+        else if(k==="draft") toast("下書きはないよ");
+        else if(k==="manage") toast("フィルタリングは変更できないよ");
+      }));
+      document.addEventListener("click", e=>{
+        if(!fmenu.classList.contains("on")) return;
+        if(e.target.closest && (e.target.closest("#sms-fmenu")||e.target.closest("#sms-filter"))) return;
+        closeFm();
+      });
+    }
     $("#sms-q").addEventListener("input", e=>renderRows(e.target.value.trim()));
     $("#sms-new").addEventListener("click", openPick);
   }
