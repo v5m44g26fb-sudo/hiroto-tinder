@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1209</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1210</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -3822,7 +3822,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   {no:"幕間",tt:"会わない二週間",dt:"10月19日（日）〜10月31日（金） ・ LINE",sy:"会わずに続いた、二週間。彼に預けたままの傘、ラジオから聞こえる彼の声、会わない週末。それでも最後の日、彼から「明日、暇？」と「久しぶりに、会わへん？」が届く。（通常ルート）",un:()=>(state.chapter>=5||past())&&state._route!=="dating",go:()=>jumpLine("10月19日（日）")},
   {no:"幕間",tt:"内緒の二週間",dt:"10月19日（日）〜10月31日（金） ・ LINE",sy:"付き合い始めてからの、内緒の二週間。繋いだ手、配信のコメント欄に紛れる彼女、ハロウィンの約束。誰にも言えない日々は、少しずつ「ふたりの日常」になっていく。（付き合うルート）",un:()=>(state.chapter>=5||past())&&state._route==="dating",go:()=>jumpLine("10月19日（日）")},
   {no:"第5話",tt:"少し空いた距離",dt:"11月1日（土） ・ 久しぶりのカフェ",sy:"あの夜のあと、連絡は少しずつ間遠になった。「後悔はしてへんねん」——久しぶりに会えたカフェで交わす、ぎこちない優しさ。何もなかったことにはできないまま、時間だけが進んでいく。",un:()=>(state.chapter>=5||past())&&state._route!=="dating",go:()=>jumpLine("11月1日（土）")},
-  {no:"第5話",tt:"すれ違い",dt:"11月1日（土） ・ 会えなかった日",sy:"約束していたカフェは、彼の収録で流れてしまった。小さなすれ違いと、言いそびれた言葉。夜のやり取りで交わした「明日、終わり次第かけるわ」の約束だけを残して、嵐の前日が終わる。",un:()=>(state.chapter>=5||past())&&state._route==="dating",go:()=>jumpLine("11月1日（土）")},
+  {no:"第5話",tt:"すれ違い",dt:"11月1日（土） ・ 会えなかった日",sy:"約束していたカフェは、彼の収録で流れてしまった。小さなすれ違いと、言いそびれた言葉。夜のやり取りで交わした「明日な、収録終わったら、真っ先に電話するわ」の約束だけを残して、嵐の前日が終わる。",un:()=>(state.chapter>=5||past())&&state._route==="dating",go:()=>jumpLine("11月1日（土）")},
   {no:"第6話",tt:"バレた日",dt:"11月2日（日） ・ 夜",sy:"カフェでの目撃写真と、拡散されていくTinderのプロフィール。「人気アイドル、マッチングアプリ利用か」——騒ぎの矛先は、交際ではなく“アプリを使っていたこと”そのものへ。なおのSNSにも、波が押し寄せる。",un:()=>past(),go:()=>jumpLine("11月2日（日）")},
   {no:"炎上編",tt:"コメントと声明",dt:"11月2日（日） ・ 深夜",sy:"事務所がコメントを出し、彼はアプリの利用を認めて謝罪する。マネージャーからの電話——「今後は彼とのご連絡も控えてください」。その一言が、ふたりの明日を試していく。",un:()=>!!state.started||!!state.act2,go:()=>show("news")},
   {no:"エンディング",tt:"付き合わなかった、という結末",dt:"11月2日（日） ・ 夜の終わり",sy:"彼は声明を出し、アプリを退会した。付き合うことは、最初からなかった。それでも、Super Like から始まった数日間は本物だった——結末は、なおの選んだ言葉で変わる。",un:()=>(!!state.ended||!!state.act2)&&state._route!=="dating",go:jumpNewsEnd},
@@ -10471,9 +10471,10 @@ setInterval(upd,900); upd();
   await himMsg("…近くにおったら、また手、止められへん気がして",1300); if(!alive(t))return;
    await himMsg("今日も、ポケットの中で、ずっと握ってた",1200); if(!alive(t))return;
   const confess=async()=>{ if(!alive(t))return;
-   if(!canDate()){ await himMsg("…ごめんな",1200); if(!alive(t))return;
-    await himMsg("今の、なしで",1000); if(!alive(t))return;
-    await himMsg("疲れで、口が滑っただけや",1100); friendsGo(); return; }
+   await himMsg("…ごめんな",1200); if(!alive(t))return;
+   await himMsg("今の、聞かんかったことにして",1100); if(!alive(t))return;
+   if(!canDate()){ await himMsg("疲れで、口が滑っただけや",1100); friendsGo(); return; }
+   await himMsg("……いや、やっぱ無理や",1200); if(!alive(t))return;
    await himMsg("俺、なおのことが好きやねん",1500); if(!alive(t))return;
    await himMsg("俺と、付き合ってくれへん？",1600); if(!alive(t))return;
    await himVoice("assets/vm-confess.mp3","0:03"); if(!alive(t))return;
@@ -10483,8 +10484,8 @@ setInterval(upd,900); upd();
       await himMsg("…え、ほんまに言うてる？ ……夢、ちゃうよな",900); if(!alive(t))return;
       await himMsg("ありがとう。…声、震えてるわ、俺",1100); await himVoice("assets/nv-s3.mp3","0:06"); if(!alive(t))return;
       await himMsg("誰にも、言わんとこな。……ふたりだけの、内緒やで",1300);
-      await himMsg("…付き合えたら、もう我慢せんでええんやな",1200); if(!alive(t))return;
-      await himMsg("ポケットの手も、もう止めんでええんやな",1200); if(!alive(t))return;
+      await himMsg("…もう、我慢せんでええんやな",1200); if(!alive(t))return;
+      await himMsg("ポケットの中で握ってた手も、もう出してええんやな",1200); if(!alive(t))return;
       toast("💑 <b>付き合うことになった</b>（二人だけの秘密）");
       setTimeout(()=>{ try{ chapter(4); }catch(e){} },1700); }},
     {label:"ごめん、今の私じゃ無理",fn:async()=>{ if(!alive(t))return;
@@ -10605,9 +10606,9 @@ setInterval(upd,900); upd();
   addDayChip("11月1日（土）");
   show("line"); openChat();
   await himMsg("ごめん。収録、まだ終わらへんねん",1100); if(!alive(t))return;
-  await himMsg("共演の子のNGが続いて、巻き直しになってて",1100); if(!alive(t))return;
+  await himMsg("共演の子のNGが続いて、撮り直しになってて",1100); if(!alive(t))return;
 await himMsg("終わるん、夜になると思う",1100); if(!alive(t))return;
-  await himMsg("今日のカフェ、ずらしても、ええか",1200); if(!alive(t))return;
+  await himMsg("今日のカフェ、別の日にしてもええか",1200); if(!alive(t))return;
   const fight=async()=>{ if(!alive(t))return;
    await himMsg("俺も、会いたかったんや。……ほんまに",1200); if(!alive(t))return;
    await himMsg("謝ってばっかりで、『次』を言わんのが、一番あかんな",1300); if(!alive(t))return;
@@ -10615,8 +10616,7 @@ await himMsg("終わるん、夜になると思う",1100); if(!alive(t))return;
    later(()=>toast("💭 <b>（既読のまま、画面が止まった。楽しみにしてた分だけ、言葉が尖ったのは、私も同じやった。送ってから、ずっと画面を見てた。……既読がつくまでの時間が、いちばん長かった）</b>"),1800);
    await himMsg("…ごめん。ほんまに、ごめん",3400); if(!alive(t))return;
    await himMsg("仕事のせいにしたら、あかんかった",1300); if(!alive(t))return;
-   await himMsg("明日な、収録終わったら、真っ先に電話する",1200); if(!alive(t))return;
-   await himMsg("明日、終わり次第、かけるわ",1200); if(!alive(t))return;
+   await himMsg("明日な、収録終わったら、真っ先に電話するわ",1200); if(!alive(t))return;
    await himMsg("声だけでも、聞かせて。……な",1100); if(!alive(t))return;
    later(()=>toast("💭 <b>（『声だけでも』って言い方が、ずるかった。声を聞いたら、もう怒ってられへんの、分かってるくせに）</b>"),900);
    askChoices("なおの返信を選んで",[
@@ -12150,7 +12150,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1209"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1210"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
