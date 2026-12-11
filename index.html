@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1208</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1209</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1373,8 +1373,8 @@ $("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall(
    toast("💭 <b>（止められたはずの画面が、また開いてる。……私も、閉じる気はなかった）</b>");
    const w198=$("#choices");
    if(w198&&!w198.classList.contains("on")&&!state.ended&&!state.act2){ askChoices("なおの返信を選んで",[
-    {label:"ひろとは、怒られたんかな",fn:async()=>{ await himMsg("怒られは、したわ"); await himMsg("でも俺は、なおの名前を出すなって話しか、してへんかった"); }},
-    {label:"謝るのは、私のほうやろ",fn:async()=>{ await himMsg("ちゃう。それは、違う"); await himMsg("アプリ開いたんも、会いに行ったんも、俺や。謝る順番が、違う"); }},
+    {label:"ひろとは、怒られたんかな",fn:async()=>{ await himMsg("怒られは、したわ"); await himMsg("でも、俺が事務所に言うたんは、なおの名前を出さんといてくれってことだけや"); }},
+    {label:"謝るのは、私のほうやろ",fn:async()=>{ await himMsg("ちゃう。それは、違う"); await himMsg("アプリ入れたんも、会いに行ったんも、俺や。謝る順番が、違う"); }},
     {label:"もう、連絡したらあかんの？",fn:async()=>{ await himMsg("……事務所の言うとおりにするなら、ここで終わりや"); await himMsg("俺は、終わらせる気ないけどな"); }}]); }
    else { await himMsg("ごめん"); await himMsg("俺は、平気やから。……心配すんな"); }
    return; } show("line"); openChat(); if(state.ended||state.act2){ await himMsg("…電話、ありがとう"); await himMsg("元気でな"); return; } await himMsg("…出てくれて、ありがとうな"); await himMsg("声、聞いたら少し落ち着いた"); lineSequence2();});
@@ -1781,12 +1781,12 @@ function showIncomingCall(caller){ state._outgoing=!!state._outReq; state._outRe
   $("#call-inc-img").src=mgr?"assets/default-avatar.svg":"assets/ig-avatar.jpg";
   $("#call-inc-sub").textContent=mgr?"事務所からの着信。何の話だろう…":"ドキドキの着信。応答する？";
   show("call"); $("#call-incoming").style.display="flex"; $("#call-active").style.display="none"; ringStart(); }
-const MGR_LINES=["「…もしもし、なおさんですか。私、井汲の所属事務所の者です」","「確認させてください。アプリで知り合って、彼とお会いになったのは事実でしょうか」","「事務所としては『交際の事実はございません』と、コメントを出します」","「どうか、SNSでは何も発信せず、今後は彼とのご連絡も控えてください」","「彼には、こちらから伝えます。ご協力、ありがとうございました」"];
-const MGR_LINES_DATING=["「…もしもし、なおさんですか。私、井汲の所属事務所の者です」","「確認させてください。アプリで知り合って、彼とお会いになったのは事実でしょうか」","「事務所としては『プライベートは本人に任せています』と、コメントを出します」","「どうか、報道が落ち着くまでは、SNSでは何も発信せず、彼とのご連絡も控えてください」","「彼には、こちらから伝えます。ご協力、ありがとうございました」"];
+const MGR_LINES=["「…もしもし、なおさんですか。私、井汲の所属事務所の者です」","「一点、確認させてください。アプリで井汲と知り合い、実際に会われたということで間違いないでしょうか」","「事務所としては『交際の事実はございません』と、コメントを出します」","「どうか、SNSでは何も発信せず、今後は彼とのご連絡も控えてください」","「彼には、こちらから伝えます。ご協力、ありがとうございました」"];
+const MGR_LINES_DATING=["「…もしもし、なおさんですか。私、井汲の所属事務所の者です」","「一点、確認させてください。アプリで井汲と知り合い、実際に会われたということで間違いないでしょうか」","「事務所としては『プライベートは本人に任せています』と、コメントを出します」","「どうか、報道が落ち着くまでは、SNSでは何も発信せず、彼とのご連絡も控えてください」","「彼には、こちらから伝えます。ご協力、ありがとうございました」"];
 $("#call-answer").addEventListener("click",()=>{ ringStop(); $("#call-incoming").style.display="none"; $("#call-active").style.display="flex"; const mgr=state.caller==="manager";
   $("#call-act-name").textContent=mgr?"マネージャー（事務所）":"ひろと"; $("#call-act-img").src=mgr?"assets/default-avatar.svg":"assets/ig-avatar.jpg";
   state._mgrMute=(mgr&&state._route==="dating")?[3,4]:[]; startCall(mgr?(state._route==="dating"?MGR_LINES_DATING:MGR_LINES):null); state._answered=true; state._callWho=mgr?"マネージャー（事務所）":"ひろと"; });
-$("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.caller==="manager"?"マネージャー（事務所）":"ひろと")+" ・ 不在着信（拒否） ・ "+nowTime()); ringStop(); if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeDeclined) interludeDeclined(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所から、着信、あったやろ",300); await himMsg("出んで、正解や");
+$("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.caller==="manager"?"マネージャー（事務所）":"ひろと")+" ・ 不在着信（拒否） ・ "+nowTime()); ringStop(); if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeDeclined) interludeDeclined(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所から、着信、あったやろ",300); await himMsg("無理して出んでよかった");
    const w198=$("#choices");
    if(w198&&!w198.classList.contains("on")&&!state.ended&&!state.act2){ askChoices("なおの返信を選んで",[
     {label:"なんて、言いたかったんやろ",fn:async()=>{ await himMsg("中身は、俺が聞いた。事実確認と、例のコメントの話"); await himMsg("「連絡は控えて」も。それだけや"); }},
@@ -2561,9 +2561,9 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("なぁ、今夜の話、していい？");
     tNote("（2日目で、今夜。昨日の続きみたいな速さで、距離を詰めてくる）");
     tChoices("なおの返信を選んで",[
-      {label:"今夜って、今日の夜のこと？", fn:async()=>{ await tThem("うん、今日"); await tThem("行きたい店、今日で限定プリン終わるねん"); await tThem("……口実やけどな"); stepMaron(); }},
+      {label:"今夜って、今日の夜のこと？", fn:async()=>{ await tThem("うん、今日"); await tThem("行きたい店の限定プリン、今日で終わるねん"); await tThem("……口実やけどな"); stepMaron(); }},
       {label:"口実、要るん？", fn:async()=>{ await tTyping(1700); await tThem("……要らんかったな"); await tThem("会いたい。それだけや"); stepMaron(); }},
-      {label:"直球すぎ。……嫌いじゃないけど", fn:async()=>{ await tThem("自覚はある"); await tThem("でも、今日逃したら、次いつになるか分からん"); await tThem("……分からんまま、待つのが一番嫌やねん"); stepMaron(); }}
+      {label:"直球すぎ。……嫌いじゃないけど", fn:async()=>{ await tThem("自覚はある"); await tThem("でも、今日逃したら、次いつ会えるか分からん"); await tThem("……分からんまま、待つのが一番嫌やねん"); stepMaron(); }}
     ]);
   }
   async function stepMaron(){
@@ -2572,9 +2572,9 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     tNote("（投稿で何度も見たマロン。その写真が、今日は私にだけ届いた）");
     await tThem("こいつ、俺が出かける日、分かるねん");
     tChoices("なおの返信を選んで",[
-      {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えたら、この顔すると思うで"); await tThem("……俺より、人気あるけどな"); stepNight(); }},
-      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("俺の帰り、待つのもいつもやねん"); tNote("（知ってる前提で進む会話。画面越しのはずやのに、距離が縮んでいく気がした）"); stepNight(); }},
-      {label:"マロンと私、どっちが待つの上手いと思う？", fn:async()=>{ await tTyping(1600); await tThem("……比べるんや"); await tThem("マロンは素直やで"); await tThem("なおは、素直ちゃうとこが、気になるねんけど"); stepNight(); }}
+      {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えたら、こんな顔すると思うで"); await tThem("……俺より、人気あるけどな"); stepNight(); }},
+      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("俺の帰りを待つんも、いつものことやねん"); tNote("（知ってる前提で進む会話。画面越しのはずやのに、距離が縮んでいく気がした）"); stepNight(); }},
+      {label:"マロンと私、どっちが待つの上手いと思う？", fn:async()=>{ await tTyping(1600); await tThem("……比べるんや"); await tThem("マロンは素直やで"); await tThem("なおは、素直ちゃうとこが気になるねんけど"); stepNight(); }}
     ]);
   }
   async function stepNight(){
@@ -12150,7 +12150,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1208"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1209"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
