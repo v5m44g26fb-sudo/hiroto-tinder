@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1234</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1235</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1339,7 +1339,7 @@ function meMsg(text){ try{ window.__se ? __se.send() : pop(); }catch(e){}const d
 function askChoices(q,opts){const w=$("#choices");w.innerHTML=`<div class="q">${q}</div>`;opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.label;b.addEventListener("click",()=>{ if(w.dataset.done) return; w.dataset.done="1"; $$("#choices button").forEach(x=>x.disabled=true); w.classList.remove("on"); meMsg(o.label); o.fn(); setTimeout(()=>{delete w.dataset.done},600); });w.appendChild(b)});w.classList.add("on");$("#chat").scrollTop=$("#chat").scrollHeight}
 async function lineSequence1(){ if(state.act2||state.ended||state._seq1) return; state._seq1=true;
 push("LINE","#06c755","💬","ひろと","「なお」——タップでトークを開く",()=>{show("line");openChat()});
-await himMsg("なお、見たか？",700); await himMsg("出たわ。……アプリのこと、名前つきで",1200); await himMsg("発端は、俺がアプリ入れてたことや",1300); await himMsg("俺は、平気や。ほんまに",1000); await himMsg("でも、なおが何か言われてへんか、それが心配やねん",1500); await himVoice("assets/vm-t-sorry.mp3","0:04"); await himMsg("…声でしか、言えんくて、な",1000); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("通知、切っとき。……見るたび、しんどくなるから",1200); await himMsg("…ひとりで、抱え込むなよ",1300);
+await himMsg("なお、見たか？",700); await himMsg("出たわ。……アプリのこと、名前つきで",1200); await himMsg("発端は、俺がアプリ入れてたことや",1300); await himMsg("俺は、平気や。ほんまに",1000); await himMsg("でも、なおが何か言われてへんか、それが心配やねん",1500); await himVoice("assets/vm-t-sorry.mp3","0:04"); await himMsg("…声でしか、言えんくて、な",1000); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("通知、切っとき。今は見んでええから",1200); await himMsg("……ひとりで抱えんといてな",1300);
 toast("💭 <b>（騒ぎは広がる一方やのに、二人の距離だけ逆に縮んでた。……彼の声が、いちばん近くにあった）</b>");
 askChoices("なおの返信を選んで",[
 {label:"うん。私は、平気",fn:async()=>{state.choice1="strong";await himMsg("……ほんまか？",1000);await himMsg("顔見て、確認したいわ",1200);await himMsg("…無理だけは、すんな。……な",1400);lineSequence2();}},
@@ -1385,9 +1385,9 @@ away:{h:"エンディング：連絡を絶つ",t:"『少しだけ』のつもり
 half:{h:"エンディング：半年後、遠くのステージ",t:"『遠くから、見守る』——なおが選んだのは、終わらせない終わり方だった。連絡は、もうしない。半年は、思っていたより長かった。それでも、彼の歌う場所へは、ファンとして行く。一般発売の日、仕事の休憩中、震える手で取ったチケット。席は、後方のほうだった。それで、よかった。チケットは、財布の一ばん内側のポケットに入れた。",news:"半年後——彼はステージに立ち続けている"}}[kind];
 state.ending=kind;
 if(kind==="open"){ await himMsg("うん。……嘘つくほうが、しんどいわ"); await himMsg("事務所の文面な、さっき見せてもろた"); await himMsg("あれは、俺の言葉ちゃう"); await himMsg("短くてもええから、自分の名前で出すわ"); }
-else if(kind==="wait"){ await himMsg("うん、静かにしよ。……今は、な"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("投稿に、コーラの写真が載ったらな"); await himMsg("『今日も、元気でおる』ってことや"); await himMsg("コーラは、毎日飲むから。……怪しまれへんやろ"); }
+else if(kind==="wait"){ await himMsg("うん、静かにしよ。……今は、な"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("コーラの写真、載せたらな"); await himMsg("……元気にしてるってことにしよ"); await himMsg("毎日飲むし、怪しまれへんやろ"); }
 else if(kind==="away"){ await himMsg("……わかった。もう、連絡はせえへん"); await himMsg("せめて、これだけ言わせて"); await himMsg("次の日曜までは、何も言わずに待ってみるわ"); await himMsg("それ以上は、約束できへんけど"); }
-else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席の後ろのほうでも、ステージからは見えてるねん"); await himMsg("歌うのは、続けるから"); }
+else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席のどこにおっても、来てくれたんは分かる気がする"); await himMsg("歌うのは、続けるから"); }
 await himMsg("……ほんまに、ありがとう。な");
 await showPOV(3); const main=$("#v-home"); setHeat(kind==="open"?88:kind==="wait"?45:kind==="half"?55:60);
 addNewsRow("assets/stage.jpg",box.news,"続報 ・ たった今",null);
@@ -1454,7 +1454,7 @@ function sendGroup(){ pop(); const inp=$("#g-text"); const v=inp.value.trim(); i
 }
 $("#g-send").addEventListener("click",sendGroup);
 $("#g-text").addEventListener("keydown",e=>{ if(e.key==="Enter") sendGroup(); });
-async function groupFlood(){ const art=state._route==="dating"?"記事、全部読んだ。事務所、否定も肯定もしてへんかった。……それが答えなん？":"記事、全部読んだ。『交際はしてない』って、はっきり書いてある"; const seq=[["りな","なお、電話出て。……出るまでかけるから"],["ゆい","ニュースの見出し、『一般女性とカフェで目撃』って出てる。これ、ほんまに、なおのことやんな？"],["ゆい",art],["みさき","返事は後でいい。私らは、なおの言葉だけ聞くから"],["ゆい","今夜、うち来な。鍵、開けとく。ごはんは作る"]]; for(const [n,t] of seq){ gMsg(n,t); await new Promise(r=>setTimeout(r,2100)); } push("LINE","#06c755","💬","いつメン🍻","「なお、ニュース見た」——タップでグループへ",()=>{show("line");openGroup()}); }
+async function groupFlood(){ const art=state._route==="dating"?"事務所、否定も肯定もしてへんかった。……それが答えなん？":"『交際はしてない』って、はっきり書いてある"; const seq=[["りな","なお、電話出て。……出るまでかけるから"],["ゆい","ニュースの見出し、『一般女性とカフェで目撃』って出てる。これ、ほんまに、なおのことやんな？"],["ゆい",art],["みさき","返事は後でいい。私らは、なおの言葉だけ聞くから"],["ゆい","今夜、うち来な。鍵、開けとく。ごはんは作る"]]; for(const [n,t] of seq){ gMsg(n,t); await new Promise(r=>setTimeout(r,2100)); } push("LINE","#06c755","💬","いつメン🍻","「なお、ニュース見た」——タップでグループへ",()=>{show("line");openGroup()}); }
 /* ===== v5: his IG extra posts ===== */
 (function(){ const hs=$("#v-hisig .scroll"); if(!hs) return;
   const mk=(img,cap,likes,date)=>{ const d=document.createElement("div"); d.className="ig-post"; d.innerHTML=`<div class="ph"><img loading="lazy" decoding="async" class="avatar" src="assets/ig-avatar.jpg" width="30" height="30" alt=""> 193.hiroto_jixiang <span class="verified">☑</span><span style="margin-left:auto;color:#8e8e93">…</span></div><img loading="lazy" decoding="async" class="pimg" src="${img}" alt=""><div class="acts"><span class="like-btn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>💬</span><span>✈</span><span class="save-btn">🔖</span></div><div class="cap">いいね！：${likes}件<br><b>193.hiroto_jixiang</b> ${cap}<br><span style="color:#8e8e93;font-size:12px">${date}</span></div>`; hs.appendChild(d); };
@@ -3912,7 +3912,6 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    {k:"mono",t:"（ほんまに言いたいのは、もう一回、近くで話したい、やった）"},
    {k:"draft",t:"次、いつ空いてる？"},
    {k:"draft",t:"……次、って言ってええんかな"},
-   {k:"mono",t:"（軽いつもりやったのに。……一回会っただけで、これや）"},
    {k:"note",t:"送信されたのは『…起きた？』だけだった。あと、母さんが送ってきたマロンの写真も添えた"}
   ]},
   2:{sub:"彼のスマホ —— 10月12日（日）夜",steps:[
@@ -10685,7 +10684,8 @@ await himMsg("終わるん、夜になると思う",1100); if(!alive(t))return;
    ]);});
    await himMsg("分かった。……表向きは、離れよ。連絡も、控えめにする");
    await himMsg("……控えめにできる自信は、ないけどな");
-   await himMsg("けど、気持ちまで離す気はないからな。……そこだけ、信じて");
+   await himMsg("けど、気持ちまで離れたわけちゃうから");
+   await himMsg("……そこだけは、分かっててほしい");
   } else if(kind==="half"){
    await himMsg("……遠くから、見守るんやな");
    await himMsg("それは、俺は嫌や");
@@ -12156,7 +12156,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1234"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1235"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -20049,7 +20049,7 @@ setInterval(function(){ try{ if(typeof state!=="undefined"&&state._subPublic==="
 async function openTogether(){
 await himMsg("なお、ひとつ、決めたことがある");
 await himMsg("例の垢、開けるわ。……ふたりで使ってるやつ");
-await himMsg("事務所は「プライベートは本人に任せています」って言うただけや。でも、なかったことには、したくないねん");
+await himMsg("事務所は「プライベートは本人に任せています」って言うただけや。でも、俺らのことまで、なかったことにはしたくないねん");
 await himMsg("公表することまでは、止められへんかった");
 await himMsg("鍵、外すんは俺がやる。……ええか？");
 await new Promise(function(res){ askChoices("なおの答えは——",[
