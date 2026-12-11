@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1199</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1200</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2493,16 +2493,16 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("……なんか、言いたそうやな");
     tNote("（頭、真っ白。……最初の一言、なに言うたらええん）");
     tChoices("なおの返信を選んで",[
-      {label:"推しが右から来たんやけど、どうしたらいい", fn:async()=>{ await tThem("…どうもしんでええよ"); await tThem("普通に、話そ"); step2(); }},
+      {label:"推しが右から来たんやけど、どうしたらいい", fn:async()=>{ await tThem("…どうもせんでええよ"); await tThem("普通に、話そ"); step2(); }},
       {label:"画面、3回見直した。……本人やん", fn:async()=>{ await tThem("3回も見たんや"); await tThem("……俺も、なおの写真、だいぶ見たけどな"); step2(); }},
       {label:"落ち着け私。……まず挨拶からやろ", fn:async()=>{ await tThem("独り言、出てるで"); await tThem("…そのままのほうが、ええけど"); step2(); }}
     ]);
   }
   async function step2(){
     await tThem("ほな、ルール決めよ");
-    await tThem("会えたら、質問3つずつな");
+    await tThem("会えたら、お互い質問3つずつな");
     await tThem("答えられへんかったほうが、プリン奢り");
-    await tThem("……文字で先に聞くのは、なしやで");
+    await tThem("……文字で先に聞くんは、なしやで");
     await tThem("直接聞きたいねん。顔見て");
     tNote("（ゲームの形してるけど、中身はただの『会いたい』やん。……乗るけど）");
     tChoices("なおの返信を選んで",[
@@ -2533,7 +2533,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   async function stepWork(){
     await tThem("先に言っとく");
     await tThem("俺、普段あんま喋らんねん");
-    await tThem("喉、守らなあかんくて");
+    await tThem("喉、大事にせなあかんくて");
     await tThem("……やのに、なおには、喋りすぎてる");
     tChoices("なおの返信を選んで",[
       {label:"知ってる。レッスンも、本番も", fn:async()=>{ await tTyping(1900); await tThem("…そこまで見てるんやな"); await tThem("じゃあ、俺の声の調子も、分かるんや"); tNote("（分かってて、言ってる。今日の声が少し掠れてることまで、言い当てられるかどうか試されてる気がした）"); stepFood(); }},
@@ -12136,7 +12136,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1199"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1200"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -39218,6 +39218,62 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  ["#v-subig","#x-pane-subprof","#ig-search-panel"].forEach(function(sel){ var el=document.querySelector(sel); if(el) new MutationObserver(function(){ apply(); }).observe(el,{childList:true,subtree:true}); });
  setInterval(apply,1500);
  apply();
+})();
+</script>
+<script>
+/* ===== VOICEQ1: story voice bubbles carry their spoken line as a caption.
+   himVoice always renders into the LINE talk (#chat), even when the scene
+   itself plays in the Tinder chat - so the nv-b1 / nv-s6 / nv-s7 bubbles
+   from chapter 1 sat above the 10/1 day chip with no context at all.
+   The caption follows the free-chat (fcSend) convention: a small white
+   note under the bubble, "（ボイス）" + the line the voice speaks.
+   Lines are the documented generation scripts (VOICE_CANDIDATES.md);
+   files without a documented line are left uncaptioned, never invented.
+   LINE1 capture ignores non-.msg nodes, so captions are not persisted
+   (same as voice bubbles themselves). ===== */
+(function(){
+ if(typeof himVoice!=="function"||himVoice._vq1) return;
+ var LINES={
+  "assets/nv-b1.mp3":"……そこ、なおに使いたいねんけど",
+  "assets/nv-s6.mp3":"……ないって、言って",
+  "assets/nv-s7.mp3":"…来たら、帰す気ないけどな",
+  "assets/nv-a3.mp3":"一口目、なおにあげるわ",
+  "assets/nv-s1.mp3":"…このまま、帰したくなくなるわ",
+  "assets/nv-a1.mp3":"足、止まってまうねん",
+  "assets/nv-s2.mp3":"…もう少しだけ、おって",
+  "assets/nv-a6.mp3":"返したら、口実、なくなるやろ",
+  "assets/nv-s4.mp3":"…なおを失うんが、仕事失うより怖いわ",
+  "assets/nv-s5.mp3":"嘘つかんでええ、って……こんなに楽なんやな",
+  "assets/vt-morning.mp3":"おはよ。……声、聞けてよかった",
+  "assets/vt-morning2.mp3":"もしもし。……おはよ、なお。起きたばっかの声、聞かせて",
+  "assets/nv-a5.mp3":"30秒の約束は、もう守られへんけどな",
+  "assets/nv-s3.mp3":"ありがとう。…声、震えてるわ、俺",
+  "assets/nv-a2.mp3":"言い直すわ。彼氏やから、気になるねん",
+  "assets/nv-a4.mp3":"待つ間も、俺はここにおるで。……そこは、変わらん",
+  "assets/nv-s8.mp3":"けど、ほんまのところは、変えへんで。……変えられへん",
+  "assets/nv-b3.mp3":"…なぁ、写真、送って"
+ };
+ var CSS="align-self:flex-start;margin:-2px 0 10px 44px;font-size:12.5px;font-weight:600;color:#14213d;background:rgba(255,255,255,.95);padding:6px 11px;border-radius:4px 12px 12px 12px;max-width:76%;line-height:1.65;box-shadow:0 1px 3px rgba(20,40,80,.20)";
+ var orig=himVoice;
+ himVoice=function(src,label){
+  var p=orig(src,label);
+  var line=LINES[src];
+  if(line){
+   try{
+    Promise.resolve(p).then(function(){
+     var ch=document.querySelector("#chat"); if(!ch) return;
+     var cap=document.createElement("div");
+     cap.className="vq1-cap";
+     cap.style.cssText=CSS;
+     cap.textContent="（ボイス）"+line;
+     ch.appendChild(cap);
+     ch.scrollTop=ch.scrollHeight;
+    });
+   }catch(e){}
+  }
+  return p;
+ };
+ himVoice._vq1=true;
 })();
 </script>
 
