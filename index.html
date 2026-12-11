@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1198</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1199</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12136,7 +12136,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1198"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1199"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -33385,13 +33385,13 @@ body:has(#v-tiktok.on:not(.tt-fm)) .statusbar .batt .fill{background:#111}
   root.querySelectorAll(".v587-post").forEach(function(p){ var im=p.querySelector(".v587-img"); if(im&&BAD.indexOf(im.getAttribute("src"))>=0){ p.remove(); hit=true; } });
   root.querySelectorAll(".v587-tile").forEach(function(t){ var im=t.querySelector("img"); if(im&&BAD.indexOf(im.getAttribute("src"))>=0){ t.remove(); hit=true; } });
   if(hit){ root.querySelectorAll(".v587-tile").forEach(function(t,ix){ t.setAttribute("data-i", String(ix)); }); }
-  var epi=false; try{ epi=(typeof state!=="undefined"&&!!(state._epilogue||state.epilogue)); }catch(e){}
+  var now=1101; try{ now=window.__subNow?window.__subNow():1101; }catch(e){}
   var posts=Array.prototype.slice.call(root.querySelectorAll(".v587-post"));
   var vis=0;
   posts.forEach(function(p){
    var d=p.querySelector(".v587-date"); var pd=d?parseD(d.textContent):null;
    var show=true;
-   if(!epi&&pd&&(pd[0]>11||(pd[0]===11&&pd[1]>1))) show=false;
+   if(pd&&((pd[0]*100+pd[1])>now)) show=false;
    p.style.display=show?"":"none";
    if(show) vis++;
   });
@@ -39148,6 +39148,76 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  function wireAllReels(){ $$(".igr").forEach(wireReelsChrome); }
  wireAllReels(); setInterval(wireAllReels,1500);
  setInterval(function(){ $$(".igr").forEach(syncRail); },1200);
+})();
+</script>
+
+<script>
+/* ===== SUBDATE1: nao_ura (sub-account) posts unlock on their story dates.
+   Defines window.__subNow() (the story's current date as M*100+D) for the
+   v957 IG gate, and gates the surfaces v957 does not own: the IG story
+   ring, IG highlight circles, the X profile's posts/replies/media, and
+   IG search results. Story-date ladder: ch1 9/27 -> _tinderDone 9/29 ->
+   ch2 10/3 -> _susLineDone 10/4 -> _ch2bDone 10/11 -> ch3 10/12 ->
+   _ch3bDone 10/17 -> ch4 10/18 -> mid-interlude done 10/31 -> ch5 11/1
+   -> scandal 11/2 -> act2 11/3 -> together epilogue 11/10 -> half
+   epilogue (May 2026) = everything. ===== */
+(function(){
+ if(window.__subdate1) return; window.__subdate1=true;
+ function nowMd(){
+  try{
+   var s=state; if(!s) return 927;
+   if(window.__subEpiHalf||s._epilogue) return 99999;
+   if(s.act2) return window.__subEpiTog?1110:1103;
+   if(s.phase==="scandal"||s.started) return 1102;
+   var c=s.chapter||1;
+   if(c>=5) return 1101;
+   if(c===4) return (s._datingMidDone||s._normInterludeDone)?1031:1018;
+   if(c===3) return s._ch3bDone?1017:1012;
+   if(c===2) return s._ch2bDone?1011:(s._susLineDone?1004:1003);
+   return s._tinderDone?929:927;
+  }catch(e){ return 927; }
+ }
+ window.__subNow=nowMd;
+ try{ var _he=window.showEpilogueV20; if(typeof _he==="function"&&!_he._subd1){ window.showEpilogueV20=function(){ window.__subEpiHalf=true; try{ return _he.apply(this,arguments); }finally{ apply(); } }; window.showEpilogueV20._subd1=1; } }catch(e){}
+ try{ var _te=window.showTogetherEpilogue; if(typeof _te==="function"&&!_te._subd1){ window.showTogetherEpilogue=function(){ window.__subEpiTog=true; try{ return _te.apply(this,arguments); }finally{ apply(); } }; window.showTogetherEpilogue._subd1=1; } }catch(e){}
+ var IGD={"couple-1.jpg":928,"couple-2.jpg":1004,"couple-3.jpg":928,"couple-4.jpg":1101,"couple-5.jpg":1018,"couple-6.jpg":1012,"couple-7.jpg":1008,"couple-8.jpg":1015,"couple-9.jpg":1224,"couple-10.jpg":1017,"couple-11.jpg":1122,"couple-12.jpg":1103,"couple-13.jpg":1019,"couple-14.jpg":1012,"couple-15.jpg":1101,"couple-16.jpg":1008,"couple-17.jpg":1018,"couple-18.jpg":928,"couple-19.jpg":1103,"couple-20.jpg":1122,"couple-21.jpg":1018,"couple-22.jpg":1025,"couple-23.jpg":1016,"couple-24.jpg":1018,"couple-25.jpg":1130,"couple-26.jpg":1207,"couple-27.jpg":1129,"couple-28.jpg":1124,"couple-29.jpg":1116,"couple-30.jpg":1206,"couple-31.jpg":1210,"couple-32.jpg":1214};
+ var XMD={"couple-9.jpg":1224,"couple-14.jpg":1012,"couple-18.jpg":928,"couple-21.jpg":1018,"couple-27.jpg":1129,"couple-32.jpg":1214,"couple-sofa-selfie.jpg":1021,"couple-genkan.jpg":1009,"couple-nightstreet.jpg":1015,"couple-elevator.jpg":1008,"couple-hug.jpg":1122};
+ var HLC={"couple-11.jpg":1122,"couple-22.jpg":1025,"couple-12.jpg":1103,"couple-9.jpg":1224};
+ function base(s){ return (s||"").split("/").pop(); }
+ function md(t){ var m=/(\d{1,2})月(\d{1,2})日/.exec(t||""); return m?(+m[1])*100+(+m[2]):null; }
+ function setD(el,hide){ var d=hide?"none":""; if(el.style.display!==d) el.style.display=d; }
+ var seenStory=false;
+ function apply(){
+  var now=nowMd();
+  var v=document.querySelector("#v-subig");
+  if(v){
+   v.querySelectorAll("button").forEach(function(b){ if(b.classList.contains("v587-tile")) return; var im=b.querySelector("img"); if(!im) return; var d=HLC[base(im.getAttribute("src"))]; if(d!=null) setD(b,d>now); });
+   var ava=v.querySelector(".ig-prof>.avatar");
+   if(ava){ if(now<1214){ if(!ava.classList.contains("subst-seen")) ava.classList.add("subst-seen"); } else if(!seenStory){ ava.classList.remove("subst-seen"); } }
+  }
+  var pane=document.querySelector("#x-pane-subprof");
+  if(pane){
+   ["#v725-posts","#v725-replies"].forEach(function(sel){ var box=pane.querySelector(sel); if(!box) return;
+    Array.prototype.forEach.call(box.children,function(ch){ var hd=ch.querySelector(".hd"); var d=hd?md(hd.textContent):null; if(d!=null) setD(ch,d>now); }); });
+   pane.querySelectorAll("[data-v725med]").forEach(function(im){ var d=XMD[base(im.getAttribute("src"))]; if(d!=null) setD(im,d>now); });
+  }
+  var sb=document.querySelector("#ig-search-body");
+  if(sb){
+   sb.querySelectorAll(".sp-post").forEach(function(d){ var sm=d.querySelector("small"); if(!sm||sm.textContent!=="nao_ura") return; var im=d.querySelector("img"); var dt=im?IGD[base(im.getAttribute("src"))]:null; if(dt!=null) setD(d,dt>now); });
+   sb.querySelectorAll(".sp-grid img").forEach(function(im){ var dt=IGD[base(im.getAttribute("src"))]; if(dt!=null) setD(im,dt>now); });
+  }
+ }
+ window.__subdateApply=apply;
+ document.addEventListener("click",function(e){
+  if(nowMd()>=1214) return;
+  var ava=document.querySelector("#v-subig .ig-prof>.avatar");
+  if(ava&&e.target&&(e.target===ava||ava.contains(e.target))){ e.stopPropagation(); e.preventDefault(); }
+ },true);
+ var spl=document.querySelector("#subst-player");
+ if(spl){ new MutationObserver(function(){ if(spl.style.display==="flex") seenStory=true; }).observe(spl,{attributes:true,attributeFilter:["style"]}); }
+ ["#v-subig","#x-pane-subprof","#ig-search-panel"].forEach(function(sel){ var el=document.querySelector(sel); if(el) new MutationObserver(function(){ apply(); }).observe(el,{childList:true,subtree:true}); });
+ setInterval(apply,1500);
+ apply();
 })();
 </script>
 
