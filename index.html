@@ -145,7 +145,7 @@ transform:translateY(-190%);transition:transform.55s cubic-bezier(.2,.9,.25,1);c
 .dmrow .tx{font-size:13px;color:#3a3a3c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .dmrow .nm{font-size:14px;font-weight:700}
 /* ===== LINE ===== */
-#v-line{background:#8ba6c9;will-change:transform}
+#v-line{background:#fff;will-change:transform}
 .line-head{padding:56px 14px 10px;background:#fff;border-bottom:1px solid #e5e5ea;flex:none;display:flex;gap:10px;align-items:center}
 .line-list{background:#fff;flex:1;overflow-y:auto}
 .talkrow{display:flex;gap:11px;padding:12px 14px;align-items:center;cursor:pointer;border-bottom:1px solid #f2f2f7;width:100%;background:#fff;color:#111;border-left:none;border-right:none;border-top:none;font-family:inherit;text-align:left}
@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1207</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1208</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1063,7 +1063,7 @@ if(app==="news") toast("📰 続報が<b>どんどん増えている</b>");
 function toast(html){const bx=$("#toastbox"); if(bx) bx.innerHTML=""; const t=document.createElement("div");t.className="toast";t.innerHTML=html;$("#toastbox").appendChild(t);setTimeout(()=>{t.style.opacity="0";t.style.transition="opacity.4s";setTimeout(()=>t.remove(),420)},3400)}
 /* badges */
 function setBadge(k,n){const b=$("#bd-"+k); if(!b)return; if(n>0){b.textContent=n>99?"99+":n;b.classList.add("on")}else b.classList.remove("on")}
-function bump(k){ if(k==="line"){state.lineUnread++; $("#line-unread").style.display="inline-flex"; $("#line-unread").textContent=state.lineUnread; if(!$("#v-line").classList.contains("on")) setBadge("line",state.lineUnread);}
+function bump(k){ if(k==="line"){ if(window.__line1RenderUn){ window.__line1RenderUn(); } else { state.lineUnread++; if(!$("#v-line").classList.contains("on")) setBadge("line",state.lineUnread); } }
 if(k==="x"){state.xMen++; $("#x-men-n").textContent="("+state.xMen+")"; const tb=$("#x-men-empty"); if(tb) tb.style.display="none"; if(!$("#v-x").classList.contains("on")) setBadge("x",state.xMen);}
 if(k==="ig"){ if(!$("#v-ig").classList.contains("on")) setBadge("ig",1);}
 if(k==="news"){state.news++; if(!$("#v-news").classList.contains("on")) setBadge("news",state.news);}}
@@ -2047,7 +2047,17 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 /* ===== LINEFREQ1: friend LINE ambience throttled at nao's request (scripted story messages untouched) -
    v31 sol: cooldown 20min -> 120min, probability .45/.25/.30 -> .25/.15/.20;
    v195 sol3: cooldown 25min -> 120min, probability .50 -> .30;
-   v96b topics: interval 40s -> 240s; v90d double-text extras: probability .40 -> .15 ===== */
+   v96b topics: interval 40s -> 240s; v90d double-text extras: probability .40 -> .15
+   LINEFIX2: v31 -> .12/.07/.10, v195 -> .15, v90d -> .08, and a shared
+   persisted sent-set (hiroto_ambsent_v1) so no ambient line ever repeats ===== */
+/* ===== LINEFIX2: ambient friend LINE - shared persisted sent-set, so the
+   same ambient line never reaches the same friend twice (cleared by the
+   REWIND1 full reset via the hiroto_ambsent_v1 key) ===== */
+(function(){ if(window.__ambSent) return; var KEY="hiroto_ambsent_v1"; var set={};
+ try{ (JSON.parse(localStorage.getItem(KEY)||"[]")).forEach(function(k){ set[k]=1; }); }catch(e){}
+ function persist(){ try{ localStorage.setItem(KEY,JSON.stringify(Object.keys(set))); }catch(e){} }
+ window.__ambSent={ has:function(k){ return !!set[k]; }, add:function(k){ if(!set[k]){ set[k]=1; persist(); } } };
+})();
 /* ===== v31 (orig v157): slice-of-life LINE ambience - friends send mundane, time-aware messages (Tinder ver: pools switch by story period - quiet during the scandal, gentle after the farewell) ===== */
 (function(){
  if(typeof show!=="function"||typeof fPush!=="function") return;
@@ -2064,11 +2074,13 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   if(typeof state==="undefined") return;
   if(state._solAt&&Date.now()-state._solAt<120*60000) return;
   const post=(state.ended||state.act2), scan=(state.phase==="scandal"&&!post);
-  if(Math.random()>(post?0.2:scan?0.15:0.25)) return;
+  if(Math.random()>(post?0.1:scan?0.07:0.12)) return;
   state._solAt=Date.now();
   let pick;
-  if(post||scan){ const L=post?AFTER:SCANDAL; pick=L[Math.floor(Math.random()*L.length)]; }
-  else{ const h=new Date().getHours(); const slot=h<11?"morning":h<16?"noon":h<21?"evening":"night"; const L=POOL[slot]; pick=L[Math.floor(Math.random()*L.length)]; }
+  const unsent=L=>L.filter(m=>!(window.__ambSent&&window.__ambSent.has(m[0]+"|"+m[1])));
+  if(post||scan){ const L=unsent(post?AFTER:SCANDAL); if(!L.length) return; pick=L[Math.floor(Math.random()*L.length)]; }
+  else{ const h=new Date().getHours(); const slot=h<11?"morning":h<16?"noon":h<21?"evening":"night"; const L=unsent(POOL[slot]); if(!L.length) return; pick=L[Math.floor(Math.random()*L.length)]; }
+  if(window.__ambSent) window.__ambSent.add(pick[0]+"|"+pick[1]);
   setTimeout(()=>fPush(pick[0],pick[1]),2500);
  };
 })();
@@ -4370,7 +4382,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
 
  /* ---- v90: pin his talk row ---- */
  (function(){ const list=$("#line-list"), row=$("#talk-hiroto"); if(!list||!row) return;
-  const pin=document.createElement("span"); pin.textContent="📌"; pin.style.cssText="margin-left:6px;font-size:11px";
+  const pin=document.createElement("span"); pin.innerHTML='<svg width="12" height="12" viewBox="0 0 24 24" fill="#9a9aa0" aria-hidden="true"><path d="M16 9V4h1c.55 0 1-.45 1-1 0-.55-.45-1-1-1H10c-.55 0-1 .45-1 1 0 .55.45 1 1 1h1v5c0 1.66-1.34 3-3 3v2h5.97v7l1 1 1-1v-7H19v-2c-1.66 0-3-1.34-3-3z"/></svg>'; pin.style.cssText="margin-left:6px;display:inline-flex;align-items:center;vertical-align:-1px";
   const nm=row.querySelector(".nm"); if(nm&&!nm.querySelector(".v90-pin")){ pin.className="v90-pin"; nm.appendChild(pin); }
   list.insertBefore(row,list.children[1]||null); })();
 
@@ -4398,8 +4410,8 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    misaki:[["f","あと昨日、例の人のグッズ見かけた"],["f","なおの分も買っとく？"]],
    rina:[["f","あ、そういえば"],["f","新しいカフェ見つけたの！　今度いこ☕"]] };
   fPush=function(key,text,fs){ _fp(key,text,fs);
-   if(!fs&&EXTRA[key]&&Math.random()<0.15&&!state._fxBusy){ state._fxBusy=true;
-    EXTRA[key].forEach((m,i)=>later(()=>{ _fp(key,m[1],fs); if(i===EXTRA[key].length-1) state._fxBusy=false; },1500+i*1700)); } }; }
+   if(!fs&&EXTRA[key]&&Math.random()<0.08&&!state._fxBusy){ const ex=EXTRA[key].filter(m=>!(window.__ambSent&&window.__ambSent.has(key+"|"+m[1]))); if(!ex.length) return; state._fxBusy=true; ex.forEach(m=>{ if(window.__ambSent) window.__ambSent.add(key+"|"+m[1]); });
+    ex.forEach((m,i)=>later(()=>{ _fp(key,m[1],fs); if(i===ex.length-1) state._fxBusy=false; },1500+i*1700)); } }; }
 
  /* ---- v96b: ambient friend topics while you are in other apps ---- */
  (function(){ const TOPICS=[
@@ -4413,7 +4425,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    const lv=$("#v-line"); if(lv&&lv.classList.contains("on")) return;
    if(state.phase==="scandal") return;
    const [cond,key,text]=TOPICS[idx];
-   if(cond()){ idx++; try{ fPush(key,text); }catch(e){} } },240000); })();
+   if(cond()){ idx++; if(window.__ambSent&&window.__ambSent.has(key+"|"+text)) return; if(window.__ambSent) window.__ambSent.add(key+"|"+text); try{ fPush(key,text); }catch(e){} } },240000); })();
 
  /* ---- v97: sheet panels keep dark text ---- */
  (function(){ const css=document.createElement("style");
@@ -6361,8 +6373,10 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
   show=function(v){ prev(v); if(v!=="line") return;
    if(state.phase==="scandal"||state.ended||state.act2) return;
    const now=Date.now(); if(state._sol3At&&now-state._sol3At<120*60000) return;
-   if(Math.random()>0.3) return; state._sol3At=now;
-   const p=POOL[Math.floor(Math.random()*POOL.length)];
+   if(Math.random()>0.15) return; state._sol3At=now;
+   const avail=POOL.filter(m=>!(window.__ambSent&&window.__ambSent.has(m[0]+"|"+m[1]))); if(!avail.length) return;
+   const p=avail[Math.floor(Math.random()*avail.length)];
+   if(window.__ambSent) window.__ambSent.add(p[0]+"|"+p[1]);
    setTimeout(()=>{ try{ fPush(p[0],p[1]); }catch(e){} },2600); };
  })();
 
@@ -12136,7 +12150,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1207"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1208"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12749,7 +12763,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   if(localStorage.getItem("r5-fullreset")!=="1") return;
   localStorage.removeItem("r5-fullreset");
   var KEYS=["r5-resume-v1","r5-noti","r5-noti-rk","r5-noti-seen","r5-noti4-mig","r5-mynotes",
-   "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1",
+   "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1","hiroto_ambsent_v1",
    "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1","hiroto_xdel_v1","hiroto_xpin_v1",
    "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
   for(var i=0;i<KEYS.length;i++){ try{ localStorage.removeItem(KEYS[i]); }catch(e){} }
@@ -37370,6 +37384,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(!lineOn()){ try{ setBadge("line",tot); }catch(e){} }
  }
 
+ window.__line1RenderUn=renderUn;
+
  /* ---------------- DOM history capture (his chat / group) ---------------- */
  function cleanHtml(b){
   var c=b.cloneNode(true);
@@ -37441,7 +37457,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
      if(n.querySelectorAll) [].forEach.call(n.querySelectorAll(".msg"),function(x){ nodes.push(x); });
      nodes.forEach(function(node){
       var st=cap.capture(node);
-      if(isHim&&st==="new"&&node.classList.contains("him")&&!himOpen()){ store.un.him=(store.un.him||0)+1; himInc=true; }
+      if(isHim&&st==="new"&&node.classList.contains("him")&&!lineOn()){ store.un.him=(store.un.him||0)+1; himInc=true; }
       dirty=true;
      });
     });
@@ -38536,7 +38552,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
      behaviour, story flag or save field is touched. ===== -->
 <style id="lh1-css">
 /* --- bottom tab bar: floating pill, the real five tabs --- */
-#line-tabbar{left:10px!important;right:10px!important;bottom:10px!important;height:62px!important;padding:0 4px!important;background:rgba(255,255,255,.96)!important;border:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;z-index:70!important}
+#line-tabbar{left:10px!important;right:10px!important;bottom:10px!important;height:62px!important;padding:0 4px!important;background:rgba(255,255,255,.66)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;z-index:70!important}
 #line-tabbar .lh1-tab{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a2a2a9;border-radius:999px;padding:0;min-width:0}
 #line-tabbar .lh1-tab .lh1-ic{display:flex;position:relative}
 #line-tabbar .lh1-tab .lh1-lb{font-size:10px!important;line-height:1.15;color:#a2a2a9!important}
