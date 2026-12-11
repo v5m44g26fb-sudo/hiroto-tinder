@@ -977,7 +977,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1196</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1197</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12136,7 +12136,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1196"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1197"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -38879,6 +38879,275 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   var p=$("#line-tab-panel");
   if(p&&p.style.display!=="flex"&&(cur==="home"||cur==="app")) setActive("talk");
  },700);
+})();
+</script>
+
+<style id="igh1-css">
+/* ===== IGHEADER1-A: headers ===== */
+#v-ig.feed-mode .ig-head #ig-bell-btn{display:block!important}
+/* feed header: only [ + | wordmark | heart ] */
+#v-ig.feed-mode .ig-head .t{display:none!important}
+#v-ig.feed-mode .ig-head .igh1-swirl{display:none!important}
+#v-ig.feed-mode .ig-head #igh1-ham{display:none!important}
+#v-ig .ig-head .igh1-logo{display:none;font-family:"Snell Roundhand","Segoe Script","Brush Script MT","Apple Chancery",cursive;font-size:25px;font-weight:600;color:#262626;line-height:1;white-space:nowrap;padding:0 2px}
+#v-ig.feed-mode .ig-head .igh1-logo{display:block}
+/* profile header: center the account switcher like the real app */
+#v-ig:not(.feed-mode) .ig-head .t{justify-content:center!important}
+/* DM plane leaves the header in both modes (route moves to the nav) */
+#v-ig .ig-head #ui4-dm-plane{display:none!important}
+/* v261 gave the header children flex orders (t=1, glyph=2, plus=3,
+   ham=4); pin the real visual order explicitly in both modes */
+#v-ig .ig-head #igh1-plus{order:0!important}
+#v-ig .ig-head .igh1-logo{order:1!important}
+#v-ig .ig-head #ig-bell-btn{order:2!important}
+#v-ig .ig-head .igh1-swirl{order:2!important}
+#v-ig .ig-head #igh1-ham{order:3!important}
+#v-ig.feed-mode .ig-head #ig-bell-btn{margin-left:auto!important}
+/* ===== IGHEADER1-B: floating pill nav ===== */
+.igx-nav{--igh1-tri:#fff;left:10px!important;right:10px!important;bottom:12px!important;height:56px!important;background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:none!important;border-radius:999px!important;box-shadow:0 8px 28px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);z-index:70!important;padding:0 6px!important;gap:2px}
+.igx-nav button{border-radius:999px!important;margin:5px 0!important}
+.igx-nav button.on{background:#efefef!important;color:#000!important}
+.igx-nav button svg{width:25px;height:25px}
+#v-ig.igr-open .igx-nav,#v-hisig.igr-open .igx-nav{--igh1-tri:#1c1c1e;background:rgba(28,28,30,.55)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.16)}
+#v-ig.igr-open .igx-nav button,#v-hisig.igr-open .igx-nav button{color:#fff!important}
+#v-ig.igr-open .igx-nav button.on,#v-hisig.igr-open .igx-nav button.on{background:rgba(255,255,255,.22)!important;color:#fff!important}
+/* ===== IGHEADER1-C: reels chrome ===== */
+.igr .igh1-rx{display:none!important}
+.igr .igh1-rtitle{display:none!important}
+.igr .rail{bottom:150px!important}
+.igr .igh1-rwho{bottom:126px!important}
+.igr .igr1-prog{bottom:78px!important}
+.igr .igh1-rplus{background:none;border:none;color:#fff;cursor:pointer;padding:4px;display:flex;align-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.igr .igh1-rtabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:20px}
+.igr .igh1-rtabs>button{background:none;border:none;color:rgba(255,255,255,.55);font-size:16.5px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:7px;padding:4px 0;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.igr .igh1-rtabs>button.on{color:#fff}
+.igr .igh1-ravas{display:flex;align-items:center}
+.igr .igh1-ravas img{width:22px;height:22px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.9);margin-left:-7px;background:#ccc}
+.igr .igh1-ravas img:first-child{margin-left:0}
+/* ===== IGHEADER1-D: DM list keeps the pill nav ===== */
+#v-ig.igh1-dmopen .igx-nav{z-index:150!important}
+#v-ig.igh1-dmopen .igx-nav button[data-n="dm"]{background:#efefef!important;color:#000!important}
+#v-ig.igh1-dmopen .igx-nav button.on:not([data-n="dm"]){background:transparent!important}
+#v258-dmpanel #v258-dmbody{padding-bottom:84px}
+#v258-dmpanel #v258-dmback{display:none!important}
+#v258-dmpanel .v628-search{border-radius:999px!important}
+/* ===== IGHEADER1-E: her profile action buttons stay light gray ===== */
+#v-ig .ig-pbtn{background:#efefef!important;color:#262626!important}
+</style>
+<script>
+/* ===== IGHEADER1: real-IG headers + pill nav + reels chrome.
+   One appended layer; existing blocks are not edited.
+   A) Feed header: [ + | Instagram wordmark | heart ] - the heart is the
+      existing #ig-bell-btn (v261 hid it); it still opens #ig-activity.
+      Profile header: [ + | lock nao_0324 chevron (centered) | blue
+      Meta-AI swirl (decorative toast) | hamburger ]. The header DM
+      plane is hidden in both modes; the DM route lives on the bottom
+      nav's DM tab (real [home|reels|dm|search|prof] order, wired to
+      __deep1OpenDm). DEEP1's programmatic clicks on the hidden plane
+      keep working.
+   B) The .igx-nav becomes the real floating translucent pill; the
+      active tab gets the gray capsule and filled glyphs (home / reels
+      swap filled variants). While the reels overlay is open the nav
+      floats above it (z 70 > 60) in the dark translucent style, and
+      tapping any other tab closes the overlay.
+   C) Reels chrome: top bar gains a + (composer route) and the
+      Reel / Friends tabs (Friends has no reel material in this story -
+      friends own stories only - so it answers with a toast, per the
+      game's decorative convention); the rail's like label shows the
+      post's real like count; the progress bar and author block are
+      lifted clear of the floating nav. ===== */
+(function(){ if(window.__igh1) return; window.__igh1=true;
+ var vig=document.querySelector("#v-ig"); if(!vig) return;
+ var vhis=document.querySelector("#v-hisig");
+ function $$(q,r){ return Array.prototype.slice.call((r||document).querySelectorAll(q)); }
+ var head=vig.querySelector(".ig-head"); if(!head) return;
+ var tEl=head.querySelector(".t");
+ var SWIRL='<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="igh1mg" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0082fb"/><stop offset=".55" stop-color="#2f7cf6"/><stop offset="1" stop-color="#a033ff"/></linearGradient></defs><path d="M20.6 12.6c-.9 3.9-3.4 6.8-6.4 7.3-2.2.4-4.4-.5-5.7-2.3-1.2-1.7-1.5-4.1-.8-6.5.6-2.1 2-3.9 3.8-4.7 1.6-.7 3.4-.4 4.6.8 1.1 1.1 1.4 2.8.9 4.4-.4 1.4-1.4 2.5-2.7 2.9-1 .3-2.1 0-2.8-.8" stroke="url(#igh1mg)" stroke-width="2.3" stroke-linecap="round"/></svg>';
+ var PLUS='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4.5v15M4.5 12h15"/></svg>';
+ /* ---- A0: wordmark, inserted right after .t so the account-switch
+    overlay trigger (the .t click handler keys on :last-child) is
+    never disturbed ---- */
+ var logo=document.createElement("span"); logo.className="igh1-logo"; logo.textContent="Instagram";
+ if(tEl&&tEl.parentElement===head) head.insertBefore(logo,tEl.nextSibling); else head.appendChild(logo);
+ /* ---- A1: swirl = clone-replace of the Threads glyph button
+    (v259's button carries no class; it is found by its glyph path.
+    cloneNode drops the old click wiring; the swirl is decorative) ---- */
+ var th=null;
+ $$("button",head).forEach(function(b){ if(!th&&(b.innerHTML||"").indexOf("M12 3.4a8.6")>=0) th=b; });
+ if(th&&!head.querySelector(".igh1-swirl")){
+   var sw=th.cloneNode(false); sw.removeAttribute("id"); sw.className="igh1-swirl";
+   sw.setAttribute("aria-label","Meta AI"); sw.innerHTML=SWIRL;
+   sw.addEventListener("click",function(e){ e.stopPropagation(); if(window.toast) toast("Meta AI（この物語では表示だけ）"); });
+   th.replaceWith(sw);
+ }
+ /* ---- A2: tag the live controls so CSS can address them in both
+    variants (v259 originals and the v261 clones) ---- */
+ function tagHead(){
+   $$("button",head).forEach(function(b){
+     if(b.id==="ig-bell-btn"||b.classList.contains("igh1-swirl")) return;
+     var lbl=b.getAttribute("aria-label")||"";
+     var hasSvg=!!b.querySelector("svg");
+     var txt=(b.textContent||"").trim();
+     if(lbl==="新規投稿"||(hasSvg&&b.querySelector('path[d^="M12 5v14"]'))||(!hasSvg&&txt==="＋")) b.id="igh1-plus";
+     else if(!hasSvg&&txt==="≡") b.id="igh1-ham";
+   });
+ }
+ tagHead(); setInterval(tagHead,1500);
+ /* ---- A3: heart tap - switch to profile mode first so the activity
+    panel (hidden in feed mode) becomes visible, then let the bell's
+    own handler open it ---- */
+ head.addEventListener("click",function(e){
+   var b=e.target&&e.target.closest?e.target.closest("#ig-bell-btn"):null;
+   if(!b) return;
+   if(window.__igSetMode) window.__igSetMode("profile");
+ },true);
+ /* ---- B1: nav composition. UI4 replaced the DM tab with a Create
+    tab ([home|srch|create|reels|prof]); restore the real order
+    [home|reels|dm|srch|prof]. Create's function (the composer) is
+    already on both headers' + and on the reels +, so removing the
+    tab loses no route. Her DM tab opens the DM panel via DEEP1;
+    his replays his header plane's own click. ---- */
+ var PLANE_OFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3.5 10.2 14.3M21 3.5 14.4 20.5l-4.2-6.2L4 10.1 21 3.5Z"/></svg>';
+ function fixNav(view,isHis){
+   if(!view) return;
+   var bar=view.querySelector(".igx-nav"); if(!bar) return;
+   var byN={};
+   $$("button",bar).forEach(function(b){ byN[b.dataset.n]=b; });
+   if(byN.create){ byN.create.remove(); delete byN.create; }
+   if(!byN.dm){
+     var dm=document.createElement("button"); dm.type="button"; dm.dataset.n="dm";
+     dm.setAttribute("aria-label","メッセージ"); dm.innerHTML=PLANE_OFF; dm.dataset.igh1v="off";
+     dm.addEventListener("click",function(e){
+       e.stopPropagation(); e.preventDefault();
+       if(isHis){ var pl=view.querySelector("#v258-plane"); if(pl) pl.click(); }
+       else if(window.__deep1OpenDm) window.__deep1OpenDm();
+     },true);
+     bar.appendChild(dm); byN.dm=dm;
+   }
+   var want=["home","reels","dm","srch","prof"];
+   var cur=$$("button",bar).map(function(b){ return b.dataset.n; });
+   if(cur.join()!==want.join()) want.forEach(function(n){ if(byN[n]) bar.appendChild(byN[n]); });
+ }
+ function fixNavs(){ fixNav(vig,false); fixNav(vhis,true); }
+ fixNavs(); setInterval(fixNavs,1500);
+ /* ---- B2: filled/outlined glyph swap + reels-open nav theme ---- */
+ var NAVICONS={
+  home:{off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3.6 10.8 12 3.6l8.4 7.2"/><path d="M5.8 9.4V20a1 1 0 0 0 1 1h10.4a1 1 0 0 0 1-1V9.4"/></svg>',
+        on:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.2 2.8 11.1c-.4.3-.2 1 .3 1h1.7v7.4c0 .6.4 1 1 1h4v-6h4.4v6h4c.6 0 1-.4 1-1v-7.4h1.7c.5 0 .7-.7.3-1L12 3.2z"/></svg>'},
+  reels:{off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><path d="M10.2 8.9v6.2c0 .6.7 1 1.2.7l4.7-3.1c.5-.3.5-1 0-1.3l-4.7-3.1c-.5-.4-1.2 0-1.2.6z" fill="currentColor" stroke="none"/></svg>',
+        on:'<svg viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="currentColor"/><path d="M10.2 8.9v6.2c0 .6.7 1 1.2.7l4.7-3.1c.5-.3.5-1 0-1.3l-4.7-3.1c-.5-.4-1.2 0-1.2.6z" style="fill:var(--igh1-tri,#fff)"/></svg>'},
+  dm:{off:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 3.5 10.2 14.3M21 3.5 14.4 20.5l-4.2-6.2L4 10.1 21 3.5Z"/></svg>',
+      on:'<svg viewBox="0 0 24 24"><path d="M21.5 3.2 3.9 10.4c-.8.3-.8 1.4 0 1.7l6.9 2.7 2.2 6.9c.3.8 1.3 1 1.9.3l2.8-3.1 4.4 3.5c.7.6 1.8.2 2-.7l1.2-17.3c.1-.9-.8-1.5-1.7-1.2z" fill="currentColor"/></svg>'}
+ };
+ function paintNav(){
+   [vig,vhis].forEach(function(view){ if(!view) return;
+     var ov=view.querySelector(".igr");
+     var open=!!(ov&&ov.classList.contains("on"));
+     if(view.classList.contains("igr-open")!==open) view.classList.toggle("igr-open",open);
+     var dmOpen=false;
+     if(view===vig){
+       var dmp=vig.querySelector("#v258-dmpanel");
+       var th=document.querySelector("#dm-thread");
+       dmOpen=!!(dmp&&getComputedStyle(dmp).display!=="none"&&!(th&&th.classList.contains("on")));
+       if(vig.classList.contains("igh1-dmopen")!==dmOpen) vig.classList.toggle("igh1-dmopen",dmOpen);
+     }
+     $$(".igx-nav button",view).forEach(function(b){
+       var set=NAVICONS[b.dataset.n]; if(!set) return;
+       var want=(b.classList.contains("on")||(b.dataset.n==="dm"&&dmOpen))?"on":"off";
+       if(dmOpen&&b.dataset.n!=="dm") want="off";
+       if(b.dataset.igh1v!==want){ b.innerHTML=set[want]; b.dataset.igh1v=want; }
+     });
+   });
+ }
+ paintNav(); setInterval(paintNav,500);
+ /* ---- B3: leaving reels / the DM list via any other tab closes
+    the overlay / panel (the panels' own close logic is reused) ---- */
+ [vig,vhis].forEach(function(view){ if(!view) return;
+   view.addEventListener("click",function(e){
+     var b=e.target&&e.target.closest?e.target.closest(".igx-nav button"):null;
+     if(!b||!view.contains(b)) return;
+     if(b.dataset.n!=="reels"){
+       var ov=view.querySelector(".igr");
+       if(ov&&ov.classList.contains("on")) ov.classList.remove("on");
+     }
+     if(view===vig&&b.dataset.n!=="dm"&&vig.classList.contains("igh1-dmopen")){
+       var bk=vig.querySelector("#v258-dmback"); if(bk) bk.click();
+     }
+   },true);
+ });
+ /* ---- D: DM list header - center the account switcher (v628 adds
+    the uname + compose; the back chevron stays in the DOM as the
+    panel's close control but is visually retired, the nav is the
+    way out now) ---- */
+ function wireDmPanel(){
+   var panel=vig.querySelector("#v258-dmpanel"); if(!panel||panel.dataset.igh1dm) return;
+   var un=panel.querySelector(".v628-uname"); if(!un) return;
+   panel.dataset.igh1dm="1";
+   un.style.flex="1"; un.style.justifyContent="center"; un.style.textAlign="center";
+ }
+ wireDmPanel(); setInterval(wireDmPanel,1200);
+ /* ---- C: reels chrome ---- */
+ function setBtnCount(btn,txt){
+   var ns=btn.childNodes;
+   for(var i=ns.length-1;i>=0;i--){ if(ns[i].nodeType===3){ if(ns[i].textContent!==txt) ns[i].textContent=txt; return; } }
+   btn.appendChild(document.createTextNode(txt));
+ }
+ function hashS(s){ var h=0; s=String(s||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+ function syncRail(ov){
+   if(!ov.classList.contains("on")) return;
+   var view=ov.parentElement; if(!view) return;
+   var img=ov.querySelector(".igr-img"); if(!img) return;
+   var src=img.getAttribute("src")||""; if(!src) return;
+   var post=null;
+   $$(".ig-post",view).forEach(function(p){ if(post) return;
+     var im=p.querySelector(".pimg"); if(im&&(im.getAttribute("src")||"")===src) post=p; });
+   if(!post) return;
+   var like=ov.querySelector(".r-like"); if(!like) return;
+   var cap=post.querySelector(".cap");
+   var m=cap?((cap.textContent||"").match(/いいね！[：:]?\s*([\d,]+)\s*件/)):null;
+   if(m){ setBtnCount(like,m[1]); return; }
+   /* her posts' current caption format ("いいね！：kana__k、他")
+      carries no number; fall back to the REELS1 convention for
+      numberless posts: a stable per-post base plus the live like
+      state of the post itself. */
+   var lb=post.querySelector(".like-btn");
+   var on=!!(lb&&lb.classList.contains("liked"));
+   var fn=src.split("/").pop().split("?")[0];
+   setBtnCount(like,String(24+(hashS(fn)%160)+(on?1:0)));
+ }
+ function wireReelsChrome(ov){
+   if(!ov||ov.dataset.igh1r) return;
+   var x=ov.querySelector(".igr-x"); if(!x) return;
+   ov.dataset.igh1r="1";
+   var top=x.parentElement; top.classList.add("igh1-rtop");
+   var title=top.querySelector("span"); if(title) title.classList.add("igh1-rtitle");
+   x.classList.add("igh1-rx");
+   $$(":scope > div",ov).forEach(function(d){ if(d.querySelector(".igr-fol")) d.classList.add("igh1-rwho"); });
+   var view=ov.parentElement;
+   var plus=document.createElement("button"); plus.type="button"; plus.className="igh1-rplus";
+   plus.setAttribute("aria-label","作成"); plus.innerHTML=PLUS;
+   top.insertBefore(plus,top.firstChild);
+   plus.addEventListener("click",function(e){ e.stopPropagation();
+     if(view&&view.id==="v-hisig"){ if(window.toast) toast("＋ 投稿の作成はこの物語では固定だよ"); return; }
+     var np=document.querySelector("#nao-new-post"); if(np) np.click();
+   });
+   var tabs=document.createElement("div"); tabs.className="igh1-rtabs";
+   tabs.innerHTML='<button type="button" data-rt="reels" class="on">リール</button>'
+     +'<button type="button" data-rt="friends">友達<span class="igh1-ravas"><img src="assets/fr-yui.jpg" alt=""><img src="assets/fr-misaki.jpg" alt=""><img src="assets/fr-rina.jpg" alt=""></span></button>';
+   top.appendChild(tabs);
+   tabs.addEventListener("click",function(e){
+     var b=e.target&&e.target.closest?e.target.closest("button[data-rt]"):null; if(!b) return;
+     e.stopPropagation();
+     if(b.dataset.rt==="friends"&&window.toast) toast("友達のリールはこの物語にはまだないよ");
+   });
+   var img=ov.querySelector(".igr-img");
+   if(img) new MutationObserver(function(){ syncRail(ov); }).observe(img,{attributes:true,attributeFilter:["src"]});
+   new MutationObserver(function(){ syncRail(ov); }).observe(ov,{attributes:true,attributeFilter:["class"]});
+   ov.addEventListener("click",function(){ setTimeout(function(){ syncRail(ov); },60); });
+ }
+ function wireAllReels(){ $$(".igr").forEach(wireReelsChrome); }
+ wireAllReels(); setInterval(wireAllReels,1500);
+ setInterval(function(){ $$(".igr").forEach(syncRail); },1200);
 })();
 </script>
 
