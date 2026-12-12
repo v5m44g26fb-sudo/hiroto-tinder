@@ -978,7 +978,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1252</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1253</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12161,7 +12161,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1252"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1253"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -39676,6 +39676,288 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
   var pane=document.querySelector("#x-pane-msg");
   if(pane && pane.style.display!=="none") applyAcc();
  }, 700);
+})();
+</script>
+
+<script>
+/* ===== XACC1: one current X account (main @nao_0324 / sub nao_ura).
+   Real X keeps the account you switched to across the whole app until
+   you switch again; the game used to fall back to the main account as
+   soon as she went home from the sub profile. The single state is
+   window.__xAcc (session only, no new store). It changes ONLY on an
+   explicit switch: opening the sub profile through the shared entry
+   point (__v725openSub - drawer avatar, search card), the sub
+   profile's #v984-tomain button, or the drawer's small account avatar
+   while on sub (which then shows the main account). Tab moves never
+   change it. XDMACC1's __xdmAcc is kept equal to __xAcc, so the DM
+   split follows the account instead of the visible profile.
+   Surfaces that follow: appbar / search-bar avatars, the home
+   timeline (a sub timeline #x-pane-tlsub built only from posts that
+   already exist in the game - his profile posts, her main posts, the
+   sub account's own posts), the profile tab (current account's
+   profile), the mention pane (sub empty state), the v738 drawer
+   header (current account, with the other account as switch target),
+   and the composer (posts as the current account). ===== */
+(function(){
+ if(window.__xacc1) return; window.__xacc1=true;
+ var $=function(s){return document.querySelector(s);};
+ var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s));};
+ var MAIN_AVA="assets/nao-avatar4.jpg", SUB_AVA="assets/cafe-latte.jpg", HIS_AVA="assets/ig-avatar.jpg";
+ window.__xAcc = window.__xAcc || "main";
+ function acc(){ return window.__xAcc==="sub" ? "sub" : "main"; }
+ function subPublic(){ try{ return !!(typeof state!=="undefined" && (state._subPublic || state._subOpened)); }catch(e){ return false; } }
+
+ /* ---------- sub home timeline (existing posts only) ---------- */
+ var subPosted=[]; /* posts she makes while on the sub account (session only) */
+ var dirty=true;
+ function subTl(){
+  var tl=$("#x-pane-tlsub");
+  if(!tl){
+   tl=document.createElement("div"); tl.id="x-pane-tlsub"; tl.style.display="none";
+   var main=$("#x-pane-tl");
+   if(main && main.parentNode) main.parentNode.insertBefore(tl, main.nextSibling);
+   else { var sc=$("#x-scroll"); if(sc) sc.appendChild(tl); }
+  }
+  return tl;
+ }
+ function grab(sel){ return $$(sel+" .post"); }
+ function postKey(p){
+  var hd=p.querySelector(".hd"), tx=p.querySelector(".tx");
+  return ((hd?hd.textContent.trim():"")+"|"+(tx?tx.textContent.trim():""));
+ }
+ function swapAva(post){
+  var av=post.querySelector(":scope > .ava-txt"); if(!av) return;
+  var nm=post.querySelector(".nm"); var name=nm?nm.textContent.trim():"";
+  var src = name==="nao_ura" ? SUB_AVA : (name==="井汲大翔" ? HIS_AVA : null);
+  if(!src) return;
+  var img=document.createElement("img");
+  img.className="avatar"; img.src=src; img.width=40; img.height=40; img.alt="";
+  img.loading="lazy"; img.decoding="async";
+  img.style.cssText="width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none";
+  av.replaceWith(img);
+ }
+ function buildSubTl(){
+  var tl=subTl(); if(!tl) return;
+  var his=grab("#v735-posts");
+  grab("#x-pane-tl").forEach(function(p){
+   var hd=p.querySelector(".hd");
+   if(hd && hd.textContent.indexOf("@193hiroto")>=0) his.push(p);
+  });
+  var lists=[his, grab("#x-me-posts"), grab("#v725-posts")];
+  var idx=[0,0,0], seen={}, merged=[], remain=lists[0].length+lists[1].length+lists[2].length;
+  while(remain>0){
+   for(var li=0; li<3; li++){
+    if(idx[li]<lists[li].length){
+     var p=lists[li][idx[li]++]; remain--;
+     var k=postKey(p);
+     if(seen[k]) continue; seen[k]=1; merged.push({p:p, src:li});
+    }
+   }
+  }
+  tl.innerHTML="";
+  subPosted.forEach(function(d){
+   if(typeof postEl==="function") tl.appendChild(postEl({n:"nao_ura", h:"@nao_ura", t:d.t, m:["💬 0","🔁 0","❤️ 0"]}, false));
+  });
+  if(!merged.length && !subPosted.length){
+   var note=document.createElement("div");
+   note.style.cssText="padding:26px 18px;color:#536471;font-size:13.5px";
+   note.textContent="フォロー中のアカウントのポストはまだここに届いていない。";
+   tl.appendChild(note);
+   dirty=false;
+   return;
+  }
+  merged.forEach(function(it){
+   var c=it.p.cloneNode(true);
+   c.removeAttribute("id");
+   c.querySelectorAll("[id]").forEach(function(n){ n.removeAttribute("id"); });
+   /* the sub account's own posts keep SUBDATE1's story-date ladder:
+      a post dated later than the story's "now" (__subNow) does not
+      exist yet, so it stays hidden here just like on the profile.
+      (The clone also inherits the profile's current inline state,
+      which SUBDATE1 keeps current; this is the belt-and-braces for
+      a profile DOM that has not been through its apply() yet.) */
+   if(it.src===2 && typeof window.__subNow==="function"){
+    var hd=c.querySelector(".hd");
+    var m=hd?/(\d{1,2})月(\d{1,2})日/.exec(hd.textContent):null;
+    if(m && (+m[1])*100+(+m[2]) > window.__subNow()) c.style.display="none";
+   }
+   swapAva(c);
+   tl.appendChild(c);
+  });
+  dirty=false;
+ }
+ ["#x-pane-subprof","#x-pane-hisprof","#x-me-posts"].forEach(function(sel){
+  var el=$(sel);
+  if(el) new MutationObserver(function(){ dirty=true; }).observe(el,{childList:true,subtree:true,attributes:true,attributeFilter:["style"]});
+ });
+
+ /* ---------- mention pane: sub has no mentions ---------- */
+ function menSub(){
+  var pane=$("#x-pane-mention"); if(!pane) return null;
+  var d=pane.querySelector("#xacc-men-sub");
+  if(!d){
+   d=document.createElement("div"); d.id="xacc-men-sub"; d.style.display="none";
+   d.innerHTML='<div style="padding:26px 18px 6px;color:#536471;font-size:13.5px">まだメンションはない。…今のところは。</div>'
+    +'<div style="padding:0 18px;color:#536471;font-size:12.5px">@nao_ura へのメンションは、ここに表示されます。</div>';
+   pane.appendChild(d);
+  }
+  return d;
+ }
+ function applyMention(){
+  var pane=$("#x-pane-mention"); if(!pane) return;
+  var list=$("#x-men-list"), emp=$("#x-men-empty"), sub=menSub(), badge=$("#x-men-n");
+  if(acc()==="sub"){
+   if(list) list.style.display="none";
+   if(emp) emp.style.display="none";
+   if(sub) sub.style.display="block";
+   if(badge) badge.style.display="none";
+  } else {
+   if(list) list.style.display="";
+   if(emp) emp.style.display="";
+   if(sub) sub.style.display="none";
+   if(badge) badge.style.display="";
+  }
+ }
+
+ /* ---------- header avatars ---------- */
+ function applyHeader(){
+  var src = acc()==="sub" ? SUB_AVA : MAIN_AVA;
+  var ab=$("#v-x .appbar img.avatar");
+  if(ab && ab.getAttribute("src")!==src) ab.src=src;
+  var sb=document.querySelector('.x-searchbar > img[width="34"]');
+  if(sb && sb.getAttribute("src")!==src) sb.src=src;
+ }
+
+ /* ---------- drawer: present the current account ---------- */
+ function rewriteDrawer(){
+  var dr=$("#v738-drawer"); if(!dr) return;
+  var pn=dr.querySelector(".pn"); if(!pn) return;
+  var fol = subPublic() ? "18,742" : "2";
+  var fing = (typeof window.__subFolN==="number") ? String(window.__subFolN) : "2";
+  var stamp="sub:"+fing+":"+fol;
+  var big=pn.querySelector('img[width="60"]');
+  if(big && big.getAttribute("src")!==SUB_AVA) big.src=SUB_AVA;
+  var small=pn.querySelector("#v738-sub-ava");
+  if(small && small.getAttribute("src")!==MAIN_AVA) small.src=MAIN_AVA;
+  if(pn.dataset.xacc1===stamp) return;
+  pn.querySelectorAll("div").forEach(function(d){
+   if(d.children.length===0 && d.textContent.trim()==="なお") d.textContent="nao_ura";
+   else if(d.children.length===0 && d.textContent.trim()==="@nao_0324") d.textContent="@nao_ura";
+  });
+  pn.querySelectorAll("div").forEach(function(d){
+   if(d.querySelector("b") && d.textContent.indexOf("フォロー中")>=0 && d.textContent.indexOf("フォロワー")>=0 && !d.closest("button")){
+    d.innerHTML="<b>"+fing+"</b> <span style=\"color:#536471\">フォロー中</span>　<b>"+fol+"</b> <span style=\"color:#536471\">フォロワー</span>";
+   }
+  });
+  pn.dataset.xacc1=stamp;
+ }
+ var drEl=$("#v738-drawer");
+ if(drEl){
+  new MutationObserver(function(){ if(acc()==="sub") rewriteDrawer(); }).observe(drEl,{childList:true});
+  /* capture-phase interception while on sub: the small avatar now
+     shows the MAIN account (switch back), and the big avatar is the
+     sub account itself (go to its profile) - XDMACC1's main-switch
+     wiring on the big avatar must not fire. */
+  drEl.addEventListener("click", function(e){
+   if(acc()!=="sub") return;
+   var t=e.target;
+   var small=t.closest ? t.closest("#v738-sub-ava") : null;
+   if(small){
+    e.stopPropagation(); e.preventDefault();
+    setAcc("main");
+    drEl.classList.remove("on");
+    var b=document.querySelector('[data-xtab="me"]'); if(b) b.click();
+    return;
+   }
+   var pn=drEl.querySelector(".pn");
+   var big=pn?pn.querySelector('img[width="60"]'):null;
+   if(big && t===big){
+    e.stopPropagation(); e.preventDefault();
+    drEl.classList.remove("on");
+    if(typeof window.__v725openSub==="function") window.__v725openSub();
+   }
+  }, true);
+ }
+
+ /* ---------- home surface enforcement ---------- */
+ var OTHER=["trend","mention","me","search","subprof","hisprof","subfol","hisfollist","mefol","lists","bmk","msg"];
+ function otherVisible(){
+  for(var i=0;i<OTHER.length;i++){ var p=$("#x-pane-"+OTHER[i]); if(p && p.style.display!=="none") return true; }
+  var th=$("#x-thread"); if(th && th.style.display!=="none") return true;
+  var det=$("#x-detail"); if(det && det.style.display!=="none") return true;
+  var g=$("#x-pane-grok"); if(g && g.classList.contains("on")) return true;
+  return false;
+ }
+ function enforce(){
+  if(window.__xdmAcc!==acc()) window.__xdmAcc=acc();
+  applyHeader(); applyMention();
+  var tl=$("#x-pane-tl"), fol=$("#x-pane-fol"), sub=subTl();
+  if(otherVisible()){ sub.style.display="none"; return; }
+  var homeShown=(tl&&tl.style.display!=="none")||(fol&&fol.style.display!=="none")||sub.style.display!=="none";
+  if(!homeShown){ sub.style.display="none"; return; }
+  if(acc()==="sub"){
+   if(tl) tl.style.display="none";
+   if(fol) fol.style.display="none";
+   if(sub.style.display==="none"){ if(dirty) buildSubTl(); sub.style.display="block"; }
+  } else {
+   sub.style.display="none";
+   if(tl && tl.style.display==="none" && fol && fol.style.display==="none") tl.style.display="block";
+  }
+ }
+ function setAcc(a){
+  window.__xAcc=(a==="sub")?"sub":"main";
+  window.__xdmAcc=window.__xAcc;
+  enforce();
+ }
+ window.__xSetAcc=setAcc;
+
+ /* ---------- explicit switches ---------- */
+ if(typeof window.__v725openSub==="function" && !window.__v725openSub._xacc1){
+  var _prevSub=window.__v725openSub;
+  var _wrapSub=function(){ setAcc("sub"); var r=_prevSub.apply(this,arguments); enforce(); return r; };
+  _wrapSub._xacc1=true; window.__v725openSub=_wrapSub;
+ }
+ /* the sub profile's back-to-main button: capture, so the account is
+    already main when its own handler clicks the profile tab */
+ document.addEventListener("click", function(e){
+  var t=e.target && e.target.closest ? e.target.closest("#v984-tomain") : null;
+  if(t) setAcc("main");
+ }, true);
+
+ /* ---------- tab rules (never change the account) ---------- */
+ /* profile tab = the current account's profile */
+ document.addEventListener("click", function(e){
+  var b=e.target && e.target.closest ? e.target.closest('[data-xtab="me"]') : null;
+  if(!b || acc()!=="sub") return;
+  var mp=$("#x-pane-me"); if(mp) mp.style.display="none";
+  if(typeof window.__v725openSub==="function") window.__v725openSub();
+  setTimeout(function(){ b.classList.add("act"); }, 40);
+ });
+ /* home tabs: re-apply the account's timeline right after the base
+    handlers run */
+ document.addEventListener("click", function(e){
+  var b=e.target && e.target.closest ? e.target.closest('[data-xtab="tl"], [data-xtab="fol"]') : null;
+  if(b && acc()==="sub") setTimeout(enforce, 30);
+ });
+
+ /* ---------- posting while on sub posts as nao_ura ---------- */
+ document.addEventListener("click", function(e){
+  var b=e.target && e.target.closest ? e.target.closest("#xc-post") : null;
+  if(!b || acc()!=="sub") return;
+  e.stopPropagation(); e.preventDefault();
+  var ta=$("#xc-text"); if(!ta) return;
+  var raw=ta.value||"", v=raw.trim(); if(!v) return;
+  if(raw.length>280){ if(typeof toast==="function") toast("⚠️ <b>280文字</b>を超えているのでポストできないよ"); return; }
+  ta.value="";
+  var ov=$("#x-compose"); if(ov) ov.classList.remove("on");
+  subPosted.unshift({t:v});
+  dirty=true;
+  if(subTl().style.display!=="none") buildSubTl();
+  if(typeof toast==="function") toast("🐦 <b>ポストしました</b>");
+ }, true);
+
+ setInterval(enforce, 400);
+ enforce();
 })();
 </script>
 
