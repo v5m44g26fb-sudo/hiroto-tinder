@@ -978,7 +978,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1242</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1243</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1332,7 +1332,7 @@ function floodDms(){DMS.forEach((m,i)=>later(()=>{ $("#ig-dm-empty")&&$("#ig-dm-
 /* ============ LINE ============ */
 function openChat(){ const sw=$("#line-search-wrap"); if(sw) sw.style.display="none"; $("#line-list").style.display="none"; $("#line-head-list").style.display="none"; const c=$("#line-chat"); c.style.display="flex"; clearBadge("line"); $("#chat").scrollTop=$("#chat").scrollHeight}
 function closeChat(){ $("#line-chat").style.display="none"; $("#line-list").style.display="block"; const sw=$("#line-search-wrap"); if(sw) sw.style.display=""; $("#line-head-list").style.display="flex"; show("line")}
-$("#talk-hiroto").addEventListener("click",openChat);
+$("#talk-hiroto").addEventListener("click",()=>openChat()); /* JPFIX49: resolve at click time so the LINE1 wrap (per-talk unread clear) runs */
 $("#line-back").addEventListener("click",closeChat);
 function nowTime(){const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
 function himMsg(text,delay){ return new Promise(res=>{ later(()=>{ $("#typing").classList.add("on"); $("#chat").scrollTop=$("#chat").scrollHeight; const _tw=Math.max(650,Math.min(2100,600+String(text).length*30)); later(()=>{ $("#typing").classList.remove("on"); const d=document.createElement("div"); d.className="msg him"; d.innerHTML=`<img loading="lazy" decoding="async" class="avatar" src="assets/ig-avatar.jpg" width="34" height="34" alt=""><span class="bub"></span><span class="meta">${nowTime()}</span>`; d.querySelector(".bub").textContent=text; $("#chat").appendChild(d); $("#line-preview").textContent=text; $$("#chat .msg.me .meta.pr").forEach(m=>{ m.innerHTML="既読<br>"+m.dataset.t; m.classList.remove("pr"); }); $("#chat").scrollTop=$("#chat").scrollHeight; try{ if(window.__se) __se.recv(); }catch(e){} bump("line"); res();},_tw);},delay||400);})}
@@ -1435,7 +1435,7 @@ function himStamp(emoji){ return new Promise(res=>{ later(()=>{ const d=document
 /* ===== v3: group chat ===== */
 function openGroup(){ const sw=$("#line-search-wrap"); if(sw) sw.style.display="none"; $("#line-list").style.display="none"; $("#line-head-list").style.display="none"; $("#line-chat").style.display="none"; const g=$("#group-chat"); g.style.display="flex"; state.gUnread=0; $("#g-unread").style.display="none"; clearBadge("line"); $("#gchat").scrollTop=$("#gchat").scrollHeight }
 function closeGroup(){ $("#group-chat").style.display="none"; $("#line-list").style.display="block"; $("#line-head-list").style.display="flex"; show("line") }
-$("#talk-group").addEventListener("click",openGroup);
+$("#talk-group").addEventListener("click",()=>openGroup()); /* JPFIX49: resolve at click time so the LINE1 wrap (renderUn + save) runs */
 $("#group-back").addEventListener("click",closeGroup);
 const FRIENDS={ゆい:["#e879a0","ゆ"],みさき:["#7a9cc6","み"],りな:["#8fbf7a","り"]};
 function gMsg(name,text){ const f=FRIENDS[name]; const FRG={"ゆい":"assets/fr-yui.jpg","みさき":"assets/fr-misaki.jpg","りな":"assets/fr-rina.jpg"}; const ava=FRG[name]?`<img loading="lazy" decoding="async" class="avatar" src="${FRG[name]}" width="34" height="34" alt="">`:`<span class="ava-txt" style="background:${f[0]};width:34px;height:34px;font-size:14px">${f[1]}</span>`; const d=document.createElement("div"); d.className="msg him"; d.innerHTML=`${ava}<span><div class="gname">${name}</div><span class="bub"></span></span><span class="meta">${nowTime()}</span>`; d.querySelector(".bub").textContent=text;
@@ -12158,7 +12158,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1242"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1243"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -37464,7 +37464,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
      if(n.querySelectorAll) [].forEach.call(n.querySelectorAll(".msg"),function(x){ nodes.push(x); });
      nodes.forEach(function(node){
       var st=cap.capture(node);
-      if(isHim&&st==="new"&&node.classList.contains("him")&&!lineOn()){ store.un.him=(store.un.him||0)+1; himInc=true; }
+      if(isHim&&st==="new"&&node.classList.contains("him")&&!himOpen()){ store.un.him=(store.un.him||0)+1; himInc=true; } /* JPFIX49: count unless his room is open (talk-list stay included) */
       dirty=true;
      });
     });
@@ -38527,12 +38527,28 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   });
  }
  function syncUnread(){
-  var tot=0;
-  ["#line-unread","#g-unread","#fu-yui","#fu-misaki","#fu-rina"].forEach(function(s){
-   var e=document.querySelector(s);
-   if(e&&e.style.display!=="none"){ var n=parseInt(e.textContent,10); if(!isNaN(n)) tot+=n; }
+  /* JPFIX49: per-room header counts - each room's back-button number is the
+     unread total of the OTHER rooms (real LINE behaviour); the room you are
+     inside never counts itself. Row badges remain the source values. */
+  var N={};
+  [["him","#line-unread"],["grp","#g-unread"],["yui","#fu-yui"],["misaki","#fu-misaki"],["rina","#fu-rina"]].forEach(function(p){
+   var e=document.querySelector(p[1]); var n=0;
+   if(e&&e.style.display!=="none"){ var v=parseInt(e.textContent,10); if(!isNaN(v)) n=v; }
+   N[p[0]]=n;
   });
-  [].forEach.call(document.querySelectorAll(".lr-unread"), function(s){ var v=tot>0?String(tot):""; if(s.textContent!==v) s.textContent=v; });
+  var tot=N.him+N.grp+N.yui+N.misaki+N.rina;
+  var fk=null; try{ if(typeof fCur!=="undefined") fk=fCur; }catch(e){}
+  [].forEach.call(document.querySelectorAll(".lr-unread"), function(s){
+   var host=s.closest?s.closest("#line-back,#group-back,#f-back"):null;
+   var own=0;
+   if(host){
+    if(host.id==="line-back") own=N.him;
+    else if(host.id==="group-back") own=N.grp;
+    else if(host.id==="f-back"&&(fk==="yui"||fk==="misaki"||fk==="rina")) own=N[fk];
+   }
+   var v=(tot-own)>0?String(tot-own):"";
+   if(s.textContent!==v) s.textContent=v;
+  });
  }
  function apply(){ fixBack("#line-back"); fixBack("#group-back"); fixBack("#f-back"); hisHead(); grpHead(); friHead(); bars(); chips(); }
  apply();
