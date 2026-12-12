@@ -978,7 +978,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1248</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1249</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1068,7 +1068,7 @@ function bump(k){ if(k==="line"){ if(window.__line1RenderUn){ window.__line1Rend
 if(k==="x"){state.xMen++; $("#x-men-n").textContent="("+state.xMen+")"; const tb=$("#x-men-empty"); if(tb) tb.style.display="none"; if(!$("#v-x").classList.contains("on")) setBadge("x",state.xMen);}
 if(k==="ig"){ if(!$("#v-ig").classList.contains("on")) setBadge("ig",1);}
 if(k==="news"){state.news++; if(!$("#v-news").classList.contains("on")) setBadge("news",state.news);}}
-function clearBadge(k){setBadge(k,0); if(k==="line"){state.lineUnread=0;$("#line-unread").style.display="none"} if(k==="news"){state.news=0}}
+function clearBadge(k){setBadge(k,0); if(k==="line"){state.lineUnread=0;$("#line-unread").style.display="none"} if(k==="news"){state.news=0} if(k==="x"){state.xMen=0; const _mn=$("#x-men-n"); if(_mn) _mn.textContent="";}}
 /* push */
 let pushCb=null;
 function pop(){ if(state.mute){ try{ if(navigator.vibrate) vib(12); }catch(e){} return; } try{ if(navigator.vibrate) vib(25); if(!window._ac) window._ac=new (window.AudioContext||window.webkitAudioContext)(); const ac=window._ac; if(ac.state==="suspended") ac.resume(); const o=ac.createOscillator(),g=ac.createGain(); o.type="sine"; o.frequency.value=920; g.gain.setValueAtTime(0.05,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.16); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.18);}catch(e){} }
@@ -4704,7 +4704,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    state.act2 ? [["❤️","@ouen_dan があなたの投稿にいいねしました"],["💬","@wish_0271：応援してます！"],["👤","新しいフォロワー：@cafe_lover_22"],["❤️","井汲大翔さんがあなたの投稿にいいねしました"]] :
    [["❤️","@sakura_88 があなたの投稿にいいねしました"],["🔁","@yui_s があなたの投稿をリポストしました"],["👤","新しいフォロワー：@maron_0324"],["❤️","井汲大翔さんがあなたの投稿にいいねしました"]];
   bell.addEventListener("click",()=>{ panel.style.display="flex"; bd.style.display="none";
-   try{ bd.textContent=String(ITEMS().length); bd.style.display="flex"; }catch(e){}
+   bd.dataset.seen="1";
    panel.querySelector("#x-notif-list").innerHTML=ITEMS().map(([i,t])=>'<div data-go="'+(i==="💬"?"mention":(i==="👤"?"me":"mypost"))+'" style="display:flex;gap:11px;padding:11px 16px;border-bottom:1px solid #f2f2f4;font-size:13.5px;line-height:1.5;cursor:pointer"><span style="font-size:17px">'+i+'</span><span>'+t+'</span></div>').join("");
    panel.querySelectorAll("#x-notif-list > div").forEach(r=>r.addEventListener("click",()=>{ panel.style.display="none"; const go=r.dataset.go; const b=document.querySelector('[data-xtab="'+(go==="mypost"?"me":go)+'"]'); if(b) b.click(); if(go==="mypost"){ setTimeout(()=>{ const mp=document.querySelector("#x-me-posts .post"); if(mp){ mp.scrollIntoView({block:"center"}); mp.style.outline="2px solid #1d9bf0"; setTimeout(()=>{ mp.style.outline=""; },1400); } },80); } })); });
   panel.querySelector("#x-notif-x").addEventListener("click",()=>panel.style.display="none"); })();
@@ -12158,7 +12158,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1248"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1249"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -18940,7 +18940,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
         '<span style="color:#8a8a8e;font-size:12px;white-space:nowrap">'+fr.time+'</span>'+
         (fr.unread?'<span class="xdm-dot" style="width:9px;height:9px;border-radius:50%;background:#1d9bf0;flex:none"></span>':'')+
         '</button>');
-      row.addEventListener("click", ()=>openThread(fr, pane));
+      row.addEventListener("click", ()=>{ fr.unread=false; const _xd=row.querySelector(".xdm-dot"); if(_xd) _xd.remove(); openThread(fr, pane); });
       list.appendChild(row);
     });
   }
@@ -39574,6 +39574,105 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
  bar.querySelector("#own-send").addEventListener("click",function(){ t("自分のストーリーは、ここからは送られへんよ"); });
  bar.querySelector("#own-more").addEventListener("click",function(){ t("（今は、他にできることはないみたい）"); });
  new MutationObserver(function(){ if(!view.classList.contains("on")&&sheet.classList.contains("on")) sheet.classList.remove("on"); }).observe(view,{attributes:true,attributeFilter:["class"]});
+})();
+</script>
+
+
+<script>
+/* ===== XDMACC1: X DMs follow the account (main @nao_0324 / sub nao_ura).
+   The v510 DM pane had exactly one list, so the sub account showed the
+   main account's conversations. This layer adds a second list container
+   for the sub account (empty state only - the sub account has no DM
+   partners in the story, and none are invented) and switches which list
+   is visible with the account context. The context follows the game's
+   existing owner-profile navigation: the sub profile opening (drawer
+   avatar, search card - anything that shows #x-pane-subprof) means the
+   sub account; her main profile (#x-pane-me, or the main avatar in the
+   v738 drawer) means the main account. The main list, its rows and the
+   v32 panel delegation are never rebuilt or re-parented - only shown
+   or hidden - so main-account history and read state are preserved.
+   Switching to sub while a main thread is open clicks the thread's own
+   back button first, returning v510 to its list state before the lists
+   swap, so a main conversation can never render under the sub account. ===== */
+(function(){
+ if(window.__xdmacc1) return; window.__xdmacc1=true;
+ window.__xdmAcc = window.__xdmAcc || "main";
+ function acc(){ return window.__xdmAcc==="sub" ? "sub" : "main"; }
+ var ENV='<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#536471" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>';
+ var EMPTY='<div style="padding:70px 34px 44px;text-align:center">'
+  + ENV
+  + '<div style="font-size:19px;font-weight:800;color:#0f1419;margin-top:16px">まだメッセージがありません</div>'
+  + '<div style="color:#536471;font-size:13.5px;line-height:1.65;margin-top:9px">@nao_ura 宛に届いたメッセージは、ここに表示されます。</div></div>';
+ function ensureSub(pane){
+  var sub=pane.querySelector("#xdm-list-sub");
+  if(!sub){
+   sub=document.createElement("div"); sub.id="xdm-list-sub"; sub.style.display="none";
+   sub.innerHTML=EMPTY;
+   var list=pane.querySelector("#xdm-list");
+   if(list && list.parentNode===pane) pane.insertBefore(sub, list.nextSibling);
+   else pane.appendChild(sub);
+  }
+  return sub;
+ }
+ function applyAcc(){
+  var pane=document.querySelector("#x-pane-msg"); if(!pane) return;
+  var list=pane.querySelector("#xdm-list"); if(!list) return;
+  var sub=ensureSub(pane);
+  var th=pane.querySelector("#xdm-thread");
+  if(acc()==="sub"){
+   if(th && th.style.display!=="none"){ var bk=th.querySelector("#xdm-back"); if(bk) bk.click(); }
+   list.style.display="none";
+   sub.style.display="";
+  } else {
+   sub.style.display="none";
+   if(th && th.style.display==="none") list.style.display="";
+  }
+ }
+ function setAcc(a){
+  var na=(a==="sub")?"sub":"main";
+  if(window.__xdmAcc!==na) window.__xdmAcc=na;
+  applyAcc();
+ }
+ /* sub profile opened through the shared entry point */
+ if(typeof window.__v725openSub==="function" && !window.__v725openSub._xdmacc1){
+  var _origSub=window.__v725openSub;
+  var _wrapSub=function(){ window.__xdmAcc="sub"; var r=_origSub.apply(this,arguments); applyAcc(); return r; };
+  _wrapSub._xdmacc1=true; window.__v725openSub=_wrapSub;
+ }
+ /* main profile tab / drawer profile row -> main account */
+ document.addEventListener("click", function(e){
+  var t=e.target && e.target.closest ? e.target.closest('[data-xtab="me"], #v738-prof') : null;
+  if(t) setAcc("main");
+ }, true);
+ /* after v510 (re)shows the DM pane, re-apply the split */
+ document.addEventListener("click", function(e){
+  var b=e.target && e.target.closest ? e.target.closest('#x-nav [data-xn="msg"]') : null;
+  if(b) setTimeout(applyAcc, 90);
+ }, true);
+ /* drawer: tapping the main account's big avatar switches back to main
+    (mirrors the sub avatar, which opens the sub account) */
+ function wireDrawer(){
+  var dr=document.querySelector("#v738-drawer"); if(!dr) return;
+  var pn=dr.querySelector(".pn"); if(!pn) return;
+  var img=pn.querySelector('img[width="60"]');
+  if(img && !img.dataset.xdmacc1){
+   img.dataset.xdmacc1="1"; img.style.cursor="pointer";
+   img.addEventListener("click", function(){
+    dr.classList.remove("on"); setAcc("main");
+    var b=document.querySelector('[data-xtab="me"]'); if(b) b.click();
+   });
+  }
+ }
+ setInterval(function(){
+  wireDrawer();
+  /* context follows whichever of her own profiles is on screen */
+  var sp=document.querySelector("#x-pane-subprof");
+  if(sp && sp.style.display!=="none" && acc()!=="sub"){ window.__xdmAcc="sub"; }
+  var mp=document.querySelector("#x-pane-me");
+  if(mp && mp.style.display!=="none" && acc()!=="main"){ window.__xdmAcc="main"; }
+  var pane=document.querySelector("#x-pane-msg");
+  if(pane && pane.style.display!=="none") applyAcc();
+ }, 700);
 })();
 </script>
 
