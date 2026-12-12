@@ -978,7 +978,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1253</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1254</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1326,9 +1326,14 @@ const IG_CMTS=[
 ];
 function floodComments(){IG_CMTS.forEach((c,i)=>later(()=>{const d=document.createElement("div");d.className="cmt";d.innerHTML=`<b>${c[0]}</b>${(state._route==="dating"&&IG_D8[c[0]])?IG_D8[c[0]]:c[1]}<span class="tm">今</span>`;const _cb=$("#ig-cmts"); if(_cb) _cb.appendChild(d); state.igCmt++;$("#ig-cmt-n").textContent=state.igCmt;$("#ig-bell").textContent="•";bump("ig");const h=document.createElement("div");h.className="cmt";if(i%3===0){var HISF=["例の投稿、掘り返されてるよ…","大翔、無理しないで","コメント欄、荒らさないであげて","本人の言葉、待とう","事務所のコメント見た？","心配で見に来ちゃった","今はそっとしておいてほしい","応援してる人、ここにもいるよ"];h.innerHTML=`<b>${["fan_no_hitori","dotan_x","koha_fan","fan_3nen"][((i/3)|0)%4]}</b>${HISF[((i/3)|0)%HISF.length]}`;$("#his-cmts").appendChild(h)}},4000+i*6500))}
 const DMS=[
-["yun_o0","話聞かせて？　本当なの？"],["geino_scoop","週刊デジタルです。コメントいただけませんか"],["m_support","味方もいるからね"],["tokutei_jp","プロフ写真の出どころ教えて"],["yui_s","なお電話出て！！"],["hiro_fan_88","大翔の好きなところ教えてください"],["maron_love","マロンにだけは、何もないですよね…？　犬は悪くない"],["geino_scoop2","週刊デジタルです。写真の買い取りの件で一度だけ、お話を聞かせてください"]
+["yun_o0","話聞かせて？　本当なの？"],["geino_scoop","週刊デジタルです。コメントいただけませんか"],["m_support","味方もいるからね"],["tokutei_jp","プロフ写真の出どころ教えて"],["yui_s","なお電話出て！！"],["hiro_fan_88","大翔の好きなところ教えてください"],["maron_love","マロンにだけは、何もないですよね…？　犬は悪くない"],["geino_scoop","週刊デジタルです。写真の買い取りの件で一度だけ、お話を聞かせてください"]
 ];
-function floodDms(){DMS.forEach((m,i)=>later(()=>{ $("#ig-dm-empty")&&$("#ig-dm-empty").remove(); const d=document.createElement("div");d.className="dmrow";d.innerHTML=`${avaTxt(m[0])}<span style="min-width:0"><span class="nm">${m[0]}</span><br><span class="tx">${m[1]}</span></span><span style="margin-left:auto;font-size:11px;color:#8e8e93">今</span>`;$("#ig-dms").appendChild(d);state.igDm++;$("#ig-dm-n").textContent=state.igDm;bump("ig");},9000+i*9000))}
+function floodDms(){ const rows={}; DMS.forEach((m,i)=>later(()=>{ $("#ig-dm-empty")&&$("#ig-dm-empty").remove(); const ex=rows[m[0]];
+ if(ex){ ex._msgs.push(m[1]); const t=ex.querySelector(".tx"); if(t) t.textContent=m[1];
+  const p=ex.parentNode; if(p){ const fr=p.querySelector(".dmrow"); if(fr&&fr!==ex) p.insertBefore(ex,fr); }
+  if(window.__igReqCurrent===m[0]){ const sc=$("#dm-scroll"); if(sc){ const b=document.createElement("div"); b.className="dm-bub them"; b.textContent=m[1]; sc.appendChild(b); sc.scrollTop=sc.scrollHeight; } }
+  bump("ig"); return; }
+ const d=document.createElement("div"); d.className="dmrow"; d._msgs=[m[1]]; d.innerHTML=`${avaTxt(m[0])}<span style="min-width:0"><span class="nm">${m[0]}</span><br><span class="tx">${m[1]}</span></span><span style="margin-left:auto;font-size:11px;color:#8e8e93">今</span>`; rows[m[0]]=d; $("#ig-dms").appendChild(d); state.igDm++; $("#ig-dm-n").textContent=state.igDm; bump("ig"); },9000+i*9000))}
 /* ============ LINE ============ */
 function openChat(){ const sw=$("#line-search-wrap"); if(sw) sw.style.display="none"; $("#line-list").style.display="none"; $("#line-head-list").style.display="none"; const c=$("#line-chat"); c.style.display="flex"; clearBadge("line"); $("#chat").scrollTop=$("#chat").scrollHeight}
 function closeChat(){ $("#line-chat").style.display="none"; $("#line-list").style.display="block"; const sw=$("#line-search-wrap"); if(sw) sw.style.display=""; $("#line-head-list").style.display="flex"; show("line")}
@@ -9565,11 +9570,11 @@ setInterval(upd,900); upd();
   const hd=threadEl.querySelector(".line-head .t"); if(hd) hd.textContent=name;
   const hav=threadEl.querySelector(".line-head img.avatar"); if(hav) hav.setAttribute("src","assets/default-avatar.svg");
   if(sc){ if(threads[name]) sc.innerHTML=threads[name];
-   else { sc.innerHTML=""; const d=document.createElement("div"); d.className="dm-bub them"; d.textContent=preview; sc.appendChild(d); } }
+   else { sc.innerHTML=""; preview.split("\n").forEach(function(tx1){ const d=document.createElement("div"); d.className="dm-bub them"; d.textContent=tx1; sc.appendChild(d); }); } }
   window.__igReqCurrent=name; threadEl.classList.add("on"); };
  dms.addEventListener("click",e=>{ const row=e.target.closest?e.target.closest(".dmrow"):null; if(!row) return;
   const nm=row.querySelector(".nm"); if(!nm) return; const name=nm.textContent.trim();
-  const tx=row.querySelector(".tx"); const preview=tx?tx.textContent.trim():"";
+  const tx=row.querySelector(".tx"); const preview=(row._msgs&&row._msgs.length>1)?row._msgs.join("\n"):(tx?tx.textContent.trim():"");
   if(name==="yui_s"){ if(window.__igReqCurrent) restoreYui(); return; }
   if(accepted.has(name)){ openThread(name,preview); return; }
   cur={name:name,preview:preview,row:row};
@@ -12161,7 +12166,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1253"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1254"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -39961,6 +39966,14 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
 })();
 </script>
 
+
+<style>
+/* ===== IGDMDUP1: DM row previews - block-level .tx/.nm so the existing nowrap+ellipsis rules actually clip (they were inline spans and painted outside the row, over the time label); same fix for the friends rows and his row, which share the structure ===== */
+.dmrow .tx,.v628-frow .tx,.dm2-frow .tx{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmrow .nm,.v628-frow .nm,.dm2-frow .nm{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dmrow>span:last-child{flex:none}
+#ig-req-msg{white-space:pre-line}
+</style>
 </body>
 
 
