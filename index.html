@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1274</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1275</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12043,7 +12043,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1274"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1275"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -40057,6 +40057,171 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
 #v-lock .lock-notifs{margin-top:13px;gap:6px}
 }
 </style>
+
+<style id="real2b-css">
+/* ===== REAL2B: realism pass 2 - entrances for the pad and the sheets.
+   The passcode pad (v391) only toggled display; the t-sheet borrowed the
+   shared 7px fadeup. Both now move like the real surfaces. The lock
+   drag transitions live here too; the drag itself is the script below. */
+#pad-ov.on{animation:real2bPadIn .38s cubic-bezier(.22,.9,.28,1)}
+@keyframes real2bPadIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.t-sheet .box{animation:real2bSheetIn .38s cubic-bezier(.22,.9,.28,1)}
+@keyframes real2bSheetIn{from{opacity:.35;transform:translateY(52px)}to{opacity:1;transform:none}}
+#v-lock .lock-inner{will-change:transform}
+#v-lock.real2b-settle .lock-inner{transition:transform .5s cubic-bezier(.2,1.05,.3,1),opacity .5s cubic-bezier(.2,1.05,.3,1)}
+#v-lock.real2b-settle .wallpaper{transition:transform .5s cubic-bezier(.2,1.05,.3,1)}
+#v-lock.real2b-fling .lock-inner{transition:transform .2s ease-in,opacity .2s ease-in}
+</style>
+<script>
+/* ===== REAL2B: finger-follow gestures where the real apps have them and
+   this build only had taps.
+   (1) The lock screen follows the finger on a swipe-up and hands off to
+   the existing passcode gate (window.__padGate from v391; the 0324 code
+   and the tap route are untouched) past a distance/velocity threshold,
+   springing back below it. Drags that start on a button, a lock
+   notification or the flashlight row keep their normal tap behaviour,
+   and the click that trails a real drag is swallowed once so the base
+   tap handler never double-fires the gate.
+   (2) The IG reels overlay (.igr, built by v259, swipe-added by REELS1)
+   pages by dragging: the current reel follows the finger, flings out
+   and the next one slides in, with a spring back under the same 56px
+   threshold REELS1 uses. REELS1's own touchend swipe is stood down for
+   gestures this layer consumed, so a page never advances twice, and
+   the trailing click is swallowed so a drag never toggles play/pause.
+   Already present and NOT re-implemented here: story hold-to-pause
+   (v774), IG DM double-tap reactions (v770), the push banner's drop-in,
+   auto-dismiss and swipe-away (v98 / NOTISWIPE1), the t-sheet grabber
+   (v98) and the unified view transition (v98 ovView). ===== */
+(function(){
+ if(window.__real2b) return; window.__real2b=1;
+ var lock=document.querySelector("#v-lock");
+ var pad=document.querySelector("#pad-ov");
+ function lockOn(){ return !!(lock&&lock.classList.contains("on")); }
+ function padOn(){ return !!(pad&&pad.classList.contains("on")); }
+
+ /* ---------- (1) lock screen swipe-up ---------- */
+ if(lock){
+  var inner=lock.querySelector(".lock-inner"), wall=lock.querySelector(".wallpaper");
+  var homebar=document.querySelector("#homebar");
+  var D=null, supClk=0;
+  function pdown(e){
+   if(!lockOn()||padOn()||D) return;
+   if(e.target.closest&&e.target.closest("button,.lock-notif,a,input,textarea")) return;
+   D={y0:e.clientY,y:e.clientY,moved:false,pts:[{t:Date.now(),y:e.clientY}]};
+  }
+  function pmove(e){
+   if(!D) return;
+   var dy=e.clientY-D.y0; D.y=e.clientY;
+   D.pts.push({t:Date.now(),y:e.clientY}); if(D.pts.length>6) D.pts.shift();
+   if(dy<=-6) D.moved=true;
+   if(!inner) return;
+   if(dy<0){ var d=Math.max(dy,-190);
+    inner.style.transform="translateY("+(d*0.92)+"px)";
+    inner.style.opacity=String(Math.max(0.12,1+d/430));
+    if(wall) wall.style.transform="scale("+(1-d/2400)+")";
+   } else if(D.moved){
+    inner.style.transform="translateY("+(dy*0.22)+"px)";
+   }
+  }
+  function settleBack(){
+   lock.classList.add("real2b-settle");
+   if(inner){ inner.style.transform=""; inner.style.opacity=""; }
+   if(wall) wall.style.transform="";
+   setTimeout(function(){ lock.classList.remove("real2b-settle"); },540);
+  }
+  function pend(commit){
+   if(!D) return;
+   var dy=D.y-D.y0, pts=D.pts, moved=D.moved; D=null;
+   if(!moved) return;
+   supClk=Date.now()+600;
+   var v=0; if(pts.length>1){ var a=pts[0], b=pts[pts.length-1]; if(b.t>a.t) v=(b.y-a.y)/(b.t-a.t); }
+   var go=commit&&(dy<=-72||(dy<=-32&&v<=-0.5));
+   if(go&&inner){
+    lock.classList.add("real2b-fling");
+    inner.style.transform="translateY(-200px)"; inner.style.opacity="0";
+    setTimeout(function(){
+     if(window.__padGate) window.__padGate(); else if(typeof unlock==="function") unlock();
+     setTimeout(function(){
+      lock.classList.remove("real2b-fling");
+      if(inner){ inner.style.transform=""; inner.style.opacity=""; }
+      if(wall) wall.style.transform="";
+     },80);
+    },200);
+   } else settleBack();
+  }
+  [lock,homebar].forEach(function(el){ if(el) el.addEventListener("pointerdown",pdown,true); });
+  document.addEventListener("pointermove",pmove,true);
+  document.addEventListener("pointerup",function(){ pend(true); },true);
+  document.addEventListener("pointercancel",function(){ pend(false); },true);
+  document.addEventListener("click",function(e){
+   if(Date.now()<supClk&&lockOn()){ supClk=0; e.preventDefault(); e.stopPropagation(); }
+  },true);
+ }
+
+ /* ---------- (2) IG reels drag paging ---------- */
+ function wireReel(ov){
+  if(!ov||ov.dataset.real2b) return; ov.dataset.real2b="1";
+  var G=null, sup=0, selfClick=false;
+  ov.addEventListener("pointerdown",function(e){
+   if(!ov.classList.contains("on")) return;
+   if(e.target.closest&&e.target.closest(".rail,.igr-x,.igr-fol,.igr1-mute,input,textarea")) return;
+   G={y0:e.clientY,y:e.clientY,moved:false};
+   ov.style.transition="none";
+  },true);
+  ov.addEventListener("pointermove",function(e){
+   if(!G) return;
+   var dy=e.clientY-G.y0; G.y=e.clientY;
+   if(Math.abs(dy)>4) G.moved=true;
+   if(G.moved) ov.style.transform="translateY("+dy+"px)";
+  },true);
+  function finish(commit){
+   if(!G) return;
+   var dy=G.y-G.y0, moved=G.moved; G=null;
+   if(!moved){ ov.style.transform=""; ov.style.transition=""; return; }
+   sup=Date.now()+500;
+   var H=ov.getBoundingClientRect().height||720;
+   if(commit&&Math.abs(dy)>=56){
+    var up=dy<0;
+    ov.style.transition="transform .2s ease-in";
+    ov.style.transform="translateY("+(up?-H:H)+"px)";
+    setTimeout(function(){
+     var b=ov.querySelector(up?".igr-next":".igr-prev");
+     if(b){ selfClick=true; b.click(); selfClick=false; }
+     ov.style.transition="none";
+     ov.style.transform="translateY("+(up?H:-H)+"px)";
+     void ov.offsetWidth;
+     ov.style.transition="transform .3s cubic-bezier(.2,.9,.3,1)";
+     ov.style.transform="";
+     setTimeout(function(){ ov.style.transition=""; },330);
+    },205);
+   } else {
+    ov.style.transition="transform .34s cubic-bezier(.2,1.05,.3,1)";
+    ov.style.transform="";
+    setTimeout(function(){ ov.style.transition=""; },360);
+   }
+  }
+  ov.addEventListener("pointerup",function(){ finish(true); },true);
+  ov.addEventListener("pointercancel",function(){ finish(false); },true);
+  ov.addEventListener("touchend",function(e){
+   if(G&&G.moved) e.stopPropagation();
+  },true);
+  ov.addEventListener("click",function(e){
+   if(selfClick) return;
+   if(Date.now()<sup){ sup=0; e.preventDefault(); e.stopPropagation(); }
+  },true);
+ }
+ document.querySelectorAll(".igr").forEach(wireReel);
+ new MutationObserver(function(muts){
+  for(var i=0;i<muts.length;i++){ var adds=muts[i].addedNodes;
+   for(var j=0;j<adds.length;j++){ var n=adds[j];
+    if(n.nodeType!==1) continue;
+    if(n.classList&&n.classList.contains("igr")) wireReel(n);
+    if(n.querySelectorAll) n.querySelectorAll(".igr").forEach(wireReel);
+   }
+  }
+ }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 
 
