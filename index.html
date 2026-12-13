@@ -576,7 +576,7 @@ input,textarea{font-size:16px!important}
 <div style="padding:10px 14px;border-bottom:1px solid #f0f0f0;display:flex;gap:10px;align-items:center"><img loading="lazy" decoding="async" class="avatar" id="tchat-ava" src="assets/tinder-bed.jpg" width="36" height="36" alt=""><span><span style="font-weight:800;font-size:15px;display:block">ひろと</span><span id="tchat-status" style="font-size:11px;color:#2ee59d">● マッチしました</span></span><button id="t-log-btn" title="バックログ" style="margin-left:auto;background:none;border:none;cursor:pointer;display:flex;align-items:center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.3" fill="#111" stroke="none"/><circle cx="3.5" cy="12" r="1.3" fill="#111" stroke="none"/><circle cx="3.5" cy="18" r="1.3" fill="#111" stroke="none"/></svg></button></div><div id="tchat-banner" style="display:none;background:#f2f2f7;color:#6e6e73;font-size:12px;line-height:1.6;padding:9px 14px;flex:none">🔒 ひろとは退会しました。このチャットは思い出として読み取り専用で残っています。</div>
 <div class="t-chat-scroll" id="tchat"></div>
 <div class="t-choices" id="t-choices"></div>
-<div style="padding:9px 12px 22px;border-top:1px solid #eee;color:#8e8e93;font-size:13px">メッセージを入力…（v1では選択肢で返信）</div>
+<div style="padding:9px 12px 22px;border-top:1px solid #eee;color:#8e8e93;font-size:13px">メッセージを入力…</div>
 </div>
 <div id="tinder-match-wrap" style="display:none;flex-direction:column;flex:1;min-height:0;overflow-y:auto;padding:14px">
 <div style="font-weight:900;font-size:17px;margin-bottom:4px">マッチ一覧</div>
@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1269</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1270</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1266,7 +1266,7 @@ await himMsg("なお、見たか？",700); await himMsg("出たわ。……ア�
 toast("💭 <b>（騒ぎは広がる一方やのに、二人の距離だけ逆に縮んでた。……彼の声が、いちばん近くにあった）</b>");
 askChoices("なおの返信を選んで",[
 {label:"うん。私は、平気",fn:async()=>{state.choice1="strong";await himMsg("……ほんまか？",1000);await himMsg("顔見て、確認したいわ",1200);await himMsg("…無理だけは、すんな。……な",1400);lineSequence2();}},
-{label:"平気なわけ、ないやん",fn:async()=>{state.choice1="scared";await himMsg("ごめん",1100);await himMsg("そばにおれんのが、一番あかん",1300); if(!alive(t))return; await himMsg("…せめて今夜は、声の届く距離におらせて",1200);await himMsg("俺が、順番に話すから。……聞いてな",1500);lineSequence2();}},
+{label:"平気なわけ、ないやん",fn:async()=>{state.choice1="scared";await himMsg("ごめん",1100);await himMsg("そばにおれんのが、一番あかん",1300); await himMsg("…せめて今夜は、声の届く距離におらせて",1200);await himMsg("俺が、順番に話すから。……聞いてな",1500);lineSequence2();}},
 {label:"声、聞かせて。……今すぐ",fn:async()=>{state.choice1="call";await himMsg("俺もや",900);await himMsg("今、かける",1000);later(showIncomingCall,1200);}},
 ]);
 }
@@ -5205,7 +5205,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   if(b&&b.textContent.includes("LIVE")) state._liveWatched=true; },true);
  const panel=document.querySelector("#mem-panel"); if(!panel) return;
  const EXTRA=[
-  ["📸","はじめての撮影",()=>[...document.querySelectorAll("#ph-grid figcaption")].some(f=>f.textContent.includes("📷"))],
+  ["📸","はじめての撮影",()=>!!window.__saFirstShot||[...document.querySelectorAll("#ph-grid figcaption")].some(f=>f.textContent.includes("📷"))],
   ["🔴","LIVEを見た夜",()=>!!state._liveWatched]];
  new MutationObserver(()=>{ if(panel.style.display==="none"||panel.querySelector("#mem-extra")) return;
   const box=document.createElement("div"); box.id="mem-extra";
@@ -6190,10 +6190,10 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
  const heat=document.querySelector("#set-heat"); if(!heat) return;
  const row=heat.closest(".setrow"); if(!row||!row.parentElement) return;
  const mk=(label,id,val)=>{ const r=document.createElement("div"); r.className="setrow"; r.innerHTML='<span>'+label+'</span><span style="color:#8e8e93;font-size:12.5px" id="'+id+'">'+val+'</span>'; return r; };
- [mk("📅 マッチした日","set-matchday","9月27日（Super Like）"),mk("📷 アルバムの写真","set-album","0枚"),mk("🧠 彼が覚えている話題","set-mem","まだない"),mk("💬 フリートークした回数","set-ftalk","0回")].forEach(r=>row.after(r));
+ [mk("📅 マッチした日","set-matchday","9月27日（Super Like）"),mk("🖼 思い出の投稿","set-album","0件"),mk("🧠 彼が覚えている話題","set-mem","まだない"),mk("💬 フリートークした回数","set-ftalk","0回")].forEach(r=>row.after(r));
  setInterval(()=>{ const a=document.querySelector("#set-ftalk"); if(a) a.textContent=(state._ftN||0)+"回";
   const m=document.querySelector("#set-mem"); if(m){ const ns=window.__memNames?window.__memNames():[]; m.textContent=ns.length?ns.join("・"):"まだない"; }
-  const al=document.querySelector("#set-album"); if(al) al.textContent=document.querySelectorAll("#ph-grid figure").length+"枚";
+  const al=document.querySelector("#set-album"); if(al) al.textContent=document.querySelectorAll("#v-ig .mem-post").length+"件";
  },2000);
 })();
 /* --- v180-v186: X gets its real bottom navigation - home / search / notifications / messages; the DM envelope moves down and carries the scandal badge (v166), the compose button lifts clear --- */
@@ -12042,7 +12042,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1269"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1270"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -14625,7 +14625,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  btn.addEventListener("click",function(){
    var grid=sheet.querySelector("#v435-grid"); grid.innerHTML="";
    var seen={};
-   document.querySelectorAll("#ph-grid figure img").forEach(function(im){
+   document.querySelectorAll("#ph-grid figure img, #album-src figure img").forEach(function(im){
      var src=im.getAttribute("src"); if(!src||seen[src]) return; seen[src]=1;
      var c=document.createElement("img"); c.loading="lazy"; c.decoding="async"; c.src=src; c.alt="";
      c.addEventListener("click",function(){ send(src); });
@@ -16094,7 +16094,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
    +'<div class="ios-row"><span style="flex:1">残量を％で表示</span><span style="color:#8a8a8e">オン</span></div></div>'
    +'<div class="ios-sec">アプリ別の使用時間</div>'
    +'<div class="ios-card">'
-   +[['LINE',22,'48分'],['Instagram',15,'44分'],['X',13,'39分'],['写真',11,'31分'],['YouTube',7,'50分']].map(function(r){
+   +[['LINE',22,'48分'],['Instagram',15,'44分'],['X',13,'39分'],['TikTok',11,'31分'],['YouTube',7,'50分']].map(function(r){
       return '<div class="ubar"><span style="width:86px">'+r[0]+'</span><span class="tr"><span class="fl" style="width:'+(r[1]*3.4)+'%"></span></span><span style="color:#8a8a8e;width:64px;text-align:right">'+r[2]+' '+r[1]+'%</span></div>';
     }).join("")
    +'</div>'
@@ -22291,7 +22291,7 @@ window.__v733inject=inject;
    +'<div style="margin-top:6px"></div>'
    +'<button class="mrow" id="v738-prof">'+IC.prof+'<span>プロフィール</span></button>'
    +'<button class="mrow" id="v738-subsc">'+IC.subsc+'<span>サブスクリプション</span></button>'
-   +'<button class="mrow" id="v738-hist">'+IC.bm+'<span>履歴</span></button>'
+   +'<button class="mrow" id="v738-hist">'+IC.bm+'<span>ブックマーク</span></button>'
    +'<button class="mrow" id="v738-tel">'+IC.tel+'<span>通話</span></button>'
    +'<button class="mrow" id="v738-comm">'+IC.comm+'<span>コミュニティ</span></button>'
    +'<button class="mrow" id="v738-list">'+IC.list+'<span>リスト</span></button>'
@@ -35132,7 +35132,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  function openPicker(){
   var grid=sheet.querySelector("#dmimg-grid"); grid.innerHTML="";
   var seen={};
-  document.querySelectorAll("#ph-grid figure img").forEach(function(im){
+  document.querySelectorAll("#ph-grid figure img, #album-src figure img").forEach(function(im){
    var src=im.getAttribute("src"); if(!src||seen[src]) return; seen[src]=1;
    var c=document.createElement("img"); c.loading="lazy"; c.decoding="async"; c.src=src; c.alt="";
    c.addEventListener("click",function(){ sendPhoto(src); });
@@ -35689,7 +35689,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  var idx=0, list=[];
  function photos(){
   var out=[], seen={};
-  document.querySelectorAll("#ph-grid figure img").forEach(function(im){
+  document.querySelectorAll("#ph-grid figure img, #album-src figure img").forEach(function(im){
    var s=im.getAttribute("src"); if(s&&!seen[s]){ seen[s]=1; out.push(s); }
   });
   return out;
@@ -39933,6 +39933,34 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
 .dmrow>span:last-child{flex:none}
 #ig-req-msg{white-space:pre-line}
 </style>
+
+<script>
+/* ===== SELFAUDIT1: data-only album source for the photo pickers. The Photos app
+   (and #ph-grid) was removed in v1268, but the LINE photo picker (v435), the IG-DM
+   image picker (DMIMG1) and the IG-DM camera (DMCAM1) read their photo list from
+   #ph-grid and went empty. This restores the same 63 photos as a hidden,
+   data-only container; it adds no UI and does not revive #ph-grid, so the
+   retired Photos-app layers stay inert. ===== */
+(function(){
+ if(window.__saAlbumSrc) return; window.__saAlbumSrc=1;
+ var host=document.querySelector("#phone")||document.body;
+ var box=document.createElement("div"); box.id="album-src"; box.style.display="none";
+ box.innerHTML='<figure><img loading="lazy" decoding="async" src="assets/crown.jpg" alt=""><figcaption>ファンミの日🤴</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/stage.jpg" alt=""><figcaption>ステージ</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/selfie.jpg" alt=""><figcaption>送ってくれた自撮り</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/insta-post.jpg" alt=""><figcaption>例の投稿（1日前）</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/ig-meal.jpg" alt=""><figcaption>カフェの彼☕</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/ig-drink.jpg" alt=""><figcaption>本人の投稿🥤</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-heart.jpg" alt=""><figcaption>ハート作った🫶</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/pd101-uniform.jpg" alt=""><figcaption>日プ時代🎓</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/pd101-slinky.jpg" alt=""><figcaption>スリンキー🌈</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/pd101-candy.jpg" alt=""><figcaption>キャンディ🍭</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/china2021.jpg" alt=""><figcaption>中国時代</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/bp-profile.jpg" alt=""><figcaption>ボイプラ</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-sakura.jpg" alt=""><figcaption>桜とマロン🌸</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/ig-bday.jpg" alt=""><figcaption>HBD to me🎂</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-close.jpg" alt=""><figcaption>実家のマロン🐾</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/crown-full.jpg" alt=""><figcaption>保存用</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/ig-sushi.jpg" alt=""><figcaption>寿司🍣</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/roses.jpg" alt=""><figcaption>バラと彼🌹</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/night.jpg" alt=""><figcaption>夜の散歩</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/glasses.jpg" alt=""><figcaption>メガネの日</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/studio.jpg" alt=""><figcaption>お仕事ショット</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/cafe3.jpg" alt=""><figcaption>カフェで腕組み</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hoodie.jpg" alt=""><figcaption>フーディ姿</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/gift-glasses.jpg" alt=""><figcaption>メガネの自撮り👓</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/gift-jacket.jpg" alt=""><figcaption>公園の彼</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/gift-shanghai.jpg" alt=""><figcaption>上海の夜景と彼🌃</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/gift-snow.jpg" alt=""><figcaption>雪の日の彼❄️</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/ig-busan.jpg" alt=""><figcaption>釜山メモリー</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/ig-dog.jpg" alt=""><figcaption>マロン🐾（彼の投稿）</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-sofa.jpg" alt=""><figcaption>実家でごろごろ📱</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-station.jpg" alt=""><figcaption>デートの帰り、駅のホーム</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-ramen.jpg" alt=""><figcaption>実家で夜中のカップ麺</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-mirror.jpg" alt=""><figcaption>朝の自撮り🪥</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-game.jpg" alt=""><figcaption>ゲームに夢中な彼🎮</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-train.jpg" alt=""><figcaption>デートの帰り、電車でうとうと</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-crepe.jpg" alt=""><figcaption>デートでクレープ🍓</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-nightwalk.jpg" alt=""><figcaption>デート帰りの夜道</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-illumi.jpg" alt=""><figcaption>デートでイルミネーション✨</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-tree.jpg" alt=""><figcaption>デートでツリー見上げた🎄</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-taiyaki.jpg" alt=""><figcaption>デートでたい焼き半分こ</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-market.jpg" alt=""><figcaption>スーパーで悩む彼🛒</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-laundry.jpg" alt=""><figcaption>洗濯干す彼🧺</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-walk.jpg" alt=""><figcaption>マロンと散歩🐾</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-lap.jpg" alt=""><figcaption>マロン、膝の上</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-hug.jpg" alt=""><figcaption>マロンにべろべろされた</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-sleep.jpg" alt=""><figcaption>隣で寝るマロン💤</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-dishes.jpg" alt=""><figcaption>食器洗う彼🍽️</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-cooking.jpg" alt=""><figcaption>料理する彼、味見中🍳</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-car.jpg" alt=""><figcaption>デートの帰り、助手席で寝落ち</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-station2.jpg" alt=""><figcaption>デートの帰り、改札前</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-sleep.jpg" alt=""><figcaption>ソファで寝落ちした彼💤</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-sofa-selfie.jpg" alt=""><figcaption>デートのあと、ソファで自撮り</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-genkan.jpg" alt=""><figcaption>デートの帰り、玄関で</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-nightstreet.jpg" alt=""><figcaption>デートの帰り道、後ろ姿</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-elevator.jpg" alt=""><figcaption>デートのあと、エレベーター前</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-hug.jpg" alt=""><figcaption>デートの帰り、マンション前</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/couple-umbrella-night.jpg" alt=""><figcaption>デートの帰り、傘一本</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/date-cola-pudding.jpg" alt=""><figcaption>デート、コーラとプリン</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/hiroto-off-studio-back.jpg" alt=""><figcaption>スタジオの彼、休憩中</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/maron-sofa-wait.jpg" alt=""><figcaption>マロン、ソファで待機</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/lib-rain-umbrella.jpg" alt=""><figcaption>デートの帰り、玄関で傘の水切り</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/lib-muffler.jpg" alt=""><figcaption>デートでマフラー半分こ🧣</figcaption></figure><figure><img loading="lazy" decoding="async" src="assets/lib-hotcan.jpg" alt=""><figcaption>彼の手、ホット缶であったまる</figcaption></figure>';
+ host.appendChild(box);
+})();
+</script>
+
+<script>
+/* ===== SELFAUDIT1: first-shot flag for the memories panel. The v136 achievement
+   "はじめての撮影" keyed off #ph-grid captions (gone since v1268); a shot taken
+   with the IG-DM camera now sets the flag its condition reads. ===== */
+(function(){
+ if(window.__saShotWire) return; window.__saShotWire=1;
+ document.addEventListener("click",function(e){
+  if(e.target&&e.target.closest&&e.target.closest("#dmcam-shutter")) window.__saFirstShot=true;
+ },true);
+})();
+</script>
 </body>
 
 
