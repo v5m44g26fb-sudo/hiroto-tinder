@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1271</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1272</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -10175,7 +10175,8 @@ setInterval(upd,900); upd();
  phone.appendChild(sheet);
  let curCard=null;
  const rowsOf=card=>{ const box=card.querySelector(".tt-cmts"); if(!box) return [];
-  return [...box.children].filter(el=>el.querySelector&&el.querySelector("b")).map(el=>{
+  const els=[]; [...box.children].forEach(el=>{ if(el.classList&&el.classList.contains("tt-mine")) els.push(...el.children); else els.push(el); });
+  return els.filter(el=>el.querySelector&&el.querySelector("b")).map(el=>{
    const b=el.querySelector("b"); const sp=el.querySelector("div span");
    const img=el.querySelector("img");
    return {n:b?b.textContent:"", t:sp?sp.textContent:"", av:img?img.getAttribute("src"):"assets/default-avatar.svg"}; }); };
@@ -12042,7 +12043,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1271"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1272"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -39959,6 +39960,72 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
  document.addEventListener("click",function(e){
   if(e.target&&e.target.closest&&e.target.closest("#dmcam-shutter")) window.__saFirstShot=true;
  },true);
+})();
+</script>
+
+<script>
+/* ===== TIKTOK1 (self-audit fix): TikTok profile-face unification.
+   (1) The v779 profile page is the face the prof tab actually shows, but its
+   stats were frozen at build time (182 / 43.6K / 512K) and never followed the
+   story: the canonical numbers live on the base profile head (2 / 43.6K /
+   791.9K), whose follower count v372 already moves with the story (42.8K in
+   the scandal, 45.2K after). This layer mirrors the base head's three stats
+   into the page whenever they differ (value-guarded writes only).
+   (2) The page's follow button started at フォローする while the base face
+   (and the story premise: she follows him) says フォロー中; it now starts in
+   the following state. Once she taps it herself this layer never touches it
+   again.
+   (3) The v886 LIVE entry sits at the top of the base profile scroll, which
+   is unreachable in the current layering: the prof tab covers that scroll
+   with this very page, and in the feed the snap scroll rests on the first
+   card, entry out of view. A second entry (same styling, same opener) is
+   placed on this page, under the bio. The original entry is left in place.
+   No caption, comment text, video, count source or story state is changed. ===== */
+(function(){
+ if(window.__tiktok1) return; window.__tiktok1=1;
+ var folTouched=false;
+ function baseStats(){
+  var sc=document.querySelector("#v-tiktok .scroll"); if(!sc) return null;
+  var out={};
+  ["フォロー中","フォロワー","いいね"].forEach(function(lab){
+   var d=[...sc.querySelectorAll("div")].find(function(x){ return x.children.length===0 && x.textContent.trim()===lab; });
+   if(d && d.parentElement){
+    var val=[...d.parentElement.children].find(function(x){ return x!==d; });
+    if(val) out[lab]=val.textContent.trim();
+   }
+  });
+  return (out["フォロー中"]&&out["フォロワー"]&&out["いいね"]) ? out : null;
+ }
+ function tick(){
+  var page=document.querySelector("#v779-ttprof"); if(!page) return;
+  /* (1) mirror stats */
+  var bs=baseStats();
+  if(bs){
+   page.querySelectorAll(".v779-stats > div").forEach(function(cell){
+    var lab=cell.querySelector("span"), val=cell.querySelector("b");
+    if(lab && val && bs[lab.textContent.trim()] && val.textContent!==bs[lab.textContent.trim()])
+     val.textContent=bs[lab.textContent.trim()];
+   });
+  }
+  /* (2) follow initial state */
+  var fol=page.querySelector("#v779-fol");
+  if(fol && !folTouched && !fol.dataset.t1init){
+   fol.dataset.t1init="1";
+   fol.classList.add("on"); fol.textContent="フォロー中";
+   fol.addEventListener("click",function(){ folTouched=true; },true);
+  }
+  /* (3) LIVE entry on this page */
+  if(window.__v886open && !page.querySelector(".v886-entry")){
+   var bio=page.querySelector(".v779-bio");
+   if(bio){
+    var b=document.createElement("button"); b.className="v886-entry"; b.type="button";
+    b.innerHTML='<span class="badge">LIVE</span><span><span class="tt">LIVEルーム</span><div class="ts">彼の配信を一緒に見る — コメント欄を応援で埋める新機能</div></span><span class="arr">›</span>';
+    b.addEventListener("click",function(){ window.__v886open(); });
+    bio.insertAdjacentElement("afterend",b);
+   }
+  }
+ }
+ setInterval(tick,900); tick();
 })();
 </script>
 </body>
