@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1272</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1273</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -3501,7 +3501,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
       ["bd-tinder","bd-tinder-in"].forEach(function(id){ var b=document.getElementById(id); if(b) b.textContent="1"; });
       var dot=$("#ttab-msg-dot"); if(dot) dot.style.display="inline-flex";
       if(!lockDone){ lockDone=true; var ln=document.querySelector(".lock-notifs");
-        if(ln){ var d=document.createElement("div"); d.className="lock-notif"; d.innerHTML='<span class="p-ic" style="background:linear-gradient(135deg,#fd267d,#ff7854)">🔥</span><span><b>Tinder</b> ・ たった今<br>It\'s a Match! ひろととマッチしました ⭐</span>'; ln.insertBefore(d, ln.firstChild); } }
+        if(ln){ var d=document.createElement("div"); d.className="lock-notif"; d.innerHTML='<span class="p-ic" style="background:linear-gradient(135deg,#fd267d,#ff7854)">🔥</span><span class="lk-tx"><span class="lk-head"><b>Tinder</b><i>たった今</i></span><span class="lk-body">It\'s a Match! ひろととマッチしました ⭐</span></span>'; ln.insertBefore(d, ln.firstChild); } }
     }
     if(!m) wasMatched=false;
     updStats(); checkWithdrawn();
@@ -8788,7 +8788,7 @@ document.head.appendChild(css);
 const pill=document.createElement("div"); pill.id="r4-lock-arc"; pill.textContent="📖 プロローグ";
 const inner=document.querySelector(".lock-inner"); if(inner) inner.appendChild(pill);
 const LIC='<svg width="23" height="23" viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="23" rx="10" fill="#fff"/><path d="M17 31 L17 40 L25 32.4 Z" fill="#fff"/><text x="24" y="26.5" font-size="11" font-weight="900" fill="#06c755" text-anchor="middle" font-family="Arial, sans-serif" letter-spacing="0.4">LINE</text></svg>';
-const N=(bg,ic,app,tm,body)=>'<div class="lock-notif"><span class="p-ic" style="background:'+bg+'">'+ic+'</span><span><b>'+app+'</b> ・ '+tm+'<br>'+body+'</span></div>';
+const N=(bg,ic,app,tm,body)=>'<div class="lock-notif"><span class="p-ic" style="background:'+bg+'">'+ic+'</span><span class="lk-tx"><span class="lk-head"><b>'+app+'</b><i>'+tm+'</i></span><span class="lk-body">'+body+'</span></span></div>';
 const ITSUMEN=N("#f59e0b","🍻","いつメン🍻","昨日","ゆい：明日の夜ひま？ 飲みにいこ🍻");
 const FANIG=N("linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","Instagram","1日前","193.hiroto_jixiang が投稿しました「このまま時間が止まればいいのに🙃」");
 const sets=()=>{ const ch=state.chapter||0;
@@ -8805,13 +8805,13 @@ N("#e60012","N","ニュース","5分前","事務所がコメント発表へ")};
 if(ch>=5) return {arc:"📖 第5話", html:
 N("#06c755",LIC,"LINE","昨夜","ひろと からメッセージ")+
 FANIG+
-N("#8e8e93","🌼","写真","昨夜","思い出が追加されました：11月1日")};
+N("linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","Instagram","昨夜","思い出の投稿が追加されました：11月1日")};
 if(ch>=4) return {arc:"📖 第4話", html:
 N("#06c755",LIC,"LINE","夜","ひろと からメッセージ")+
 N("linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","Instagram","夜","193.hiroto_jixiang がストーリーを追加しました")};
 if(ch>=3) return {arc:"📖 第3話", html:
 N("#06c755",LIC,"LINE","夜","ひろと：着信がありました")+
-N("#8e8e93","🌼","写真","夜","思い出が追加されました：ブレーキの夜")};
+N("linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","📷","Instagram","夜","思い出の投稿が追加されました：ブレーキの夜")};
 if(ch>=2) return {arc:"📖 第2話", html:
 N("#06c755",LIC,"LINE","10月4日","ひろと：今日はありがとうな")+
 N("#8e8e93","🌼","写真","10月4日","思い出が追加されました：2回目の夜")};
@@ -8824,7 +8824,7 @@ const upd=()=>{ const s=sets(); const k=s.arc+"|"+s.html.length;
 if(k===sig) return; sig=k; box.innerHTML=s.html; pill.textContent=s.arc;};
 setInterval(upd,900); upd();
  box.addEventListener("click",e=>{ const n=e.target.closest(".lock-notif"); if(!n) return; e.stopPropagation();
-  const bb=n.querySelector("b"); const go={"LINE":"line","Tinder":"tinder","Instagram":"hisig","写真":"ig","X":"x","ニュース":"news","ニュース速報":"news","いつメン🍻":"group"}[bb?bb.textContent:""];
+  const bb=n.querySelector("b"); let go={"LINE":"line","Tinder":"tinder","Instagram":"hisig","写真":"ig","X":"x","ニュース":"news","ニュース速報":"news","いつメン🍻":"group"}[bb?bb.textContent:""]; if(go==="hisig"&&n.textContent.indexOf("思い出の投稿")>=0) go="ig";
   const goN=()=>{ unlock(); if(go) setTimeout(()=>{ if(go==="group"){ show("line"); if(typeof openGroup==="function") openGroup(); } else show(go); },380); }; if(window.__padGate) window.__padGate(goN); else goN(); });
 })();
 </script>
@@ -12043,7 +12043,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1272"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1273"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -17673,10 +17673,10 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
    item.className="lock-notif v484-item";
    var icHtml=ic? ic.innerHTML : "";
    var icBg=ic? (ic.style.background||"") : "";
-   item.innerHTML='<span class="p-ic" style="background:'+icBg+'">'+icHtml+'</span><span><b></b> ・ たった今<br><b class="v484-t"></b> <span class="v484-b"></span></span>';
+   item.innerHTML='<span class="p-ic" style="background:'+icBg+'">'+icHtml+'</span><span class="lk-tx"><span class="lk-head"><b></b><i>たった今</i></span><span class="lk-body"><b class="v484-t"></b> <span class="v484-b"></span></span></span>';
    item.querySelector("b").textContent=app;
    item.querySelector(".v484-t").textContent=title;
-   item.querySelector(".v484-b").textContent=body;
+   item.querySelector(".v484-b").textContent=(body&&title&&body.indexOf(title)===0)?body.slice(title.length).replace(/^[\s：:・――-]+/,""):body;
    item.addEventListener("click",function(ev){
      ev.stopPropagation();
      if(pending===item) pending=null;
@@ -40028,6 +40028,35 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
  setInterval(tick,900); tick();
 })();
 </script>
+
+<style id="lock1-css">
+/* ===== LOCK1: lock screen realism pass - real-iOS layout.
+   Big thin clock, date small above it, frosted notification cards with
+   app name + time in a head row. Explanatory texts (tap hint, arc pill,
+   device-record line) are hidden here; the save-panel record card and
+   all tap routing stay alive underneath. ===== */
+#v-lock .lock-inner{padding-top:100px}
+#v-lock .lock-date{font-size:17px!important;font-weight:600;letter-spacing:.01em;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+#v-lock .lock-time{font-size:94px!important;font-weight:700!important;letter-spacing:-2px!important;line-height:1.02!important;text-shadow:0 2px 18px rgba(0,0,0,.30)!important}
+#v-lock .lock-notifs{margin-top:22px;gap:9px}
+#v-lock .lock-notif{background:rgba(38,38,44,.50)!important;backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-radius:22px!important;padding:11px 13px!important;box-shadow:0 8px 24px rgba(0,0,0,.16);display:flex;gap:10px;align-items:flex-start;text-align:left}
+#v-lock .lock-notif .p-ic{width:38px!important;height:38px!important;border-radius:10px!important;flex:none;font-size:19px}
+#v-lock .lk-tx{flex:1;min-width:0;display:block;padding-top:1px}
+#v-lock .lk-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#v-lock .lk-head b{font-size:13px;font-weight:600;color:rgba(255,255,255,.88);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#v-lock .lk-head i{font-style:normal;font-size:12px;color:rgba(255,255,255,.55);flex:none}
+#v-lock .lk-body{display:block;font-size:14px;line-height:1.4;color:#fff;margin-top:1px;word-break:break-word}
+#v-lock .lk-body b{font-weight:700}
+#v-lock .lock-hint{display:none!important}
+#r4-lock-arc{display:none!important}
+#v-lock #r4-rec{display:none!important}
+.screen:has(> #v-lock.on) > .statusbar #clock{visibility:hidden}
+@media (max-height:660px){
+#v-lock .lock-inner{padding-top:64px}
+#v-lock .lock-time{font-size:66px!important}
+#v-lock .lock-notifs{margin-top:13px;gap:6px}
+}
+</style>
 </body>
 
 
