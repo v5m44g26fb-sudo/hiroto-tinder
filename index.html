@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1280</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1281</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2615,7 +2615,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     try{ push("LINE","#06c755","💬","LINEで ひろと と友だちになりました","タップで LINE を開く",()=>{ show("line"); }); }catch(e){}
     toast("💬 <b>LINEで ひろと と友だちになりました</b>");
     const lp=document.getElementById("line-preview"); if(lp) lp.textContent="よろしくな";
-    setTimeout(()=>{ try{ chapter(2); }catch(e){} show("home"); },1800);
+    setTimeout(()=>{ if(window.__expose1Gate){ window.__expose1Gate(function(){ try{ chapter(2); }catch(e){} show("home"); }); } else { try{ chapter(2); }catch(e){} show("home"); } },1800);
   }
   function rewind(){
     if(matched || !swipeHistory.length){ toast("↩️ 巻き戻せるスワイプはまだないよ"); return; }
@@ -3734,7 +3734,8 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   {no:"エンディング",tt:"ふたりで、決めた結末",dt:"11月2日（日） ・ 夜の終わり",sy:"熱愛と、アプリ利用。二重の炎上の中で、ふたりは逃げずに並んで立つことを選んだ。事務所の否定コメントと、彼の謝罪。それでも、ふたりの関係は、ふたりで決めた——結末は、なおの選んだ言葉で変わる。",un:()=>!!state.ended&&state._route==="dating",go:jumpNewsEnd},
   {no:"翌朝編",tt:"少しずつ、日常が戻る",dt:"11月3日（月） ・ 朝",sy:"トレンドから名前が消えた朝。彼の言葉が届く人も、届かない人もいる。それでも、消えないやり取りと一緒に、日常は少しずつ戻っていく。",un:()=>!!state.act2,go:()=>jumpLine("11月3日（月）")},
   {no:"半年後",tt:"遠くのステージ",dt:"翌年5月 ・ ライブ会場",sy:"連絡を絶って、半年。一般発売で取ったチケットを握って、なおは会場の後方にいた。会うためじゃない。ファンとして、彼のステージを見届けるため。MCの合間、客席を見渡す彼の目が止まった気がしたのは、一瞬だけ。——それで、十分だった。",un:()=>state.ending==="half"&&!!state._act2MorningDone,go:()=>{ if(window.showEpilogueV20) window.showEpilogueV20(); else show("news"); }},
-  {no:"一週間後",tt:"名前のついた関係",dt:"11月10日（月） ・ 夜",sy:"炎上から、一週間。付き合っていることは、もう公の事実。事務所の発表はそのまま、彼の日常は通常運転に戻った。でも、夜になると、LINEのいちばん上が光る。ふたりの全部が、表に出たわけじゃない。表に出さなかった分は、二人だけの秘密のまま。——もう、『名前のないもの』じゃない。",un:()=>state.ending==="together"&&!!state._act2MorningDone,go:()=>{ if(window.showTogetherEpilogue) window.showTogetherEpilogue(); else show("news"); }}
+  {no:"一週間後",tt:"名前のついた関係",dt:"11月10日（月） ・ 夜",sy:"炎上から、一週間。付き合っていることは、もう公の事実。事務所の発表はそのまま、彼の日常は通常運転に戻った。でも、夜になると、LINEのいちばん上が光る。ふたりの全部が、表に出たわけじゃない。表に出さなかった分は、二人だけの秘密のまま。——もう、『名前のないもの』じゃない。",un:()=>state.ending==="together"&&!!state._act2MorningDone,go:()=>{ if(window.showTogetherEpilogue) window.showTogetherEpilogue(); else show("news"); }},
+  {no:"バッドエンド",tt:"自分で、燃やした朝",dt:"9月30日（火） ・ 朝",sy:"会って、まだ三日。保存していた彼のスクショを、彼女は自分の手で表に出した。拡散は一瞬で、彼の最後のLINEは六行だけだった。——いちばん早い結末。",un:()=>{ try{ return (JSON.parse(localStorage.getItem("r4-record-v1")||"{}").endings||[]).indexOf("expose")>=0; }catch(e){ return false; } },go:()=>{ if(state.ending==="expose"&&window.__expose1Card){ window.__expose1Card(); } else { show("tinder"); } }}
  ];
  function renderSyn(){ const list=panel.querySelector("#syn-list"); list.innerHTML="";
   SYN.forEach(s=>{ const un=s.un(); const d=document.createElement("div"); d.className="syn-card"+(un?"":" lock");
@@ -4781,6 +4782,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    ["🔥 炎上を生き延びた", state.phase==="scandal"||!!state.act2],
    ["🌅 翌朝を迎えた", !!state.act2],
    ["🏁 物語を見届けた", !!state.ended],
+   ["🔥 自分で火をつけた", (()=>{ try{ return (JSON.parse(localStorage.getItem("r4-record-v1")||"{}").endings||[]).indexOf("expose")>=0; }catch(e){ return false; } })()||state.ending==="expose"],
    ["👥 フォロワー1万人突破", num(($("#ig-fol-n")||{}).textContent)>=10000],
    ["🖼 思い出の投稿3件", $$("#v-ig .ig-post.mem-post").length>=3],
    ["🔖 Xでブックマークした", !!state._bmUsed],
@@ -5648,7 +5650,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
  vs.appendChild(panel);
  const stage=()=> state.act2 ? "翌朝編に到達" : state.ended ? "エンディング到達" : state.phase==="scandal" ? "炎上編の真っ最中" : state.chapter>0 ? ("第"+state.chapter+"話まで進行") : "プロローグ";
  const favN=()=>{ let n=0; try{ n=FAVS.size; }catch(e){} if(!n) n=(state._favs||[]).length; return n; };
- const endStat=()=>{ const ENDN={open:"自分の言葉で、伝えた",wait:"静かに、待った",away:"少し、距離を置いた",half:"遠くから、見守った",together:"ふたりで、決めた"}; let es=[]; try{ es=(JSON.parse(localStorage.getItem("r4-record-v1")||"{}").endings||[]).slice(); }catch(e){} if(state.ended&&state.ending&&es.indexOf(state.ending)<0) es.push(state.ending); return es.length+"/5種"+(es.length?("（"+es.map(k=>ENDN[k]||k).join("／")+"）"):""); };
+ const endStat=()=>{ const ENDN={open:"自分の言葉で、伝えた",wait:"静かに、待った",away:"少し、距離を置いた",half:"遠くから、見守った",together:"ふたりで、決めた",expose:"自分で、燃やした"}; let es=[]; try{ es=(JSON.parse(localStorage.getItem("r4-record-v1")||"{}").endings||[]).slice(); }catch(e){} if(state.ended&&state.ending&&es.indexOf(state.ending)<0) es.push(state.ending); return es.length+"/6種"+(es.length?("（"+es.map(k=>ENDN[k]||k).join("／")+"）"):""); };
  const stats=()=>[
   ["物語の状態", stage()],
   ["到達した章", (state.phase==="scandal"||state.act2||state.ended) ? "第6話（炎上編）" : ("第"+(state.chapter||0)+"話")],
@@ -9157,7 +9159,7 @@ setInterval(upd,900); upd();
  const tov=document.querySelector("#title-ov");
  if(tov){ let rec=null; try{ rec=JSON.parse(localStorage.getItem("r4-record-v1")||"null"); }catch(e){}
   if(rec&&rec.stage>0){ const chip=document.createElement("div"); chip.id="title-rec";
-   chip.textContent="💾 この端末の記録： "+(rec.label||"")+(rec.endings&&rec.endings.length?(" ・ エンディング "+rec.endings.length+" / 5"):"");
+   chip.textContent="💾 この端末の記録： "+(rec.label||"")+(rec.endings&&rec.endings.length?(" ・ エンディング "+rec.endings.length+" / 6"):"");
    const tg=tov.querySelector(".t-tag"); if(tg) tg.after(chip); else tov.appendChild(chip);
    const st=document.querySelector("#title-start"); if(st) st.textContent="つづきからはじめる ▶"; } }
  /* home: stats strip under the dashboard */
@@ -9167,7 +9169,7 @@ setInterval(upd,900); upd();
   dash.after(strip);
   const paint=()=>{ const mc=document.querySelector("#set-memcount"); const mb=strip.querySelector("#sd-st-mem b"); if(mb) mb.textContent=mc?mc.textContent:"―";
    let n=0; try{ n=(JSON.parse(localStorage.getItem("r4-record-v1")||"{}").endings||[]).length; }catch(e){}
-   const eb=strip.querySelector("#sd-st-end b"); if(eb) eb.textContent=n+" / 5"; };
+   const eb=strip.querySelector("#sd-st-end b"); if(eb) eb.textContent=n+" / 6"; };
   setInterval(paint,1500); paint();
   strip.querySelector("#sd-st-mem").addEventListener("click",()=>{ show("settings"); setTimeout(()=>{ const b=document.querySelector("#set-memories"); if(b) b.click(); },380); });
   strip.querySelector("#sd-st-end").addEventListener("click",()=>{ show("settings"); setTimeout(()=>{ const b=document.querySelector("#v543-ends-btn"); if(b) b.click(); },380); });
@@ -12044,7 +12046,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1280"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1281"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -19504,7 +19506,8 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
   {k:"wait", t:"静かに待つ", s:"静かに、待った", hint:"炎上編の最後、4つの選択から"},
   {k:"away", t:"連絡を絶つ", s:"少し、距離を置いた", hint:"炎上編の最後、4つの選択から"},
   {k:"half", t:"半年後、遠くのステージ", s:"遠くから、見守った", hint:"炎上編の最後、4つの選択から"},
-  {k:"together", t:"ふたりで、決めた", s:"名前のついた関係", hint:"第3話の夜、彼との距離を縮める選択を重ねると…"}
+  {k:"together", t:"ふたりで、決めた", s:"名前のついた関係", hint:"第3話の夜、彼との距離を縮める選択を重ねると…"},
+ {k:"expose", t:"自分で、燃やした朝", s:"火をつけたのは、自分だった", hint:"第1話、会った翌朝。保存したスクショを前に、指が止まったとき…"}
  ];
  var css=document.createElement("style");
  css.textContent="#v543-ends{position:fixed;inset:0;z-index:460;background:rgba(10,10,16,.55);display:none;align-items:flex-end;justify-content:center}"
@@ -40226,6 +40229,136 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
 </script>
 <style>/* WALLSPLIT1: lock screen keeps the Hongdae wallpaper; home stays on the original */
 #v-lock .wallpaper{background-image:url('assets/wall-hongdae.jpg')}</style>
+<script>
+/* ===== EXPOSE1: early bad ending - she exposes him herself (her idea, 2026-12-13).
+   Gate: finishTinder's chapter(2) hand-off is routed through window.__expose1Gate
+   (one call-site patch, no dialogue touched). Right after the LINE exchange on the
+   morning of 9/29, with his screenshots still in her folder, a quiet internal choice
+   appears in the Tinder chat: close the folder (story continues untouched) or expose.
+   The expose path is fully self-contained in this layer: throwaway-account post ->
+   spread (pushes + news rows) -> his last LINE (short, quiet, no anger) -> dedicated
+   ending overlay. state.ending="expose" feeds the existing device record
+   (r4-record-v1.endings), the ending collection and the save stats like any ending.
+   Deliberately NOT written: r5-maxending (v412/v425 treat it as the scandal-run
+   ending that chapter-select 7 feeds to startAct2; an early bad end must not land
+   there). No new localStorage store is introduced, so REWIND1 needs no new key:
+   the run state is in-memory only, and r4-record-v1 is kept across resets by design,
+   exactly like the other five endings. ===== */
+(function(){
+ if(window.__expose1) return; window.__expose1=true;
+ var sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
+ var NOTE_CSS="align-self:center;background:#f2f2f7;color:#6e6e73;font-size:12px;border-radius:12px;padding:7px 11px;max-width:88%;text-align:center;line-height:1.55;font-style:italic";
+ function tNoteX(text){ var tc=document.getElementById("tchat"); if(!tc) return; var d=document.createElement("div"); d.style.cssText=NOTE_CSS; d.textContent=text; tc.appendChild(d); tc.scrollTop=99999; }
+ function recordExpose(){ try{ var r=JSON.parse(localStorage.getItem("r4-record-v1")||"{}"); if(!r||typeof r!=="object") r={}; r.endings=r.endings||[]; if(r.endings.indexOf("expose")<0) r.endings.push("expose"); if((r.stage||0)<7){ r.stage=7; r.label="エンディング到達"; } localStorage.setItem("r4-record-v1",JSON.stringify(r)); }catch(e){} }
+
+ /* ---- ending overlay (own card, modelled on the v165 ending screen) ---- */
+ var css=document.createElement("style");
+ css.textContent=
+  "#expose1-ov{position:absolute;inset:0;z-index:545;display:none;flex-direction:column;color:#f4f2fa;overflow:hidden;background:#07060d}"+
+  "#expose1-ov.on{display:flex}"+
+  "#expose1-ov .eo-bg{position:absolute;inset:0;background:url('assets/stage.jpg') center 30%/cover no-repeat;opacity:.32;animation:ex1zoom 14s ease forwards}"+
+  "@keyframes ex1zoom{from{transform:scale(1)}to{transform:scale(1.09)}}"+
+  "#expose1-ov .eo-veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,6,13,.78),rgba(7,6,13,.6) 45%,rgba(7,6,13,.94))}"+
+  "#expose1-ov .eo-in{position:relative;flex:1;display:flex;flex-direction:column;padding:56px 30px 26px;overflow-y:auto}"+
+  "#expose1-ov .eo-end{font-size:11px;letter-spacing:.5em;color:#cdbcf0;text-align:center;animation:tup .8s ease both}"+
+  "#expose1-ov .eo-title{margin-top:18px;font-size:25px;font-weight:900;line-height:1.45;text-align:center;animation:tup .8s .15s ease both}"+
+  "#expose1-ov .eo-rule{width:44px;height:2px;background:linear-gradient(90deg,#fd267d,#ff7854);margin:20px auto 6px;border-radius:2px;animation:tup .8s .3s ease both}"+
+  "#expose1-ov .eo-line{margin-top:10px;font-size:14.5px;line-height:1.82;color:#e8e6f2;text-align:center;animation:tup .9s ease both}"+
+  "#expose1-ov .eo-stats{margin-top:18px;text-align:center;font-size:12px;line-height:1.9;color:#a49fc0;animation:tup .8s ease both}"+
+  "#expose1-ov .eo-btns{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;gap:9px;animation:tup .8s ease both}"+
+  "#expose1-ov .eo-btns button{border:none;border-radius:999px;padding:14px;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;width:100%}"+
+  "#expose1-ov .eo-x{background:transparent!important;color:#8f8bab!important;font-weight:600!important;font-size:12.5px!important;padding:8px!important}";
+ document.head.appendChild(css);
+ var END_T="朝には、彼の名前がトレンドの一番上にあった。火をつけたのは、自分だった。事務所のコメントは『確認中』のまま動かず、彼のSNSは更新を止めた。LINEのいちばん上の六行は、それきり動かない。フォルダに残ったスクショだけが、消せないまま残った。——Super Like から始まった物語は、始まって三日で終わった。";
+ function showExposeCard(){
+   var phone=document.querySelector("#phone"); if(!phone) return;
+   var ov=document.querySelector("#expose1-ov");
+   if(!ov){ ov=document.createElement("div"); ov.id="expose1-ov"; phone.appendChild(ov); }
+   if(ov.classList.contains("on")) return;
+   var lines=END_T.split(/(?<=。)/).map(function(x){ return x.trim(); }).filter(Boolean);
+   ov.innerHTML='<div class="eo-bg"></div><div class="eo-veil"></div><div class="eo-in">'
+    +'<div class="eo-end">― END ―</div><div class="eo-title">エンディング：自分で、燃やした朝</div><div class="eo-rule"></div>'
+    +'<div class="eo-lines">'+lines.map(function(x,i){ return '<p class="eo-line" style="animation-delay:'+(0.55+i*0.6).toFixed(2)+'s"></p>'; }).join("")+'</div>'
+    +'<div class="eo-stats" style="animation-delay:'+(0.7+lines.length*0.6).toFixed(2)+'s">📊 この物語の記録<br>第1話 ・ 9月30日（火）到達 ― 晒しエンド</div>'
+    +'<div class="eo-btns" style="animation-delay:'+(0.9+lines.length*0.6).toFixed(2)+'s">'
+    +'<button id="ex1-re" style="background:rgba(255,255,255,.14);color:#fff">🔁 最初からもう一度</button>'
+    +'<button class="eo-x" id="ex1-close">✕ 閉じる</button></div></div>';
+   var ps=ov.querySelectorAll(".eo-line"); for(var i=0;i<ps.length;i++){ ps[i].textContent=lines[i]; }
+   ov.classList.add("on");
+   ov.querySelector("#ex1-close").addEventListener("click",function(){ ov.classList.remove("on"); });
+   ov.querySelector("#ex1-re").addEventListener("click",function(){ window.__resumeOff=true; try{ localStorage.setItem("r5-fullreset","1"); localStorage.removeItem("r5-resume-v1"); }catch(e){} location.reload(); });
+ }
+ window.__expose1Card=showExposeCard;
+
+ /* ---- the expose sequence ---- */
+ var running=false;
+ async function runExpose(){
+   if(running) return; running=true;
+   try{ show("tinder"); }catch(e){}
+   await sleep(500);
+   tNoteX("（アカウントは、作りたてのにした。名前もアイコンも、ないやつ）");
+   await sleep(1500);
+   tNoteX("（彼のプロフィールと、昨夜のスクショを選んだ。……指が震えてたのは、押す前だけやった）");
+   await sleep(1300);
+   (function(){ var tc=document.getElementById("tchat"); if(!tc) return; var d=document.createElement("div");
+     d.style.cssText="align-self:center;width:92%;background:#fff;border:1px solid #e5e5ea;border-radius:14px;padding:12px 13px;color:#111;margin:4px 0";
+     d.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:50%;background:#d9d9de;display:inline-block;flex:none"></span><span style="font-size:13px"><b>名無し</b> <span style="color:#8e8e93">@no_name_929 ・ たった今</span></span></div>'
+      +'<div style="font-size:13.5px;line-height:1.65;margin-top:8px">【晒します】現役アイドル、井汲大翔がTinderやってます。マッチしたその日に誘われて、朝まで一緒でした。ヤリモクでやばいです。プロフィールとチャットのスクショ、証拠で置いときます。#井汲大翔 #拡散希望</div>'
+      +'<div style="display:flex;gap:6px;margin-top:9px"><span style="background:#f2f2f7;border-radius:8px;padding:5px 8px;font-size:11px;color:#555">🖼 プロフィールのスクショ</span><span style="background:#f2f2f7;border-radius:8px;padding:5px 8px;font-size:11px;color:#555">🖼 チャットのスクショ（3枚）</span></div>'
+      +'<div style="display:flex;gap:18px;margin-top:9px;font-size:11.5px;color:#8e8e93"><span>💬 128</span><span>🔁 4,208</span><span>❤ 9,631</span></div>';
+     tc.appendChild(d); tc.scrollTop=99999; })();
+   await sleep(2100);
+   tNoteX("（……送った。もう、戻されへん）");
+   await sleep(2800);
+   try{ push("X","#000000","𝕏","あなたのポストが拡散されています","「井汲大翔」が日本のトレンドに入りました",null); }catch(e){}
+   await sleep(3200);
+   try{ addNewsRow("assets/crown.jpg","人気アイドル・井汲大翔にマッチングアプリ利用疑惑　SNSに\u201C証拠\u201Dスクショが投稿される","速報 ・ たった今",null); }catch(e){}
+   try{ push("ニュース速報","#e60012","N","井汲大翔にマッチングアプリ利用疑惑","SNSの投稿が拡散、ファンの間に衝撃",function(){ show("news"); }); }catch(e){}
+   await sleep(3400);
+   try{ addNewsRow("assets/crown.jpg","井汲大翔の所属事務所がコメントを発表「事実関係を確認中です」","続報 ・ たった今",null); }catch(e){}
+   try{ push("ニュース速報","#e60012","N","所属事務所がコメントを発表","「事実関係を確認中です」",function(){ show("news"); }); }catch(e){}
+   await sleep(3200);
+   try{ show("line"); openChat(); }catch(e){}
+   await sleep(700);
+   try{ addDayChip("9月30日（火）"); }catch(e){}
+   try{
+     await himMsg("なあ");
+     await himMsg("あの投稿、なおやな");
+     await himMsg("……怒ってへんで");
+     await himMsg("ほんまに");
+     await himMsg("でも、もう連絡はできひん");
+     await himMsg("……元気でな");
+   }catch(e){}
+   await sleep(2800);
+   try{ state.ended=true; state.ending="expose"; }catch(e){}
+   recordExpose();
+   showExposeCard();
+ }
+
+ /* ---- the gate: a quiet internal choice in the Tinder chat ---- */
+ window.__expose1Gate=function(proceed){
+   if(window.__expose1GateFired){ proceed(); return; }
+   window.__expose1GateFired=true;
+   (async function(){
+     try{ show("tinder"); }catch(e){}
+     await sleep(650);
+     tNoteX("（LINEは、交換した。……それでも、目がフォルダに行く）");
+     await sleep(1300);
+     tNoteX("（保存したスクショ。彼のプロフィールと、昨夜からのやり取り、全部ある。……これを表に出したら、あの人の全部が終わる。それも、分かってる）");
+     await sleep(900);
+     var w=document.getElementById("t-choices"); if(!w){ proceed(); return; }
+     w.innerHTML="";
+     var q=document.createElement("div"); q.className="q"; q.textContent="（フォルダを開いたまま、指が止まっている）"; w.appendChild(q);
+     var done=false;
+     function mkBtn(label,fn){ var b=document.createElement("button"); b.textContent=label; b.addEventListener("click",function(){ if(done) return; done=true; w.classList.remove("on"); w.innerHTML=""; fn(); }); w.appendChild(b); }
+     mkBtn("やめる。フォルダを閉じる",async function(){ tNoteX("（……閉じた。今のは、なかったことにした）"); await sleep(1000); proceed(); });
+     mkBtn("晒す",function(){ runExpose(); });
+     w.classList.add("on");
+   })();
+ };
+})();
+</script>
+
 </body>
 
 
