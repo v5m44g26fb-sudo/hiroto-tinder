@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1278</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1279</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -996,6 +996,7 @@ function addPhoto(src,cap){ /* PHOTODEL1: the Photos app is gone - a story memor
  const first=sc.querySelector(".ig-post"); if(first) sc.insertBefore(d,first); else sc.appendChild(d);
  window.__lastMemPost=d; }
 function memPush(cap){ push("Instagram","#c13584","📷","思い出が追加されました",cap+" —— タップで投稿へ",()=>{ show("ig"); setTimeout(()=>{ const p=window.__lastMemPost; if(p&&p.isConnected){ p.scrollIntoView({block:"center"}); p.style.outline="3px solid #ffd94d"; setTimeout(()=>{ p.style.outline=""; },1400); } },180); }); }
+function memKeep(cap){ /* IGOWN1: a photo of him (or of the two of them, faces visible) never goes on her public main account - the relationship is secret until the leak, and these same shots live on the sub account. The beat stays as a private keepsake: a narration toast only, no post, no public notification. Delayed 1.8s because toast() wipes the previous toast - each beat sits inside a cluster of narration toasts and would otherwise be overwritten within a few hundred ms. */ later(()=>toast("📷 <b>「"+cap+"」——思い出に残した</b>（表には出さない、ふたりだけの記録）"),1800); }
 function schedulePrologue(){ if(state._proStarted) return; state._proStarted=true; $("#skip-btn").style.display="inline-block"; later(()=>chapter(1),1300); }
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
 function toScandal(){ if(state.phase==="scandal") return; state.phase="scandal"; $("#lock-date").textContent="11月2日 日曜日"; $("#news-note").textContent="11月2日（日）夜"; $("#skip-btn").style.display="none"; chapterCard("第6話","バレた日",(state._route==="dating"?"バレたのは、二人の関係だった。アプリと熱愛、両方が表に出た。":"バレたのは、恋じゃなかった。アプリを開いていた、その事実だけだった。")+"<br><span class=\"cc-when\">11月2日（日）夜 —— LINEを開いて様子を見てね</span>"); addDayChip("11月2日（日）"); scheduleFirstPush(); }
@@ -1013,7 +1014,7 @@ async function ch2main(t){ if(!alive(t))return;
   await himMsg("…2回目やな、俺ら",900); if(!alive(t))return; await himMsg("……ずっと、また会いたいと思ってたし");
   await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); if(!alive(t))return; await himMsg("柱の周り、3周したわ"); if(!alive(t))return; await himMsg("…見つけたとき、思わず袖、掴んでもうたやろ"); if(!alive(t))return; await himMsg("あれ、見つけた嬉しさで、手が先に動いてん");
   if(!alive(t))return; const cont2=async()=>{ if(!alive(t))return;
-  later(()=>{ addPhoto("assets/ig-drink.jpg","2回目の夜🍻"); memPush("今日の写真"); },2500);
+  later(()=>{ memKeep("今日の写真"); },2500);
   later(()=>toast("🍻 <b>（一軒目を出ても、帰る話は出なかった。店の前で、どっちも足が止まってた。……出したくなかったんや、どっちも）</b>"),2600);
   later(()=>toast("🐙 <b>（屋台のたこ焼きの前で足が止まった。……気づいたら彼が、先に列に並んでた）</b>"),3400);
   if(!alive(t))return; await himMsg("……あ。これ、持ってきててん",1400); if(!alive(t))return; await himMsg("羽織っとき",900);
@@ -1069,13 +1070,13 @@ async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4
   later(()=>toast("📷 ひろとが<b>ストーリー</b>を更新した（彼の垢 ・ フォロワー全員に公開）"),4200);
   later(()=>toast("💭 <b>（向かいで寝てる人のストーリーを、向かいで開いた。……なんでもない練習風景やったのに、閉じるのが惜しかった）</b>"),5000);
   later(()=>toast("🚃 <b>（電車の向かいで、もう寝てる。起こすのもったいなくて、1枚だけ撮った）</b>"),5600);
-  later(()=>{ addPhoto("assets/couple-20.jpg","電車で居眠り"); },6100);
+  /* IGOWN1: her secret snapshot of him sleeping stays off her feed (no post, no push - the toast above already tells it) */
   later(()=>toast("🐶 <b>（マロンはすぐ膝に乗ってきた。帰り道、雨が降り出して——傘は、一本だけやった）</b>"),8000);
   const ch4fade=async()=>{ if(!alive(t))return; toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("先に起きてた。…寝顔、見てたとか、ちゃうで",1100); if(!alive(t))return; await himMsg("昨日は、……ごめんな",1100); if(!alive(t))return; await himMsg("止めるって決めてたん、俺やのに",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("…起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("…それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("…それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
     {label:"私も、止めへんかっただけ",fn:async()=>{ if(!alive(t))return; await himMsg("…救われる、その言い方",1000); last5(); }},
     {label:"昨日のこと、なかったことには、せえへん",fn:async()=>{ if(!alive(t))return; await himMsg("…うん。消す気、ない",1200); if(!alive(t))return; await himMsg("…忘れる気も、ない",1000); last5(); }},
   ]); },3800); };
-  const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("…プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("一口目、目つぶって",900); if(!alive(t))return; await himMsg("感想、顔に出るタイプやろ、なおは",1000); if(!alive(t))return; toast("🍮 <b>（差し出されたスプーンが、思ってたより近かった。目を開けたら、彼は感想より先に、私の顔を見てた）</b>"); if(!alive(t))return; await himMsg("…どう？",800); if(!alive(t))return; await himMsg("…試作品を誰かに食べてもらうん、初めてやわ",1100); if(!alive(t))return; await himMsg("なおに最初に、って決めててん",1000); later(()=>toast("💭 <b>（『最初に』が、私やった。……マロンを抱く腕に、少しだけ力が入った）</b>"),900); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼の視線が、ずっとこっちにあった。マロンを見てるふり、下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); memPush("腕の中で寝るマロン"); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himVoice("assets/nv-s1.mp3","0:03"); await himMsg("…雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; toast("☂️ <b>（彼の肩は、もう濡れてる。傘は最後まで、私のほうに傾いたままやった）</b>"); later(()=>toast("💭 <b>（傘の下、触れた肩が離れへんかった。……駅までの道、こんなに短かったっけ）</b>"),2600); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); memPush("傘、一本の夜"); },2400); later(()=>{ addPhoto("assets/couple-21.jpg","傘の下の二人"); memPush("傘の下の二人"); },5400); later(()=>toast("🚉 <b>（改札まで、あと少し。彼は傘を閉じる動作を、二回やり直した）</b>"),5600); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("…送るって、言うたんは俺やのに",1100); if(!alive(t))return; await himMsg("足、止まってまうねん",1000); await himVoice("assets/nv-a1.mp3","0:02"); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); await himVoice("assets/nv-s2.mp3","0:03"); if(!alive(t))return; await himMsg("…帰したら、後悔する気しかせえへん",1100); if(!alive(t))return; askChoices("なおの返信を選んで",[
+  const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("…プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("一口目、目つぶって",900); if(!alive(t))return; await himMsg("感想、顔に出るタイプやろ、なおは",1000); if(!alive(t))return; toast("🍮 <b>（差し出されたスプーンが、思ってたより近かった。目を開けたら、彼は感想より先に、私の顔を見てた）</b>"); if(!alive(t))return; await himMsg("…どう？",800); if(!alive(t))return; await himMsg("…試作品を誰かに食べてもらうん、初めてやわ",1100); if(!alive(t))return; await himMsg("なおに最初に、って決めててん",1000); later(()=>toast("💭 <b>（『最初に』が、私やった。……マロンを抱く腕に、少しだけ力が入った）</b>"),900); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼の視線が、ずっとこっちにあった。マロンを見てるふり、下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); memPush("腕の中で寝るマロン"); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himVoice("assets/nv-s1.mp3","0:03"); await himMsg("…雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; toast("☂️ <b>（彼の肩は、もう濡れてる。傘は最後まで、私のほうに傾いたままやった）</b>"); later(()=>toast("💭 <b>（傘の下、触れた肩が離れへんかった。……駅までの道、こんなに短かったっけ）</b>"),2600); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); memPush("傘、一本の夜"); },2400); later(()=>{ memKeep("傘の下の二人"); },5400); later(()=>toast("🚉 <b>（改札まで、あと少し。彼は傘を閉じる動作を、二回やり直した）</b>"),5600); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("…送るって、言うたんは俺やのに",1100); if(!alive(t))return; await himMsg("足、止まってまうねん",1000); await himVoice("assets/nv-a1.mp3","0:02"); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); await himVoice("assets/nv-s2.mp3","0:03"); if(!alive(t))return; await himMsg("…帰したら、後悔する気しかせえへん",1100); if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"うん。雨のせいに、しよ",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに？",1700); if(!alive(t))return; await himMsg("…なお",900); if(!alive(t))return; await himMsg("…帰すの、やめた",1300); if(!alive(t))return; await himMsg("…今日は、もう送らん",1200); ch4fade(); }},
     {label:"帰らなあかん、はずなんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("…分かってる",1100); if(!alive(t))return; await himMsg("でも、口が勝手に引き止めてまうねん",1400); if(!alive(t))return; await himMsg("…ほんまに、ええんか",1200); if(!alive(t))return; toast("💭 <b>（帰らなあかん、はずやった。……でも、頷いてた。残るって、決めたんは私や）</b>"); later(()=>ch4fade(),2800); }},
   ]); };
@@ -1098,7 +1099,7 @@ async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5�
   if(!alive(t))return; const cont5b=async()=>{ if(!alive(t))return; await himMsg("二週間な、下書きにいっぱい溜まっててん",1500); if(!alive(t))return; await himMsg("『元気？』とか、『仕事、終わった』とか",1200); if(!alive(t))return; await himMsg("送る前に、全部消した",1100); if(!alive(t))return; await himMsg("送ったら、会いたくなるのが分かってたから",1300); later(()=>toast("💭 <b>（下書きの数だけ、会いたかったってことや。……私のほうにも、送らへんかった『元気？』が、ひとつ残ってる）</b>"),900); if(!alive(t))return; await himMsg("…会おうと思えば、会えたはずやねん。止めてたんは、俺や",1400); if(!alive(t))return; await himMsg("止めながら、なおが誰かと会ってたら、とか",1200); if(!alive(t))return; await himMsg("…最低な想像まで、してたわ",1200);
   if(!alive(t))return; const cont5c=async()=>{ if(!alive(t))return; await himMsg("引き止めたんは、俺や",1100); if(!alive(t))return; await himMsg("引いた線を、自分で越えたんも、俺や",1200); if(!alive(t))return; await himMsg("…でも、後悔はしてへんねん",1600); if(!alive(t))return; await himMsg("また同じ夜が来たら、俺はまた止められへんと思う",1300); if(!alive(t))return; await himMsg("…なおも、止めてくれるなよ",1200); later(()=>toast("💭 <b>（止めてくれるな、って言われて、ほっとした。……私も、止まりたくなかったから）</b>"),900); if(!alive(t))return; await himMsg("新作プリン、感想聞かせて。……なおの『美味しい』が、一番信用できるねん",1200); if(!alive(t))return; await himMsg("帰り、送るわ。……今日は帽子、置いてきた",1200); if(!alive(t))return; await himMsg("隠れて歩くん、もうやめたいねん",1100);
   later(()=>toast("💭 <b>（遠回りは、してくれた。人混みを避けるためだけじゃなく、信号のたびに歩く速度が落ちる帰り道）</b>"),1400);
-  later(()=>{ addPhoto("assets/night.jpg","夜の散歩"); },9000);
+  /* IGOWN1: his night close-up is not her post - his own post that night is insta-post.jpg on his account */
   later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに🙃」（彼の垢）"),6000);
   if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"今日、来てよかった",fn:async()=>{ if(!alive(t))return; await himMsg("…俺もや",900); if(!alive(t))return; await himMsg("今日、来てくれてありがとうな",1100); if(!alive(t))return; await himMsg("…会えて、よかったわ",1200); ch5end(t); }},
@@ -4781,7 +4782,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    ["🌅 翌朝を迎えた", !!state.act2],
    ["🏁 物語を見届けた", !!state.ended],
    ["👥 フォロワー1万人突破", num(($("#ig-fol-n")||{}).textContent)>=10000],
-   ["🖼 思い出の投稿10件", $$("#v-ig .ig-post.mem-post").length>=10],
+   ["🖼 思い出の投稿3件", $$("#v-ig .ig-post.mem-post").length>=3],
    ["🔖 Xでブックマークした", !!state._bmUsed],
    ["💬 ニュースにコメントした", !!state._newsCmt],
    ["🔔 通知センターを開いた", !!state._ncOpened],
@@ -12043,7 +12044,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1278"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1279"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -20382,13 +20383,13 @@ if(typeof ending==="function"){ var _e605=ending; ending=async function(kind){ i
   var _si=window.startInterlude;
   window.startInterlude=async function(t){ var r=await _si(t);
    if(!state._v636rain){ state._v636rain=true;
-    later(function(){ add("assets/couple-6.jpg","雨上がりの帰り道"); }, 6000); }
+    later(function(){ memKeep("雨上がりの帰り道"); }, 6000); }
    return r; };
  }
  var iv=setInterval(function(){
   if(state && state._normInterludeDone==="run" && !state._v636kitchen){
    state._v636kitchen=true;
-   later(function(){ add("assets/couple-13.jpg","朝のキッチン"); }, 9000);
+   later(function(){ memKeep("朝のキッチン"); }, 9000);
   }
   if(state && state._normInterludeDone===true && state._v636kitchen) clearInterval(iv);
  },1500);
