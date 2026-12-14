@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1284</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1285</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12046,7 +12046,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1284"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1285"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -40323,6 +40323,7 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
      await himMsg("でも、もう連絡はできひん");
      await himMsg("……元気でな");
    }catch(e){}
+   try{ if(window.__expose4Morning) await window.__expose4Morning(); }catch(e){}
    await sleep(2800);
    try{ state.ended=true; state.ending="expose"; }catch(e){}
    recordExpose();
@@ -40810,6 +40811,84 @@ openDetail("p1");
 })(4);
 setTimeout(function(){ prependFeed(mkB(true)); fired.B=true; liveRep("B");},10400);
 setTimeout(function(){ prependFeed(mkC(true)); fired.C=true; liveRep("C");},12800);
+};
+})();
+</script>
+
+<script>
+/* ===== EXPOSE4: the morning after, for the expose ending only (her wish, 2026-12-14).
+EXPOSE1's runExpose tail is patched at exactly one call site: after his last
+LINE ("......genki de na", 9/30 13:42) and before the ending card, it awaits
+window.__expose4Morning(). This layer plays 10/1 (Wed) morning, still anchored
+in his LINE chat: she wakes, checks the phone; the story has become news; his
+official X carries only an office-drafted notice (his own words nowhere);
+his follower count has visibly dropped (the real profile element #v735-fol is
+updated in-memory only, 18.4万 -> 17.9万, no source value is touched); fans are
+split; and a friend who knows nothing brings the expose up as ordinary gossip
+in LINE (real fPush, so it lands in the talk list / unread / notification like
+any friend message). He gets NO new lines - his silence is the point, the
+six lines from yesterday stay last. The ending card, its text and all record
+handling (r4-record-v1 etc.) are EXPOSE1's, unchanged. No new store. ===== */
+(function(){
+if(window.__expose4) return; window.__expose4=true;
+var sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms);});};
+var NOTE_CSS="align-self:center;margin:5px auto;background:#f2f2f7;color:#6e6e73;font-size:12px;border-radius:12px;padding:7px 11px;max-width:88%;text-align:center;line-height:1.55;font-style:italic";
+function chat(){ return document.getElementById("chat");}
+function scrollChat(){ var c=chat(); if(!c) return; try{ c.scrollTop=99999;}catch(e){} try{ if(c.parentElement) c.parentElement.scrollTop=99999;}catch(e){}}
+function lineNote(text){ var c=chat(); if(!c) return; var d=document.createElement("div"); d.style.cssText=NOTE_CSS; d.textContent=text; c.appendChild(d); scrollChat();}
+function xCard(html){ var c=chat(); if(!c) return; var d=document.createElement("div");
+d.style.cssText="align-self:center;width:92%;background:#fff;border:1px solid #e5e5ea;border-radius:14px;padding:12px 13px;color:#111;margin:5px auto";
+d.innerHTML=html; c.appendChild(d); scrollChat();}
+function xHead(name,handle,when){ return '<div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:50%;background:#d9d9de;display:inline-block;flex:none"></span><span style="font-size:13px"><b>'+name+'</b> <span style="color:#8e8e93">'+handle+(when?' ・ '+when:'')+'</span></span></div>';}
+
+var done=false;
+window.__expose4Morning=async function(){
+if(done) return; done=true;
+/* --- she wakes up --- */
+await sleep(1600);
+try{ addDayChip("10月1日（水）");}catch(e){}
+lineNote("（――翌朝。目が覚めて、真っ先にスマホを手に取った）");
+await sleep(1900);
+lineNote("（彼のLINEは、昨日の六行のまま止まってる。……分かってたのに、開いてしまう）");
+await sleep(2200);
+/* --- it is news now --- */
+try{ push("ニュース速報","#e60012","N","井汲大翔の事務所、本日中に対応を発表へ","SNSの\u201C証拠\u201D投稿から一夜、続報を待つ声",function(){ show("news");});}catch(e){}
+await sleep(2600);
+try{ addNewsRow("assets/crown.jpg","\u201Cマチアプ疑惑\u201Dの井汲大翔、一夜明けても炎上やまず　擁護と失望、ファンの声は割れたまま","10月1日 ・ 朝",null);}catch(e){}
+await sleep(2400);
+/* --- his SNS: only the office's notice, his own words nowhere --- */
+lineNote("（……彼のSNS、見たらあかん。そう思ったのに、指が勝手に動いてた）");
+await sleep(2100);
+xCard(xHead("井汲大翔","@193hiroto","")
++'<div style="font-size:12.5px;color:#536471;margin-top:7px">128 <span style="color:#8e8e93">フォロー中</span> ・ <b style="color:#111">17.9万</b> <span style="color:#8e8e93">フォロワー</span></div>'
++'<div style="font-size:12px;color:#8e8e93;margin-top:5px">最新の投稿は、今朝のお知らせだけ</div>');
+try{ window.__expose4FolWatch=setInterval(function(){ var f=document.getElementById("v735-fol"); if(f && f.textContent!=="17.9万") f.textContent="17.9万"; },1000); }catch(e){}
+await sleep(2300);
+xCard(xHead("井汲大翔","@193hiroto","今朝")
++'<div style="font-size:13.5px;line-height:1.75;margin-top:8px"><br>いつも井汲大翔を応援してくださっている皆さまへ。<br>昨日よりSNS上にて拡散されております件で、ご心配とご迷惑をおかけしておりますことを、深くお詫び申し上げます。<br>事実関係につきましては現在確認中のため、本人は当面の間、一部の活動を見合わせます。詳細が分かり次第、改めてご報告いたします。<br>――所属事務所</div>'
++'<div style="display:flex;gap:18px;margin-top:9px;font-size:11.5px;color:#8e8e93"><span>💬 2,314</span><span>🔁 11,208</span><span>❤ 8,940</span></div>');
+await sleep(2600);
+lineNote("（本人の言葉は、どこにもなかった。フォロワーは、一晩で五千近く減ってる。IGも、昨日の朝から止まったまま）");
+await sleep(2400);
+/* --- fans, the morning after: believers and the ones who cooled off --- */
+xCard(xHead("大翔くん応援","@hiro_ouen_03","")
++'<div style="font-size:13.5px;line-height:1.65;margin-top:8px">お知らせ、何回も読み返した。自粛って言葉が重い……。でも本人の言葉は、まだ何も出てない。私は、本人の口から聞くまで待つ</div>');
+await sleep(2500);
+xCard(xHead("通りすがり","@tori_sugari_x","")
++'<div style="font-size:13.5px;line-height:1.65;margin-top:8px">お知らせ出るの早すぎる。事務所も火消しに必死なんやろな。正直、もう追う気力がない</div>');
+await sleep(2600);
+/* --- a friend who knows nothing, bringing it up as gossip --- */
+try{ if(typeof fPush==="function"){ fPush("yui","ねえねえ、井汲大翔の晒し、見た？ めっちゃバズってる");}}catch(e){}
+await sleep(2900);
+try{ if(typeof fPush==="function"){ fPush("yui","マチアプやってたんやって。お知らせも出たって");}}catch(e){}
+await sleep(2600);
+/* --- her monologue: no way back --- */
+lineNote("（……ゆいは、何も知らん。それでいい。知らんでいい）");
+await sleep(2100);
+lineNote("（謝りたくても、もう連絡はつかん。昨日の六行が、最後やった）");
+await sleep(2100);
+lineNote("（それでも朝は来て、彼の名前は、まだトレンドの一番上にあった）");
+await sleep(1200);
 };
 })();
 </script>
