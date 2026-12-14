@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1287</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1288</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12046,7 +12046,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1287"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1288"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -13523,17 +13523,17 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
 </script>
 
 <script>
-/* ===== v391: passcode lock, stolen from link-hub - her code is 0324 ===== */
+/* ===== v391: passcode lock, stolen from link-hub - her code is 200203 ===== */
 (function(){
  if(window.__v391) return; window.__v391=true;
- var CODE="0324", passed=false, pending=null, buf="";
+ var CODE="200203", passed=false, pending=null, buf="";
  var css=document.createElement("style");
  css.textContent="#tinder-match-wrap,#tinder-prof-wrap{padding-bottom:118px !important}#pad-ov{position:absolute;inset:0;z-index:400;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,10,18,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff}#pad-ov.on{display:flex}#pad-cap{font-size:16px;font-weight:600;margin-bottom:18px;min-height:22px}#pad-dots{display:flex;gap:16px;margin-bottom:34px}#pad-dots i{width:13px;height:13px;border-radius:50%;border:1.6px solid #fff;display:block}#pad-dots i.f{background:#fff}#pad-dots.shake{animation:padShake .4s ease}@keyframes padShake{0%,100%{transform:none}20%{transform:translateX(-11px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(5px)}}.pad-grid{display:grid;grid-template-columns:repeat(3,74px);gap:13px 18px}#pad-ov .pad-key{width:74px;height:74px;border-radius:50%;border:none;background:rgba(255,255,255,.13);color:#fff;font-size:29px;font-weight:500;cursor:pointer;font-family:inherit}#pad-ov .pad-key:active{background:rgba(255,255,255,.32)}#pad-ov .pad-key.sm{font-size:13.5px;background:none;font-weight:600}#pad-ov .pad-key.sm:active{opacity:.45}";
  document.head.appendChild(css);
  var phone=document.querySelector("#phone"); if(!phone) return;
  var ov=document.createElement("div"); ov.id="pad-ov";
  var keys=["1","2","3","4","5","6","7","8","9","E","0","R"];
- ov.innerHTML='<div id="pad-cap">パスコードを入力</div><div id="pad-dots"><i></i><i></i><i></i><i></i></div><div class="pad-grid">'+keys.map(function(k){ return '<button type="button" class="pad-key'+(k==="E"||k==="R"?" sm":"")+'" data-k="'+k+'">'+(k==="E"?"緊急":k==="R"?"キャンセル":k)+'</button>'; }).join("")+'</div>';
+ ov.innerHTML='<div id="pad-cap">パスコードを入力</div><div id="pad-dots"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="pad-grid">'+keys.map(function(k){ return '<button type="button" class="pad-key'+(k==="E"||k==="R"?" sm":"")+'" data-k="'+k+'">'+(k==="E"?"緊急":k==="R"?"キャンセル":k)+'</button>'; }).join("")+'</div>';
  phone.appendChild(ov);
  var cap=ov.querySelector("#pad-cap"), dots=ov.querySelector("#pad-dots");
  function paint(){ [...dots.children].forEach(function(d,i){ d.className=i<buf.length?"f":""; }); var rb=ov.querySelector('[data-k="R"]'); if(rb) rb.textContent=buf.length?"削除":"キャンセル"; }
@@ -13548,9 +13548,9 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    var k=b.dataset.k;
    if(k==="E"){ return; }
    if(k==="R"){ if(buf.length){ buf=buf.slice(0,-1); paint(); } else { pending=null; close(); } return; }
-   if(buf.length>=4) return;
+   if(buf.length>=6) return;
    buf+=k; paint();
-   if(buf.length===4){
+   if(buf.length===6){
      if(buf===CODE){ passed=true; setTimeout(function(){ close(); var f=pending; pending=null; if(f) f(); else unlock(); },190); }
      else{ try{ navigator.vibrate&&navigator.vibrate(70); }catch(_){ }
        cap.textContent="パスコードが違います";
@@ -15918,7 +15918,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
    if(e.target.closest("#v453-del")){ digits=digits.slice(0,-1); draw(); return; }
    if(e.target.closest("#v453-call")){
      if(!digits) return;
-     if(digits==="0324") toast("…なおの誕生日");
+     if(digits==="200203") toast("…なおの誕生日");
      else toast("この番号には発信できません");
      return; }
    var row=e.target.closest("[data-row]");
@@ -40502,6 +40502,8 @@ for(var i=0;i<tabs.length;i++){ tabs[i].classList.toggle("sel", i===curTab);}
 var body=sheet.querySelector(".x2-body");
 body.innerHTML = curTab===0? profHTML(): (curTab===CHATS.length+1? photoHTML(): chatHTML(CHATS[curTab-1]));
 body.scrollTop=0;
+var strip=sheet.querySelector(".x2-tabs"), selT=sheet.querySelector(".x2-tab.sel");
+if(strip&&selT){ var sr=strip.getBoundingClientRect(), tr=selT.getBoundingClientRect(); strip.scrollLeft+= (tr.left-sr.left) - (strip.clientWidth-tr.width)/2; }
 }
 function openSheet(tab){
 curTab=tab||0;
@@ -40519,6 +40521,7 @@ for(var i=0;i<ts.length;i++){ (function(b){ b.addEventListener("click",function(
 }
 renderSheet();
 sheet.classList.add("on");
+requestAnimationFrame(function(){ renderSheet(); });
 }
 window.__expose2Open=openSheet;
 
