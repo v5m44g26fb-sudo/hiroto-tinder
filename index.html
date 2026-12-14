@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1288</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1289</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2461,7 +2461,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("喋るの、得意やないねん");
     await tThem("……やのに、なおには、喋りすぎてる");
     tChoices("なおの返信を選んで",[
-      {label:"知ってる。普段は無口なとこも", fn:async()=>{ await tTyping(1900); await tThem("…そこまで見てるんやな"); await tThem("じゃあ、俺がこんなに喋るんが、珍しいことも分かるんや"); tNote("（分かってて、言ってる。普段の彼を知ってる私に、今の彼がどれだけ喋ってるか、言い当てられるかどうか試されてる気がした）"); stepFood(); }},
+      {label:"知ってる。普段は無口なとこも", fn:async()=>{ await tTyping(1900); await tThem("…そこまで見てるんやな"); await tThem("じゃあ、俺がこんなに喋るんが、珍しいことも分かるんや"); tNote("（分かってて、言ってる。普段の彼を知ってる私に、試されてる気がした）"); stepFood(); }},
       {label:"じゃあ、その声、私にだけ使って", fn:async()=>{ await tThem("……独占欲、強いな"); await tThem("ええよ"); await tThem("その代わり、なおの声も、俺だけに聞かせて"); stepFood(); }},
       {label:"喋らん時間も、一緒におりたい", fn:async()=>{ await tThem("沈黙、気まずないタイプ？"); await tThem("……それ、一番危ないやつや"); await tThem("隣におるだけで、ええってことやろ"); stepFood(); }}
     ]);
@@ -2486,7 +2486,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("こいつ、俺が出かける日、分かるねん");
     tChoices("なおの返信を選んで",[
       {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えたら、こんな顔すると思うで"); await tThem("……俺より、人気あるけどな"); stepNight(); }},
-      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("俺の帰りを待つんも、いつものことやねん"); tNote("（知ってる前提で進む会話。画面越しのはずやのに、距離が縮んでいく気がした）"); stepNight(); }},
+      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("俺の帰りを待つんも、いつものことやねん"); stepNight(); }},
       {label:"マロンと私、どっちが待つの上手いと思う？", fn:async()=>{ await tTyping(1600); await tThem("……比べるんや"); await tThem("マロンは素直やで"); await tThem("なおは、素直ちゃうとこが気になるねんけど"); stepNight(); }}
     ]);
   }
@@ -2514,40 +2514,19 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("最初は、ほんまに軽い気持ちやってん");
     await tThem("……今は、ちょっと困ってるわ");
     await tThem("なおは、平気なん？ ……こんな時間に、俺と");
-    tNote("（『声、聞きたい』で、気づいたらアルバム開いてた。……選ぶのに時間かかった。いちばん見せたいやつ、どれか迷うくらいには）");
-    await new Promise(r=>setTimeout(r,900));
-    (function(){ try{pop();}catch(e){} const d=document.createElement("div"); d.className="t-bub me"; d.style.padding="6px"; d.innerHTML='<img loading="lazy" decoding="async" src="assets/nao-send.jpg" alt="" style="width:190px;max-width:100%;border-radius:12px;display:block">'; const tc=document.getElementById("tchat"); tc.appendChild(d); tc.scrollTop=99999; })();
-    await tTyping(2400);
-    await tThem("…っ");
-    await tThem("……待って");
-    await tThem("この写真、アプリの他の誰かにも、送ったことあるん？");
-    await tThem("……ないって、言って"); await himVoice("assets/nv-s6.mp3","0:03","#tchat");
-    await tThem("なんか、俺だけやったらええなって思ってもうた");
-    await tThem("……変なこと言うてるな、俺");
-    tNote("（送る前に、三回見直した。送信のボタン、指が震えて一回押し損ねた。……それでも、送った）");
-    await tTyping(2600);
-    await tThem("…俺も、送る");
+    tNote("（気づいたら、写真を送り合ってた。私の写真も、彼の写真も）");
     await tPhoto("assets/hiroto-send2.jpg");
     await tThem("…見たら、消してな");
-    tNote("（『見たら消して』って言われて、真っ先に保存した。……伏せた画面の裏で、まだそこにいる気がした）");
-    await tTyping(2100);
-    await tThem("…いや、やっぱええわ");
     await tThem("なおには、持っといてほしい");
-    await tThem("…見返して、眠れんくなっても知らんで");
-    tMe("…じゃあ、私も持っとく");
-    tNote("（……ずるい。今夜眠れんくなるの、確定したやん）");
-    await tTyping(2300);
-    await tThem("…これは、言い訳できひんやつ");
     await tThem("誰にも、見せたことない");
     await tThem("…俺は、もっと近くで見たいけどな");
     await tTyping(1600);
-    await tThem("…ほんまは、もっとあるねん");
     await tThem("…今夜は、ここまで。続きは、会えたら");
     await tThem("…その時は、もっと近くで、な");
     tNote("（『もっと近く』って、どの距離のことか。聞き返せなかった。……聞き返したら、ほんまの答えが返ってくる気がしたから）");
     tNote("（入力中が、点いて、消えて、また点いた。……『会いたい』って打つだけやのに、そんなに迷うんや、この人）");
     tChoices("なおの返信を選んで",[
-      {label:"夜にそれは反則。…もっと、見せて", fn:async()=>{ await tTyping(1800); await tThem("…見せたやろ"); await tThem("次は、なおが見せてな"); stepFirstNight(); }},
+      {label:"夜にそれは反則。…もっと、話そ", fn:async()=>{ await tTyping(1800); await tThem("…もう、こんな時間やで"); await tThem("続きは、会えたときにしよ"); stepFirstNight(); }},
       {label:"足りないのは、私も同じかも", fn:async()=>{ await tTyping(1800); await tThem("…ほんま？"); await tThem("声を聞いたら、次は会いたくなるやろな"); await tThem("…もう、なってるけど"); stepFirstNight(); }},
       {label:"じゃあ、かけてみて", fn:async()=>{ await tThem("…いいの？"); await tThem("ちょっと待ってな。静かなとこ、移る"); setTimeout(()=>{ try{ state._tinderCall=true; state.caller="hiroto"; state._answered=true; state._callWho="ひろと"; show("call"); document.getElementById("call-incoming").style.display="none"; document.getElementById("call-active").style.display="flex"; document.getElementById("call-act-name").textContent="ひろと"; document.getElementById("call-act-img").src="assets/ig-avatar.jpg"; startCall(null); }catch(e){ stepFirstNight(); } },900); }}
     ]);
@@ -2560,8 +2539,6 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("…来たら、帰す気ないけどな"); await himVoice("assets/nv-s7.mp3","0:03","#tchat");
     tNote("（行くかどうかは、私が決める。……決める前に、もう靴、履いてた）");
     tNote("駅の柱の陰。黒キャップを深く被った男が、私に気づいて、小さく手を上げた");
-    await new Promise(r=>setTimeout(r,2100));
-    tNote("（目が合った瞬間、分かった。……何百回も画面で見た顔が、ほんまに目の前にいる）");
     await new Promise(r=>setTimeout(r,2100));
     tNote("彼が先に口を開いた。「…思ってたより、小さいな」——笑って、頷くしかなかった");
     await new Promise(r=>setTimeout(r,2100));
@@ -2576,8 +2553,6 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     tNote("二軒目を出たあと、彼は私の袖口を掴んだままやった。手は繋がへん。……せやのに、袖口のほうが、ずっと離されへんかった");
     await new Promise(r=>setTimeout(r,1900));
     tNote("終電は、最初からなかった。帰る理由も、もうなかった");
-    await new Promise(r=>setTimeout(r,1900));
-    tNote("（『帰る』って言葉は、どっちの口からも出てこなかった）");
     await new Promise(r=>setTimeout(r,1900));
     tNote("（顔が近かった。彼の手が壁について、逃げ道はなかった。……探しもしなかったけど）");
     await new Promise(r=>setTimeout(r,1900));
@@ -12046,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1288"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1289"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
