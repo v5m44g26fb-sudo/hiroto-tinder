@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1294</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1295</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1294"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1295"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -41574,6 +41574,517 @@ window.__real3b=1;
      var b=q("#fs-nao"); if(b) b.classList.add("seen");
    }
  },true);
+})();
+</script>
+
+<style id="real8b-css">
+/* ===== REAL8B ===== */
+/* home wallpaper long-press routes through the REAL7B menu's edit item;
+   the menu itself must not flash while that happens */
+#r7b-menu.r8b-hide{visibility:hidden!important}
+/* friend story snap-back */
+#igf-fstory.r8b-snap{transition:transform .18s ease}
+/* lock screen wallpaper long-press: iOS customize gallery look */
+#r8b-lockedit{position:absolute;inset:0;z-index:60;display:none;font-family:inherit}
+#r8b-lockedit.on{display:block}
+#r8b-lockedit .r8b-frame{position:absolute;top:4.2%;left:3.4%;right:3.4%;bottom:9.5%;border:1.5px solid rgba(255,255,255,.9);border-radius:38px;pointer-events:none;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+#r8b-lockedit .r8b-custom{position:absolute;left:50%;bottom:34px;transform:translateX(-50%);background:rgba(40,40,46,.55);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);color:#fff;border:none;border-radius:999px;padding:11px 26px;font-size:15px;font-weight:600;font-family:inherit;cursor:pointer}
+#r8b-lockedit .r8b-plus{position:absolute;top:64px;right:18px;width:38px;height:38px;border-radius:50%;background:rgba(40,40,46,.55);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);color:#fff;border:none;font-size:22px;line-height:1;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#r8b-lockedit .r8b-custom:active,#r8b-lockedit .r8b-plus:active{background:rgba(90,90,100,.65)}
+</style>
+<script>
+/* ===== REAL8B: realism round 8B (tail layer, no story changes)
+   Picks up the REAL7B audit's deferred candidates where they can be
+   done without misfire risk:
+   (1) Friend story viewer (#igf-fstory) swipe-down-to-dismiss. The
+       main story players already had it (v785/v805 + his highlight);
+       the friend viewer built by the feed layer was the one player
+       left out - a downward drag did nothing and the release click
+       even advanced the segment. Clearly-vertical pulls only
+       (dy>14 to follow, dy>80 to dismiss via its own close button,
+       which clears its auto-advance timer); engaged drags swallow
+       their release click. Tap zones are untouched.
+   (2) TikTok comment + share sheets swipe-down-to-dismiss, split
+       from list scrolling the real way: a drag from the header
+       always pulls the sheet; a drag from the comment list only
+       pulls it while the list is scrolled to the top. Release past
+       95px dismisses, shorter springs back, backdrop fade follows.
+   (3) Edge-swipe back extended to the small pushed subviews
+       (IG search / followers / liked-by / friend profile, X
+       bookmarks, LINE members / shared note, memo + calendar
+       panel, news article, settings subpages). Same mechanics as
+       REAL7B: drag follows the finger, release past 70px fires the
+       surface's own existing back/close button. The handler sits
+       on document capture so that when one of these surfaces is on
+       top it stands REAL7B's handler down for that press (no
+       double-drag of the surface underneath); when none is open
+       the press passes through untouched.
+   (4) Edge-swipe backdrop: dragged surfaces gain the iOS left-edge
+       shadow, and for the LINE rooms the talk list itself is
+       staged behind the room during the drag (parallax + dim), so
+       the revealed strip is the actual destination screen instead
+       of blank white. All staged inline styles are restored on
+       release; on commit the back button's own display writes are
+       left alone.
+   (5) Home wallpaper long-press enters jiggle edit mode, like the
+       real home screen (v473 only listened on icons). It routes
+       through the REAL7B menu's own edit item with the menu hidden,
+       so v473's badges/timer and REAL7B's interlock stay the single
+       source of truth. Widget/icon/button presses are excluded.
+   (6) Lock wallpaper long-press opens the iOS customize gallery
+       look (wallpaper card + frame + customize / + buttons).
+       Customize hands off to the existing passcode gate, tapping
+       the wallpaper exits, and the trailing click never opens the
+       pad by itself. Notification/tool presses are excluded and
+       movement cancels, so swipe-up unlock is untouched.
+   ===== */
+(function(){
+ if(window.__real8b) return; window.__real8b=true;
+ var phone=document.querySelector("#phone"); if(!phone) return;
+ function q(qs){ return document.querySelector(qs); }
+ function vis(el){
+   if(!el) return false;
+   var cs=getComputedStyle(el);
+   if(cs.display==="none"||cs.visibility==="hidden") return false;
+   var r=el.getBoundingClientRect(), pr=phone.getBoundingClientRect();
+   return r.height>40&&r.width>100&&r.left<pr.right-80&&r.right>pr.left+80;
+ }
+ /* trailing-click suppression, scoped per gesture family */
+ var sup={until:0,scope:null};
+ function suppress(scope,ms){ sup={until:Date.now()+(ms||450),scope:scope}; }
+ document.addEventListener("click",function(e){
+   if(Date.now()>=sup.until||!sup.scope) return;
+   var t=e.target;
+   if(sup.scope==="fstory"&&t.closest&&t.closest("#igf-fs-x")) return;
+   if(sup.scope==="lock"&&t.closest&&t.closest("#r8b-lockedit")) return;
+   var hit=false;
+   if(sup.scope==="fstory") hit=!!(t.closest&&t.closest("#igf-fstory"));
+   else if(sup.scope==="tt") hit=!!(t.closest&&t.closest("#tt-sheet,#tt-sh"));
+   else if(sup.scope==="edge") hit=phone.contains(t);
+   else if(sup.scope==="home") hit=!!(t.closest&&t.closest("#v-home"));
+   else if(sup.scope==="lock") hit=!!(t.closest&&t.closest("#v-lock"));
+   if(hit){ sup.until=0; e.preventDefault(); e.stopPropagation(); }
+ },true);
+
+ var BLOCK="#pad-ov, #story-view, #igf-fstory, #nao-story-view, #hl-view, #subst-player, #hl-player, #match-overlay, #chapter-card, #pov-ov, #expose3-x, #expose2-sheet, .t-sheet, #tt-sheet, #tt-sh, #v-call, #call-incoming, #call-active, #r7b-menu, #r8b-lockedit";
+ function blocked(){
+   var bs=document.querySelectorAll(BLOCK);
+   for(var i=0;i<bs.length;i++){ if(vis(bs[i])) return true; }
+   var lock=q("#v-lock");
+   if(lock&&lock.classList.contains("on")) return true;
+   return false;
+ }
+
+ /* ---------- (1) friend story swipe-down ---------- */
+ var fov=q("#igf-fstory");
+ if(fov){
+   var fg=null;
+   fov.addEventListener("pointerdown",function(e){
+     if(fg||!vis(fov)) return;
+     if(e.target.closest&&e.target.closest("button,input,textarea")) return;
+     fg={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dy:0};
+   },true);
+   fov.addEventListener("pointermove",function(e){
+     if(!fg||e.pointerId!==fg.id) return;
+     var dx=e.clientX-fg.x, dy=e.clientY-fg.y;
+     if(!fg.on){
+       if(dy>14&&dy>Math.abs(dx)*1.4&&Math.abs(dx)<70){
+         fg.on=true; fov.classList.remove("r8b-snap"); fov.style.transition="none";
+         fov.style.borderRadius="20px"; fov.style.overflow="hidden";
+       } else if(Math.abs(dx)>14||dy<-8){ fg=null; return; }
+       else return;
+     }
+     if(dy<0) dy=0;
+     fg.dy=dy;
+     var sc=1-Math.min(dy,240)*0.00035;
+     fov.style.transform="translateY("+(dy*0.85)+"px) scale("+sc.toFixed(4)+")";
+   },true);
+   function fgEnd(commit){
+     if(!fg) return; var g=fg; fg=null;
+     if(!g.on) return;
+     suppress("fstory",450);
+     if(commit&&g.dy>80){
+       fov.style.transition="transform .18s ease-in";
+       fov.style.transform="translateY(104%)";
+       setTimeout(function(){
+         fov.style.transition=""; fov.style.transform="";
+         fov.style.borderRadius=""; fov.style.overflow="";
+         var x=q("#igf-fs-x"); if(x) x.click();
+       },170);
+     } else {
+       fov.classList.add("r8b-snap");
+       fov.style.transition=""; fov.style.transform="";
+       setTimeout(function(){ fov.classList.remove("r8b-snap"); fov.style.borderRadius=""; fov.style.overflow=""; },220);
+     }
+   }
+   fov.addEventListener("pointerup",function(e){ if(fg&&e.pointerId===fg.id) fgEnd(true); },true);
+   fov.addEventListener("pointercancel",function(e){ if(fg&&e.pointerId===fg.id) fgEnd(false); },true);
+   fov.addEventListener("touchmove",function(e){ if(fg&&fg.on) e.preventDefault(); },{passive:false});
+ }
+
+ /* ---------- (2) TikTok sheets swipe-down ---------- */
+ ["#tt-sheet","#tt-sh"].forEach(function(sel){
+   var sheet=q(sel); if(!sheet) return;
+   var card=sheet.querySelector(".card"), bd=sheet.querySelector(".bd");
+   if(!card) return;
+   var list=sheet.querySelector(".list");
+   var sd=null, cleanupTimer=null;
+   function clearInline(){
+     card.style.transition=""; card.style.transform="";
+     if(bd){ bd.style.transition=""; bd.style.opacity=""; }
+   }
+   sheet.addEventListener("pointerdown",function(e){
+     if(sd||!sheet.classList.contains("on")) return;
+     if(cleanupTimer){ clearTimeout(cleanupTimer); cleanupTimer=null; clearInline(); }
+     if(e.target.closest&&e.target.closest(".bd,input,textarea,select")) return;
+     if(!card.contains(e.target)) return;
+     sd={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dy:0,
+         inList:!!(list&&e.target.closest&&e.target.closest(".list"))};
+   },true);
+   sheet.addEventListener("pointermove",function(e){
+     if(!sd||e.pointerId!==sd.id) return;
+     var dx=e.clientX-sd.x, dy=e.clientY-sd.y;
+     if(!sd.on){
+       if(dy>12&&dy>Math.abs(dx)*1.3&&(!sd.inList||!list||list.scrollTop<=0)){
+         sd.on=true;
+         try{ card.setPointerCapture(e.pointerId); }catch(_){}
+         card.style.transition="none";
+         if(bd) bd.style.transition="none";
+       } else if(Math.abs(dx)>12||dy<-8){ sd=null; return; }
+       else return;
+     }
+     if(dy<0) dy=0;
+     sd.dy=dy;
+     card.style.transform="translateY("+dy+"px)";
+     if(bd) bd.style.opacity=String(Math.max(0.15,1-dy/420));
+   },true);
+   function sdEnd(commit){
+     if(!sd) return; var g=sd; sd=null;
+     if(!g.on) return;
+     if(g.dy>10) suppress("tt",450);
+     if(commit&&g.dy>95){
+       card.style.transition="transform .3s ease-in";
+       card.style.transform="translateY(106%)";
+       if(bd){ bd.style.transition="opacity .3s ease"; bd.style.opacity="0"; }
+       sheet.classList.remove("on");
+       cleanupTimer=setTimeout(function(){ cleanupTimer=null; clearInline(); },380);
+     } else {
+       card.style.transition="transform .26s ease";
+       card.style.transform="";
+       if(bd){ bd.style.transition="opacity .26s ease"; bd.style.opacity=""; }
+       cleanupTimer=setTimeout(function(){ cleanupTimer=null; clearInline(); },300);
+     }
+   }
+   sheet.addEventListener("pointerup",function(e){ if(sd&&e.pointerId===sd.id) sdEnd(true); },true);
+   sheet.addEventListener("pointercancel",function(e){ if(sd&&e.pointerId===sd.id) sdEnd(false); },true);
+   sheet.addEventListener("touchmove",function(e){ if(sd&&sd.on) e.preventDefault(); },{passive:false});
+ });
+
+ /* ---------- (3)+(4) edge swipe: subviews + backdrop ---------- */
+ var SURF=[
+  ["#v468-ios","#v468-back",1],
+  ["#v457-ios","#v457-back",1],
+  ["#ig-search-panel",".sp-back",0],
+  ["#ig-fl-panel",".fl-close",0],
+  ["#his-fl-panel",".fl-close",0],
+  ["#lb-panel",".lb-close",0],
+  ["#fprof","#fprof-back",0],
+  ["#member-panel","#mp-close",0],
+  ["#syn-panel","#syn-close",0],
+  ["#mem-panel","#mem-close",0],
+  ["#hp-panel","#v437-back",0],
+  ["#hp-panel","#cal1-x",0],
+  ["#hp-panel",".hp-close",0],
+  ["#save-panel","#sv-x",0],
+  ["#ep-panel","#ep-x2",0],
+  ["#ep-panel","#ep-x",0],
+  ["#note-panel","#note-x",0],
+  ["#x-bm-panel","#x-bm-x",0],
+  ["#news-article","button",0]
+ ];
+ var R7B_SURF=["#xdm-panel","#v258-dmpanel","#his-dm","#dm-thread","#x-thread","#line-chat","#group-chat","#friend-chat"];
+ var LINE_ROOMS=["#line-chat","#group-chat","#friend-chat"];
+ function findSurf(target){
+   if(blocked()) return null;
+   for(var i=0;i<SURF.length;i++){
+     var el=q(SURF[i][0]); if(!vis(el)) continue;
+     if(target&&!el.contains(target)) continue;
+     var back=el.querySelector(SURF[i][1]); if(back) return {el:el,back:back,ownExit:!!SURF[i][2]};
+   }
+   return null;
+ }
+ function findR7b(){
+   if(blocked()) return null;
+   for(var i=0;i<R7B_SURF.length;i++){
+     var el=q(R7B_SURF[i]); if(vis(el)) return el;
+   }
+   return null;
+ }
+ /* LINE talk-list staged behind the room during an edge drag */
+ function stageLineBackdrop(room){
+   var head=q("#line-head-list"), search=q("#line-search-wrap"), list=q("#line-list");
+   if(!head||!list) return null;
+   var parts=[head,search,list].filter(Boolean);
+   var saved=parts.map(function(el){
+     return {el:el,display:el.style.display,position:el.style.position,
+             top:el.style.top,bottom:el.style.bottom,left:el.style.left,
+             right:el.style.right,zIndex:el.style.zIndex,
+             transform:el.style.transform,filter:el.style.filter,overflow:el.style.overflow};
+   });
+   var roomSaved={zIndex:room.style.zIndex,position:room.style.position};
+   head.style.display="flex";
+   if(search) search.style.display="";
+   list.style.display="block";
+   var headH=head.offsetHeight||0;
+   var searchH=search?search.offsetHeight||0:0;
+   function place(el,top,bottom){
+     el.style.position="absolute"; el.style.left="0"; el.style.right="0";
+     el.style.top=top+"px"; if(bottom!==null) el.style.bottom=bottom+"px";
+     el.style.zIndex="0"; el.style.filter="brightness(.94)";
+   }
+   place(head,0,null);
+   if(search) place(search,headH,null);
+   place(list,headH+searchH,56);
+   list.style.overflow="hidden";
+   if(!room.style.position) room.style.position="relative";
+   room.style.zIndex="1";
+   return {
+     move:function(dx){
+       var px=Math.round(-28+Math.min(Math.max(dx,0),160)*0.175);
+       parts.forEach(function(el){ el.style.transform="translateX("+px+"px)"; });
+     },
+     restore:function(committed){
+       saved.forEach(function(s){
+         if(!committed) s.el.style.display=s.display;
+         s.el.style.position=s.position; s.el.style.top=s.top;
+         s.el.style.bottom=s.bottom; s.el.style.left=s.left;
+         s.el.style.right=s.right; s.el.style.zIndex=s.zIndex;
+         s.el.style.transform=s.transform; s.el.style.filter=s.filter;
+         s.el.style.overflow=s.overflow;
+       });
+       room.style.zIndex=roomSaved.zIndex; room.style.position=roomSaved.position;
+     }
+   };
+ }
+ var eg=null; /* our subview drag */
+ var bg=null; /* REAL7B surface backdrop/shadow observer */
+ document.addEventListener("pointerdown",function(e){
+   var le=q("#r8b-lockedit");
+   if(le&&le.classList.contains("on")){ e.stopPropagation(); return; }
+   if(eg||bg) return;
+   var pr=phone.getBoundingClientRect();
+   if(e.clientX-pr.left>24||e.clientX<pr.left) return;
+   if(e.target.closest&&e.target.closest("#v-lock")) return;
+   var surf=findSurf(e.target);
+   if(surf){
+     e.stopPropagation(); /* stand REAL7B's handler down for this press */
+     eg={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,surf:surf,dx:0};
+     return;
+   }
+   var r7=findR7b();
+   if(r7) bg={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,el:r7,dx:0,backdrop:null,shadowSaved:r7.style.boxShadow};
+ },true);
+ document.addEventListener("pointermove",function(e){
+   if(eg&&e.pointerId===eg.id){
+     var dx=e.clientX-eg.x, dy=e.clientY-eg.y;
+     if(!eg.on){
+       if(dx>14&&dx>Math.abs(dy)*1.6){
+         eg.on=true;
+         eg.surf.el.style.transition="none";
+         eg.surf.el.style.boxShadow="-14px 0 34px rgba(0,0,0,.20)";
+         if(eg.surf.el.id==="news-article") eg.surf.el.style.background="#fff";
+       } else if(Math.abs(dy)>14||dx<-8){ eg=null; return; }
+       else return;
+     }
+     if(dx<0) dx=0;
+     eg.dx=dx;
+     eg.surf.el.style.transform="translateX("+(dx*0.92)+"px)";
+     return;
+   }
+   if(bg&&e.pointerId===bg.id){
+     var dx2=e.clientX-bg.x, dy2=e.clientY-bg.y;
+     if(!bg.on){
+       if(dx2>14&&dx2>Math.abs(dy2)*1.6){
+         bg.on=true;
+         bg.el.style.boxShadow="-14px 0 34px rgba(0,0,0,.20)";
+         if(LINE_ROOMS.indexOf("#"+bg.el.id)>=0) bg.backdrop=stageLineBackdrop(bg.el);
+       } else if(Math.abs(dy2)>14||dx2<-8){ bg=null; return; }
+       else return;
+     }
+     if(dx2<0) dx2=0;
+     bg.dx=dx2;
+     if(bg.backdrop) bg.backdrop.move(dx2);
+   }
+ },true);
+ function egEnd(commit){
+   if(!eg) return; var g=eg; eg=null;
+   if(!g.on) return;
+   var el=g.surf.el, back=g.surf.back;
+   suppress("edge",450);
+   function fireBack(){
+     el.style.transition=""; el.style.transform=""; el.style.boxShadow="";
+     if(el.id==="news-article") el.style.background="";
+     sup.until=0; back.click(); suppress("edge",400);
+   }
+   if(commit&&g.dx>70){
+     if(g.surf.ownExit){ fireBack(); }
+     else{
+       el.style.transition="transform .18s ease-in";
+       el.style.transform="translateX(104%)";
+       setTimeout(fireBack,170);
+     }
+   } else {
+     el.style.transition="transform .26s ease";
+     el.style.transform="";
+     setTimeout(function(){
+       el.style.transition=""; el.style.boxShadow="";
+       if(el.id==="news-article") el.style.background="";
+     },280);
+   }
+ }
+ function bgEnd(commit){
+   if(!bg) return; var g=bg; bg=null;
+   if(!g.on) return;
+   var committed=!!(commit&&g.dx>70);
+   setTimeout(function(){
+     g.el.style.boxShadow=g.shadowSaved||"";
+     if(g.backdrop) g.backdrop.restore(committed);
+   },committed?300:300);
+ }
+ document.addEventListener("pointerup",function(e){
+   if(eg&&e.pointerId===eg.id) egEnd(true);
+   if(bg&&e.pointerId===bg.id) bgEnd(true);
+ },true);
+ document.addEventListener("pointercancel",function(e){
+   if(eg&&e.pointerId===eg.id) egEnd(false);
+   if(bg&&e.pointerId===bg.id) bgEnd(false);
+ },true);
+
+ /* ---------- (5) home wallpaper long-press -> jiggle ---------- */
+ var home=q("#v-home");
+ if(home){
+   var hTimer=null, hPt=null, shieldUntil=0;
+   /* While the synthetic long-press route runs, the user's physical
+      release/move must not clear REAL7B's or v473's timers (they
+      listen on home capture). Synthetic events (isTrusted=false)
+      pass through untouched. */
+   ["pointerup","pointermove"].forEach(function(ev){
+     document.addEventListener(ev,function(e){
+       if(Date.now()<shieldUntil&&e.isTrusted&&home.contains(e.target)) e.stopPropagation();
+     },true);
+   });
+   function enterEdit(){
+     suppress("home",650);
+     shieldUntil=Date.now()+1500;
+     if(navigator.vibrate) try{navigator.vibrate(8)}catch(_){}
+     var icon=home.querySelector(".grid .appicon");
+     var menu=q("#r7b-menu");
+     if(icon&&menu){
+       menu.classList.add("r8b-hide");
+       try{ icon.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true})); }catch(_){}
+       setTimeout(function(){
+         var editBtn=menu.querySelector('.r7b-item[data-a="edit"]');
+         if(menu.classList.contains("on")&&editBtn){
+           editBtn.click();
+           setTimeout(function(){ menu.classList.remove("r8b-hide"); },900);
+         } else {
+           menu.classList.remove("r8b-hide");
+           try{ icon.dispatchEvent(new PointerEvent("pointerup",{bubbles:true})); }catch(_){}
+           setTimeout(function(){
+             if(!home.classList.contains("v473-edit")) home.classList.add("v473-edit");
+           },120);
+         }
+       },560);
+     } else {
+       home.classList.add("v473-edit");
+     }
+   }
+   home.addEventListener("pointerdown",function(e){
+     if(home.classList.contains("v473-edit")) return;
+     var menu=q("#r7b-menu");
+     if(menu&&menu.classList.contains("on")) return;
+     var t=e.target;
+     if(!t.closest) return;
+     if(t.closest(".appicon,button,.widget,#hp-panel,#r7b-menu,input,textarea,a")) return;
+     if(!t.closest(".wallpaper,.home-inner,.grid,.dock,#home-page2")) return;
+     hPt={x:e.clientX,y:e.clientY};
+     clearTimeout(hTimer);
+     hTimer=setTimeout(function(){ hTimer=null; enterEdit(); },520);
+   },true);
+   ["pointerup","pointercancel"].forEach(function(ev){
+     home.addEventListener(ev,function(){ if(hTimer){ clearTimeout(hTimer); hTimer=null; } },true);
+   });
+   home.addEventListener("pointermove",function(e){
+     if(hTimer&&hPt&&(Math.abs(e.clientX-hPt.x)>10||Math.abs(e.clientY-hPt.y)>10)){
+       clearTimeout(hTimer); hTimer=null;
+     }
+   },true);
+ }
+
+ /* ---------- (6) lock wallpaper long-press -> customize ---------- */
+ var lock=q("#v-lock"), pad=q("#pad-ov");
+ if(lock){
+   var le=document.createElement("div"); le.id="r8b-lockedit";
+   le.innerHTML='<div class="r8b-frame"></div>'
+     +'<button type="button" class="r8b-plus" aria-label="壁紙を追加">+</button>'
+     +'<button type="button" class="r8b-custom">カスタマイズ</button>';
+   lock.appendChild(le);
+   var inner=lock.querySelector(".lock-inner"), wall=lock.querySelector(".wallpaper");
+   function setCard(on){
+     [inner,wall].forEach(function(el){
+       if(!el) return;
+       el.style.transition="transform .35s cubic-bezier(.22,.9,.28,1)";
+       el.style.transform=on?"scale(.93) translateY(-14px)":"";
+     });
+     if(wall) wall.style.borderRadius=on?"38px":"";
+     /* the real gallery shows clock/widgets only - no notifications,
+        hint or flashlight row */
+     lock.querySelectorAll(".lock-notifs,.lock-hint,.lock-tool,#v441-lockrow,.v441-lbtn").forEach(function(el){
+       el.style.visibility=on?"hidden":"";
+       if(el.id==="v441-lockrow"||el.classList.contains("v441-lbtn")) el.style.opacity=on?"0":"";
+     });
+     if(!on) setTimeout(function(){
+       [inner,wall].forEach(function(el){ if(el) el.style.transition=""; });
+     },380);
+   }
+   function openEdit(){
+     /* long enough to cover however long the finger stays down;
+        overlay taps are exempted in the suppressor */
+     suppress("lock",6000);
+     if(navigator.vibrate) try{navigator.vibrate(8)}catch(_){}
+     le.classList.add("on"); setCard(true);
+   }
+   function closeEdit(){ le.classList.remove("on"); setCard(false); sup.until=0; }
+   le.addEventListener("click",function(e){
+     e.stopPropagation(); e.preventDefault();
+     var custom=e.target.closest&&e.target.closest(".r8b-custom,.r8b-plus");
+     closeEdit();
+     if(custom){
+       setTimeout(function(){
+         if(window.__padGate) window.__padGate();
+         else if(typeof unlock==="function") unlock();
+       },120);
+     }
+   });
+   var lTimer=null, lPt=null;
+   lock.addEventListener("pointerdown",function(e){
+     if(!lock.classList.contains("on")) return;
+     if(pad&&pad.classList.contains("on")) return;
+     if(le.classList.contains("on")) return;
+     if(e.target.closest&&e.target.closest("button,.lock-notif,.lock-tool,a,input,textarea")) return;
+     lPt={x:e.clientX,y:e.clientY};
+     clearTimeout(lTimer);
+     lTimer=setTimeout(function(){ lTimer=null; openEdit(); },540);
+   },true);
+   ["pointerup","pointercancel"].forEach(function(ev){
+     lock.addEventListener(ev,function(){ if(lTimer){ clearTimeout(lTimer); lTimer=null; } },true);
+   });
+   lock.addEventListener("pointermove",function(e){
+     if(lTimer&&lPt&&(Math.abs(e.clientX-lPt.x)>10||Math.abs(e.clientY-lPt.y)>10)){
+       clearTimeout(lTimer); lTimer=null;
+     }
+   },true);
+ }
 })();
 </script>
 
