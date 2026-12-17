@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1292</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1293</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -3300,10 +3300,10 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     if(!card || card.dataset.drag) return; card.dataset.drag="1";
     card.addEventListener("pointerdown",function(e){
       if(e.target.closest(".tdetail")) return;
-      drag={x:e.clientX, moved:0}; try{ if(e.pointerId!==undefined) card.setPointerCapture(e.pointerId); }catch(_){}
+      drag={x:e.clientX, moved:0, lx:e.clientX, lt:e.timeStamp||0, lv:0, t0:e.timeStamp||0}; /* real6b: flick velocity */ try{ if(e.pointerId!==undefined) card.setPointerCapture(e.pointerId); }catch(_){}
     });
     card.addEventListener("pointermove",function(e){
-      if(!drag) return; var dx=e.clientX-drag.x; drag.moved=Math.max(drag.moved,Math.abs(dx));
+      if(!drag) return; var dx=e.clientX-drag.x; drag.moved=Math.max(drag.moved,Math.abs(dx)); var _rn=e.timeStamp||0; if(_rn>drag.lt){ var _rv=(e.clientX-drag.lx)/(_rn-drag.lt); drag.lv=Math.max(drag.lv*0.6,_rv); drag.lx=e.clientX; drag.lt=_rn; } /* real6b: flick velocity */
       if(Math.abs(dx)>6){ card.classList.add("dragging"); card.style.transform="translateX("+dx+"px) rotate("+(dx/16)+"deg)";
         var sl=$("#stamp-like"), sn=$("#stamp-nope");
         if(sl){ sl.classList.toggle("on",dx>24); sl.style.opacity=dx>24?Math.min(1,dx/95):""; }
@@ -3311,11 +3311,11 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
       }
     });
     function end(e){
-      if(!drag) return; var dx=e.clientX-drag.x; var moved=drag.moved; drag=null;
+      if(!drag) return; var dx=e.clientX-drag.x; var moved=drag.moved; var lv=drag.lv||0; var dur=(e.timeStamp||0)-(drag.t0||0); drag=null; /* real6b: flick velocity */
       card.classList.remove("dragging");
       if(moved>10) suppressUntil=Date.now()+350;
-      if(dx>85){ window.__tinder.swipe("like"); }
-      else if(dx<-85){ window.__tinder.swipe("nope"); }
+      if(dx>85||(dx>38&&(lv>0.45||(dur>0&&dur<280&&dx/dur>0.3)))){ window.__tinder.swipe("like"); } /* real6b: flick */
+      else if(dx<-85||(dx<-38&&(lv<-0.45||(dur>0&&dur<280&&-dx/dur>0.3)))){ window.__tinder.swipe("nope"); } /* real6b: flick */
       else { card.style.transition="transform .25s ease"; card.style.transform=""; var sl=$("#stamp-like"), sn=$("#stamp-nope"); if(sl){sl.classList.remove("on"); sl.style.opacity="";} if(sn){sn.classList.remove("on"); sn.style.opacity="";} }
     }
     card.addEventListener("pointerup",end); card.addEventListener("pointercancel",end);
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1292"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1293"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -41252,6 +41252,102 @@ window.__real3b=1;
  }
 })();
 </script>
+
+<script>
+/* ===== REAL6B: (2) his LINE arrivals drop a banner while she is elsewhere,
+   (3) LINE badge reconciliation right after show(), (4) X action-row press
+   tints + like particle burst, (5) typing indicator for his photo sends.
+   Behaviour/presentation only - no story text, numbers or gates change.
+   himMsg is wrapped OUTSIDE the REAL5B wrapper: REAL5B's split calls the
+   base himMsg itself, so its internals never re-enter this layer, and this
+   layer sees exactly one call per story line. The __real5b flag is carried
+   over so REAL5B's own checks keep reading true. ===== */
+(function(){
+ if(window.__real6b) return; window.__real6b=true;
+ function $(s){ return document.querySelector(s); }
+
+ /* ---------- (3) badge reconciliation after show() ---------- */
+ if(typeof window.show==="function" && !window.show.__real6b){
+   var _show=window.show;
+   var ws=function(){ var r=_show.apply(this,arguments);
+     try{ requestAnimationFrame(function(){ try{ if(window.__line1RenderUn) window.__line1RenderUn(); }catch(e){} }); }catch(e){}
+     return r; };
+   ws.__real6b=true; window.show=ws;
+ }
+
+ /* ---------- (2) banner for his arrivals + (5) photo typing ---------- */
+ function himOpenNow(){ var v=$("#v-line"), c=$("#line-chat");
+   return !!(v && v.classList.contains("on") && c && c.style.display!=="none"); }
+ function suppressed(){ var lk=$("#v-lock"); if(lk && lk.classList.contains("on")) return true;
+   var cl=$("#v-call"); if(cl && cl.classList.contains("on")) return true; return false; }
+ var pendBody=null, pendT=null;
+ function landed(body){
+   pendBody=body; clearTimeout(pendT);
+   pendT=setTimeout(function(){
+     var b=pendBody; pendBody=null; if(b==null) return;
+     if(himOpenNow() || suppressed()) return;
+     try{ push("LINE","#06c755","💬","ひろと",b,function(){ show("line"); openChat(); }); }catch(e){}
+   },2600);
+ }
+ if(typeof window.himMsg==="function" && !window.himMsg.__real6b){
+   var _hm=window.himMsg;
+   var wm=function(text,delay){ var r=_hm.apply(this,arguments);
+     try{ if(r && r.then) r.then(function(){ landed(text==null?"":String(text)); }); }catch(e){}
+     return r; };
+   wm.__real6b=true; if(_hm.__real5b) wm.__real5b=true;
+   window.himMsg=wm;
+ }
+ if(typeof window.himVoice==="function" && !window.himVoice.__real6b){
+   var _hv=window.himVoice;
+   var wv=function(src,dur,tgt){ var r=_hv.apply(this,arguments);
+     try{ if((!tgt||tgt==="#chat") && r && r.then) r.then(function(){ landed("ボイスメッセージ"); }); }catch(e){}
+     return r; };
+   wv.__real6b=true; window.himVoice=wv;
+ }
+ if(typeof window.himPhoto==="function" && !window.himPhoto.__real6b){
+   var _hp=window.himPhoto;
+   var wp=function(src){ var tp=$("#typing"); if(tp) tp.classList.add("on");
+     var r=_hp.apply(this,arguments);
+     try{ if(r && r.then) r.then(function(){ if(tp) tp.classList.remove("on"); landed("写真を送信しました"); }); }catch(e){}
+     return r; };
+   wp.__real6b=true; window.himPhoto=wp;
+ }
+
+ /* ---------- (4) X like particle burst ---------- */
+ /* capture phase + deferred check: postEl's own like handler calls
+    stopPropagation(), so a bubble-phase document listener never sees the
+    click. Capture runs first; the liked state is read after dispatch. */
+ document.addEventListener("click",function(e){
+   var t=e.target; if(!t || !t.closest) return;
+   var lb=t.closest(".post .mt .like-btn"); if(!lb) return;
+   setTimeout(function(){
+     if(!lb.isConnected || !lb.classList.contains("liked")) return; /* burst only when turning ON */
+     if(lb.querySelector(".r6b-p")) return;
+     try{
+       for(var i=0;i<7;i++){
+         var p=document.createElement("i"); p.className="r6b-p";
+         p.style.setProperty("--a",(i*(360/7)+Math.random()*24-12)+"deg");
+         if(i%3===2) p.style.background="#ff7ab8";
+         lb.appendChild(p);
+         (function(el){ setTimeout(function(){ el.remove(); },720); })(p);
+       }
+     }catch(err){}
+   },0);
+ },true);
+})();
+</script>
+<style id="real6b-css">
+/* (4) X action row: tinted disc behind the glyph while pressed (real X feel).
+   The disc is centred on the leading SVG (17-18px at the span's left edge). */
+.post .mt>span{position:relative}
+.post .mt>span::after{content:"";position:absolute;left:-8px;top:50%;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:transparent;transform:scale(.55);transition:background .16s ease,transform .16s ease;pointer-events:none}
+.post .mt>span:first-child:active::after{background:rgba(29,155,240,.13);transform:scale(1)}
+.post .mt>span.rp-btn:active::after{background:rgba(0,186,124,.13);transform:scale(1)}
+.post .mt>span.like-btn:active::after{background:rgba(249,24,128,.13);transform:scale(1)}
+/* like burst particles */
+.post .mt .like-btn .r6b-p{position:absolute;left:6.5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#f91880;pointer-events:none;animation:r6bBurst .6s cubic-bezier(.17,.67,.35,1) forwards}
+@keyframes r6bBurst{0%{transform:rotate(var(--a)) translateY(-3px) scale(1);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateY(-17px) scale(.2);opacity:0}}
+</style>
 
 </body>
 
