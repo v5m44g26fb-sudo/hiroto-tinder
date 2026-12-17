@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1295</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1296</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1295"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1296"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12635,7 +12635,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   if(localStorage.getItem("r5-fullreset")!=="1") return;
   localStorage.removeItem("r5-fullreset");
   var KEYS=["r5-resume-v1","r5-noti","r5-noti-rk","r5-noti-seen","r5-noti4-mig","r5-mynotes",
-   "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1","hiroto_ambsent_v1",
+   "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igreact_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1","hiroto_ambsent_v1",
    "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1","hiroto_xdel_v1","hiroto_xpin_v1",
    "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
   for(var i=0;i<KEYS.length;i++){ try{ localStorage.removeItem(KEYS[i]); }catch(e){} }
@@ -14037,7 +14037,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
  if(window.__v410) return; window.__v410=true;
  var ctx=null, master=null, lastPlay=0;
  function vol(){ var v=parseFloat(localStorage.getItem("r5-vol")||"1"); return isNaN(v)?1:v; }
- function on(){ if(localStorage.getItem("r5-se")==="0") return false; try{ if(typeof state!=="undefined"&&state.mute) return false; }catch(e){} return true; }
+ function on(){ try{ if(typeof state!=="undefined"&&state.mute) return false; }catch(e){} return true; } /* REAL8C: r5-se gate dropped - #set-sound is the only sound toggle */
  function ac(){
    if(!on()) return null;
    try{
@@ -14070,31 +14070,14 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    else if(kind==="swipe"){ tone(340,0,0.1,"sine",0.045); tone(230,0.05,0.12,"sine",0.04); }
  }
  window.__sePlay=play;
- /* his / her chat messages */
- var chat=document.querySelector("#chat");
- if(chat&&window.MutationObserver){
-   new MutationObserver(function(muts){
-     for(var i=0;i<muts.length;i++) for(var j=0;j<muts[i].addedNodes.length;j++){
-       var nd=muts[i].addedNodes[j]; if(nd.nodeType!==1||!nd.classList) continue;
-       if(nd.classList.contains("msg")){ play(nd.classList.contains("me")?"send":"recv"); return; }
-     }
-   }).observe(chat,{childList:true});
- }
- /* match fanfare */
- var mo=document.querySelector("#match-overlay");
- if(mo&&window.MutationObserver){
-   new MutationObserver(function(){ if(mo.classList.contains("on")) play("match"); }).observe(mo,{attributes:true,attributeFilter:["class"]});
- }
- /* photo viewer paging */
- var pvImg=document.querySelector("#pv-img"), pvLast="";
- if(pvImg&&window.MutationObserver){
-   new MutationObserver(function(){ var src=pvImg.getAttribute("src")||""; if(src&&src!==pvLast){ pvLast=src; play("send"); } }).observe(pvImg,{attributes:true,attributeFilter:["src"]});
- }
- /* push notifications + posting */
- var pu=document.querySelector("#push");
- if(pu&&window.MutationObserver){
-   new MutationObserver(function(){ if(pu.classList.contains("in")) play("noti"); }).observe(pu,{attributes:true,attributeFilter:["class"]});
- }
+ /* his / her chat messages: REAL8C removed this observer - it
+    double-fired with v1081 __se, which meMsg/himMsg call directly. */
+ /* match fanfare: REAL8C removed this observer - it double-fired
+    with v1081 __se.match, which showMatch calls directly. */
+ /* photo viewer paging: REAL8C removed - real devices make no
+    sound when paging photos (this played the "send" whoosh). */
+ /* push notifications: REAL8C removed this observer - it
+    double-fired with v1081 __se.notify, which push() calls directly. */
  document.addEventListener("click",function(e){
    if(e.target.closest&&e.target.closest("#xc-post,#nc-post,#my-cmt-btn")) play("send");
  },true);
@@ -14111,7 +14094,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    row.innerHTML='<span>🔊 \u52b9\u679c\u97f3</span><span class="seg"><button data-se="1">ON</button><button data-se="0">OFF</button></span>';
    var anchor=document.querySelector("#r5-vol-row"); if(anchor&&anchor.parentNode===sc) sc.insertBefore(row,anchor.nextSibling); else sc.appendChild(row);
    function paint(){ row.querySelectorAll("button").forEach(function(b){ b.classList.toggle("on",(b.dataset.se==="1")===on()); }); }
-   row.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ localStorage.setItem("r5-se",b.dataset.se); paint(); if(b.dataset.se==="1") setTimeout(function(){ play("noti"); },60); if(typeof toast==="function") toast("🔊 \u52b9\u679c\u97f3\u3092"+(b.dataset.se==="1"?"ON":"OFF")+"\u306b\u3057\u305f\u3088"); }); });
+   row.querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){ localStorage.setItem("r5-se",b.dataset.se); try{ state.mute=(b.dataset.se==="0"); if(state.mute&&typeof ringStop==="function") ringStop(); var mb=document.querySelector("#mute-btn"); if(mb) mb.textContent=state.mute?"\uD83D\uDD07 \u30df\u30e5\u30fc\u30c8\u4e2d":"\uD83D\uDD0A \u97f3\u3042\u308a"; }catch(e){} paint(); if(b.dataset.se==="1") setTimeout(function(){ play("noti"); },60); if(typeof toast==="function") toast("🔊 \u52b9\u679c\u97f3\u3092"+(b.dataset.se==="1"?"ON":"OFF")+"\u306b\u3057\u305f\u3088"); }); });
    paint();
  }
  setInterval(buildRow,1500); buildRow();
@@ -42085,6 +42068,381 @@ window.__real3b=1;
      }
    },true);
  }
+})();
+</script>
+
+<style id="real8c-css">
+/* ===== REAL8C ===== */
+/* Face ID attempt glyph: a dark glass disc centred on the lock
+   screen's own padlock position (the padlock fades out while the
+   attempt runs, exactly like the real device). */
+#v-lock .r8c-baselock{transition:opacity .18s ease}
+#v-lock .r8c-baselock.r8c-fading{opacity:0!important}
+#r8c-fid{position:absolute;left:50%;top:150px;transform:translateX(-50%) scale(.92);width:48px;height:48px;border-radius:50%;background:rgba(16,16,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;opacity:0;pointer-events:none;z-index:90;display:flex;align-items:center;justify-content:center;transition:opacity .16s ease,transform .16s ease}
+#r8c-fid.on{opacity:1;transform:translateX(-50%) scale(1)}
+#r8c-fid.on svg{animation:r8cFidScan .68s ease-in-out}
+@keyframes r8cFidScan{0%{transform:scale(1)}45%{transform:scale(1.09)}100%{transform:scale(1)}}
+/* lock screen Now Playing card (mirrors the v447 music app) */
+#r8c-np{display:none;margin:14px 14px 0;padding:12px 14px 10px;border-radius:24px;background:rgba(28,28,32,.55);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+#r8c-np.on{display:block}
+#r8c-np .np-r1{display:flex;align-items:center;gap:11px}
+#r8c-np .np-art{width:46px;height:46px;border-radius:9px;object-fit:cover;flex:none;background:#333}
+#r8c-np .np-tt{min-width:0;flex:1}
+#r8c-np .np-t{font-size:14.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#r8c-np .np-a{font-size:12.5px;color:rgba(255,255,255,.72);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+#r8c-np .np-prog{height:4px;border-radius:2px;background:rgba(255,255,255,.28);margin:11px 1px 2px;overflow:hidden}
+#r8c-np .np-prog i{display:block;height:100%;width:0;background:#fff;border-radius:2px}
+#r8c-np .np-ctl{display:flex;justify-content:center;align-items:center;gap:34px;margin-top:7px}
+#r8c-np .np-ctl button{background:none;border:none;color:#fff;padding:5px;cursor:pointer;display:flex}
+#r8c-np .np-ctl button:active{transform:scale(.92)}
+/* home screen now-playing bar (same mirror, v440-card styling) */
+#r8c-npbar{display:none;align-items:center;gap:10px;margin-top:10px;padding:9px 13px;border-radius:20px;background:rgba(24,24,30,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;cursor:pointer}
+#r8c-npbar.on{display:flex}
+#r8c-npbar .np-art{width:36px;height:36px;border-radius:8px;object-fit:cover;flex:none;background:#333}
+#r8c-npbar .np-tt{min-width:0;flex:1}
+#r8c-npbar .np-t{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#r8c-npbar .np-a{font-size:11px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+/* equaliser bars: animate only while playing */
+.r8c-eq{display:none;align-items:flex-end;gap:2.5px;height:15px;flex:none}
+.r8c-eq.on{display:flex}
+.r8c-eq i{display:block;width:3.5px;border-radius:2px;background:#fff;height:40%}
+.r8c-eq.playing i{animation:r8cEq .9s ease-in-out infinite}
+.r8c-eq i:nth-child(2){animation-delay:.22s}.r8c-eq i:nth-child(3){animation-delay:.45s}.r8c-eq i:nth-child(4){animation-delay:.12s}
+@keyframes r8cEq{0%,100%{height:32%}50%{height:100%}}
+</style>
+<script>
+/* ===== REAL8C: realism round 8C (tail layer)
+   (1) IG video reels: tap toggles mute with a centre speaker flash
+       (REELS1's tap was play/pause, which real IG does not do), and
+       the progress fill is driven per-frame instead of on REELS1's
+       300ms sync tick.
+   (2) Face ID attempt before the passcode pad: when the lock screen
+       asks for the code, the Face ID glyph tries first (silently,
+       like the real device) - the lock screen's own padlock fades
+       out and the glyph disc takes its place - then the existing
+       v391 pad opens. window.__padGate is wrapped, not edited; the
+       passcode flow, code and callbacks are untouched.
+   (4) Lock screen Now Playing card + home now-playing bar: while
+       the v447 music app is playing (r5-bgm), the lock screen gets
+       the real iOS-style card (artwork, title, progress, working
+       prev/play/next driven through v447's own buttons) and the
+       home screen gets a compact bar under the widget strip.
+       Nothing plays that v447 does not play; state is mirrored,
+       never faked.
+   (3) His quiet reactions to her own IG posts: while she free-roams
+       (never during scripted beats), a post she composed can draw a
+       delayed like - and sometimes a short comment - from
+       193.hiroto_jixiang, with an activity-list row and, when she is
+       not looking at IG, a push banner. Persisted in
+       hiroto_igreact_v1 (registered in REWIND1's reset list).
+   Sound consolidation lives in apply_real8c.py's v410 patches
+   (duplicate observers removed; every engine now obeys the one
+   global gate, state.mute, driven by the settings 効果音 row and
+   the home widget's mute button). See REAL8C_AUDIT.md. ===== */
+(function(){
+ if(window.__real8c) return; window.__real8c=true;
+ function $$(q,r){ return Array.prototype.slice.call((r||document).querySelectorAll(q)); }
+ function $(q,r){ return (r||document).querySelector(q); }
+
+ /* ================= (1) reels: tap = mute, smooth progress ================= */
+ var SPK_ON_BIG='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="#fff" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.6 5.4a9.5 9.5 0 0 1 0 13.2"/></svg>';
+ var SPK_OFF_BIG='<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4z" fill="#fff" stroke="none"/><path d="m16 9.5 5 5"/><path d="m21 9.5-5 5"/></svg>';
+ function wireVid(vid){
+  if(vid.dataset.r8c) return; vid.dataset.r8c="1";
+  var dx=0, dy=0;
+  vid.addEventListener("pointerdown",function(e){ dx=e.clientX; dy=e.clientY; },true);
+  vid.addEventListener("click",function(e){
+   if(Math.abs(e.clientX-dx)>12||Math.abs(e.clientY-dy)>12) return; /* drag, not a tap */
+   var ov=vid.closest(".igr"); if(!ov) return;
+   var mb=ov.querySelector(".igr1-mute"); if(!mb) return;
+   e.stopImmediatePropagation(); e.preventDefault();
+   mb.click(); /* REELS1 flips its own muted state + button icon */
+   var fl=ov.querySelector(".igr1-flash");
+   if(fl){ fl.innerHTML=vid.muted?SPK_OFF_BIG:SPK_ON_BIG; fl.style.display="flex";
+    clearTimeout(fl._r8ct); fl._r8ct=setTimeout(function(){ fl.style.display="none"; },480); }
+  },true);
+ }
+ function scanVids(){ $$(".igr1-vid").forEach(wireVid); }
+ scanVids(); setInterval(scanVids,900);
+ (function progLoop(){
+  var ov=$(".igr.on");
+  if(ov){ var vid=ov.querySelector(".igr1-vid"), prog=ov.querySelector(".igr1-prog");
+   if(vid&&prog&&vid.style.display!=="none"&&vid.duration&&isFinite(vid.duration)){
+    var fill=prog.firstChild, w=(vid.currentTime/vid.duration*100)+"%";
+    if(fill&&fill.style.width!==w) fill.style.width=w; } }
+  requestAnimationFrame(progLoop);
+ })();
+
+ /* ================= (2) Face ID attempt ================= */
+ var FID_SVG='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V5.6A2.6 2.6 0 0 1 5.6 3H8"/><path d="M16 3h2.4A2.6 2.6 0 0 1 21 5.6V8"/><path d="M21 16v2.4a2.6 2.6 0 0 1-2.6 2.6H16"/><path d="M8 21H5.6A2.6 2.6 0 0 1 3 18.4V16"/><path d="M8.6 9.8v1.6"/><path d="M15.4 9.8v1.6"/><path d="M12 8.6v3l-1.1 1.1"/><path d="M9.4 16.1c.8.6 1.7.9 2.6.9s1.8-.3 2.6-.9"/></svg>';
+ var lockView=$("#v-lock"), fidEl=null, passedSeen=false, baseLock=null;
+ function buildFid(){
+  if(!lockView) return;
+  /* the base lock screen already shows a padlock above the date;
+     tag it (no duplicate icon) so it can fade during the attempt. */
+  if(!baseLock){
+   var inner=lockView.querySelector(".lock-inner"), dateEl=lockView.querySelector("#lock-date");
+   if(inner&&dateEl){
+    var kids=inner.children;
+    for(var i=0;i<kids.length;i++){
+     if(kids[i]===dateEl) break;
+     if(kids[i].querySelector&&kids[i].querySelector("svg")){ baseLock=kids[i]; baseLock.classList.add("r8c-baselock"); break; }
+    }
+   }
+  }
+  if(!fidEl){ fidEl=document.createElement("div"); fidEl.id="r8c-fid"; fidEl.innerHTML=FID_SVG; lockView.appendChild(fidEl); }
+  if(fidEl&&baseLock){
+   var lr=lockView.getBoundingClientRect(), br=baseLock.getBoundingClientRect();
+   /* centre the disc in the gap just above the padlock so it never
+      covers the date line (measured on the real layout). */
+   if(br.height) fidEl.style.top=Math.max(40, Math.round(br.top-lr.top-56))+"px";
+  }
+ }
+ buildFid();
+ if(lockView&&window.MutationObserver){
+  var wasOn=lockView.classList.contains("on");
+  new MutationObserver(function(){
+   var on=lockView.classList.contains("on");
+   if(wasOn&&!on) passedSeen=true; /* left the lock screen: code already passed */
+   wasOn=on;
+  }).observe(lockView,{attributes:true,attributeFilter:["class"]});
+ }
+ var origGate=window.__padGate;
+ if(typeof origGate==="function"){
+  var trying=false;
+  var reduced=false; try{ reduced=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){}
+  window.__padGate=function(after){
+   var pad=$("#pad-ov");
+   if(!lockView||!lockView.classList.contains("on")||trying||passedSeen||(pad&&pad.classList.contains("on"))){
+    return origGate(after);
+   }
+   trying=true; buildFid();
+   if(baseLock) baseLock.classList.add("r8c-fading");
+   if(fidEl) fidEl.classList.add("on");
+   setTimeout(function(){
+    if(fidEl) fidEl.classList.remove("on");
+    if(baseLock) baseLock.classList.remove("r8c-fading");
+    trying=false;
+    origGate(after);
+   }, reduced?160:680);
+  };
+ }
+
+ /* ================= (3) his reactions to her IG posts ================= */
+ var RKEY="hiroto_igreact_v1", HIS="193.hiroto_jixiang", HIS_AVA="assets/ig-avatar.jpg";
+ var CMTS=["…ええな","…ええ写真","…うまそう","…ええやん"];
+ function rLoad(){ try{ var a=JSON.parse(localStorage.getItem(RKEY)||"[]"); return Array.isArray(a)?a.filter(function(r){ return r&&typeof r.p==="string"; }):[]; }catch(e){ return []; } }
+ function rSave(a){ try{ localStorage.setItem(RKEY, JSON.stringify(a.slice(-40))); }catch(e){} }
+ function recOf(id){ var a=rLoad(); for(var i=0;i<a.length;i++) if(a[i].p===id) return a[i]; return null; }
+ function recPut(rec){ var a=rLoad().filter(function(r){ return r.p!==rec.p; }); a.push(rec); rSave(a); }
+ function hash(s){ var h=0; s=String(s||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
+ function gates(){
+  try{
+   if(typeof state==="undefined") return "wait";
+   if(state.phase==="scandal"||state.act2||state.ended) return "drop";
+   if((state.chapter||0)<2) return "wait";
+   if(state.onCall||state.incoming) return "wait";
+  }catch(e){ return "wait"; }
+  var cc=$("#chapter-card"); if(cc&&cc.classList.contains("on")) return "wait";
+  var cv=$("#v-call"); if(cv&&cv.classList.contains("on")) return "wait";
+  return "ok";
+ }
+ function postById(id){ return document.querySelector('#v-ig .ig-post[data-upost="'+id+'"]'); }
+ function likeSpan(post){
+  var spans=$$(".cap span",post);
+  for(var i=0;i<spans.length;i++){ if(/いいね！[\d,]+件/.test(spans[i].textContent||"")) return spans[i]; }
+  return null;
+ }
+ function paintLike(post,rec){
+  /* current build renders user-post likes as v246's liker line
+     (いいね！：<b>firstLiker</b>、他) - put him first, like real IG. */
+  var lk=post.querySelector(".lk-line");
+  if(lk){ if((lk.textContent||"").indexOf(HIS)<0) lk.innerHTML="いいね！：<b>"+HIS+"</b>、他"; return; }
+  var sp=likeSpan(post); if(!sp) return;
+  if(rec.base==null){ var m=(sp.textContent||"").match(/いいね！([\d,]+)件/); rec.base=m?parseInt(m[1].replace(/,/g,""),10):0; recPut(rec); }
+  var want=rec.base+(rec.like===1?1:0);
+  var cur=(sp.textContent||"").match(/いいね！([\d,]+)件/); var n=cur?parseInt(cur[1].replace(/,/g,""),10):0;
+  if(n<want) sp.textContent="いいね！"+want+"件";
+ }
+ function paintCmt(post,rec){
+  if(!rec.cmt) return;
+  var box=post.querySelector(".nc-cmts"); if(!box) return;
+  if(box.querySelector("[data-r8c]")) return;
+  var d=document.createElement("div"); d.className="cmt"; d.setAttribute("data-r8c","1");
+  var b=document.createElement("b"); b.textContent=HIS;
+  var t=document.createElement("span"); t.textContent=" "+rec.cmt+" ";
+  var tm=document.createElement("span"); tm.className="tm"; tm.textContent="たった今";
+  d.appendChild(b); d.appendChild(t); d.appendChild(tm);
+  box.appendChild(d);
+ }
+ function paint(rec){
+  var post=postById(rec.p); if(!post) return;
+  if(rec.like===1) paintLike(post,rec);
+  if(rec.cmt) paintCmt(post,rec);
+ }
+ function relTm(at){
+  var s=Math.max(0,(Date.now()-at)/1000);
+  if(s<3600) return "たった今";
+  if(s<86400) return Math.floor(s/3600)+"時間前";
+  return "昨日";
+ }
+ function addActRow(kind,rec,silent){
+  var list=$("#act-list"); if(!list) return;
+  var key=rec.p+"|"+kind;
+  if(list.querySelector('[data-r8c="'+key+'"]')) return;
+  var post=postById(rec.p);
+  var pim=post?post.querySelector("img.pimg"):null;
+  var src=pim?((pim.getAttribute("src")||"").split("?")[0]):"assets/cafe-latte.jpg";
+  var d=document.createElement("div"); d.className="act-row"; d.dataset.t0=rec.at||Date.now(); d.setAttribute("data-r8c",key);
+  var body=(kind==="like")?"さんがあなたの投稿にいいねしました":"さんがあなたの投稿にコメントしました：「"+rec.cmt+"」";
+  d.innerHTML='<img loading="lazy" decoding="async" class="avatar" src="'+HIS_AVA+'" width="40" height="40" alt=""><span><b></b><span class="r8c-body"></span> <span class="tm"></span></span><img loading="lazy" decoding="async" class="thumb" src="'+src+'" alt="">';
+  d.querySelector("b").textContent=HIS;
+  d.querySelector(".r8c-body").textContent=body;
+  d.querySelector(".tm").textContent=silent?relTm(rec.at||Date.now()):"たった今";
+  list.insertBefore(d, list.children[2]||null);
+  if(!silent){ var bell=$("#ig-bell"); if(bell) bell.textContent="•"; try{ if(typeof bump==="function") bump("ig"); }catch(e){} }
+ }
+ function notify(kind,rec){
+  var vig=$("#v-ig"); if(vig&&vig.classList.contains("on")) return;
+  if(document.visibilityState&&document.visibilityState!=="visible") return;
+  var pb=$("#push"); if(pb&&pb.classList.contains("in")) return; /* never stomp a scripted banner */
+  if(typeof push!=="function") return;
+  var body=(kind==="like")?"さんがあなたの投稿にいいねしました":"さんがあなたの投稿にコメントしました：「"+rec.cmt+"」";
+  try{ push("Instagram","#e1306c","📷",HIS,body,function(){
+   if(typeof show==="function") show("ig");
+   setTimeout(function(){ var post=postById(rec.p); if(post){ post.scrollIntoView({block:"center"}); post.style.outline="2px solid #0095f6"; setTimeout(function(){ post.style.outline=""; },1400); } },380);
+  }); }catch(e){}
+ }
+ function fireCmt(rec,attempt){
+  var g=gates();
+  if(g==="drop") return;
+  if(g==="wait"){ if(attempt<10) setTimeout(function(){ fireCmt(rec,attempt+1); },45000); return; }
+  rec.cmt=CMTS[hash(rec.p)%CMTS.length]; rec.at=Date.now(); recPut(rec);
+  paint(rec); addActRow("cmt",rec,false); notify("cmt",rec);
+ }
+ function fireLike(rec,attempt){
+  var g=gates();
+  if(g==="drop"){ rec.like=-1; recPut(rec); return; }
+  if(g==="wait"){ if(attempt<10) setTimeout(function(){ fireLike(rec,attempt+1); },45000); return; }
+  rec.like=1; rec.at=Date.now(); recPut(rec);
+  paint(rec); addActRow("like",rec,false); notify("like",rec);
+  if(hash(rec.p)%100<45) setTimeout(function(){ var r2=recOf(rec.p); if(r2&&r2.like===1&&!r2.cmt) fireCmt(r2,0); }, 120000+Math.random()*120000);
+ }
+ /* boot: repaint stored reactions (posts + activity rows) */
+ function bootPaint(){
+  var a=rLoad();
+  a.forEach(function(rec){ paint(rec); if(rec.like===1) addActRow("like",rec,true); if(rec.cmt) addActRow("cmt",rec,true); });
+ }
+ setTimeout(bootPaint,2600); setInterval(bootPaint,4000);
+ /* new posts composed this session (POST2 stamps them data-upost) */
+ var known={}, booted=false;
+ setTimeout(function(){
+  $$("#v-ig .ig-post[data-upost]").forEach(function(p){ known[p.getAttribute("data-upost")]=1; });
+  booted=true;
+ },3000);
+ function scanNew(root){
+  if(!booted) return;
+  var posts=[];
+  if(root&&root.nodeType===1){ if(root.classList&&root.classList.contains("ig-post")) posts.push(root);
+   if(root.querySelectorAll) posts=posts.concat($$(".ig-post[data-upost]",root)); }
+  posts.forEach(function(p){
+   var id=p.getAttribute("data-upost"); if(!id||known[id]) return; known[id]=1;
+   if(recOf(id)) return;
+   var rec={p:id, like:0, cmt:null, base:null, at:0}; recPut(rec);
+   setTimeout(function(){ var r2=recOf(id); if(r2&&r2.like===0) fireLike(r2,0); }, 50000+Math.random()*60000);
+  });
+ }
+ var vig=$("#v-ig");
+ if(vig&&window.MutationObserver){
+  new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes,function(n){ scanNew(n); }); }); }).observe(vig,{childList:true,subtree:true});
+ }
+ /* activity row tap: close the panel and jump to her post */
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var row=t.closest("#act-list .act-row[data-r8c]"); if(!row) return;
+  var id=(row.getAttribute("data-r8c")||"").split("|")[0]; if(!id) return;
+  var panel=$("#ig-activity"); if(panel) panel.classList.remove("on");
+  if(typeof show==="function") show("ig");
+  setTimeout(function(){ var post=postById(id); if(post){ post.scrollIntoView({block:"center"}); post.style.outline="2px solid #0095f6"; setTimeout(function(){ post.style.outline=""; },1400); } },380);
+ },true);
+ /* ================= (4) now playing: lock card + home bar ================= */
+ var NP_PLAY='<svg width="32" height="32" viewBox="0 0 24 24"><path d="M8.2 5.4 18.6 12 8.2 18.6Z" fill="#fff"/></svg>';
+ var NP_PAUSE='<svg width="32" height="32" viewBox="0 0 24 24"><rect x="6.8" y="5" width="3.4" height="14" rx="1.2" fill="#fff"/><rect x="13.8" y="5" width="3.4" height="14" rx="1.2" fill="#fff"/></svg>';
+ var NP_NEXT='<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 5.8 14.8 12l-9.3 6.2Z" fill="#fff" stroke="none"/><path d="M17.6 5.6v12.8"/></svg>';
+ var NP_PREV='<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.8 9.2 12l9.3 6.2Z" fill="#fff" stroke="none"/><path d="M6.4 5.6v12.8"/></svg>';
+ function artSrc(el){
+  if(!el) return "";
+  if(el.tagName==="IMG") return el.getAttribute("src")||"";
+  var im=el.querySelector("img"); return im?(im.getAttribute("src")||""):"";
+ }
+ function muState(){
+  var tEl=$("#v447-npt")||$("#v447-mini-t"), aEl=$("#v447-npa")||$("#v447-mini-a");
+  var t=tEl?(tEl.textContent||"").trim():"", a=aEl?(aEl.textContent||"").trim():"";
+  var src=artSrc($("#v447-npart"))||artSrc($("#v447-mini-img"));
+  var fill=$("#v447-scrubfill"), pct=fill?parseFloat(fill.style.width)||0:0;
+  var playing=false; try{ playing=localStorage.getItem("r5-bgm")==="1"; }catch(e){}
+  return {t:t, a:a, src:src, pct:pct, playing:playing, started:!!(t&&(playing||pct>0))};
+ }
+ var npCard=null, npBar=null;
+ function buildNP(){
+  var lv=$("#v-lock");
+  if(lv&&!npCard){
+   var inner=lv.querySelector(".lock-inner"), notifs=lv.querySelector(".lock-notifs");
+   if(inner){
+    npCard=document.createElement("div"); npCard.id="r8c-np";
+    npCard.innerHTML='<div class="np-r1"><img class="np-art" alt=""><div class="np-tt"><div class="np-t"></div><div class="np-a"></div></div><div class="r8c-eq"><i></i><i></i><i></i><i></i></div></div><div class="np-prog"><i></i></div><div class="np-ctl"><button id="r8c-np-prev" aria-label="前へ">'+NP_PREV+'</button><button id="r8c-np-play" aria-label="再生・停止"></button><button id="r8c-np-next" aria-label="次へ">'+NP_NEXT+'</button></div>';
+    if(notifs) inner.insertBefore(npCard, notifs); else inner.appendChild(npCard);
+    npCard.addEventListener("click",function(e){ e.stopPropagation(); });
+    $("#r8c-np-prev").addEventListener("click",function(){ var b=$("#v447-np-prev"); if(b) b.click(); setTimeout(syncNP,90); });
+    $("#r8c-np-next").addEventListener("click",function(){ var b=$("#v447-np-next"); if(b) b.click(); setTimeout(syncNP,90); });
+    $("#r8c-np-play").addEventListener("click",function(){ var b=$("#v447-np-play"); if(b) b.click(); setTimeout(syncNP,90); });
+   }
+  }
+  var strip=$("#v440-strip");
+  if(strip&&strip.parentNode&&!npBar){
+   npBar=document.createElement("div"); npBar.id="r8c-npbar";
+   npBar.innerHTML='<img class="np-art" alt=""><div class="np-tt"><div class="np-t"></div><div class="np-a"></div></div><div class="r8c-eq"><i></i><i></i><i></i><i></i></div>';
+   strip.parentNode.insertBefore(npBar, strip.nextSibling);
+   npBar.addEventListener("click",function(){
+    var b=null;
+    $$("#v-home .dock .appicon").forEach(function(x){ if(!b&&x.querySelector(".ic-photo")) b=x; });
+    if(b) b.click();
+   });
+  }
+ }
+ function setTxt(el,sel,txt){ var n=el.querySelector(sel); if(n&&n.textContent!==txt) n.textContent=txt; }
+ function syncOne(el,st){
+  if(!el) return;
+  if(el.classList.contains("on")!==st.started) el.classList.toggle("on",st.started);
+  if(!st.started) return;
+  var art=el.querySelector(".np-art");
+  if(art&&st.src&&art.getAttribute("src")!==st.src) art.setAttribute("src",st.src);
+  setTxt(el,".np-t",st.t); setTxt(el,".np-a",st.a);
+  var eq=el.querySelector(".r8c-eq");
+  if(eq){ if(!eq.classList.contains("on")) eq.classList.add("on");
+   if(eq.classList.contains("playing")!==st.playing) eq.classList.toggle("playing",st.playing); }
+ }
+ function syncNP(){
+  buildNP();
+  var st=muState();
+  var lv=$("#v-lock"); if(lv&&lv.classList.contains("on")){
+   syncOne(npCard,st);
+   if(npCard&&st.started){
+    var f=npCard.querySelector(".np-prog i"), w=st.pct+"%";
+    if(f&&f.style.width!==w) f.style.width=w;
+    var pb=$("#r8c-np-play"), want=st.playing?NP_PAUSE:NP_PLAY;
+    if(pb&&pb._ic!==want){ pb.innerHTML=want; pb._ic=want; }
+   }
+  }
+  var hv=$("#v-home"); if(hv&&hv.classList.contains("on")) syncOne(npBar,st);
+ }
+ buildNP(); setInterval(syncNP,700);
+
+ /* verification hooks (same convention as __se / __padGate) */
+ window.__real8c={ reels:true, faceid:true, mu:muState,
+  fireLikeNow:function(id){ var r=recOf(id); if(!r) return "no-rec"; if(r.like!==0) return "state:"+r.like; fireLike(r,0); return "fired"; },
+  fireCmtNow:function(id){ var r=recOf(id); if(!r) return "no-rec"; if(!(r.like===1&&!r.cmt)) return "state"; fireCmt(r,0); return "fired"; },
+  recOf:recOf };
 })();
 </script>
 
