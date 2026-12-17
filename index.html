@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1296</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1297</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1296"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1297"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -42443,6 +42443,256 @@ window.__real3b=1;
   fireLikeNow:function(id){ var r=recOf(id); if(!r) return "no-rec"; if(r.like!==0) return "state:"+r.like; fireLike(r,0); return "fired"; },
   fireCmtNow:function(id){ var r=recOf(id); if(!r) return "no-rec"; if(!(r.like===1&&!r.cmt)) return "state"; fireCmt(r,0); return "fired"; },
   recOf:recOf };
+})();
+</script>
+
+<style id="real9-css">
+/* ===== REAL9 ===== */
+/* (1) Dynamic Island call Live Activity: green phone glyph on the
+   left, the mirrored call timer on the right, the island widened.
+   Music (v465) yields while a call activity is up. The activity
+   itself is the only tappable part of the island (the island as a
+   whole stays pointer-events:none, per the v150 fix). */
+.island.r9-call-on{width:178px}
+#r9-isl{position:absolute;inset:0;display:none;align-items:center;justify-content:space-between;padding:0 13px;pointer-events:none}
+.island.r9-call-on #r9-isl{display:flex;pointer-events:auto;cursor:pointer}
+.island.r9-call-on #v465-isl{display:none}
+.r9-isl-ic{display:flex;align-items:center;color:#30d158}
+#r9-isl-time{color:#30d158;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+
+/* (2) Lock-screen grouped stack for individually arrived
+   notifications. The card copies the final .lock-notif look (the
+   #v-lock overrides at the LOCK1 layer) but deliberately does NOT
+   carry the .lock-notif class: the r4 tap routing, the REAL5B
+   FLIP glide and the icon sweeps all key off that class and must
+   not see the stack. Layered edges behind the card sell the pile. */
+#v-lock .r9-stack{position:relative;z-index:0;background:rgba(38,38,44,.50);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);border-radius:22px;padding:11px 13px;box-shadow:0 8px 24px rgba(0,0,0,.16);display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:12.5px;line-height:1.5;color:#fff;cursor:pointer;animation:r4nin .5s ease both}
+#v-lock .r9-stack::before,#v-lock .r9-stack::after{content:"";position:absolute;left:9px;right:9px;top:5px;bottom:-5px;background:rgba(38,38,44,.34);border-radius:22px;z-index:-1}
+#v-lock .r9-stack::after{left:18px;right:18px;top:10px;bottom:-10px;background:rgba(38,38,44,.20)}
+#v-lock .r9-stack .p-ic{width:38px;height:38px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff}
+#v-lock .r9-stack-n{margin-left:auto;flex:none;align-self:center;background:rgba(255,255,255,.22);color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px}
+
+/* (3) Home app-launch zoom: the incoming view grows out of the
+   tapped icon (transform-origin is set inline from the icon's
+   centre) while the home screen swells a touch and dims, like the
+   real springboard. REAL4B's push classes are stripped by the
+   script before the first paint, so the two never overlap. The
+   r9-zoom class is deliberately LEFT on the view after the
+   animation ends (a finished animation with no fill is inert):
+   removing it would hand animation-name back to the base ovView
+   enter animation, which would replay from opacity 0 - a visible
+   re-fade flicker. The next show() strips it synchronously in
+   the same task that hides the view, so no paint ever sees it. */
+.view.on.r9-zoom{animation:r9ZoomIn .38s cubic-bezier(.32,.72,.24,1)}
+@keyframes r9ZoomIn{from{transform:scale(var(--r9zs,.16));border-radius:54px;opacity:.5}to{transform:scale(1);border-radius:0;opacity:1}}
+.view.r9-zoom-under{animation:r9ZoomUnder .38s ease}
+@keyframes r9ZoomUnder{from{transform:scale(1);filter:brightness(1)}to{transform:scale(1.07);filter:brightness(.74)}}
+
+/* (4) The unsend pill: LINE's own grey system notice, centred,
+   no bubble - the only trace the interlude beat leaves behind. */
+#chat .r9-recall{align-self:center;text-align:center;font-size:11px;color:#8e8e93;background:rgba(0,0,0,.06);border-radius:999px;padding:3px 12px;margin:7px auto 3px;width:fit-content;max-width:86%}
+</style>
+<script>
+/* ===== REAL9: realism pass 9 - island call activity, lock
+   notification stacks, home launch zoom, and the interlude
+   "unsent message" beat (plan B: no new line of his, ever).
+   Behaviour/presentation only; no story text, numbers, gates or
+   branches change. Every state flag lives on the layer's own
+   elements (the REAL8B/8C convention), never on shared nodes. ===== */
+(function(){
+ if(window.__real9) return; window.__real9=true;
+ function $(s){ return document.querySelector(s); }
+ function wait(ms){ return new Promise(function(r){ setTimeout(r,ms); }); }
+ var reduced=false; try{ reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches; }catch(e){}
+
+ /* ---------- (1) Dynamic Island: call Live Activity ----------
+    Mirrors #call-time exactly (the REAL8C mirror convention - no
+    second clock is kept here). Fires only while a call is live
+    AND the player is looking at something other than the call
+    screen or the lock screen; the lock gate also keeps the
+    island clear of REAL8C's Face ID glyph, which sits under it. */
+ var isl=document.querySelector(".island"), islTime=null, islBox=null;
+ if(isl){
+  islBox=document.createElement("div"); islBox.id="r9-isl";
+  islBox.innerHTML='<span class="r9-isl-ic"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span id="r9-isl-time">0:00</span>';
+  isl.appendChild(islBox);
+  islTime=islBox.querySelector("#r9-isl-time");
+  var inCall=function(){ try{ return !!(state._answered&&state.callTimer); }catch(e){ return false; } };
+  var syncIsl=function(){
+   var on=false;
+   if(inCall()){
+    var cur=document.querySelector(".view.on");
+    if(cur&&cur.id!=="v-call"&&cur.id!=="v-lock") on=true;
+   }
+   if(on){
+    var tt=document.querySelector("#call-time");
+    var txt=tt?tt.textContent.trim():"0:00";
+    if(islTime.textContent!==txt) islTime.textContent=txt;
+   }
+   if(isl.classList.contains("r9-call-on")!==on) isl.classList.toggle("r9-call-on",on);
+  };
+  setInterval(syncIsl,300); syncIsl();
+  islBox.addEventListener("click",function(e){ e.stopPropagation(); if(inCall()&&typeof window.show==="function") window.show("call"); });
+ }
+
+ /* ---------- (2) lock notifications: stack the arrivals ----------
+    Population: only individually arrived notifications (the v484
+    transplants, .lock-notif.v484-item). The r4 chapter sets are
+    the script's tableau and are never touched; a chapter rebuild
+    (innerHTML swap) simply wipes the stack and grouping starts
+    over, per the reduced-scope decision. Runs 750ms after the
+    last mutation so REAL5B's FLIP glide (520ms) has settled, and
+    the stack is not a .lock-notif, so the glide never sees it. */
+ var lbox=document.querySelector(".lock-notifs");
+ var grpState={ stacks:0 };
+ if(lbox&&window.MutationObserver){
+  var expandedApp={}, grpTimer=null;
+  var appOf=function(el){ var b=el.querySelector(".lk-head b"); return b?b.textContent.trim():""; };
+  var arrivals=function(){ return Array.prototype.slice.call(lbox.querySelectorAll(".lock-notif.v484-item")); };
+  function regroup(){
+   var items=arrivals();
+   /* drop stacks whose group fell below 3 (unlock cleanup, rebuild) */
+   Array.prototype.slice.call(lbox.querySelectorAll(".r9-stack")).forEach(function(st){
+    var app=st.getAttribute("data-app")||"";
+    var g=items.filter(function(i){ return appOf(i)===app; });
+    if(g.length<3){ st.remove(); g.forEach(function(i){ if(i.style.display==="none") i.style.display=""; }); }
+   });
+   var byApp={};
+   items.forEach(function(i){ var a=appOf(i); if(a) (byApp[a]=byApp[a]||[]).push(i); });
+   Object.keys(byApp).forEach(function(app){
+    var g=byApp[app]; if(g.length<3||expandedApp[app]) return;
+    var existing=null;
+    lbox.querySelectorAll(".r9-stack").forEach(function(st){ if(st.getAttribute("data-app")===app) existing=st; });
+    if(existing){
+     var cnt=existing.querySelector(".r9-stack-n");
+     var want=g.length+"件";
+     if(cnt&&cnt.textContent!==want) cnt.textContent=want;
+     g.forEach(function(i){ if(i.style.display!=="none") i.style.display="none"; });
+     return;
+    }
+    var newest=g[0];
+    var st=document.createElement("div");
+    st.className="r9-stack"; st.setAttribute("data-app",app);
+    st.innerHTML=newest.innerHTML+'<span class="r9-stack-n">'+g.length+"件</span>";
+    newest.parentNode.insertBefore(st,newest);
+    g.forEach(function(i){ i.style.display="none"; });
+    grpState.stacks++;
+    st.addEventListener("click",function(ev){
+     ev.stopPropagation();
+     expandedApp[app]=true;
+     var grp=arrivals().filter(function(i){ return appOf(i)===app; });
+     st.remove();
+     grp.forEach(function(i){ if(i.style.display==="none") i.style.display=""; });
+    }, true);
+   });
+  }
+  new MutationObserver(function(muts){
+   muts.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes,function(n){
+    if(n.nodeType===1&&n.classList&&n.classList.contains("v484-item")){ var a=appOf(n); if(a&&expandedApp[a]) delete expandedApp[a]; }
+   }); });
+   if(grpTimer) clearTimeout(grpTimer);
+   grpTimer=setTimeout(function(){ grpTimer=null; try{ regroup(); }catch(e){} },750);
+  }).observe(lbox,{childList:true});
+ }
+
+ /* ---------- (3) home app-launch zoom ----------
+    A capture-phase click records the tapped icon; the show()
+    wrapper (outermost - this layer loads last) then, only for a
+    home -> app transition that matches the tap, strips REAL4B's
+    push classes/styles before first paint and plays the zoom
+    instead. Everything else keeps the push, untouched. */
+ var lastTap=null;
+ document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest? e.target.closest("#v-home .appicon[data-open]"):null;
+  if(!b) return;
+  var ic=b.querySelector(".ic")||b, r=ic.getBoundingClientRect();
+  lastTap={ id:b.getAttribute("data-open"), x:r.left+r.width/2, y:r.top+r.height/2, w:r.width, t:Date.now() };
+ }, true);
+ if(typeof window.show==="function" && !window.show.__real9w){
+  var _show9=window.show;
+  var wrappedShow9=function(id){
+   /* retire any finished zoom before anything paints (see CSS note) */
+   document.querySelectorAll(".view.r9-zoom").forEach(function(el){
+    el.classList.remove("r9-zoom"); el.style.transformOrigin="";
+   });
+   var prev=document.querySelector(".view.on");
+   var r=_show9.apply(this,arguments);
+   try{
+    var nw=document.querySelector(".view.on");
+    if(!reduced&&prev&&nw&&prev.id==="v-home"&&nw!==prev&&nw.id!=="v-call"&&nw.id!=="v-lock"
+       &&lastTap&&(Date.now()-lastTap.t)<700&&id===lastTap.id){
+     /* the reference box is .screen, never nw itself: a forced
+        reflow on nw would read REAL4B's just-started push keyframe
+        (translateX(100%)) as its rect and poison the origin. */
+     var scr=document.querySelector(".screen");
+     var pr=scr? scr.getBoundingClientRect() : nw.getBoundingClientRect();
+     [prev,nw].forEach(function(el){ el.classList.remove("real4b-pf","real4b-pb","real4b-uf","real4b-ub"); });
+     nw.style.transformOrigin=(lastTap.x-pr.left)+"px "+(lastTap.y-pr.top)+"px";
+     nw.style.setProperty("--r9zs",String(Math.max(.1,Math.min(.3,lastTap.w/Math.max(pr.width,1)))));
+     prev.style.display="flex"; prev.style.zIndex="1"; nw.style.zIndex="3";
+     prev.classList.add("r9-zoom-under"); nw.classList.add("r9-zoom");
+     var p0=prev, n0=nw;
+     setTimeout(function(){
+      /* r9-zoom itself stays on n0 until the next show() (see the
+         wrapper prologue); only the under-view and stacking are
+         retired here. */
+      p0.classList.remove("r9-zoom-under");
+      p0.style.display=""; p0.style.zIndex=""; n0.style.zIndex="";
+     },480);
+     lastTap=null;
+    }
+   }catch(e){}
+   return r;
+  };
+  wrappedShow9.__real9w=true;
+  window.show=wrappedShow9;
+ }
+
+ /* ---------- (4) interlude unsend beat (plan B) ----------
+    Wraps himMsg outside every earlier wrapper (this layer loads
+    last). When the post-call sequence reaches the line before
+    his confession-that-isn't, he is seen typing once - and all
+    that remains is LINE's unsend notice. No bubble is ever
+    created, so nothing transient can enter any saved state:
+    the checkpoint system stores flags only, and on a resume the
+    scene replays and the beat leaves the same single pill. */
+ if(typeof window.himMsg==="function" && !window.himMsg.__real9w){
+  var _him9=window.himMsg, recallFired=false;
+  var TRIGGER="…なぁ、なお。さっき言いかけたこと";
+  var him9=function(text){
+   var args=arguments, self=this;
+   var run=function(){ return _him9.apply(self,args); };
+   var inInterlude=false;
+   try{ inInterlude=!!state._interludeDone; }catch(e){}
+   if(!recallFired&&text===TRIGGER&&inInterlude){
+    recallFired=true;
+    return (async function(){
+     try{
+      var chat=$("#chat"), tp=$("#typing");
+      if(chat&&tp){
+       tp.classList.add("on"); chat.scrollTop=chat.scrollHeight;
+       await wait(1500);
+       tp.classList.remove("on");
+       var pill=document.createElement("div");
+       pill.className="r9-recall"; pill.textContent="送信を取り消しました";
+       chat.appendChild(pill); chat.scrollTop=chat.scrollHeight;
+       await wait(550);
+      }
+     }catch(e){}
+     return run();
+    })();
+   }
+   return run();
+  };
+  him9.__real9w=true;
+  window.himMsg=him9;
+ }
+
+ /* verification hooks (same convention as __se / __real8c) */
+ window.__real9={ island:function(){ return isl? isl.classList.contains("r9-call-on") : false; },
+  stacks:function(){ return lbox? lbox.querySelectorAll(".r9-stack").length : 0; },
+  groupedHidden:function(){ return lbox? lbox.querySelectorAll(".lock-notif.v484-item[style*='none']").length : 0; },
+  recallFired:function(){ return recallFired; } };
 })();
 </script>
 
