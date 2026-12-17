@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1299</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1300</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1299"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1300"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -12635,7 +12635,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   if(localStorage.getItem("r5-fullreset")!=="1") return;
   localStorage.removeItem("r5-fullreset");
   var KEYS=["r5-resume-v1","r5-noti","r5-noti-rk","r5-noti-seen","r5-noti4-mig","r5-mynotes",
-   "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igreact_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1","hiroto_ambsent_v1",
+   "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igreact_v1","hiroto_linewp_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1","hiroto_ambsent_v1",
    "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1","hiroto_xdel_v1","hiroto_xpin_v1",
    "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
   for(var i=0;i<KEYS.length;i++){ try{ localStorage.removeItem(KEYS[i]); }catch(e){} }
@@ -43494,6 +43494,500 @@ window.__real3b=1;
    openLibrary:function(){ openLibrary(true); },
    closeLibrary:function(){ closeLibrary(true); },
    goPage:goPage
+ };
+})();
+</script>
+
+<style id="r12-css">
+/* ===== REAL12: Live Photos / per-room LINE wallpapers / his IG LIVE ===== */
+/* Live Photo badge (iOS Photos / IG style pill) */
+.r12-livebadge{position:absolute;display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.48);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;padding:3px 8px 3px 6px;border-radius:999px;pointer-events:none;z-index:7;line-height:1;backdrop-filter:blur(3px)}
+.r12-livebadge svg{display:block}
+.r12-lwrap{position:relative;overflow:hidden;line-height:0}
+.r12-lwrap>img.pimg{width:100%}
+img.r12-playing{animation:r12kb 2.6s ease-in-out infinite alternate!important}
+@keyframes r12kb{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.14) translate(-1.6%,-2.2%)}}
+#v251-ov .r12-livebadge{top:64px;left:12px}
+/* LINE wallpaper picker */
+#r12-wp{position:absolute;left:0;right:0;bottom:0;z-index:1250;background:#fff;color:#111;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);padding:6px 0 24px;display:none;max-height:78%;flex-direction:column}
+#r12-wp.on{display:flex;animation:r12up .3s cubic-bezier(.32,.72,.35,1)}
+@keyframes r12up{from{transform:translateY(46px);opacity:.4}to{transform:none;opacity:1}}
+.r12-wp-head{display:flex;align-items:center;padding:10px 16px 4px}
+.r12-wp-head b{font-size:15.5px}
+.r12-wp-head .r12-wp-room{font-size:12px;color:#8e8e93;margin-left:8px}
+.r12-wp-x{margin-left:auto;background:#f2f2f7;border:none;width:30px;height:30px;border-radius:50%;font-size:13px;cursor:pointer;color:#333;display:flex;align-items:center;justify-content:center}
+.r12-wp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 16px 4px;overflow-y:auto}
+.r12-wp-tile{background:none;border:none;cursor:pointer;padding:0;font-family:inherit;text-align:center}
+.r12-wp-tile .sw{display:block;height:64px;border-radius:12px;border:1px solid rgba(0,0,0,.08);position:relative;overflow:hidden}
+.r12-wp-tile .nm{display:block;font-size:12px;color:#333;margin-top:5px}
+.r12-wp-tile.sel .sw{box-shadow:0 0 0 2.5px #06c755}
+.r12-wp-tile.sel .sw::after{content:"✓";position:absolute;right:6px;top:4px;width:19px;height:19px;border-radius:50%;background:#06c755;color:#fff;font-size:12px;line-height:19px;text-align:center;font-weight:700}
+.r12-wp-photo{margin:12px 16px 0;background:#f2f2f7;border:none;border-radius:12px;padding:13px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;color:#111}
+.r12-wp-photos{display:none;grid-template-columns:repeat(4,1fr);gap:2px;padding:10px 2px 0;overflow-y:auto;max-height:300px}
+.r12-wp-photos.on{display:grid}
+.r12-wp-photos img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;display:block}
+/* friend-room mini sheet (mirrors the v433 sheet shape) */
+#r12-fsheet{position:absolute;left:0;right:0;bottom:0;z-index:1240;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -10px 34px rgba(0,0,0,.28);padding:8px 0 26px;display:none}
+#r12-fsheet.on{display:block;animation:r12up .3s cubic-bezier(.32,.72,.35,1)}
+#r12-fsheet button{display:block;width:100%;background:none;border:none;padding:15px 18px;font-size:15px;font-family:inherit;cursor:pointer;text-align:left;color:#111}
+#r12-fsheet button + button{border-top:1px solid #f0f0f3}
+.r12-mprow{display:block;width:calc(100% - 28px);margin:0 14px 10px;background:#fff;border:1px solid #eee;border-radius:12px;padding:13px 14px;font-size:14.5px;font-family:inherit;cursor:pointer;text-align:left;color:#111}
+.r12-mprow span{float:right;color:#c7c7cc}
+/* his IG LIVE: avatar badge */
+#r12-av-live{position:absolute;transform:translate(-50%,0);background:#ff3b30;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:3px 9px;border-radius:6px;z-index:8;display:none;box-shadow:0 2px 8px rgba(255,59,48,.45);animation:r12livepulse 1.6s ease-in-out infinite;pointer-events:auto;cursor:pointer}
+@keyframes r12livepulse{0%,100%{box-shadow:0 2px 8px rgba(255,59,48,.45)}50%{box-shadow:0 2px 14px rgba(255,59,48,.85)}}
+/* his IG LIVE: viewer */
+#r12-live{position:absolute;inset:0;background:#000;z-index:970;display:none;flex-direction:column;overflow:hidden}
+#r12-live.on{display:flex}
+#r12-live .r12-live-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:r12livekb 16s ease-in-out infinite alternate}
+@keyframes r12livekb{from{transform:scale(1.04) translate(0,0)}to{transform:scale(1.17) translate(-1.6%,1.2%)}}
+#r12-live .r12-live-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,0) 26%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+#r12-live .r12-live-top{position:relative;z-index:3;display:flex;align-items:flex-start;gap:8px;padding:54px 12px 0}
+#r12-live .r12-live-host{display:flex;gap:8px;align-items:center;min-width:0}
+#r12-live .r12-live-host img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(255,255,255,.85)}
+#r12-live .r12-live-host .hn{color:#fff;font-size:13.5px;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.6);white-space:nowrap}
+#r12-live .r12-live-host .hb{display:inline-block;background:#ff3b30;color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.07em;border-radius:4px;padding:2px 6px;margin-top:2px}
+#r12-live .r12-live-chips{margin-left:auto;display:flex;gap:6px;align-items:center;flex:none}
+#r12-live .r12-live-chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.45);color:#fff;font-size:11.5px;font-weight:600;padding:4px 8px;border-radius:999px}
+#r12-live .r12-live-x{background:rgba(0,0,0,.45);border:none;color:#fff;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex:none}
+#r12-live .r12-live-cmts{position:relative;z-index:3;margin-top:auto;padding:0 86px 8px 12px;display:flex;flex-direction:column;gap:7px;max-height:46%;overflow:hidden;justify-content:flex-end}
+#r12-live .r12-cmt{display:flex;gap:7px;align-items:flex-start;animation:r12cmtin .35s ease both}
+#r12-live .r12-cmt.out{opacity:0;transition:opacity .5s}
+@keyframes r12cmtin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#r12-live .r12-cmt .ca{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:800}
+#r12-live .r12-cmt .ct{color:#fff;font-size:13px;line-height:1.45;text-shadow:0 1px 5px rgba(0,0,0,.75)}
+#r12-live .r12-cmt .ct b{font-weight:700;margin-right:5px;opacity:.92}
+#r12-live .r12-live-hearts{position:absolute;right:8px;bottom:86px;width:64px;height:46%;z-index:2;pointer-events:none;overflow:visible}
+#r12-live .r12-heart{position:absolute;bottom:0;display:block;animation:r12rise 2.8s ease-out forwards;will-change:transform,opacity}
+@keyframes r12rise{0%{transform:translate(0,0) scale(.5) rotate(0deg);opacity:0}12%{opacity:1}100%{transform:translate(var(--sw),-46vh) scale(1.05) rotate(var(--rot));opacity:0}}
+#r12-live .r12-live-bottom{position:relative;z-index:3;display:flex;gap:9px;align-items:center;padding:4px 12px 26px}
+#r12-live .r12-live-cmtin{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:rgba(255,255,255,.85);border-radius:999px;padding:10px 15px;font-size:13.5px;text-align:left;cursor:pointer;font-family:inherit}
+#r12-live .r12-live-ibtn{background:none;border:none;cursor:pointer;padding:4px;display:flex;align-items:center;justify-content:center}
+#r12-live .r12-live-ibtn:active{transform:scale(.88)}
+</style>
+<script>
+/* ===== REAL12 (tail layer only + one REWIND1 key registration):
+   (1) Live Photos - the iOS LIVE pill on the photos where motion is
+       natural (stage / backstage / rehearsal / Maron) in his IG grid
+       viewer (#v251-ov) and on his feed posts; a long-press plays the
+       photo (slow push-in + drift) and releasing stops it. REAL10 owns
+       tap / double-tap / pinch on the viewer: a hold is >480ms and
+       unmoved, so it never reads as a tap, and the trailing click is
+       swallowed in the capture phase before REAL10's close logic.
+   (2) LINE talk wallpapers, per room - the v60 cycle button only
+       recoloured #line-chat behind lr1's opaque white surfaces (in
+       practice invisible), was his room only and never persisted.
+       REAL12 supersedes it with a real picker (presets + her album
+       photos), applied to each room's scroll surface, stored per
+       room in hiroto_linewp_v1 (registered in REWIND1's wipe list).
+       Entries: his room via the existing v433 menu item, the group
+       via a row in the member panel, friend rooms via the lr1 burger
+       (which had no handler).
+   (3) His IG LIVE - while the story is in the prologue (pre-scandal,
+       chapter>=2 = hisig unlocked) his profile avatar carries the
+       red LIVE badge; tapping it (instead of his story) opens an
+       anonymous fan-side live viewer: stage photo on a slow push-in,
+       viewer count drifting, fan comments flowing, hearts rising.
+       She never joins by name and cannot comment - the field only
+       tells her she is watching quietly. No new lines for him.
+   Story text, numbers, branches and protected lines are untouched. */
+(function(){
+ if(window.__real12) return; window.__real12=true;
+ var phone=document.querySelector("#phone"); if(!phone) return;
+ function q(s){ return document.querySelector(s); }
+ function qa(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+ function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+ function baseOf(src){ return (src||"").split("/").pop().split("?")[0]; }
+ function st(){ try{ return (typeof state!=="undefined")?state:null; }catch(e){ return null; } }
+ function say(html){ try{ if(typeof toast==="function") toast(html); }catch(e){} }
+
+ /* ================= (1) Live Photos ================= */
+ var LIVE_EXACT={"ig-gen-stage.jpg":1,"ig-gen-backstage.jpg":1,"ig-gen-rehearsal.jpg":1,
+  "ig-gen-maron.jpg":1,"stage.jpg":1,"stage-may.jpg":1};
+ function isLive(src){ var b=baseOf(src); return !!LIVE_EXACT[b]||b.indexOf("maron-")===0; }
+ var LIVE_ICON='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="12" cy="12" r="3.2" fill="#fff" stroke="none"/><circle cx="12" cy="12" r="6.4" stroke-dasharray="3.4 2.6"/><circle cx="12" cy="12" r="9.6" stroke-dasharray="3.4 2.8" opacity=".65"/></svg>';
+ function mkBadge(){ var d=document.createElement("span"); d.className="r12-livebadge"; d.innerHTML=LIVE_ICON+"LIVE"; return d; }
+
+ var suppressUntil=0, suppressImg=null;
+ document.addEventListener("click",function(e){
+  if(performance.now()<suppressUntil&&suppressImg&&(e.target===suppressImg||suppressImg.contains(e.target))){
+   e.stopPropagation(); e.preventDefault(); suppressUntil=0;
+  }
+ },true);
+
+ /* shared long-press player: hold 480ms unmoved -> play until release */
+ function holdPlayer(img, canPlay){
+  var press=null, playing=false;
+  img.addEventListener("pointerdown",function(e){
+   if(e.pointerType==="mouse"&&e.button!==0) return;
+   press={x:e.clientX,y:e.clientY,timer:setTimeout(function(){
+     if(!press) return;
+     if(canPlay&&!canPlay()) { press=null; return; }
+     playing=true; img.classList.add("r12-playing");
+   },480)};
+  });
+  img.addEventListener("pointermove",function(e){
+   if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10){ clearTimeout(press.timer); press=null; }
+  });
+  function up(){
+   if(press){ clearTimeout(press.timer); press=null; }
+   if(playing){ playing=false; img.classList.remove("r12-playing");
+    suppressImg=img; suppressUntil=performance.now()+700; }
+  }
+  img.addEventListener("pointerup",up);
+  img.addEventListener("pointercancel",up);
+  return { get playing(){ return playing; } };
+ }
+
+ /* (1a) his IG grid viewer (created lazily on the first grid tap) */
+ var ovBadge=null;
+ function attachViewer(){
+  var ov=q("#v251-ov"); if(!ov) return false;
+  var ovImg=ov.querySelector("img"); if(!ovImg) return false;
+  if(ov.dataset.r12v) return true;
+  ov.dataset.r12v="1";
+  ovBadge=mkBadge(); ovBadge.style.display="none"; ov.appendChild(ovBadge);
+  holdPlayer(ovImg,function(){
+   var s=ovImg._r10z; if(s&&s.s>1.01) return false; /* REAL10 zoom owns it */
+   return isLive(ovImg.getAttribute("src"));
+  });
+  setInterval(function(){
+   var vis=ov.style.display!=="none"&&ov.style.display!=="";
+   var show=vis&&isLive(ovImg.getAttribute("src"));
+   var want=show?"inline-flex":"none";
+   if(ovBadge.style.display!==want) ovBadge.style.display=want;
+  },450);
+  return true;
+ }
+ if(!attachViewer()){ var vIv=setInterval(function(){ if(attachViewer()) clearInterval(vIv); },800); }
+
+ /* (1b) feed posts (his IG + her IG feed) */
+ function attachFeed(){
+  qa("#v-hisig .ig-post, #v-ig .ig-post").forEach(function(post){
+   var img=post.querySelector("img.pimg"); if(!img) return;
+   if(!isLive(img.getAttribute("src"))) return;
+   var car=post.querySelector(".r10-car");
+   if(car){ if(!car.querySelector(".r12-livebadge")){ var cb=mkBadge();
+     cb.style.top="10px"; cb.style.left="10px"; car.appendChild(cb); }
+    post.dataset.r12live="car"; return; }
+   if(post.dataset.r12live==="1"){
+    var w0=post.querySelector(".r12-lwrap");
+    if(w0&&w0.contains(img)) return;
+    if(w0) w0.remove(); delete post.dataset.r12live; /* img moved out (carousel) - reattach below */
+   }
+   if(post.dataset.r12live==="car") return;
+   /* the stage post in hisig becomes the REAL10 carousel - wait for it */
+   var tries=(+post.dataset.r12try||0)+1; post.dataset.r12try=tries;
+   if(baseOf(img.getAttribute("src"))==="ig-gen-stage.jpg"&&post.closest("#v-hisig")&&tries<=10) return;
+   var wrap=document.createElement("div"); wrap.className="r12-lwrap";
+   img.parentNode.insertBefore(wrap,img); wrap.appendChild(img);
+   var bd=mkBadge(); bd.style.top="10px"; bd.style.left="10px"; wrap.appendChild(bd);
+   post.dataset.r12live="1";
+   /* wrapping hides .acts from the base findLikeBtn sibling walk;
+      re-issue the double-tap like for this post, like REAL10 does */
+   post.addEventListener("dblclick",function(e){
+    if(!e.target.closest||!e.target.closest(".r12-lwrap")) return;
+    var lb=post.querySelector(".acts .like-btn");
+    if(lb&&!lb.classList.contains("liked")) lb.click();
+   });
+  });
+ }
+ /* feed long-press via delegation (covers carousel slides too) */
+ (function(){
+  var press=null, playingImg=null;
+  document.addEventListener("pointerdown",function(e){
+   var t=e.target;
+   if(!t||t.tagName!=="IMG"||!t.classList.contains("pimg")) return;
+   if(!t.closest("#v-hisig,#v-ig")) return;
+   if(!isLive(t.getAttribute("src"))) return;
+   if(e.pointerType==="mouse"&&e.button!==0) return;
+   press={img:t,x:e.clientX,y:e.clientY,timer:setTimeout(function(){
+     if(!press) return;
+     playingImg=press.img; playingImg.classList.add("r12-playing"); press=null;
+   },480)};
+  },true);
+  document.addEventListener("pointermove",function(e){
+   if(press&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10){ clearTimeout(press.timer); press=null; }
+  },true);
+  function up(){
+   if(press){ clearTimeout(press.timer); press=null; }
+   if(playingImg){ playingImg.classList.remove("r12-playing");
+    suppressImg=playingImg; suppressUntil=performance.now()+700; playingImg=null; }
+  }
+  document.addEventListener("pointerup",up,true);
+  document.addEventListener("pointercancel",up,true);
+ })();
+ attachFeed();
+ setInterval(attachFeed,1200);
+
+ /* ================= (2) LINE wallpapers ================= */
+ var WKEY="hiroto_linewp_v1";
+ var PRESETS=[
+  {id:"default",name:"デフォルト",css:"#ffffff"},
+  {id:"sakura",name:"さくら",css:"#ffe9f3"},
+  {id:"sora",name:"そら",css:"#dceeff"},
+  {id:"mint",name:"みんと",css:"#dff5e6"},
+  {id:"yuuyake",name:"ゆうやけ",css:"linear-gradient(180deg,#ffe3b3,#ffb3c1)"},
+  {id:"yoru",name:"よる",css:"#2b3350"}
+ ];
+ var ROOMNAME={him:"ひろと",grp:"いつメン🍻",yui:"ゆい",misaki:"みさき",rina:"りな"};
+ var SCROLL={him:"#chat",grp:"#gchat",yui:"#fchat",misaki:"#fchat",rina:"#fchat"};
+ function wpLoad(){ try{ return JSON.parse(localStorage.getItem(WKEY)||"{}")||{}; }catch(e){ return {}; } }
+ function wpSave(m){ try{ localStorage.setItem(WKEY,JSON.stringify(m)); }catch(e){} }
+ function wpGet(key){ return wpLoad()[key]||"default"; }
+ function cssOf(val){
+  if(!val||val==="default") return null;
+  if(val.indexOf("photo:")===0) return 'url("'+val.slice(6)+'") center/cover no-repeat';
+  for(var i=0;i<PRESETS.length;i++) if(PRESETS[i].id===val) return PRESETS[i].css;
+  return null;
+ }
+ function applyWp(key){
+  var sel=SCROLL[key]; if(!sel) return;
+  var el=q(sel); if(!el) return;
+  var css=cssOf(wpGet(key));
+  if(!css){ el.classList.remove("r12wp"); el.style.removeProperty("--r12wp"); el.dataset.r12wp=""; return; }
+  el.style.setProperty("--r12wp",css); el.classList.add("r12wp"); el.dataset.r12wp=wpGet(key);
+ }
+ function fCurKey(){ try{ if(typeof fCur!=="undefined"&&fCur) return fCur; }catch(e){} return null; }
+ var lastFriendApplied="::";
+ function wpTick(){
+  applyWp("him"); applyWp("grp");
+  var fk=fCurKey(), fc=q("#friend-chat");
+  if(fc&&fc.style.display==="flex"&&fk&&SCROLL[fk]){
+   var sig=fk+"|"+wpGet(fk);
+   if(sig!==lastFriendApplied){ lastFriendApplied=sig; applyWp(fk); }
+  }
+ }
+ /* style for the applied wallpaper (beats lr1's white scroll ground) */
+ var wpCss=document.createElement("style");
+ wpCss.textContent="#v-line #chat.r12wp,#v-line #gchat.r12wp,#v-line #fchat.r12wp{background:var(--r12wp)!important}";
+ document.head.appendChild(wpCss);
+
+ /* picker sheet */
+ var wpSheet=document.createElement("div"); wpSheet.id="r12-wp";
+ wpSheet.innerHTML='<div class="r12-wp-head"><b>トークの壁紙</b><span class="r12-wp-room"></span>'
+  +'<button type="button" class="r12-wp-x" aria-label="閉じる">✕</button></div>'
+  +'<div class="r12-wp-grid"></div>'
+  +'<button type="button" class="r12-wp-photo">写真から選ぶ</button>'
+  +'<div class="r12-wp-photos"></div>';
+ phone.appendChild(wpSheet);
+ var wpTarget="him";
+ function renderWpGrid(){
+  var grid=wpSheet.querySelector(".r12-wp-grid"); grid.innerHTML="";
+  var cur=wpGet(wpTarget);
+  PRESETS.forEach(function(p){
+   var b=document.createElement("button"); b.type="button";
+   b.className="r12-wp-tile"+(cur===p.id?" sel":"");
+   b.innerHTML='<span class="sw" style="background:'+p.css+'"></span><span class="nm">'+p.name+'</span>';
+   b.addEventListener("click",function(){
+    var m=wpLoad(); if(p.id==="default") delete m[wpTarget]; else m[wpTarget]=p.id; wpSave(m);
+    applyWp(wpTarget); if(wpTarget==="yui"||wpTarget==="misaki"||wpTarget==="rina") lastFriendApplied="::";
+    renderWpGrid(); say("🖼 <b>壁紙を変えたよ</b>（"+ROOMNAME[wpTarget]+"）");
+   });
+   grid.appendChild(b);
+  });
+ }
+ function renderWpPhotos(){
+  var box=wpSheet.querySelector(".r12-wp-photos"); box.innerHTML="";
+  var seen={};
+  qa("#ph-grid figure img, #album-src figure img").forEach(function(im){
+   var src=im.getAttribute("src"); if(!src||seen[src]) return; seen[src]=1;
+   var c=document.createElement("img"); c.loading="lazy"; c.decoding="async"; c.src=src; c.alt="";
+   c.addEventListener("click",function(){
+    var m=wpLoad(); m[wpTarget]="photo:"+src; wpSave(m);
+    applyWp(wpTarget); if(wpTarget==="yui"||wpTarget==="misaki"||wpTarget==="rina") lastFriendApplied="::";
+    wpSheet.classList.remove("on"); say("🖼 <b>壁紙を変えたよ</b>（"+ROOMNAME[wpTarget]+"）");
+   });
+   box.appendChild(c);
+  });
+ }
+ function openWp(key){
+  wpTarget=key;
+  wpSheet.querySelector(".r12-wp-room").textContent=ROOMNAME[key]||"";
+  wpSheet.querySelector(".r12-wp-photos").classList.remove("on");
+  renderWpGrid(); renderWpPhotos();
+  wpSheet.classList.add("on");
+ }
+ wpSheet.querySelector(".r12-wp-x").addEventListener("click",function(){ wpSheet.classList.remove("on"); });
+ wpSheet.querySelector(".r12-wp-photo").addEventListener("click",function(){
+  wpSheet.querySelector(".r12-wp-photos").classList.toggle("on");
+ });
+ /* his room: take over the existing v433 menu item */
+ document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("#v433-m-wall"):null;
+  if(!t) return;
+  e.stopPropagation(); e.preventDefault();
+  var sh=q("#v433-sheet"); if(sh) sh.classList.remove("on");
+  openWp("him");
+ },true);
+ /* group: a row inside the member panel */
+ function grpRow(){
+  var panel=q("#member-panel"); if(!panel||panel.querySelector(".r12-mprow")) return;
+  var alb=panel.querySelector(".mp-album");
+  var body=alb?alb.parentElement:panel.children[1]; if(!body) return;
+  var sec=document.createElement("div"); sec.className="mp-sec"; sec.textContent="トーク";
+  var b=document.createElement("button"); b.type="button"; b.className="r12-mprow";
+  b.innerHTML="トークの壁紙を変える <span>›</span>";
+  b.addEventListener("click",function(){ openWp("grp"); });
+  body.appendChild(sec); body.appendChild(b);
+ }
+ /* friend rooms: the lr1 burger had no handler - give it a mini sheet */
+ var fSheet=document.createElement("div"); fSheet.id="r12-fsheet";
+ fSheet.innerHTML='<button type="button" class="r12-f-wall">トークの壁紙を変える</button>'
+  +'<button type="button" class="r12-f-x" style="text-align:center;color:#8e8e93;font-weight:700">キャンセル</button>';
+ phone.appendChild(fSheet);
+ fSheet.querySelector(".r12-f-x").addEventListener("click",function(){ fSheet.classList.remove("on"); });
+ fSheet.querySelector(".r12-f-wall").addEventListener("click",function(){
+  fSheet.classList.remove("on"); var fk=fCurKey(); if(fk) openWp(fk);
+ });
+ function friWire(){
+  var bg=q("#friend-chat .lr-burger");
+  if(bg&&!bg.dataset.r12w){ bg.dataset.r12w="1";
+   bg.addEventListener("click",function(){ fSheet.classList.add("on"); }); }
+ }
+ setInterval(function(){ grpRow(); friWire(); wpTick(); },900);
+ grpRow(); friWire(); wpTick();
+
+ /* ================= (3) his IG LIVE ================= */
+ function liveOnAir(){
+  var s=st(); if(!s) return false;
+  return s.phase==="prologue"&&(s.chapter||0)>=2;
+ }
+ var avBadge=document.createElement("span"); avBadge.id="r12-av-live"; avBadge.textContent="LIVE";
+ var avPlaced=false;
+ function avTick(){
+  var hav=q("#v-hisig .ig-prof .avatar"); if(!hav) return;
+  var prof=hav.parentElement; if(!prof) return;
+  if(!avPlaced){ prof.appendChild(avBadge); avPlaced=true;
+   if(getComputedStyle(prof).position==="static") prof.style.position="relative"; }
+  var on=liveOnAir();
+  var want=on?"block":"none";
+  if(avBadge.style.display!==want) avBadge.style.display=want;
+  if(on){
+   var l=hav.offsetLeft+hav.offsetWidth/2, t=hav.offsetTop+hav.offsetHeight-9;
+   var nl=l+"px", nt=t+"px";
+   if(avBadge.style.left!==nl) avBadge.style.left=nl;
+   if(avBadge.style.top!==nt) avBadge.style.top=nt;
+  }
+ }
+ setInterval(avTick,900); avTick();
+
+ var live=document.createElement("div"); live.id="r12-live";
+ live.innerHTML='<img class="r12-live-bg" src="assets/ig-gen-stage.jpg" alt="">'
+  +'<div class="r12-live-shade"></div>'
+  +'<div class="r12-live-top"><div class="r12-live-host"><img src="assets/ig-avatar.jpg" alt="">'
+  +'<div><div class="hn">193.hiroto_jixiang</div><span class="hb">LIVE</span></div></div>'
+  +'<div class="r12-live-chips"><span class="r12-live-chip"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg><span class="r12-live-vn">0</span></span>'
+  +'<span class="r12-live-chip r12-live-tm">0:00</span></div>'
+  +'<button type="button" class="r12-live-x" aria-label="閉じる">✕</button></div>'
+  +'<div class="r12-live-cmts"></div><div class="r12-live-hearts"></div>'
+  +'<div class="r12-live-bottom"><button type="button" class="r12-live-cmtin">コメントを追加…</button>'
+  +'<button type="button" class="r12-live-ibtn r12-live-heart" aria-label="ハート"><svg width="27" height="27" viewBox="0 0 24 24" fill="#fff"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>'
+  +'<button type="button" class="r12-live-ibtn r12-live-share" aria-label="シェア"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></svg></button></div>';
+ phone.appendChild(live);
+ var CMTS=[
+  ["hiro_stage","ダンスのキレ、今日もやばい"],["dance_mzk","かっこいい…！"],
+  ["wish_eri","配信ありがとう！"],["m_193","新曲の振り付け好き"],
+  ["sakura_dnc","おつかれさま！"],["hiroto_ouen","ずっと応援してるよ"],
+  ["piyo_live","衣装似合ってる"],["nana_193","体調だいじょうぶ？"],
+  ["stage_luv","次のステージ楽しみ"],["kore_hiro","足音まで揃ってるのすごい"],
+  ["yume_dnc","汗まで綺麗"],["fan_0119","カメラ近づいて！"],
+  ["hiro_stage","この曲いちばん好き"],["dance_mzk","目が離せない"],
+  ["wish_eri","今日来てよかった"],["m_193","笑顔でた！"]
+ ];
+ var GRADS=["linear-gradient(135deg,#fa7e1e,#d62976)","linear-gradient(135deg,#0095f6,#962fbf)",
+  "linear-gradient(135deg,#feda75,#fa7e1e)","linear-gradient(135deg,#d62976,#962fbf)",
+  "linear-gradient(135deg,#00c6ff,#0072ff)","linear-gradient(135deg,#f857a6,#ff5858)"];
+ var lv={open:false,viewers:0,elapsed:0,timers:[],cmtIdx:-1,lastUser:""};
+ function lvLater(fn,ms){ var id=setTimeout(fn,ms); lv.timers.push(id); return id; }
+ function lvEvery(fn,ms){ var id=setInterval(fn,ms); lv.timers.push(id); return id; }
+ function fmtT(s){ return Math.floor(s/60)+":"+("0"+(s%60)).slice(-2); }
+ function updLiveTop(){
+  var vn=live.querySelector(".r12-live-vn");
+  var v=lv.viewers.toLocaleString("en-US");
+  if(vn.textContent!==v) vn.textContent=v;
+  var tm=live.querySelector(".r12-live-tm");
+  var t=fmtT(lv.elapsed);
+  if(tm.textContent!==t) tm.textContent=t;
+ }
+ function addCmt(){
+  if(!lv.open) return;
+  var i; do{ i=Math.floor(Math.random()*CMTS.length); }while(i===lv.cmtIdx||CMTS[i][0]===lv.lastUser);
+  lv.cmtIdx=i; lv.lastUser=CMTS[i][0];
+  var box=live.querySelector(".r12-live-cmts");
+  var d=document.createElement("div"); d.className="r12-cmt";
+  d.innerHTML='<span class="ca" style="background:'+GRADS[i%GRADS.length]+'">'+CMTS[i][0].charAt(0).toUpperCase()+'</span>'
+   +'<span class="ct"><b>'+CMTS[i][0]+'</b>'+CMTS[i][1]+'</span>';
+  box.appendChild(d);
+  while(box.children.length>6){ box.removeChild(box.firstChild); }
+  lvLater(addCmt,1900+Math.random()*2600);
+ }
+ function spawnHearts(n){
+  var box=live.querySelector(".r12-live-hearts");
+  var cols=["#ff2e63","#ff5c8a","#ff8fab","#ffffff"];
+  for(var i=0;i<n;i++){
+   var s=document.createElement("span"); s.className="r12-heart";
+   var sz=15+Math.random()*13;
+   s.style.left=(6+Math.random()*38)+"px";
+   s.style.setProperty("--sw",(Math.random()*26-13)+"px");
+   s.style.setProperty("--rot",(Math.random()*36-18)+"deg");
+   s.style.animationDelay=(Math.random()*0.35)+"s";
+   s.innerHTML='<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" fill="'+cols[Math.floor(Math.random()*cols.length)]+'"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+   box.appendChild(s);
+   (function(el){ setTimeout(function(){ el.remove(); },3400); })(s);
+  }
+ }
+ function openLive(){
+  if(lv.open) return;
+  lv.open=true; lv.viewers=5200+Math.floor(Math.random()*900); lv.elapsed=0; lv.cmtIdx=-1; lv.lastUser="";
+  live.querySelector(".r12-live-cmts").innerHTML="";
+  live.querySelector(".r12-live-hearts").innerHTML="";
+  live.classList.add("on"); updLiveTop();
+  lvLater(addCmt,700);
+  lvEvery(function(){ lv.elapsed++; updLiveTop(); },1000);
+  lvEvery(function(){
+   lv.viewers=Math.max(3100,lv.viewers+Math.floor(Math.random()*170)-58); updLiveTop();
+  },2400);
+  lvEvery(function(){ if(lv.open) spawnHearts(1); },3700);
+  lvEvery(function(){
+   var hs=q("#v-hisig");
+   if(!hs||!hs.classList.contains("on")) closeLive();
+  },800);
+ }
+ function closeLive(){
+  if(!lv.open) return;
+  lv.open=false;
+  lv.timers.forEach(function(id){ clearTimeout(id); clearInterval(id); });
+  lv.timers=[];
+  live.classList.remove("on");
+ }
+ live.querySelector(".r12-live-x").addEventListener("click",closeLive);
+ live.querySelector(".r12-live-heart").addEventListener("click",function(){ spawnHearts(3); });
+ live.querySelector(".r12-live-cmtin").addEventListener("click",function(){
+  say("👀 <b>見るだけ中</b>：コメントは送らない");
+ });
+ document.addEventListener("click",function(e){
+  if(!liveOnAir()) return;
+  var t=e.target;
+  if(!t||!t.closest) return;
+  if(t.closest("#r12-av-live")||t.closest("#v-hisig .ig-prof .avatar")){
+   e.stopPropagation(); e.preventDefault(); openLive();
+  }
+ },true);
+
+ /* verification hooks */
+ window.__real12={
+  isLive:isLive,
+  wpGet:wpGet, wpSet:function(k,v){ var m=wpLoad(); if(!v||v==="default") delete m[k]; else m[k]=v; wpSave(m); applyWp(k); },
+  openWp:openWp,
+  feedBadges:function(){ return qa(".r12-livebadge").length; },
+  viewerBadge:function(){ return ovBadge?ovBadge.style.display:""; },
+  liveOnAir:liveOnAir,
+  liveOpen:openLive, liveClose:closeLive,
+  liveIsOpen:function(){ return lv.open; },
+  liveViewers:function(){ return lv.viewers; },
+  liveComments:function(){ return live.querySelectorAll(".r12-cmt").length; },
+  liveHearts:function(){ return live.querySelectorAll(".r12-heart").length; }
  };
 })();
 </script>
