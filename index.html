@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1293</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1294</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1293"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1294"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -41348,6 +41348,234 @@ window.__real3b=1;
 .post .mt .like-btn .r6b-p{position:absolute;left:6.5px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#f91880;pointer-events:none;animation:r6bBurst .6s cubic-bezier(.17,.67,.35,1) forwards}
 @keyframes r6bBurst{0%{transform:rotate(var(--a)) translateY(-3px) scale(1);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateY(-17px) scale(.2);opacity:0}}
 </style>
+
+<style id="real7b-css">
+/* ===== REAL7B: home icon long-press (Haptic Touch) menu ===== */
+#r7b-menu{position:absolute;inset:0;z-index:640;display:none;font-family:inherit}
+#r7b-menu.on{display:block}
+#r7b-menu .r7b-bd{position:absolute;inset:0;background:rgba(24,24,34,.26);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+#r7b-menu .r7b-prev{position:absolute;width:60px;height:60px;border-radius:14px;overflow:hidden;box-shadow:0 10px 26px rgba(0,0,0,.35);animation:r7bIn .18s ease}
+#r7b-menu .r7b-prev .ic{display:block;width:60px;height:60px}
+#r7b-menu .r7b-prev .ic svg{width:100%;height:100%;display:block}
+#r7b-menu .r7b-prev img{width:100%;height:100%;object-fit:cover;display:block}
+#r7b-menu .r7b-card{position:absolute;width:254px;background:rgba(250,250,253,.94);border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.35);animation:r7bIn .18s ease;color:#111}
+@keyframes r7bIn{from{transform:scale(.86);opacity:0}to{transform:scale(1);opacity:1}}
+#r7b-menu .r7b-name{padding:11px 16px 9px;font-size:13px;font-weight:700;color:#3a3a3c;border-bottom:1px solid rgba(60,60,67,.14)}
+#r7b-menu .r7b-item{display:flex;align-items:center;justify-content:space-between;width:100%;background:none;border:none;border-bottom:1px solid rgba(60,60,67,.14);padding:12px 16px;font-size:15.5px;font-family:inherit;color:#111;cursor:pointer;text-align:left}
+#r7b-menu .r7b-item:last-child{border-bottom:none}
+#r7b-menu .r7b-item:active{background:rgba(60,60,67,.12)}
+#r7b-menu .r7b-item.red{color:#ff3b30}
+#r7b-menu .r7b-item .r7b-ic{font-size:16px;color:#8e8e93}
+#r7b-menu .r7b-item.red .r7b-ic{color:#ff3b30}
+</style>
+<script>
+/* ===== REAL7B: realism round 7B (tail layer, no story changes)
+   (1) iOS edge-swipe back on the main pushed surfaces: the gesture drags
+       the surface with the finger and, past 70px, fires the surface's own
+       existing back button - so every gate/wiring the button already has
+       is reused exactly. No surface = no gesture.
+   (2) Tinder .t-sheet family: swipe-down-to-dismiss (backdrop tap and
+       close buttons already existed). Drag follows the finger from the
+       sheet box while its content is at the top; release past 95px closes
+       via the normal .on removal (REAL4B exit animation takes over).
+   (3) Home icon long-press: Haptic Touch style context menu (open /
+       edit home screen / delete-app toast). v473's direct-to-jiggle
+       timer is disarmed for that press by a synthetic pointerup, and the
+       edit item re-arms it synthetically, so v473 itself is untouched.
+   (4) Her own story ring greys after viewing, like the feed's seen rings.
+   ===== */
+(function(){
+ if(window.__real7b) return; window.__real7b=true;
+ var phone=document.querySelector("#phone"); if(!phone) return;
+ function vis(el){ if(!el) return false; var cs=getComputedStyle(el); if(cs.display==="none"||cs.visibility==="hidden") return false; var r=el.getBoundingClientRect(); return r.height>40&&r.width>100; }
+ function q(qs){ return document.querySelector(qs); }
+
+ /* ---------- (1) edge swipe back ---------- */
+ var SURF=[
+  ["#xdm-panel","#xdm-back"],
+  ["#v258-dmpanel","#v258-dmback"],
+  ["#his-dm","#hdm-x"],
+  ["#dm-thread","#dm-back"],
+  ["#x-thread","#thread-back"],
+  ["#line-chat","#line-back"],
+  ["#group-chat","#group-back"],
+  ["#friend-chat","#f-back"]
+ ];
+ var BLOCK="#pad-ov, #story-view, #igf-fstory, #match-overlay, #chapter-card, #pov-ov, #expose3-x, #expose2-sheet, .t-sheet, #v-call, #call-incoming, #call-active, #r7b-menu";
+ function blocked(){ var bs=document.querySelectorAll(BLOCK); for(var i=0;i<bs.length;i++){ if(vis(bs[i])) return true; } return false; }
+ function findSurf(){
+   if(blocked()) return null;
+   for(var i=0;i<SURF.length;i++){
+     var el=q(SURF[i][0]); if(!vis(el)) continue;
+     var back=q(SURF[i][1]); if(back) return {el:el, back:back};
+   }
+   return null;
+ }
+ var eg=null;
+ phone.addEventListener("pointerdown",function(e){
+   if(eg) return;
+   var pr=phone.getBoundingClientRect();
+   if(e.clientX-pr.left>24) return;
+   if(e.target.closest&&e.target.closest("#v-lock")) return;
+   eg={x:e.clientX,y:e.clientY,id:e.pointerId,on:false,surf:null,dx:0};
+ },true);
+ phone.addEventListener("pointermove",function(e){
+   if(!eg||e.pointerId!==eg.id) return;
+   var dx=e.clientX-eg.x, dy=e.clientY-eg.y;
+   if(!eg.on){
+     if(dx>14&&dx>Math.abs(dy)*1.6){
+       eg.surf=findSurf();
+       if(!eg.surf){ eg=null; return; }
+       eg.on=true; eg.surf.el.style.transition="none";
+     } else if(Math.abs(dy)>14||dx<-8){ eg=null; return; }
+     else return;
+   }
+   if(dx<0) dx=0;
+   eg.dx=dx;
+   eg.surf.el.style.transform="translateX("+(dx*0.92)+"px)";
+ },true);
+ function egEnd(commit){
+   if(!eg) return; var g=eg; eg=null;
+   if(!g.on||!g.surf) return;
+   var el=g.surf.el;
+   if(commit&&(g.dx||0)>70){
+     el.style.transition="transform .18s ease-in";
+     el.style.transform="translateX(104%)";
+     var back=g.surf.back;
+     setTimeout(function(){ el.style.transition=""; el.style.transform=""; back.click(); },170);
+   } else {
+     el.style.transition="transform .26s ease";
+     el.style.transform="";
+     setTimeout(function(){ el.style.transition=""; },280);
+   }
+ }
+ phone.addEventListener("pointerup",function(e){ if(eg&&e.pointerId===eg.id) egEnd(true); },true);
+ phone.addEventListener("pointercancel",function(e){ if(eg&&e.pointerId===eg.id) egEnd(false); },true);
+
+ /* ---------- (2) t-sheet swipe-down ---------- */
+ var view=q("#v-tinder");
+ if(view){
+   var sd=null;
+   view.addEventListener("pointerdown",function(e){
+     var sheet=e.target.closest? e.target.closest(".t-sheet.on") : null;
+     if(!sheet) return;
+     var box=sheet.querySelector(".box"); if(!box) return;
+     if(e.target.closest("input,textarea,select")) return;
+     sd={sheet:sheet,box:box,x:e.clientX,y:e.clientY,id:e.pointerId,on:false,dy:0};
+   },true);
+   view.addEventListener("pointermove",function(e){
+     if(!sd||e.pointerId!==sd.id) return;
+     var dx=e.clientX-sd.x, dy=e.clientY-sd.y;
+     if(!sd.on){
+       if(dy>12&&dy>Math.abs(dx)*1.3&&sd.box.scrollTop<=0){
+         sd.on=true;
+         try{ sd.box.setPointerCapture(e.pointerId); }catch(_){}
+         sd.box.style.transition="none";
+       } else if(Math.abs(dx)>12||dy<-8){ sd=null; return; }
+       else return;
+     }
+     if(dy<0) dy=0;
+     sd.dy=dy;
+     sd.box.style.transform="translateY("+dy+"px)";
+     sd.sheet.style.background="rgba(0,0,0,"+(0.48*Math.max(0,1-dy/340)).toFixed(3)+")";
+   },true);
+   function sdEnd(commit){
+     if(!sd) return; var g=sd; sd=null;
+     if(!g.on) return;
+     g.box.style.transition=""; g.box.style.transform=""; g.sheet.style.background="";
+     if(commit&&g.dy>95) g.sheet.classList.remove("on");
+     if(g.dy>10){
+       var kill=function(ev){ ev.stopPropagation(); ev.preventDefault(); document.removeEventListener("click",kill,true); };
+       document.addEventListener("click",kill,true);
+       setTimeout(function(){ document.removeEventListener("click",kill,true); },400);
+     }
+   }
+   view.addEventListener("pointerup",function(e){ if(sd&&e.pointerId===sd.id) sdEnd(true); },true);
+   view.addEventListener("pointercancel",function(e){ if(sd&&e.pointerId===sd.id) sdEnd(false); },true);
+   view.addEventListener("touchmove",function(e){ if(sd&&sd.on) e.preventDefault(); },{passive:false});
+ }
+
+ /* ---------- (3) home icon long-press menu ---------- */
+ var home=q("#v-home");
+ if(home){
+   var menu=document.createElement("div"); menu.id="r7b-menu";
+   menu.innerHTML='<div class="r7b-bd"></div><div class="r7b-prev"></div><div class="r7b-card">'
+     +'<div class="r7b-name"></div>'
+     +'<button type="button" class="r7b-item" data-a="open">開く<span class="r7b-ic">›</span></button>'
+     +'<button type="button" class="r7b-item" data-a="edit">ホーム画面を編集<span class="r7b-ic">▦</span></button>'
+     +'<button type="button" class="r7b-item red" data-a="del">Appを削除<span class="r7b-ic">🗑</span></button>'
+     +'</div>';
+   home.appendChild(menu);
+   var curIcon=null, lpTimer=null, lpPt=null, simUntil=0, suppressUntil=0;
+   function closeMenu(){ menu.classList.remove("on"); curIcon=null; }
+   function openMenu(icon){
+     curIcon=icon;
+     // disarm v473's pending long-press timer for this press
+     try{ icon.dispatchEvent(new PointerEvent("pointerup",{bubbles:true})); }catch(_){}
+     var hr=home.getBoundingClientRect(), ir=icon.getBoundingClientRect();
+     var prev=menu.querySelector(".r7b-prev"), card=menu.querySelector(".r7b-card");
+     var ic=icon.querySelector(".ic");
+     prev.innerHTML=ic? ic.outerHTML : "";
+     var lb=icon.querySelector(".lb");
+     menu.querySelector(".r7b-name").textContent=lb? lb.textContent : "";
+     var px=ir.left-hr.left, py=ir.top-hr.top;
+     prev.style.left=px+"px"; prev.style.top=py+"px";
+     var cx=Math.max(10,Math.min(hr.width-264,px));
+     var cy=py+72;
+     if(cy+190>hr.height) cy=Math.max(56,py-190);
+     card.style.left=cx+"px"; card.style.top=cy+"px";
+     card.style.transformOrigin=(px+30-cx)+"px "+(py-cy+30)+"px";
+     menu.classList.add("on");
+     suppressUntil=Date.now()+700;
+     if(navigator.vibrate) try{navigator.vibrate(8)}catch(_){}
+   }
+   home.addEventListener("pointerdown",function(e){
+     if(Date.now()<simUntil) return;
+     if(home.classList.contains("v473-edit")) return;
+     var t=e.target.closest? e.target.closest(".appicon") : null;
+     if(!t||e.target.closest(".v473-x")) return;
+     lpPt={x:e.clientX,y:e.clientY};
+     clearTimeout(lpTimer);
+     lpTimer=setTimeout(function(){ openMenu(t); },460);
+   },true);
+   ["pointerup","pointercancel"].forEach(function(ev){
+     home.addEventListener(ev,function(){ if(lpTimer){ clearTimeout(lpTimer); lpTimer=null; } },true);
+   });
+   home.addEventListener("pointermove",function(e){
+     if(lpTimer&&lpPt&&(Math.abs(e.clientX-lpPt.x)>10||Math.abs(e.clientY-lpPt.y)>10)){ clearTimeout(lpTimer); lpTimer=null; }
+   },true);
+   document.addEventListener("click",function(e){
+     if(menu.classList.contains("on")) return;
+     if(Date.now()<suppressUntil&&home.contains(e.target)){ e.stopPropagation(); e.preventDefault(); }
+   },true);
+   menu.querySelector(".r7b-bd").addEventListener("click",function(e){ e.stopPropagation(); closeMenu(); });
+   menu.addEventListener("click",function(e){
+     var b=e.target.closest? e.target.closest(".r7b-item") : null;
+     if(!b||!curIcon) return;
+     e.stopPropagation();
+     var icon=curIcon, a=b.dataset.a;
+     suppressUntil=0; // the menu's own action must not eat its synthetic click
+     closeMenu();
+     if(a==="open"){ icon.click(); }
+     else if(a==="del"){ if(window.toast) toast("この物語に必要なアプリだから、消せない"); }
+     else if(a==="edit"){
+       simUntil=Date.now()+1200;
+       try{
+         icon.dispatchEvent(new PointerEvent("pointerdown",{bubbles:true}));
+         setTimeout(function(){ icon.dispatchEvent(new PointerEvent("pointerup",{bubbles:true})); },580);
+       }catch(_){}
+     }
+   });
+ }
+
+ /* ---------- (4) own story ring greys after viewing ---------- */
+ document.addEventListener("click",function(e){
+   if(e.target.closest&&(e.target.closest("#fs-nao")||e.target.closest("#nao-story-btn"))){
+     var b=q("#fs-nao"); if(b) b.classList.add("seen");
+   }
+ },true);
+})();
+</script>
 
 </body>
 
