@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1300</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1301</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1300"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1301"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -40261,28 +40261,8 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
    if(window.__expose3Post){ window.__expose3Post();} /* EXPOSE3: the post itself is rendered on the X screen (expose3 layer), not in this chat */
    await sleep(2100);
    tNoteX("（……送った。もう、戻されへん）");
-   await sleep(2800);
-   try{ push("X","#000000","𝕏","あなたのポストが拡散されています","「井汲大翔」が日本のトレンドに入りました",null); }catch(e){}
-   await sleep(3200);
-   try{ addNewsRow("assets/crown.jpg","人気アイドル・井汲大翔にマッチングアプリ利用疑惑　SNSに\u201C証拠\u201Dスクショが投稿される","速報 ・ たった今",null); }catch(e){}
-   try{ push("ニュース速報","#e60012","N","井汲大翔にマッチングアプリ利用疑惑","SNSの投稿が拡散、ファンの間に衝撃",function(){ show("news"); }); }catch(e){}
-   await sleep(3400);
-   try{ addNewsRow("assets/crown.jpg","井汲大翔の所属事務所がコメントを発表「事実関係を確認中です」","続報 ・ たった今",null); }catch(e){}
-   try{ push("ニュース速報","#e60012","N","所属事務所がコメントを発表","「事実関係を確認中です」",function(){ show("news"); }); }catch(e){}
-   await sleep(3200);
-   try{ show("line"); openChat(); }catch(e){}
-   await sleep(700);
-   try{ addDayChip("9月30日（火）"); }catch(e){}
-   try{
-     await himMsg("なあ");
-     await himMsg("あの投稿、なおやな");
-     await himMsg("……怒ってへんで");
-     await himMsg("ほんまに");
-     await himMsg("でも、もう連絡はできひん");
-     await himMsg("……元気でな");
-   }catch(e){}
-   try{ if(window.__expose4Morning) await window.__expose4Morning(); }catch(e){}
-   await sleep(2800);
+   try{ if(window.__expose5Run) await window.__expose5Run(); }catch(e){}
+   await sleep(800);
    try{ state.ended=true; state.ending="expose"; }catch(e){}
    recordExpose();
    showExposeCard();
@@ -40766,19 +40746,9 @@ if(started) return; started=true;
 if(!build()) return;
 ov.classList.add("on");
 setTimeout(function(){ prependFeed(mkPost1()); fired.p1=true;},400);
-setTimeout(function(){ prependFeed(mkA()); fired.A=true;},3400);
 setTimeout(function(){ notePill(NOTE2_T);},6800);
 setTimeout(function(){ prependFeed(mkPost2()); fired.p2=true;},8000);
-(function tryAuto(tries){
-setTimeout(function(){
-if(userTouched || !ov.classList.contains("on")) return;
-var sheet=document.querySelector("#expose2-sheet.on");
-if(sheet){ if(tries>0) tryAuto(tries-1); return; }
-openDetail("p1");
-}, tries===4? 9600: 1600);
-})(4);
-setTimeout(function(){ prependFeed(mkB(true)); fired.B=true; liveRep("B");},10400);
-setTimeout(function(){ prependFeed(mkC(true)); fired.C=true; liveRep("C");},12800);
+/* EXPOSE5: reactions live in the base X app now; no auto detail-open (player-driven) */
 };
 })();
 </script>
@@ -43989,6 +43959,473 @@ img.r12-playing{animation:r12kb 2.6s ease-in-out infinite alternate!important}
   liveComments:function(){ return live.querySelectorAll(".r12-cmt").length; },
   liveHearts:function(){ return live.querySelectorAll(".r12-heart").length; }
  };
+})();
+</script>
+
+<script>
+/* ===== EXPOSE5: the expose back half, rebuilt inside the real apps
+(her direction, 2026-12-17: "炎上はXとInstagramのアプリの中で見れる形に").
+The old back half (EXPOSE1's timers + EXPOSE4) played the whole spread as
+pushes and as X cards pasted inside his LINE chat, auto-jumping the player
+from app to app. EXPOSE5 replaces that tail (one call-site patch in
+EXPOSE1's runExpose; EXPOSE3 keeps only her own two posts on the throwaway
+screen - its reaction timers are removed by the same apply):
+
+  POST   - her two posts go up on the throwaway X screen (EXPOSE3).
+           Nothing auto-advances; she closes that screen herself.
+  TOUR   - the fire now lives in the real apps, staged while she roams:
+           base X timeline (the original post seen from her main account,
+           the quote, a gossip account, fans splitting), trending row #1,
+           his IG (follower count slipping, comments flooding his posts),
+           and the news app (a full article, then the office's
+           "confirming" follow-up). Pushes only point; they never drag
+           her anywhere.
+  LINE   - once she has actually seen X, his IG and the news, his last
+           LINE arrives. His chat room gets the day chip and the last
+           conversation, and nothing else - no X cards in LINE. The
+           conversation itself was rebuilt the same night (her note:
+           "彼はあんなに落ち着いてはいられない"): the old six calm
+           lines are gone. What plays now is disordered - typing that
+           starts and dies twice before the first word, bursts, one
+           message he unsends unseen, a voice call she cannot answer
+           (display only, no audio) - landing in exactly six text
+           bubbles, so the morning monologue and the ending card,
+           which both remember "六行", stay true. His new lines are
+           listed in full in EXPOSEFIX_AUDIT.md for her to edit.
+  MORNING- a short narration (her EXPOSE4 monologue lines, verbatim),
+           then the morning after inside the apps: the office statement
+           as a news article and as a post on his real X profile (his
+           follower count there now reads 17.9万), more comments on his
+           IG, the fans still split on her X timeline, and yui's gossip
+           arriving as an ordinary friend LINE (fPush, as EXPOSE4 did).
+           A final narration (her closing monologue, verbatim) resolves
+           back into EXPOSE1, which records the ending and shows the
+           ending card, unchanged.
+
+He gets no new lines anywhere (his silence is the point). The office
+statement text is EXPOSE4's, extracted verbatim by apply_exposefix.py;
+the post / reaction texts are EXPOSE3's, likewise extracted. All staging
+is in-memory only (no new store): follower counts on his profiles are
+session-local, exactly as EXPOSE4 handled #v735-fol. EXPOSE4's layer
+stays in the file but is no longer called on this route. ===== */
+(function(){
+if(window.__expose5) return; window.__expose5=true;
+var sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms); }); };
+function $(s){ return document.querySelector(s); }
+function viewOn(id){ var v=$("#v-"+id); return !!(v&&v.classList.contains("on")); }
+
+/* verbatim material, injected by apply_exposefix.py from the sources */
+var POST1_T="【晒します】\n書くかずっと迷いました。でも、私みたいな子が他にもいたら嫌なので書きます。\n\n現役アイドルの井汲大翔、Tinderやってます。\n9/27にマッチして、翌日の夜には会ってました。『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』って言われて、そのまま朝まで一緒でした。\nプロフには『暇つぶしで入れた。気軽に会える人がええな』って書いてあります。本人の言葉です。\n\n証拠のスクショ、全部置いときます。私の発言は消してます。\n『…見たら、消してな』って言われた写真も出します。ごめん、もう消せなかった。\n\n同じようなことされた子いたら、DMください。解放してます。\n#井汲大翔 #拡散希望";
+var POST2_T="【追記】\n『会ってない』って言ってる人へ。会いました。\n9/28の夜、終電がなくなってから呼ばれて、ホテルで朝まで一緒でした。朝の分のチャットも置いときます。\n『…起きたら、ベッドの横に、なおの髪留めがあった』『……返すだけじゃ、終わらせへんけど』——翌朝、本人が送ってきた言葉です。\n\nあと、ホテルで寝てる時の写真も置いときます。隣で寝てたので、起きる前に撮りました。無断で撮ったのは悪いと思ってます。でも『会ってない』って言うなら、これが一番の証拠だと思うので出します。\n\nDMで『私もこの人と会いました』って連絡、もう来てます。私だけじゃなかったみたいです。\n#井汲大翔 #拡散希望";
+var RA_T="プロフの『暇つぶしで入れた。気軽に会える人がええな』、本物なら終わってる。現役アイドルが自分のプロフに書く文じゃない";
+var RB_T="『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』。マッチして2日目の夜にこれ。普通にやばいって";
+var RC_T="髪留めのスクショが一番きつい。『……返すだけじゃ、終わらせへんけど』って、推しの口から出た言葉として、まだ受け止められてない";
+var STMT="いつも井汲大翔を応援してくださっている皆さまへ。\n昨日よりSNS上にて拡散されております件で、ご心配とご迷惑をおかけしておりますことを、深くお詫び申し上げます。\n事実関係につきましては現在確認中のため、本人は当面の間、一部の活動を見合わせます。詳細が分かり次第、改めてご報告いたします。\n――所属事務所";
+var NOTES=["（――翌朝。目が覚めて、真っ先にスマホを手に取った）", "（彼のLINEは、昨日の六行のまま止まってる。……分かってたのに、開いてしまう）", "（……彼のSNS、見たらあかん。そう思ったのに、指が勝手に動いてた）", "（本人の言葉は、どこにもなかった。フォロワーは、一晩で五千近く減ってる。IGも、昨日の朝から止まったまま）", "（……ゆいは、何も知らん。それでいい。知らんでいい）", "（謝りたくても、もう連絡はつかん。昨日の六行が、最後やった）", "（それでも朝は来て、彼の名前は、まだトレンドの一番上にあった）"];
+var YUI=["ねえねえ、井汲大翔の晒し、見た？ めっちゃバズってる", "マチアプやってたんやって。お知らせも出たって"];
+var FAN1="お知らせ、何回も読み返した。自粛って言葉が重い……。でも本人の言葉は、まだ何も出てない。私は、本人の口から聞くまで待つ";
+var FAN2="お知らせ出るの早すぎる。事務所も火消しに必死なんやろな。正直、もう追う気力がない";
+
+var STRIP1=[{tab:0,img:"assets/tinder-bed.jpg",label:"プロフィール"},{tab:1,img:"assets/tinder-cap.jpg",label:"チャット 1"},{tab:2,img:"assets/hiroto-send2.jpg",label:"チャット 2"}];
+var STRIP2=[{tab:3,img:"assets/tinder-night.jpg",label:"チャット 3"},{tab:4,img:"assets/hiroto-hotel-sleep.jpg",label:"寝顔"}];
+
+var T={started:false,active:false,sawX:false,sawIG:false,sawNews:false,lines:false,morning:false,mNews:false,mHisX:false,done:false,w2:false};
+
+/* ---- his IG is chapter-gated in the base show(); on this route the
+   story never calls chapter(2), so lend the gate the number for the
+   duration of the call only, while the tour / morning is live. ---- */
+var prevShow=window.show;
+if(typeof prevShow==="function"){
+  window.show=function(id){
+    if(id==="hisig"&&(T.active||T.morning)&&!T.done){
+      try{
+        if(typeof state!=="undefined"&&state.phase==="prologue"&&(state.chapter||0)<2){
+          var c=state.chapter; state.chapter=2;
+          try{ return prevShow.apply(this,arguments); } finally{ state.chapter=c; }
+        }
+      }catch(e){}
+    }
+    return prevShow.apply(this,arguments);
+  };
+}
+
+/* ---- evidence strip (same classes as EXPOSE2/3, opens EXPOSE2) ---- */
+function stripEl(items){
+  var h=document.createElement("div");
+  h.innerHTML="<div class=\"ex2-strip\">"+items.map(function(it){
+    return "<button class=\"ex2-th\" data-tab=\""+it.tab+"\"><img src=\""+it.img+"\" alt=\"\"><span>"+it.label+"</span></button>";
+  }).join("")+"</div><div class=\"ex2-cap\">🖼 添付画像（タップで拡大）</div>";
+  var bs=h.querySelectorAll(".ex2-th");
+  for(var i=0;i<bs.length;i++){ (function(b){ b.addEventListener("click",function(e){ e.stopPropagation(); if(window.__expose2Open) window.__expose2Open(+b.dataset.tab); }); })(bs[i]); }
+  return h;
+}
+function addStrip(postElmt, items){
+  var mt=postElmt.querySelector(".mt"); if(!mt||!mt.parentNode) return;
+  mt.parentNode.insertBefore(stripEl(items), mt);
+}
+function basePost(key){
+  var el;
+  if(key==="p1"){ el=postEl({n:"名無し",h:"@no_name_929",tm:"1時間",t:POST1_T,m:["💬 128","🔁 4,208","❤️ 9,631"]},true); addStrip(el,STRIP1); }
+  else { el=postEl({n:"名無し",h:"@no_name_929",tm:"1時間",t:POST2_T,m:["💬 486","🔁 18,932","❤️ 33,417"]},true); addStrip(el,STRIP2); }
+  el.style.cursor="pointer";
+  el.dataset.ex5post=key;
+  return el;
+}
+
+/* ---- thread replies inside the base X app: the current detail surface
+   is v400's #x-detail (it intercepts post taps and renders its own
+   generic replies). EXPOSE5 swaps in the expose-specific fan war when
+   one of her posts is the open detail: B and C are EXPOSE3's verbatim
+   replies, the rest is the defense-vs-disillusioned split. The evidence
+   strip is also carried into the detail body (v400 only clones quote
+   blocks, so the strip would otherwise be lost there). ---- */
+var REPS_P1=[
+ {n:"通りすがり",h:"@tori_sugari_x",t:RB_T,m:["💬 61","🔁 1,507","❤️ 4,930"]},
+ {n:"ひろと応援団",h:"@hiroto_ouen_dan",t:"切り取りだけ見て決めつけんな。本人の言葉が出るまで、俺は叩かへん",m:["💬 88","🔁 402","❤️ 2,914"]},
+ {n:"ゆん",h:"@yun_o0",t:"『…来たら、帰す気ないけどな』、推しに言われたら嬉しいはずの言葉が、証拠として回ってるのきつい",m:["💬 45","🔁 1,208","❤️ 5,377"]},
+ {n:"ファンミ待ち",h:"@fanmi_machi",t:"週末のファンミ、開催されるんかな。遠征組は新幹線の変更期限もあるんやけど",m:["💬 132","🔁 764","❤️ 3,102"]},
+ {n:"芸能ウォッチャー",h:"@geino_watch",t:"相手の子の特定だけはやめとけ。晒しへの加担になる。見るなら本人の動向だけ見とけ",m:["💬 209","🔁 3,455","❤️ 11,208"]},
+ {n:"大翔くん応援",h:"@hiro_ouen_03",t:RC_T,m:["💬 213","🔁 986","❤️ 6,412"]},
+ {n:"元ロットダン",h:"@moto_rott",t:"擁護してる人、しんどくない？ 俺はもう無理やった",m:["💬 57","🔁 311","❤️ 1,845"]},
+ {n:"ロットダン💙",h:"@rottdan_love",t:"しんどいよ。でも、ステージで見た彼は嘘じゃなかった。本人の言葉を待つって決めた",m:["💬 96","🔁 587","❤️ 4,460"]}
+];
+var REPS_P2=[
+ {n:"大翔くん応援",h:"@hiro_ouen_03",t:"『私も会いました』ってDM、本当なんかな。名乗りが増えていくのが一番怖い",m:["💬 74","🔁 433","❤️ 2,690"]},
+ {n:"芸能ウォッチャー",h:"@geino_watch",t:"二人目の証言まで出たら、事務所の『確認中』は持たへんと思う",m:["💬 118","🔁 1,940","❤️ 5,812"]}
+];
+function esc5(t){ var d=document.createElement("div"); d.textContent=t||""; return d.innerHTML; }
+function xdRow(r,i){
+  var n0=parseInt((r.m[0]||"").replace(/[^0-9]/g,""),10)||0;
+  var n1=parseInt((r.m[1]||"").replace(/[^0-9]/g,""),10)||0;
+  var n2=parseInt((r.m[2]||"").replace(/[^0-9]/g,""),10)||0;
+  return "<div class=\"xd-reply ex5-rep\" data-likes=\""+n2+"\" data-hours=\""+(1+i)+"\" data-ord=\""+i+"\" style=\"display:flex;gap:9px;padding:11px 0;border-bottom:1px solid #f3f5f6\">"
+   +"<span style=\"width:32px;height:32px;border-radius:50%;background:#8899a6;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none\">"+esc5(r.n.slice(0,1))+"</span>"
+   +"<span style=\"font-size:13.5px;line-height:1.5;min-width:0\"><b>"+esc5(r.n)+"</b> <span style=\"color:#536471\">"+esc5(r.h)+" · "+(1+i)+"時間</span><div>"+esc5(r.t)+"</div>"
+   +"<div style=\"color:#71767b;font-size:12.5px;margin-top:4px;display:flex;gap:16px;align-items:center\"><span>💬 <b>"+n0.toLocaleString("ja-JP")+"</b></span><span>🔁 <b>"+n1.toLocaleString("ja-JP")+"</b></span><span>❤️ <b>"+n2.toLocaleString("ja-JP")+"</b></span></div></span></div>";
+}
+function xdInject(){
+  var det=$("#x-detail");
+  if(!det||det.style.display==="none") return;
+  var cur=det.dataset.curTx||"";
+  var key=cur.indexOf("【晒します】")===0?"p1":(cur.indexOf("【追記】")===0?"p2":null);
+  if(!key) return;
+  var body=$("#xd-body");
+  if(body&&!body.querySelector(".ex5-strip")){
+    var holder=document.createElement("div"); holder.className="ex5-strip";
+    holder.appendChild(stripEl(key==="p1"?STRIP1:STRIP2));
+    var txDiv=body.children[1];
+    if(txDiv&&txDiv.nextSibling) body.insertBefore(holder, txDiv.nextSibling); else body.appendChild(holder);
+  }
+  var rl=$("#xd-replies");
+  if(rl&&!rl.querySelector(".ex5-rep")){
+    var reps=key==="p1"?REPS_P1:REPS_P2;
+    rl.innerHTML=reps.map(function(r,i){ return xdRow(r,i); }).join("");
+  }
+}
+
+/* ---- base X timeline staging ---- */
+function tlPrepend(el){ var tl=$("#x-pane-tl"); if(!tl||!el) return false; tl.prepend(el); return true; }
+function stageXWave1(){
+  tlPrepend(postEl({n:"さくらの推し活",h:"@sakura_act",tm:"今",t:"みんな、本人の言葉が出るまで深呼吸しよ。晒した側の言葉だけで終わらせるの、違うと思う",m:["💬 64","🔁 512","❤️ 3,208"]},false));
+  tlPrepend(postEl({n:"芸能ウォッチャー",h:"@geino_watch",tm:"今",t:"井汲大翔の件、証拠の解像度と距離感が普通の晒しと違う。撮った人間が近い。まとめは乱立してるけど、一次情報は例の投稿だけ",m:["💬 1,204","🔁 9,860","❤️ 21,300"]},true));
+  tlPrepend(basePost("p1"));
+  tlPrepend(postEl({n:"速報まとめ",h:"@sokuho_mtm",tm:"今",t:RA_T,q:{n:"名無し",h:"@no_name_929",t:POST1_T},m:["💬 96","🔁 2,140","❤️ 5,208"]},true));
+  try{ if(typeof X_SEARCH_POSTS!=="undefined"&&X_SEARCH_POSTS.length&&!window.__ex5Srch){ window.__ex5Srch=1; X_SEARCH_POSTS.unshift({n:"名無し",h:"@no_name_929",tm:"1時間",t:POST1_T,m:["💬 128","🔁 4,208","❤️ 9,631"]}); } }catch(e){}
+  fixTrend("214,308");
+}
+function stageXWave2(){
+  if(T.w2) return; T.w2=true;
+  tlPrepend(postEl({n:"ロットダン💙",h:"@rottdan_love",tm:"今",t:"きついのは分かる。でも、ステージ袖で見た彼の真剣な顔は本物やった。私は待つ",m:["💬 342","🔁 1,875","❤️ 9,640"]},false));
+  tlPrepend(postEl({n:"元ロットダン",h:"@moto_rott",tm:"今",t:"プロフ文の『気軽に会える人がええな』が一番きつい。ステージの彼と、同じ人の言葉やと思いたくない",m:["💬 518","🔁 3,204","❤️ 12,877"]},true));
+  tlPrepend(basePost("p2"));
+  fixTrend("298,114");
+}
+function fixTrend(cnt){
+  var w=$("#x-pane-trend"); if(!w) return;
+  var rows=w.querySelectorAll(".trend"), mine=null;
+  for(var i=0;i<rows.length;i++){
+    var kw=rows[i].querySelector(".kw");
+    if(kw&&kw.textContent==="井汲大翔"){ mine=rows[i]; break; }
+  }
+  if(!mine){
+    /* the prologue trend set has no row for him yet - the fire creates it */
+    mine=document.createElement("div"); mine.className="trend"; mine.style.cursor="pointer";
+    mine.innerHTML="<div class=\"cat\">1 ・ 日本のトレンド</div><div class=\"kw\">井汲大翔</div><div class=\"cnt\"></div>";
+    mine.addEventListener("click",function(){ var q=$("#x-q"); if(q) q.value="井汲大翔"; try{ doSearch("井汲大翔"); }catch(e){} });
+    w.insertBefore(mine, w.firstChild);
+  }
+  var cat=mine.querySelector(".cat"); if(cat) cat.textContent="1 ・ 日本のトレンド";
+  var c=mine.querySelector(".cnt"); if(c) c.textContent=cnt+" 件のポスト";
+  if(w.firstChild!==mine) w.insertBefore(mine, w.firstChild);
+}
+
+/* ---- his IG staging: comments + follower slip (in-memory only) ---- */
+function hisPost(imgKey){
+  var posts=document.querySelectorAll("#v-hisig .ig-post");
+  for(var i=0;i<posts.length;i++){ var im=posts[i].querySelector("img.pimg"); if(im&&(im.getAttribute("src")||"").indexOf(imgKey)>=0) return posts[i]; }
+  return null;
+}
+function addCmts(post, list){
+  if(!post) return;
+  list.forEach(function(c){
+    var d=document.createElement("div"); d.className="cmt"; d.innerHTML="<b></b> ";
+    d.querySelector("b").textContent=c[0];
+    d.appendChild(document.createTextNode(c[1]));
+    post.appendChild(d);
+  });
+}
+function stageIGWave1(){
+  addCmts(hisPost("ig-gen-konbini.jpg"),[
+    ["hiro_pyon","ねえ、Xの件って本当なん…？"],
+    ["rottdan_a","誰か、嘘だって言って"],
+    ["m_support","本人の言葉が出るまで、待つって決めた"],
+    ["hiroto_1231","寝顔の写真は、さすがにあかんと思う。回すのも"]
+  ]);
+  var f=$("#his-fol-n"); if(f) f.textContent="8.0万";
+}
+function stageIGMorning(){
+  addCmts(hisPost("ig-gen-stage.jpg"),[
+    ["rottdan_a","お知らせ、読んだ。自粛って言葉が重い"],
+    ["m_support","ステージの彼は、嘘じゃなかったと思いたい"],
+    ["hiro_pyon","もう追えるか分からんくなってきた。ごめん"]
+  ]);
+  var f=$("#his-fol-n"); if(f) f.textContent="7.9万";
+}
+
+/* ---- news articles (rendered into the base news article view) ---- */
+function ex5Article(h, m, img, body){
+  var list=$("#news-list"), a=$("#news-article"); if(!list||!a) return;
+  list.style.display="none"; a.style.display="block";
+  a.innerHTML="<div class=\"article\"><button class=\"btn-main\" style=\"background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px\" onclick=\"newsBack()\">‹ 一覧に戻る</button><h2></h2><div class=\"m\"></div>"
+    +(img?"<img loading=\"lazy\" decoding=\"async\" src=\""+img+"\" alt=\"\" style=\"width:100%;border-radius:12px;margin:6px 0 12px\">":"")+body+"</div>";
+  a.querySelector("h2").textContent=h;
+  a.querySelector(".m").textContent=m;
+  var ns=$("#news-scroll"); if(ns) ns.scrollTop=0;
+}
+function stmtBox(){
+  var d=document.createElement("div"); d.className="box"; d.style.whiteSpace="pre-wrap"; d.textContent=STMT; return d.outerHTML;
+}
+var ART1={h:"人気アイドル・井汲大翔にマッチングアプリ利用疑惑　SNSに\u201C証拠\u201Dスクショが投稿される", m:"週刊デジタル ・ たった今", img:"assets/crown.jpg",
+  body:"<p>人気上昇中のアイドル・井汲大翔（24）が、マッチングアプリ「Tinder」を利用していたとする投稿が、SNSで拡散している。投稿したのは匿名のアカウントで、彼のものとされるプロフィール画面や、メッセージのやり取りとされるスクリーンショットが複数枚、証拠として添付された。</p>"
+  +"<div class=\"box\">投稿より『現役アイドルの井汲大翔、Tinderやってます。9/27にマッチして、翌日の夜には会ってました』</div>"
+  +"<p>投稿は短時間で数万件規模に拡散し、関連ワードがトレンドの上位に入った。ファンの間では「本人の言葉を待つ」という声と、「証拠が重すぎる」という声とで、割れている。</p>"
+  +"<p>所属事務所は取材に対し「事実関係を確認中」としている。</p>"};
+var ART2={h:"井汲大翔の所属事務所がコメントを発表「事実関係を確認中です」", m:"芸能デスク ・ たった今", img:"assets/stage.jpg",
+  body:"<p>所属事務所はコメントを発表し、マッチングアプリ利用の有無について「事実関係を確認中です」とした。交際についての言及はなかった。</p>"
+  +"<p>コメントが出ても、SNSの熱は冷めていない。匿名アカウントは追記の投稿を行い、「会っていない」という擁護への反証とされる写真が、さらに拡散している。</p>"
+  +"<p>本人のSNSは、騒動後も更新されていない。</p>"};
+function art3(){
+  return {h:"\u201Cマチアプ疑惑\u201Dの井汲大翔、一夜明けても炎上やまず　擁護と失望、ファンの声は割れたまま", m:"週刊デジタル ・ 10月1日 朝", img:"assets/crown.jpg",
+  body:"<p>SNSに\u201C証拠\u201Dとされるスクリーンショットが投稿されてから一夜。井汲大翔（24）をめぐる騒動は収まらず、彼の名前は朝になってもトレンドの一番上に残った。</p>"
+  +"<p>所属事務所は今朝、本人の公式Xにお知らせを掲載した。</p>"+stmtBox()
+  +"<p>本人の言葉は、まだどこにも出ていない。Xのフォロワーは一晩で5千近く減り、Instagramの更新も昨日の朝から止まったままだ。</p>"
+  +"<p>ファンの声は割れたままだ。「本人の口から聞くまで待つ」という声と、「もう追う気力がない」という声。どちらも、昨日までの応援の言葉と同じアカウントから出ている。</p>"};
+}
+var ART4={h:"ワイドショーも特集へ　井汲大翔の騒動、週末ファンミーティングの開催可否にも注目", m:"芸能デスク ・ 10月1日 朝", img:"assets/stage.jpg",
+  body:"<p>騒動はテレビのワイドショーでも取り上げられる見通しだ。週末に予定されているファンミーティングの開催可否について、遠征組のファンからは早期の発表を求める声が上がっている。</p>"
+  +"<p>事務所は「詳細が分かり次第、改めてご報告いたします」としており、次の発表のタイミングが注目される。</p>"};
+function newsRow(art){ try{ addNewsRow(art.img, art.h, art.m, function(){ ex5Article(art.h, art.m, art.img, art.body); }); }catch(e){} }
+
+/* ---- narration overlay (her monologue, verbatim from EXPOSE4) ---- */
+var narrCss=document.createElement("style");
+narrCss.textContent="#ex5-narr{position:absolute;inset:0;z-index:540;background:rgba(5,4,10,.97);display:none;flex-direction:column;align-items:center;justify-content:center;padding:44px 34px;cursor:pointer}"
++"#ex5-narr.on{display:flex}"
++"#ex5-narr .nline{font-size:14.5px;line-height:2.05;color:#e8e6f2;text-align:center;font-style:italic;opacity:0;transition:opacity .9s ease;margin:7px 0;max-width:30em}"
++"#ex5-narr .nline.vis{opacity:1}"
++"#ex5-narr .nhint{position:absolute;bottom:36px;left:0;right:0;text-align:center;font-size:11px;color:#8f8bab;letter-spacing:.25em}";
+document.head.appendChild(narrCss);
+function ex5Narrate(lines){
+  return new Promise(function(res){
+    var phone=$("#phone"); if(!phone){ res(); return; }
+    var ov=$("#ex5-narr");
+    if(!ov){ ov=document.createElement("div"); ov.id="ex5-narr"; phone.appendChild(ov); }
+    ov.innerHTML=lines.map(function(){ return "<p class=\"nline\"></p>"; }).join("")+"<div class=\"nhint\">タップで進む</div>";
+    var ps=ov.querySelectorAll(".nline");
+    for(var i=0;i<ps.length;i++) ps[i].textContent=lines[i];
+    ov.classList.add("on");
+    var idx=0, finished=false;
+    function showNext(){ if(idx<ps.length){ ps[idx].classList.add("vis"); idx++; } }
+    function finish(){ if(finished) return; finished=true; ov.classList.remove("on"); ov.removeEventListener("click",tap); res(); }
+    function tap(){ if(idx<ps.length) showNext(); else finish(); }
+    ov.addEventListener("click",tap);
+    showNext();
+    var iv=setInterval(function(){ if(finished){ clearInterval(iv); return; } if(idx<ps.length) showNext(); else { clearInterval(iv); finish(); } }, 3400);
+  });
+}
+
+/* ---- his last LINE: disordered, not calm (rebuilt 2026-12-17).
+   Exactly six text bubbles from him; everything around them shakes.
+   New lines (also in EXPOSEFIX_AUDIT.md, hers to edit):
+     なあ / あれ、なおやろ / ……なんで / 信じとったのに /
+     ……もう、連絡できひん / ……元気でな                          ---- */
+var NEW_LINES=["なあ","あれ、なおやろ","……なんで","信じとったのに","……もう、連絡できひん","……元気でな"];
+var callCss=document.createElement("style");
+callCss.textContent="#chat .ex5-unsent{align-self:center;color:#8e8e93;font-size:12px;margin:5px auto;text-align:center}"
++"#ex5-call{position:absolute;inset:0;z-index:544;background:linear-gradient(180deg,#2e3238,#131518);color:#fff;display:none;flex-direction:column;align-items:center;padding:104px 30px 64px;font-family:inherit}"
++"#ex5-call.on{display:flex}"
++"#ex5-call .cava{width:104px;height:104px;border-radius:50%;object-fit:cover;animation:ex5pulse 1.6s ease-in-out infinite}"
++"@keyframes ex5pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}"
++"#ex5-call .cname{margin-top:22px;font-size:25px;font-weight:800}"
++"#ex5-call .csub{margin-top:7px;font-size:13.5px;color:#b9bec6}"
++"#ex5-call .cbtns{margin-top:auto;display:flex;gap:74px}"
++"#ex5-call .cbtn{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#e8eaed;background:none;border:none;font-family:inherit;cursor:pointer}"
++"#ex5-call .cbtn .ic{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center}"
++"#ex5-call .cbtn.dec .ic{background:#e5484d}"
++"#ex5-call .cbtn.acc .ic{background:#30c759;animation:ex5ring .5s ease-in-out infinite alternate}"
++"@keyframes ex5ring{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}";
+document.head.appendChild(callCss);
+function chatScroll(){ var c=$("#chat"); if(c) c.scrollTop=c.scrollHeight; }
+async function typeFlicker(showMs, hideMs){
+  var tp=$("#typing"); if(!tp) return;
+  tp.classList.add("on"); chatScroll();
+  await sleep(showMs);
+  tp.classList.remove("on");
+  if(hideMs) await sleep(hideMs);
+}
+function unsendPill(){
+  var c=$("#chat"); if(!c) return;
+  var d=document.createElement("div"); d.className="ex5-unsent"; d.textContent="メッセージの送信を取り消しました";
+  c.appendChild(d); chatScroll();
+}
+function callAttempt(){
+  return new Promise(function(res){
+    var phone=$("#phone"); if(!phone){ res(false); return; }
+    var ov=$("#ex5-call");
+    if(!ov){
+      ov=document.createElement("div"); ov.id="ex5-call";
+      ov.innerHTML="<img class=\"cava\" src=\"assets/ig-avatar.jpg\" alt=\"\">"
+       +"<div class=\"cname\">井汲大翔</div><div class=\"csub\">LINE音声通話</div>"
+       +"<div class=\"cbtns\">"
+       +"<button class=\"cbtn dec\" id=\"ex5-dec\"><span class=\"ic\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"#fff\" style=\"transform:rotate(135deg)\"><path d=\"M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z\"/></svg></span>拒否</button>"
+       +"<button class=\"cbtn acc\" id=\"ex5-acc\"><span class=\"ic\"><svg width=\"30\" height=\"30\" viewBox=\"0 0 24 24\" fill=\"#fff\"><path d=\"M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.4 11.4 0 0 0 3.57.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.85 21 3 13.15 3 3.5a1 1 0 0 1 1-1H7.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z\"/></svg></span>応答</button>"
+       +"</div>";
+      phone.appendChild(ov);
+    }
+    var sub=ov.querySelector(".csub"); sub.textContent="LINE音声通話";
+    ov.classList.add("on");
+    var done=false, tick=null;
+    function end(answered, dur){
+      if(done) return; done=true;
+      if(tick) clearInterval(tick);
+      ov.classList.remove("on");
+      res(answered?dur:false);
+    }
+    ov.querySelector("#ex5-dec").onclick=function(){ end(false); };
+    ov.querySelector("#ex5-acc").onclick=function(){
+      if(done) return;
+      var sec=0; sub.textContent="00:00";
+      tick=setInterval(function(){ sec++; sub.textContent="00:0"+sec; if(sec>=2) end(true,"0:02"); },1000);
+    };
+    setTimeout(function(){ end(false); }, 6500);
+  });
+}
+function callLog(result){
+  var c=$("#chat"); if(!c) return;
+  var d=document.createElement("div"); d.className="msg him";
+  var sub=result? result : "応答がありませんでした";
+  d.innerHTML="<img loading=\"lazy\" decoding=\"async\" class=\"avatar\" src=\"assets/ig-avatar.jpg\" width=\"34\" height=\"34\" alt=\"\"><span class=\"bub\">📞 音声通話<br><span style=\"font-size:11px;color:#8e8e93\"></span></span><span class=\"meta\"></span>";
+  d.querySelector(".bub span").textContent=sub;
+  try{ d.querySelector(".meta").textContent=nowTime(); }catch(e){}
+  c.appendChild(d); chatScroll();
+}
+async function playLastLines(){
+  await sleep(1200);
+  await typeFlicker(1500, 700);
+  await typeFlicker(1100, 0);
+  await himMsg(NEW_LINES[0]);
+  await himMsg(NEW_LINES[1], 150);
+  await sleep(1500);
+  await himMsg(NEW_LINES[2]);
+  await typeFlicker(2100, 500);
+  unsendPill();
+  await sleep(1700);
+  await himMsg(NEW_LINES[3]);
+  await sleep(1100);
+  var answered=await callAttempt();
+  callLog(answered);
+  await sleep(1900);
+  await himMsg(NEW_LINES[4]);
+  await typeFlicker(1700, 600);
+  await typeFlicker(1200, 0);
+  await himMsg(NEW_LINES[5]);
+  await sleep(2600);
+}
+
+/* ---- morning watch on his real X profile (17.9万 + office post) ---- */
+function morningProfileWatch(){
+  if(!T.morning||T.done) return;
+  var f=$("#v735-fol");
+  if(f&&f.textContent.trim()!=="17.9万") f.textContent="17.9万";
+  var box=$("#v735-posts");
+  if(box&&!$("#ex5-office")&&typeof postEl==="function"){
+    var el=postEl({n:"井汲大翔",h:"@193hiroto",tm:"今朝",t:STMT,m:["💬 2,314","🔁 11,208","❤️ 8,940"]},true);
+    el.id="ex5-office";
+    var pin=$("#v735-pin");
+    if(pin&&pin.parentNode===box) box.insertBefore(el, pin.nextSibling); else box.prepend(el);
+  }
+  var pane=$("#x-pane-hisprof");
+  if(pane&&pane.style.display!=="none"&&viewOn("x")) T.mHisX=true;
+}
+
+/* ---- main sequence: called from EXPOSE1's runExpose (patched) ---- */
+function waitFor(fn, ms){
+  return new Promise(function(res){
+    var iv=setInterval(function(){ var ok=false; try{ ok=fn(); }catch(e){} if(ok){ clearInterval(iv); res(); } }, ms||700);
+  });
+}
+window.__expose5Run=async function(){
+  if(T.started) return; T.started=true; T.active=true;
+  /* POST: wait until she closes the throwaway X screen herself */
+  await waitFor(function(){ var ov=$("#expose3-x"); return ov&&!ov.classList.contains("on"); }, 600);
+  await sleep(600);
+  /* TOUR: the fire spreads inside the real apps */
+  try{ push("X","#000000","𝕏","あなたのポストが拡散されています","「井汲大翔」が日本のトレンドに入りました",null); }catch(e){}
+  stageXWave1();
+  try{ newsRow(ART1); }catch(e){}
+  try{ push("ニュース速報","#e60012","N","井汲大翔にマッチングアプリ利用疑惑","SNSの投稿が拡散、ファンの間に衝撃",function(){ show("news"); }); }catch(e){}
+  stageIGWave1();
+  try{ setBadge("x",1); }catch(e){}
+  try{ setBadge("ig",1); }catch(e){}
+  setTimeout(function(){ stageXWave2(); try{ newsRow(ART2); }catch(e){}
+    try{ push("ニュース速報","#e60012","N","所属事務所がコメントを発表","「事実関係を確認中です」",function(){ show("news"); }); }catch(e){}
+  }, 20000);
+  var watch=setInterval(function(){
+    if(viewOn("x")){ T.sawX=true; fixTrend(T.w2?"298,114":"214,308"); }
+    if(viewOn("hisig")) T.sawIG=true;
+    if(viewOn("news")) T.sawNews=true;
+    if(T.morning) morningProfileWatch();
+    xdInject();
+  }, 400);
+  await waitFor(function(){ return T.sawX&&T.sawIG&&T.sawNews; }, 700);
+  /* LINE: his last six lines, and nothing else in this room */
+  try{ push("LINE","#06c755","L","井汲大翔","なあ",function(){ try{ show("line"); openChat(); }catch(e){} }); }catch(e){}
+  await waitFor(function(){
+    var lc=$("#line-chat");
+    return viewOn("line")&&lc&&lc.style.display!=="none";
+  }, 700);
+  await sleep(900);
+  try{ addDayChip("9月30日（火）"); }catch(e){}
+  try{ await playLastLines(); }catch(e){}
+  T.lines=true; T.active=false;
+  /* MORNING: narration, then the morning after inside the apps */
+  await sleep(1600);
+  await ex5Narrate([NOTES[0], NOTES[1]]);
+  T.morning=true;
+  try{ newsRow(ART4); newsRow(art3()); }catch(e){}
+  try{ push("ニュース速報","#e60012","N","井汲大翔の事務所、本日中に対応を発表へ","SNSの\u201C証拠\u201D投稿から一夜、続報を待つ声",function(){ show("news"); }); }catch(e){}
+  stageIGMorning();
+  tlPrepend(postEl({n:"通りすがり",h:"@tori_sugari_x",tm:"今朝",t:FAN2,m:["💬 152","🔁 640","❤️ 3,305"]},false));
+  tlPrepend(postEl({n:"大翔くん応援",h:"@hiro_ouen_03",tm:"今朝",t:FAN1,m:["💬 213","🔁 986","❤️ 6,412"]},false));
+  fixTrend("386,540");
+  (async function(){ try{ if(typeof fPush==="function"){ fPush("yui",YUI[0]); await sleep(6000); fPush("yui",YUI[1]); } }catch(e){} })();
+  await waitFor(function(){
+    if(viewOn("news")) T.mNews=true;
+    return T.mNews&&T.mHisX;
+  }, 700);
+  clearInterval(watch);
+  await ex5Narrate([NOTES[4], NOTES[5], NOTES[6]]);
+  T.done=true;
+};
 })();
 </script>
 
