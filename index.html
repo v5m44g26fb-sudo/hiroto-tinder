@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1297</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1298</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1297"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1298"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -42693,6 +42693,415 @@ window.__real3b=1;
   stacks:function(){ return lbox? lbox.querySelectorAll(".r9-stack").length : 0; },
   groupedHidden:function(){ return lbox? lbox.querySelectorAll(".lock-notif.v484-item[style*='none']").length : 0; },
   recallFired:function(){ return recallFired; } };
+})();
+</script>
+
+<style id="real10-css">
+/* ===== REAL10 (1): IG carousel on his posts ===== */
+.r10-car{position:relative;overflow:hidden;touch-action:pan-y;background:#111}
+.r10-track{display:flex;transition:transform .34s cubic-bezier(.32,.72,.35,1);will-change:transform}
+.r10-track>img.pimg{flex:0 0 100%;width:100%;max-height:500px;object-fit:cover;display:block}
+.r10-badge{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11.5px;font-weight:600;line-height:1;padding:4px 8px;border-radius:99px;pointer-events:none;z-index:3}
+.r10-dots{position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:center;gap:4.5px;pointer-events:none;z-index:3}
+.r10-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.5);box-shadow:0 1px 3px rgba(0,0,0,.35)}
+.r10-dots i.on{background:#0095f6}
+/* ===== REAL10 (3c): CC flashlight state ===== */
+#r10-torch.r10-on{background:#fff;color:#111;box-shadow:0 0 24px rgba(255,255,220,.55)}
+</style>
+<script>
+/* ===== REAL10: realism round 10 (tail layer, no story changes)
+   (1) IG carousel: his Osaka live-day post (10/26) becomes a real
+       swipeable carousel - slide 1 is the post's own stage photo,
+       slide 2 is the backstage photo from the same evening. The
+       standalone backstage post is folded into the carousel (its
+       photo lives on as slide 2; the profile grid is untouched).
+       Dots + "1/2" counter badge track the page, drag follows the
+       finger with a spring settle, and double-tap like still lands
+       (the base findLikeBtn cannot see .acts through the track, so
+       this layer re-issues the like for carousel posts; the base
+       handler still draws the big heart).
+   (2) Photo viewer zoom for the dedicated large-photo viewers
+       (#v251-ov grid viewer + the X profile viewers v733/v742/v745):
+       double-tap toggles a 2.6x zoom centred on the tap, pinch
+       zooms 1-4x, drag pans while zoomed, wheel zooms on desktop,
+       and closing a viewer resets it to 1x. Story viewers are left
+       alone (tap navigation + timers own those surfaces).
+   (3) Control Center (v442) upgrades:
+       (3a) airplane mode now really suppresses push banners - every
+            banner in the game funnels through the single push(), so
+            the wrapper reads the persisted r5-cc state per call and
+            swallows banner + notify sound while airplane is on.
+            (Calls are not banners and are never touched.)
+       (3b) pull-down from the top-right status-bar area opens the
+            CC with the finger (v442 only had the tap toggle); a tap
+            on the same area still forwards to v442's own toggle, and
+            an upward drag on the CC backdrop closes it.
+       (3c) a flashlight toggle inside the CC, remote-controlling
+            and mirroring the lock screen's own torch (#v441-flash),
+            so the state is one and the same on both surfaces.
+   ===== */
+(function(){
+ if(window.__real10) return; window.__real10=true;
+ var phone=document.querySelector("#phone"); if(!phone) return;
+ var screen=phone.querySelector(".screen")||phone;
+ function q(s){ return document.querySelector(s); }
+ function qa(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); }
+ function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
+
+ /* ---------- (1) IG carousel ---------- */
+ var CAR_SETS=[
+  {post:"ig-gen-stage.jpg",
+   slides:["assets/ig-gen-stage.jpg","assets/ig-gen-backstage.jpg"],
+   remove:["ig-gen-backstage.jpg"]}
+ ];
+ function buildCarousel(){
+  CAR_SETS.forEach(function(set){
+   var post=qa("#v-hisig .ig-post").filter(function(p){
+     var im=p.querySelector("img.pimg");
+     return im&&(im.getAttribute("src")||"").indexOf(set.post)>=0;
+   })[0];
+   if(post&&!post.dataset.r10car){
+    var img=post.querySelector("img.pimg");
+    if(img){
+     post.dataset.r10car="1";
+     var car=document.createElement("div"); car.className="r10-car";
+     var track=document.createElement("div"); track.className="r10-track";
+     img.parentNode.insertBefore(car,img);
+     track.appendChild(img); /* slide 1: the original img element itself */
+     set.slides.slice(1).forEach(function(src){
+      var im=document.createElement("img");
+      im.className="pimg r10-slide"; im.src=src; im.alt="";
+      im.loading="lazy"; im.decoding="async";
+      track.appendChild(im);
+     });
+     car.appendChild(track);
+     var badge=document.createElement("div"); badge.className="r10-badge";
+     car.appendChild(badge);
+     var dots=document.createElement("div"); dots.className="r10-dots";
+     set.slides.forEach(function(){ dots.appendChild(document.createElement("i")); });
+     car.appendChild(dots);
+     var idx=0;
+     function apply(anim){
+      var W=car.clientWidth||1;
+      track.style.transition=anim?"":"none";
+      track.style.transform="translateX("+(-idx*W)+"px)";
+      badge.textContent=(idx+1)+"/"+set.slides.length;
+      Array.prototype.forEach.call(dots.children,function(d,i){ d.className=i===idx?"on":""; });
+     }
+     apply(false);
+     car._r10={ get idx(){ return idx; }, n:set.slides.length, apply:apply };
+     var drag=null;
+     car.addEventListener("pointerdown",function(e){
+      if(e.pointerType==="mouse"&&e.button!==0) return;
+      drag={x:e.clientX,y:e.clientY,dx:0,dy:0,on:false};
+     });
+     car.addEventListener("pointermove",function(e){
+      if(!drag) return;
+      drag.dx=e.clientX-drag.x; drag.dy=e.clientY-drag.y;
+      if(!drag.on&&Math.abs(drag.dx)>9&&Math.abs(drag.dx)>Math.abs(drag.dy)){
+       drag.on=true; try{ car.setPointerCapture(e.pointerId); }catch(_){}
+      }
+      if(drag.on){
+       var W=car.clientWidth||1;
+       track.style.transition="none";
+       track.style.transform="translateX("+(-idx*W+drag.dx)+"px)";
+      }
+     });
+     function endDrag(){
+      if(!drag) return;
+      var wasOn=drag.on, dx=drag.dx; drag=null;
+      if(wasOn){
+       if(dx<-48&&idx<set.slides.length-1) idx++;
+       else if(dx>48&&idx>0) idx--;
+       track.style.transition="";
+       apply(true);
+       var h=function(ev){ ev.stopPropagation(); ev.preventDefault(); document.removeEventListener("click",h,true); };
+       document.addEventListener("click",h,true);
+       setTimeout(function(){ document.removeEventListener("click",h,true); },400);
+      }
+     }
+     car.addEventListener("pointerup",endDrag);
+     car.addEventListener("pointercancel",endDrag);
+     /* double-tap like rescue: base findLikeBtn() walks siblings of the
+        img and cannot reach .acts through the track, so re-issue it. */
+     post.addEventListener("dblclick",function(e){
+      if(!e.target.closest||!e.target.closest(".r10-car")) return;
+      var lb=post.querySelector(".acts .like-btn");
+      if(lb&&!lb.classList.contains("liked")) lb.click();
+     });
+    }
+   }
+   /* fold the merged standalone post(s) into the carousel */
+   (set.remove||[]).forEach(function(src){
+    qa("#v-hisig .ig-post").forEach(function(p){
+     if(p.dataset.r10car) return;
+     var im=p.querySelector("img.pimg");
+     if(im&&(im.getAttribute("src")||"").indexOf(src)>=0) p.remove();
+    });
+   });
+  });
+ }
+ buildCarousel();
+ var carTries=0, carIv=setInterval(function(){ buildCarousel(); if(++carTries>12) clearInterval(carIv); },900);
+
+ /* ---------- (2) photo viewer zoom ---------- */
+ var ZVIEWS=[
+  {ov:"#v251-ov", img:null, anyTap:true},
+  {ov:"#v733-viewer", img:"#v733-img", anyTap:false},
+  {ov:"#v742-viewer", img:"#v742-vimg", anyTap:false},
+  {ov:"#v745-viewer", img:"#v745-vimg", anyTap:false}
+ ];
+ function attachZoom(spec){
+  var ov=q(spec.ov); if(!ov) return;
+  var img=spec.img? ov.querySelector(spec.img) : ov.querySelector("img");
+  if(!img||img.dataset.r10z) return;
+  img.dataset.r10z="1";
+  img.style.touchAction="none";
+  img.style.willChange="transform";
+  var st={s:1,tx:0,ty:0};
+  img._r10z=st;
+  var lastTap=0, toggledUntil=0, pendingClose=null, gestureMovedUntil=0;
+  function render(anim){
+   img.style.transition=anim?"transform .28s cubic-bezier(.32,.72,.35,1)":"none";
+   img.style.transform="translate("+st.tx+"px,"+st.ty+"px) scale("+st.s+")";
+  }
+  function clampPan(){
+   var w=img.offsetWidth||1, h=img.offsetHeight||1;
+   var mx=Math.max(0,(st.s-1)*w/2), my=Math.max(0,(st.s-1)*h/2);
+   st.tx=clamp(st.tx,-mx,mx); st.ty=clamp(st.ty,-my,my);
+  }
+  function reset(anim){ st.s=1; st.tx=0; st.ty=0; render(anim); }
+  st._reset=reset;
+  function toggleZoom(cx,cy){
+   toggledUntil=performance.now()+450;
+   if(pendingClose){ clearTimeout(pendingClose); pendingClose=null; }
+   if(st.s>1.01){ reset(true); return; }
+   var r=img.getBoundingClientRect();
+   var ox=cx-(r.left+r.width/2), oy=cy-(r.top+r.height/2);
+   st.s=2.6; st.tx=ox*(1-st.s); st.ty=oy*(1-st.s);
+   clampPan(); render(true);
+  }
+  var pointers=new Map(), pinch=null, dragZ=null;
+  img.addEventListener("pointerdown",function(e){
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   try{ img.setPointerCapture(e.pointerId); }catch(_){}
+   if(pointers.size===2){
+    var ps=Array.prototype.slice.call(pointers.values());
+    pinch={d:Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1, s0:st.s, tx0:st.tx, ty0:st.ty,
+           mx:(ps[0].x+ps[1].x)/2, my:(ps[0].y+ps[1].y)/2};
+    dragZ=null;
+   } else if(pointers.size===1){
+    dragZ={x:e.clientX,y:e.clientY,tx0:st.tx,ty0:st.ty,moved:false,t:performance.now()};
+   }
+  });
+  img.addEventListener("pointermove",function(e){
+   if(!pointers.has(e.pointerId)) return;
+   pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+   if(pinch&&pointers.size===2){
+    var ps=Array.prototype.slice.call(pointers.values());
+    var d=Math.hypot(ps[0].x-ps[1].x,ps[0].y-ps[1].y)||1;
+    var mx=(ps[0].x+ps[1].x)/2, my=(ps[0].y+ps[1].y)/2;
+    st.s=clamp(pinch.s0*d/pinch.d,1,4);
+    st.tx=pinch.tx0+(mx-pinch.mx); st.ty=pinch.ty0+(my-pinch.my);
+    if(st.s<=1.001){ st.s=1; st.tx=0; st.ty=0; }
+    clampPan(); render(false);
+   } else if(dragZ&&st.s>1){
+    var dx=e.clientX-dragZ.x, dy=e.clientY-dragZ.y;
+    if(Math.abs(dx)+Math.abs(dy)>3) dragZ.moved=true;
+    st.tx=dragZ.tx0+dx; st.ty=dragZ.ty0+dy;
+    clampPan(); render(false);
+   }
+  });
+  function zUp(e){
+   pointers.delete(e.pointerId);
+   if(pointers.size<2) pinch=null;
+   if(pointers.size===0&&dragZ){
+    if(dragZ.moved) gestureMovedUntil=performance.now()+250;
+    var quick=performance.now()-dragZ.t<350, still=!dragZ.moved;
+    if(quick&&still){
+     var now=performance.now();
+     if(now-lastTap<330){ toggleZoom(e.clientX,e.clientY); lastTap=0; }
+     else lastTap=now;
+    }
+    dragZ=null;
+   }
+  }
+  img.addEventListener("pointerup",zUp);
+  img.addEventListener("pointercancel",zUp);
+  img.addEventListener("wheel",function(e){
+   e.preventDefault();
+   var f=e.deltaY<0?1.16:0.86;
+   var ns=clamp(st.s*f,1,4);
+   if(ns<=1.001){ reset(false); } else { st.s=ns; clampPan(); render(false); }
+  },{passive:false});
+  if(spec.anyTap){
+   /* #v251-ov closes on ANY click, which would kill it on the first
+      click of a double-tap. Capture-phase: a tap on the photo while
+      zoomed resets instead of closing; a plain tap at 1x closes only
+      after a 330ms grace window (cancelled if it turns out to be the
+      first half of a double-tap). Background taps close at once. */
+   ov.addEventListener("click",function(e){
+    if(e.target!==img) return;
+    if(performance.now()<gestureMovedUntil){ e.stopPropagation(); e.preventDefault(); return; }
+    if(performance.now()<toggledUntil){ e.stopPropagation(); e.preventDefault(); return; }
+    if(st.s>1.01){ e.stopPropagation(); e.preventDefault(); reset(true); return; }
+    e.stopPropagation(); e.preventDefault();
+    if(pendingClose) clearTimeout(pendingClose);
+    pendingClose=setTimeout(function(){ pendingClose=null; ov.style.display="none"; },330);
+   },true);
+  }
+  st._ov=ov;
+  return st;
+ }
+ var zStates=[];
+ function zoomTick(){
+  ZVIEWS.forEach(function(spec){
+   var st=attachZoom(spec);
+   if(st&&zStates.indexOf(st)<0) zStates.push(st);
+  });
+  /* closing a viewer resets its zoom for the next open */
+  zStates.forEach(function(st){
+   if(!st._ov) return;
+   var disp=getComputedStyle(st._ov).display;
+   if(disp==="none"&&(st.s!==1||st.tx!==0||st.ty!==0)) st._reset(false);
+  });
+ }
+ zoomTick();
+ setInterval(zoomTick,900);
+
+ /* ---------- (3) control center upgrades ---------- */
+ function ccState(){ try{ return JSON.parse(localStorage.getItem("r5-cc")||"{}"); }catch(e){ return {}; } }
+ function airplaneOn(){ return !!ccState().airplane; }
+
+ /* (3a) airplane mode suppresses push banners at the single funnel */
+ if(typeof window.push==="function"&&!window.push.__r10){
+  var origPush=window.push;
+  var wrappedPush=function(){
+   if(airplaneOn()) return; /* no banner, no notify sound - nothing arrives */
+   return origPush.apply(null,arguments);
+  };
+  wrappedPush.__r10=true;
+  window.push=wrappedPush;
+ }
+
+ /* (3b) pull-down to open / drag-up to close. v469 already owns a
+    tap pad in the top-right corner (#v469-cchit, 150x46, z900,
+    forwards taps to .sicons with a peek-underneath guard), so no
+    new zone is created: the drag is attached to that pad. A plain
+    tap passes through to v469 untouched; a real drag clears its
+    inline styles, toggles .on past 110px, and swallows the
+    trailing click in the capture phase so v469 does not instantly
+    toggle the CC back shut. */
+ var cc=q("#v442-cc");
+ var pad=q("#v469-cchit");
+ if(cc&&pad){
+  var pd=null;
+  pad.addEventListener("pointerdown",function(e){
+   if(cc.classList.contains("on")) return;
+   pd={y:e.clientY,moved:false};
+   try{ pad.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  pad.addEventListener("pointermove",function(e){
+   if(!pd) return;
+   var dy=e.clientY-pd.y;
+   if(dy>6){
+    pd.moved=true;
+    var p=clamp(dy/320,0,1);
+    cc.style.transition="none";
+    cc.style.visibility="visible";
+    cc.style.pointerEvents="none";
+    cc.style.transform="translateY("+(-(1-p)*103)+"%)";
+   }
+  });
+  function pdEnd(e){
+   if(!pd) return;
+   var dy=e.clientY-pd.y, was=pd.moved; pd=null;
+   if(!was) return; /* plain tap: v469's own handler toggles */
+   cc.style.transition="";
+   void cc.offsetWidth;
+   cc.style.transform=""; cc.style.visibility=""; cc.style.pointerEvents="";
+   if(dy>110) cc.classList.add("on"); else cc.classList.remove("on");
+   var h=function(ev){ ev.stopPropagation(); ev.preventDefault(); document.removeEventListener("click",h,true); };
+   document.addEventListener("click",h,true);
+   setTimeout(function(){ document.removeEventListener("click",h,true); },400);
+  }
+  pad.addEventListener("pointerup",pdEnd);
+  pad.addEventListener("pointercancel",function(){ pd=null; });
+  /* drag up on the CC backdrop closes it (buttons/sliders are children,
+     so a backdrop drag never starts on them) */
+  var cd=null;
+  cc.addEventListener("pointerdown",function(e){
+   if(e.target!==cc) return;
+   cd={y:e.clientY,on:true};
+   try{ cc.setPointerCapture(e.pointerId); }catch(_){}
+  });
+  cc.addEventListener("pointermove",function(e){
+   if(!cd) return;
+   var dy=e.clientY-cd.y;
+   if(dy<0){
+    var h=cc.clientHeight||1;
+    cc.style.transition="none";
+    cc.style.transform="translateY("+(dy/h*100)+"%)";
+   }
+  });
+  function cdEnd(e){
+   if(!cd) return;
+   var dy=e.clientY-cd.y; cd=null;
+   cc.style.transition="";
+   void cc.offsetWidth;
+   cc.style.transform="";
+   if(dy<-70) cc.classList.remove("on");
+  }
+  cc.addEventListener("pointerup",cdEnd);
+  cc.addEventListener("pointercancel",function(){ cd=null; cc.style.transform=""; cc.style.transition=""; });
+ }
+
+ /* (3c) flashlight toggle in the CC, linked to the lock torch */
+ function syncTorch(){
+  var b=q("#r10-torch"); if(!b) return;
+  var f=q("#v441-flash");
+  b.classList.toggle("r10-on",!!(f&&f.classList.contains("on")));
+ }
+ function addTorch(){
+  var ccEl=q("#v442-cc"); if(!ccEl||q("#r10-torch")) return;
+  var dnd=ccEl.querySelector('[data-k="dnd"]');
+  var host=dnd? dnd.parentNode : null; if(!host) return;
+  var b=document.createElement("button");
+  b.type="button"; b.id="r10-torch"; b.className="v442-tg";
+  b.style.cssText="width:60px;height:60px;flex:none";
+  b.setAttribute("aria-label","懐中電灯");
+  b.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="display:block;margin:0 auto"><path d="M9.5 2h5v3l1.2 1.8c.9 1.4 1.3 3 1.3 4.7V20a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-8.5c0-1.7.4-3.3 1.3-4.7L9.5 5V2Zm-.2 6.2A6.5 6.5 0 0 0 8.5 11h7a6.5 6.5 0 0 0-.8-2.8L13.5 6.4v-.9h-3v.9L9.3 8.2ZM12 12.6a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/></svg>';
+  var music=ccEl.querySelector('[data-k="music"]');
+  if(music) host.insertBefore(b,music); else host.appendChild(b);
+  b.addEventListener("click",function(){
+   var f=q("#v441-flash"); if(f) f.click();
+   syncTorch();
+  });
+  syncTorch();
+ }
+ addTorch();
+ setInterval(function(){ addTorch(); syncTorch(); },700);
+
+ /* verification hooks (same convention as __se / __real8c / __real9) */
+ window.__real10={
+  carousel:function(){
+   var car=q("#v-hisig .r10-car");
+   if(!car||!car._r10) return null;
+   return { idx:car._r10.idx, n:car._r10.n,
+            badge:(car.querySelector(".r10-badge")||{}).textContent||"",
+            backstagePosts:qa("#v-hisig .ig-post").filter(function(p){ return !p.dataset.r10car&&p.querySelector('img.pimg[src$="ig-gen-backstage.jpg"]'); }).length,
+            slides:car.querySelectorAll(".r10-track>img").length };
+  },
+  zoom:function(sel){
+   var ov=q(sel); if(!ov) return null;
+   var img=ov.querySelector("img[data-r10z]");
+   if(!img) return { attached:false };
+   return { attached:true, s:img._r10z.s, tx:img._r10z.tx, ty:img._r10z.ty, transform:img.style.transform };
+  },
+  airplane:function(){ return airplaneOn(); },
+  ccOpen:function(){ var c=q("#v442-cc"); return !!(c&&c.classList.contains("on")); },
+  torch:function(){ var f=q("#v441-flash"); return !!(f&&f.classList.contains("on")); }
+ };
 })();
 </script>
 
