@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1301</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1302</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12021,7 +12021,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1301"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1302"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -40277,6 +40277,24 @@ body:has(#nao-story-view.on) .statusbar .batt .fill{background:#111}
      await sleep(650);
      tNoteX("（LINEは、交換した。……それでも、目がフォルダに行く）");
      await sleep(1300);
+     /* EXPOSEORDER (2026-12-17, her report: his last LINE felt like it
+        arrived before the exchange): the exchange itself plays inside
+        the Tinder chat and its only LINE-side trace was a transient
+        toast, so the choice could land before the exchange registered
+        as done. Beat added: she is taken to her LINE talk list - his
+        row is there, friend-added, preview "よろしくな" - and only
+        then comes back to the folder and the choice. No dialogue is
+        added or changed, and the same beat serves the normal route
+        (she checks LINE right after exchanging, then closes the
+        folder and the story proceeds untouched). */
+     try{
+       var lcB=document.getElementById("line-chat");
+       if(lcB&&lcB.style.display==="flex"){ lcB.style.display="none"; var llB=document.getElementById("line-list"); if(llB) llB.style.display="block"; var lhB=document.getElementById("line-head-list"); if(lhB) lhB.style.display="block"; var lsB=document.getElementById("line-search-wrap"); if(lsB) lsB.style.display=""; }
+       show("line");
+     }catch(e){}
+     await sleep(2400);
+     try{ show("tinder"); }catch(e){}
+     await sleep(500);
      tNoteX("（保存したスクショ。彼のプロフィールと、昨夜からのやり取り、全部ある。……これを表に出したら、あの人の全部が終わる。それも、分かってる）");
      await sleep(900);
      var w=document.getElementById("t-choices"); if(!w){ proceed(); return; }
@@ -44029,7 +44047,7 @@ var FAN2="お知らせ出るの早すぎる。事務所も火消しに必死な�
 var STRIP1=[{tab:0,img:"assets/tinder-bed.jpg",label:"プロフィール"},{tab:1,img:"assets/tinder-cap.jpg",label:"チャット 1"},{tab:2,img:"assets/hiroto-send2.jpg",label:"チャット 2"}];
 var STRIP2=[{tab:3,img:"assets/tinder-night.jpg",label:"チャット 3"},{tab:4,img:"assets/hiroto-hotel-sleep.jpg",label:"寝顔"}];
 
-var T={started:false,active:false,sawX:false,sawIG:false,sawNews:false,lines:false,morning:false,mNews:false,mHisX:false,done:false,w2:false};
+var T={started:false,active:false,sawX:false,sawIG:false,sawNews:false,lines:false,morning:false,mNews:false,mHisX:false,done:false,w2:false,w3:false};
 
 /* ---- his IG is chapter-gated in the base show(); on this route the
    story never calls chapter(2), so lend the gate the number for the
@@ -44107,10 +44125,10 @@ function xdInject(){
   var det=$("#x-detail");
   if(!det||det.style.display==="none") return;
   var cur=det.dataset.curTx||"";
-  var key=cur.indexOf("【晒します】")===0?"p1":(cur.indexOf("【追記】")===0?"p2":null);
+  var key=cur.indexOf("【晒します】")===0?"p1":(cur.indexOf("【追記】")===0?"p2":(cur.indexOf("私もこの人と会いました")===0?"p3":null));
   if(!key) return;
   var body=$("#xd-body");
-  if(body&&!body.querySelector(".ex5-strip")){
+  if(body&&key!=="p3"&&!body.querySelector(".ex5-strip")){
     var holder=document.createElement("div"); holder.className="ex5-strip";
     holder.appendChild(stripEl(key==="p1"?STRIP1:STRIP2));
     var txDiv=body.children[1];
@@ -44118,7 +44136,7 @@ function xdInject(){
   }
   var rl=$("#xd-replies");
   if(rl&&!rl.querySelector(".ex5-rep")){
-    var reps=key==="p1"?REPS_P1:REPS_P2;
+    var reps=key==="p1"?REPS_P1:(key==="p3"?REPS_P3:REPS_P2);
     rl.innerHTML=reps.map(function(r,i){ return xdRow(r,i); }).join("");
   }
 }
@@ -44139,6 +44157,46 @@ function stageXWave2(){
   tlPrepend(postEl({n:"元ロットダン",h:"@moto_rott",tm:"今",t:"プロフ文の『気軽に会える人がええな』が一番きつい。ステージの彼と、同じ人の言葉やと思いたくない",m:["💬 518","🔁 3,204","❤️ 12,877"]},true));
   tlPrepend(basePost("p2"));
   fixTrend("298,114");
+}
+/* ---- wave 3: a second woman names herself (EXPOSEORDER, 2026-12-17,
+   her idea: "他にも会いましたって言う子がいてもいい。その子も写真
+   晒す感じで"). POST2 already said the DMs were coming ("私もこの人
+   と会いましたって連絡、もう来てます"); 42 seconds after the tour
+   starts, one of them posts publicly, with two photos. The photos
+   are dedicated generated assets she (the user) approved for this
+   beat on 2026-12-17: assets/expose-girl2-date.jpg (him at a
+   restaurant table looking at his phone, shot candid-style from the
+   seat beside him, face clearly visible) and
+   assets/expose-girl2-hotel.jpg (the same white shirt, a hotel room
+   with a rumpled bed, him from behind, face not visible) - the same
+   outfit ties them into one night: the date, and "after". Both
+   files must be git-added when this ships or they 404 live.
+   Whether she really met him is never settled in-story: her post
+   gives no app name and no hard date, and the replies split between
+   believers, photo skeptics (the candid is too clean, the hotel
+   shot shows no face), "売名" bashers and the gossip account.
+   He stays silent; nothing here reaches his LINE or the morning
+   articles. ---- */
+var POST3_T="私もこの人と会いました。\n最初の投稿を見て、ずっと迷ってたけど書きます。先月、大阪で会いました。写真は2枚、その日と、そのあとのです。\n信じなくてもいいです。でも、私は嘘ついてません";
+var REPS_P3=[
+ {n:"通りすがり",h:"@tori_sugari_x",t:"二人目まで出てきたら、もう偶然じゃ済まされへんのちゃう",m:["💬 74","🔁 892","❤️ 3,415"]},
+ {n:"検証班",h:"@kensho_han",t:"1枚目は盗撮にしては顔がはっきりしすぎ。2枚目は背中だけやし、誰でも成立するやん。本人の証拠としては弱いと思う",m:["💬 156","🔁 1,204","❤️ 4,208"]},
+ {n:"ゆん",h:"@yun_o0",t:"このタイミングで名乗り出るの、売名って言われるの分かっててやろ。どっちに転んでも地獄やな",m:["💬 63","🔁 587","❤️ 2,940"]},
+ {n:"ファン卒業",h:"@fan_sotsugyo",t:"売名でも何でも、もう信じたくない気持ちのほうが大きい。ごめん",m:["💬 41","🔁 298","❤️ 1,762"]},
+ {n:"芸能ウォッチャー",h:"@geino_watch",t:"二人目の真偽は、まだ何も確定してない。断定して回すのは危ない。本人の動向だけ見とこ",m:["💬 118","🔁 1,940","❤️ 5,812"]}
+];
+function stageXWave3(){
+  if(T.w3||T.done||T.morning) return; T.w3=true;
+  var el=postEl({n:"さき",h:"@sk_0912",tm:"今",t:POST3_T,m:["💬 212","🔁 3,940","❤️ 8,415"]},true);
+  el.dataset.ex5post="p3"; el.style.cursor="pointer";
+  var mt=el.querySelector(".mt");
+  if(mt&&mt.parentNode){ var strip=document.createElement("div"); strip.style.cssText="display:flex;gap:6px;margin-top:8px";
+    ["assets/expose-girl2-date.jpg","assets/expose-girl2-hotel.jpg"].forEach(function(src){ var im=document.createElement("img"); im.src=src; im.alt=""; im.loading="lazy"; im.decoding="async"; im.style.cssText="flex:1;min-width:0;height:168px;object-fit:cover;border-radius:12px;display:block"; strip.appendChild(im); });
+    mt.parentNode.insertBefore(strip, mt); }
+  tlPrepend(el);
+  tlPrepend(postEl({n:"芸能ウォッチャー",h:"@geino_watch",tm:"今",t:"二人目の名乗りが出た。真偽は不明のまま、拡散だけが先行している。本人の言葉は、依然として無い",q:{n:"さき",h:"@sk_0912",t:POST3_T},m:["💬 486","🔁 5,120","❤️ 13,904"]},true));
+  if(!T.lines){ try{ push("X","#000000","𝕏","『私も会いました』——二人目の名乗り","真偽は不明のまま拡散中",function(){ try{ show("x"); }catch(e){} }); }catch(e){} }
+  fixTrend("356,204");
 }
 function fixTrend(cnt){
   var w=$("#x-pane-trend"); if(!w) return;
@@ -44193,11 +44251,55 @@ function stageIGMorning(){
 }
 
 /* ---- news articles (rendered into the base news article view) ---- */
+/* ---- per-article news comments (EXPOSEORDER, 2026-12-17, her report
+   "各ニュースのコメントがおかしい"): the four expose articles carry no
+   comment block of their own, so the v61 layer's decorator filled them
+   with its calm fanmeet set (追加公演 / 王子様衣装 / チケット戦争) and
+   the same "1,024件" count on every article - wrong content, wrong
+   tone, visibly copy-pasted. Each article now gets its own set in the
+   same .nc-wrap format (so the decorator skips it and the like buttons
+   keep working), matched to the article's content and to its moment:
+   ART1 is minutes after the post (no office statement, no second
+   accuser, no suspension yet), ART2 is the office comment that night,
+   ART3 is the morning after the statement (suspension is in the
+   statement text), ART4 is the wide-show morning (fanmeet undecided).
+   His lines and the office statement text are untouched. ---- */
+var EX5_CMTS={
+"人気アイドル・井汲大翔にマッチングアプリ利用疑惑　SNSに“証拠”スクショが投稿される":{n:"2,847",rows:[
+["え、うそ…。スクショの量が多すぎて、さすがに作り物には見えない","1,204"],
+["ファンです。本人の言葉が出るまで、決めつけたくない","2,031"],
+["プロフの文面が飾らなさすぎて、逆に本物っぽいのが一番きつい","3,412"],
+["24歳の男の子が普通に恋愛したいと思うのは、そんなに悪いことなん","986"],
+["相手の女の子の特定だけは、ほんまにやめてあげて","1,578"]]},
+"井汲大翔の所属事務所がコメントを発表「事実関係を確認中です」":{n:"9,631",rows:[
+["『確認中』って、結局否定はしてないんよな…","4,208"],
+["追記の写真まで出てきたら、言い逃れは難しくなってきた","2,864"],
+["コメントを出すのが早かったのは、まだ誠実やと思う。でも聞きたいのは本人の言葉","1,930"],
+["週末のファンミ、どうなるんやろ。遠征の支度してる人もおるのに","1,455"],
+["相手の子の特定班だけはほんまにやめて。誰であれ一般の子やで","1,102"]]},
+"“マチアプ疑惑”の井汲大翔、一夜明けても炎上やまず　擁護と失望、ファンの声は割れたまま":{n:"14,208",rows:[
+["活動見合わせまで出たか…。で、本人の言葉は結局まだ無いんやな","3,764"],
+["デビュー前から応援してます。待つって決めたけど、正直しんどい","2,517"],
+["フォロワーが一晩で5千減ったって。数字で見ると、現実味がすごい","1,689"],
+["事務所の文面、謝ってはいるけど、中身は『まだ何も分かりません』と一緒やん","1,358"],
+["相手の子への攻撃が一番見ててつらい。そこは線を引こ","2,045"]]},
+"ワイドショーも特集へ　井汲大翔の騒動、週末ファンミーティングの開催可否にも注目":{n:"6,540",rows:[
+["朝のワイドショーで知った。娘がファンで、昨日から泣いてる","1,923"],
+["ファンミやるんかやらんのか、早く教えてあげて。遠征組は新幹線もホテルも動くんやで","2,340"],
+["テレビでやると一気に『世間の事件』になる。本人はまだ一言も言ってないのに","1,476"],
+["開催するなら行くし、中止なら受け止める。ただ、早く決めてほしい","987"],
+["コメンテーターが知ったふうに語るのだけは、見たくないな","1,654"]]}
+};
+function ex5CmtBlock(h){
+  var st=EX5_CMTS[h]; if(!st) return "";
+  return "<div class=\"nc-wrap\"><h3 style=\"margin-top:22px;font-size:15.5px\">コメント <span style=\"color:#8e8e93;font-size:12.5px\">"+st.n+"件</span></h3>"
+   +st.rows.map(function(c){ return "<div style=\"padding:10px 0;border-bottom:1px solid #f2f2f7\"><div style=\"font-size:14px;line-height:1.75\">"+c[0]+"</div><div style=\"font-size:12.5px;color:#8e8e93;margin-top:3px\"><span class=\"nc-like\" style=\"cursor:pointer\">♡ "+c[1]+"</span> ・ 返信</div></div>"; }).join("")+"</div>";
+}
 function ex5Article(h, m, img, body){
   var list=$("#news-list"), a=$("#news-article"); if(!list||!a) return;
   list.style.display="none"; a.style.display="block";
   a.innerHTML="<div class=\"article\"><button class=\"btn-main\" style=\"background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px\" onclick=\"newsBack()\">‹ 一覧に戻る</button><h2></h2><div class=\"m\"></div>"
-    +(img?"<img loading=\"lazy\" decoding=\"async\" src=\""+img+"\" alt=\"\" style=\"width:100%;border-radius:12px;margin:6px 0 12px\">":"")+body+"</div>";
+    +(img?"<img loading=\"lazy\" decoding=\"async\" src=\""+img+"\" alt=\"\" style=\"width:100%;border-radius:12px;margin:6px 0 12px\">":"")+body+ex5CmtBlock(h)+"</div>";
   a.querySelector("h2").textContent=h;
   a.querySelector(".m").textContent=m;
   var ns=$("#news-scroll"); if(ns) ns.scrollTop=0;
@@ -44389,8 +44491,9 @@ window.__expose5Run=async function(){
   setTimeout(function(){ stageXWave2(); try{ newsRow(ART2); }catch(e){}
     try{ push("ニュース速報","#e60012","N","所属事務所がコメントを発表","「事実関係を確認中です」",function(){ show("news"); }); }catch(e){}
   }, 20000);
+  setTimeout(function(){ stageXWave3(); }, 42000);
   var watch=setInterval(function(){
-    if(viewOn("x")){ T.sawX=true; fixTrend(T.w2?"298,114":"214,308"); }
+    if(viewOn("x")){ T.sawX=true; fixTrend(T.w3?"356,204":(T.w2?"298,114":"214,308")); }
     if(viewOn("hisig")) T.sawIG=true;
     if(viewOn("news")) T.sawNews=true;
     if(T.morning) morningProfileWatch();
