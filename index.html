@@ -302,7 +302,6 @@ transform:translateY(-190%);transition:transform.55s cubic-bezier(.2,.9,.25,1);c
 #chapter-card .cc-title{font-size:30px;font-weight:900;margin-top:8px}
 #chapter-card .cc-sub{font-size:13.5px;color:#c9cfdd;margin-top:10px;line-height:1.8}
 #skip-btn{display:none;margin-top:9px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:13px;padding:5px 12px;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
-.pv-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.14);color:#fff;border:none;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer;z-index:2}
 .x-searchbar{display:flex;gap:8px;padding:10px 12px 2px}
 .x-searchbar input{flex:1;border:1px solid #cfd9de;background:#eff3f4;border-radius:999px;padding:8px 14px;font-size:13.5px;font-family:inherit}
 .x-searchbar button{background:#1d9bf0;color:#fff;border:none;border-radius:999px;padding:8px 15px;font-weight:800;font-size:13px;cursor:pointer;font-family:inherit}
@@ -884,7 +883,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1310</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1311</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -2288,7 +2287,6 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
  const IG='<g fill="none" stroke="#fff" stroke-width="1.9"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.3" cy="6.7" r="1.35" fill="#fff" stroke="none"/></g>';
  const GEAR='<path fill="#ececf1" d="M12 8.6A3.4 3.4 0 1 0 12 15.4 3.4 3.4 0 0 0 12 8.6zm9.1 4.9l-2 .5a7.6 7.6 0 0 1-.7 1.7l1.2 1.7a.5.5 0 0 1-.1.7l-1.4 1.4a.5.5 0 0 1-.7.1l-1.7-1.2a7.6 7.6 0 0 1-1.7.7l-.5 2a.5.5 0 0 1-.5.4h-2a.5.5 0 0 1-.5-.4l-.5-2a7.6 7.6 0 0 1-1.7-.7l-1.7 1.2a.5.5 0 0 1-.7-.1L2.5 18a.5.5 0 0 1-.1-.7l1.2-1.7a7.6 7.6 0 0 1-.7-1.7l-2-.5A.5.5 0 0 1 .5 13v-2a.5.5 0 0 1 .4-.5l2-.5c.2-.6.4-1.2.7-1.7L2.4 6.6a.5.5 0 0 1 .1-.7l1.4-1.4a.5.5 0 0 1 .7-.1l1.7 1.2c.5-.3 1.1-.5 1.7-.7l.5-2A.5.5 0 0 1 9 2.5h2a.5.5 0 0 1 .5.4l.5 2c.6.2 1.2.4 1.7.7l1.7-1.2a.5.5 0 0 1 .7.1l1.4 1.4a.5.5 0 0 1 .1.7l-1.2 1.7c.3.5.5 1.1.7 1.7l2 .5a.5.5 0 0 1 .4.5v2a.5.5 0 0 1-.4.5z" transform="scale(0.96) translate(0.5,0.5)"/>';
  const NOTE='<path d="M16.5 3.5v10.7a3.9 3.9 0 1 1-2.7-3.7V7.1a5.6 5.6 0 0 0 3.2 2.4V6.4a8.3 8.3 0 0 1-3.2-3z" fill="#fff"/>';
- const petals=()=>{ const cols=["#FFCC02","#FF9500","#FF3B30","#FF2D55","#AF52DE","#007AFF","#5AC8FA","#4CD964"]; let h=""; for(let k=0;k<8;k++){ h+='<ellipse cx="12" cy="6.8" rx="2.7" ry="5" fill="'+cols[k]+'" opacity="0.82" transform="rotate('+(k*45)+' 12 12)"/>'; } return h; };
 
  function swapIcon(openName, node){ const btn=document.querySelector('[data-open="'+openName+'"]'); if(!btn) return; const ic=btn.querySelector(".ic"); if(!ic) return;
   const badge=ic.querySelector(".badge"); ic.textContent=""; ic.appendChild(node); if(badge) ic.appendChild(badge); }
@@ -11300,21 +11298,18 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1
 #phone[data-band="xs"] .home-inner{padding:46px 16px 10px}
 #phone[data-band="xs"] .wx-strip{margin-bottom:6px;padding:6px 11px}
 #phone[data-band="xs"] .widget{padding:9px 12px;margin-bottom:9px}
-#phone[data-band="xs"] .widget .w-clock{font-size:19px}
 #phone[data-band="xs"] .grid{gap:10px 8px}
 #phone[data-band="xs"] .grid .app .lb{font-size:10px}
 #phone[data-band="xs"] .home-pages{margin-top:8px}
 #phone[data-band="xs"] .dock{padding:7px 10px;border-radius:24px}
 #phone[data-band="xxs"] .home-inner{padding:42px 16px 10px}
 #phone[data-band="xxs"] .widget{padding:9px 12px;margin-bottom:8px}
-#phone[data-band="xxs"] .widget .w-clock{font-size:18px}
 #phone[data-band="xxs"] .grid{gap:9px 8px}
 #phone[data-band="xxs"] .grid .app .lb{font-size:10px}
 #phone[data-band="xxs"] .home-pages{margin-top:7px}
 #phone[data-band="xxs"] .dock{padding:7px 10px;border-radius:24px}
 /* auto-fit steps (set by JS while the home column overflows) */
 #phone[data-hwc="1"] .widget{padding:8px 11px}
-#phone[data-hwc="1"] .widget .w-clock{font-size:17px}
 #phone[data-hwc="1"] .widget .w-main{font-size:12px;line-height:1.45}
 #phone[data-hq="1"] #home-quote{display:none}
 #phone[data-hm="1"] .widget .w-meter{display:none}
@@ -12016,7 +12011,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1310"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1311"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -15171,84 +15166,8 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 })();
 </script>
 
-<style>
-#v443-music{position:absolute;inset:0;z-index:950;background:linear-gradient(180deg,#2c2c34,#131316);color:#fff;padding:60px 22px 30px;box-sizing:border-box;transform:translateY(103%);transition:transform .4s cubic-bezier(.32,.72,.35,1);display:flex;flex-direction:column}
-#v443-music.on{transform:translateY(0)}
-#v443-art{width:250px;height:250px;border-radius:16px;object-fit:cover;margin:16px auto 8px;box-shadow:0 18px 44px rgba(0,0,0,.5)}
-.v443-track{display:flex;align-items:center;gap:12px;padding:10px 8px;border-radius:12px;cursor:pointer}
-.v443-track.act{background:rgba(255,255,255,.1)}
-.v443-track img{width:44px;height:44px;border-radius:8px;object-fit:cover}
-.v443-ctl{background:none;border:none;color:#fff;font-size:30px;cursor:pointer;padding:4px 10px}
-#v443-bar{height:5px;background:rgba(255,255,255,.25);border-radius:99px;overflow:hidden}
-#v443-fill{height:100%;width:0%;background:#fff;border-radius:99px}
-</style>
-<script>
-/* ===== v443: the dock's music icon finally does something. It opens her
-   music player: four of her playlists as tracks, a Now Playing screen
-   with real artwork, and a play button wired to the game's actual BGM
-   (the same switch as Settings / Control Center), plus its volume. ===== */
-(function(){
- if(window.__v443) return; window.__v443=true;
- var phone=document.querySelector("#phone")||document.body;
- var TRACKS=[
-  {t:"朝のプレイリスト",a:"カフェオレと一緒に",img:"assets/cafe3.jpg",dur:204},
-  {t:"夜のドライブ",a:"帰り道の信号待ちで",img:"assets/night.jpg",dur:187},
-  {t:"雨の日のプレイリスト",a:"傘、一本の日に",img:"assets/roses.jpg",dur:226},
-  {t:"ステージの余韻",a:"ライブのあと、耳に残る音",img:"assets/stage.jpg",dur:243}
- ];
- var cur=0, pos=0;
- var ov=document.createElement("div"); ov.id="v443-music";
- ov.innerHTML=""
- +'<div style="display:flex;align-items:center"><button type="button" id="v443-x" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer;padding:2px 6px">⌄</button><b style="margin:0 auto;font-size:15px;transform:translateX(-14px)">ミュージック</b></div>'
- +'<img loading="lazy" decoding="async" id="v443-art" alt="">'
- +'<div style="text-align:center;margin-top:10px"><div id="v443-title" style="font-size:19px;font-weight:800"></div><div id="v443-artist" style="color:rgba(255,255,255,.6);font-size:13.5px;margin-top:2px"></div></div>'
- +'<div id="v443-bar" style="margin-top:18px"><div id="v443-fill"></div></div>'
- +'<div style="display:flex;justify-content:space-between;color:rgba(255,255,255,.55);font-size:11px;margin-top:5px"><span id="v443-cur">0:00</span><span id="v443-dur">0:00</span></div>'
- +'<div style="display:flex;justify-content:center;align-items:center;gap:16px;margin-top:8px"><button type="button" class="v443-ctl" id="v443-prev">⏮</button><button type="button" class="v443-ctl" id="v443-play" style="font-size:44px">▶️</button><button type="button" class="v443-ctl" id="v443-next">⏭</button></div>'
- +'<div style="display:flex;align-items:center;gap:10px;margin-top:2px"><span style="font-size:13px">🔈</span><input type="range" id="v443-vol" min="0" max="100" step="1" style="flex:1;accent-color:#fff"><span style="font-size:13px">🔊</span></div>'
- +'<div id="v443-list" style="margin-top:14px;overflow-y:auto"></div>';
- phone.appendChild(ov);
- function fmt(sec){ sec=Math.max(0,Math.floor(sec)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
- function bgmOn(){ try{ return localStorage.getItem("r5-bgm")==="1"; }catch(e){ return false; } }
- function setBgm(on){
-   var btn=document.querySelector('#r5-bgm-row button[data-bgm="'+(on?"1":"0")+'"]');
-   if(btn) btn.click(); else { try{ localStorage.setItem("r5-bgm", on?"1":"0"); }catch(e){} }
- }
- function draw(){
-   var tr=TRACKS[cur];
-   ov.querySelector("#v443-art").src=tr.img;
-   ov.querySelector("#v443-title").textContent=tr.t;
-   ov.querySelector("#v443-artist").textContent=tr.a;
-   ov.querySelector("#v443-dur").textContent=fmt(tr.dur);
-   ov.querySelector("#v443-play").textContent=bgmOn()?"⏸":"▶️";
-   ov.querySelectorAll(".v443-track").forEach(function(r,i){ r.classList.toggle("act", i===cur); });
- }
- var list=ov.querySelector("#v443-list");
- list.innerHTML=TRACKS.map(function(tr,i){ return '<div class="v443-track" data-i="'+i+'"><img loading="lazy" decoding="async" data-lz="'+tr.img+'" alt=""><div><div style="font-weight:700;font-size:14.5px">'+tr.t+'</div><div style="color:rgba(255,255,255,.55);font-size:12px">'+tr.a+'</div></div><span style="margin-left:auto;color:rgba(255,255,255,.5);font-size:12px">'+fmt(tr.dur)+'</span></div>'; }).join("");
- list.querySelectorAll(".v443-track").forEach(function(r){ r.addEventListener("click",function(){ cur=+r.dataset.i; pos=0; if(!bgmOn()) setBgm(true); draw(); }); });
- ov.querySelector("#v443-play").addEventListener("click",function(){ setBgm(!bgmOn()); setTimeout(draw,60); });
- ov.querySelector("#v443-next").addEventListener("click",function(){ cur=(cur+1)%TRACKS.length; pos=0; draw(); });
- ov.querySelector("#v443-prev").addEventListener("click",function(){ cur=(cur+TRACKS.length-1)%TRACKS.length; pos=0; draw(); });
- ov.querySelector("#v443-x").addEventListener("click",function(){ ov.classList.remove("on"); });
- var vv=ov.querySelector("#v443-vol");
- try{ vv.value=Math.round(parseFloat(localStorage.getItem("r5-vol")||"1")*100); }catch(e){ vv.value=100; }
- vv.addEventListener("input",function(){ try{ localStorage.setItem("r5-vol", String(+vv.value/100)); }catch(e){} });
- setInterval(function(){
-   if(!ov.classList.contains("on")) return;
-   if(bgmOn()){ pos+=1; if(pos>=TRACKS[cur].dur){ cur=(cur+1)%TRACKS.length; pos=0; } }
-   ov.querySelector("#v443-cur").textContent=fmt(pos);
-   ov.querySelector("#v443-fill").style.width=(pos/TRACKS[cur].dur*100)+"%";
-   ov.querySelector("#v443-play").textContent=bgmOn()?"⏸":"▶️";
- },1000);
- draw();
- window.addEventListener("click",function(e){
-   if(window.__musicV2) return;
-   var t=e.target; if(!t||!t.closest) return;
-   var b=t.closest("#v-home .dock .appicon");
-   if(b&&b.querySelector(".ic-photo")){ draw(); ov.classList.add("on"); }
- }, true);
-})();
-</script>
+
+
 
 <style>
 #ph-view .pv-meta{display:none!important}
@@ -15293,7 +15212,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 </script>
 
 <style>
-#ph-view .pvbtn-ic svg{display:block}
 #v445-share svg,#v445-info svg,#v445-trash svg{display:block}
 </style>
 <script>
@@ -15345,7 +15263,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 </script>
 
 <style>
-#v443-music{display:none!important}
 #v447-music{position:absolute;inset:0;z-index:140;background:#fff;color:#111;transform:translateY(103%);transition:transform .42s cubic-bezier(.32,.72,.3,1);font-family:-apple-system,"Hiragino Sans",sans-serif;display:flex;flex-direction:column}
 #v447-music.on{transform:translateY(0)}
 #v447-pages{position:relative;flex:1;min-height:0;overflow-y:auto;padding:60px 18px 24px;box-sizing:border-box}
@@ -16616,13 +16533,8 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <style>
 /* ===== v467 camera chrome: modelled on her real iPhone ===== */
 #v436-cam .v436-topbtn{background:transparent!important;width:34px;height:34px}
-.v436-zoom{background:transparent!important;color:#fff!important;text-shadow:0 1px 6px rgba(0,0,0,.65);border-radius:50%!important;min-width:36px;height:36px}
-.v436-zoom.act{background:rgba(24,24,27,.82)!important;color:#ffd60a!important;text-shadow:none}
 #v436-shutter{border-width:4px!important}
 #v436-shutter::after{inset:3px!important}
-#v467-ev{display:flex;flex-direction:column;align-items:center;line-height:1.05;color:#fff;margin-left:2px}
-#v467-ev b{font-size:14.5px;font-weight:600}
-#v467-ev span{font-size:9.5px;letter-spacing:.08em;opacity:.85}
 .v467-sidebtn{width:46px;height:46px;border-radius:50%;border:none;background:rgba(32,32,36,.92);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
 </style>
 <script>
@@ -17300,7 +17212,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 <style>
 #ph-view{background:#f6f6f4!important}
 #ph-view #pv-img{object-fit:contain!important;background:transparent!important}
-#ph-view .pv-nav{display:none!important}
 #ph-view #pv-close,#ph-view #pv-fav,#ph-view #pv-wall,#ph-view #pv-play,#ph-view #pv-dl,
 #ph-view #v445-share,#ph-view #v445-info,#ph-view #v445-trash{
   background:rgba(255,255,255,.85)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -19174,22 +19085,6 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
       }
     });
   }
-  /* --- tinder chat: keep the first bubble clear of the header --- */
-  function chatFix(){
-    const v=document.querySelector("#v-tinder"); if(!v) return;
-    const head=[...v.querySelectorAll("div")].find(d=>{ const r=d.getBoundingClientRect();
-      return r.height>30 && r.height<70 && d.textContent.includes("オンライン") && d.querySelector("img"); });
-    if(!head) return;
-    const hb=head.getBoundingClientRect().bottom;
-    const sc=[...v.querySelectorAll("div")].find(d=>{ const cs=getComputedStyle(d);
-      return (cs.overflowY==="auto"||cs.overflowY==="scroll") && d.getBoundingClientRect().height>200; });
-    if(!sc) return;
-    const first=sc.querySelector("div");
-    if(first){ const fr=first.getBoundingClientRect();
-      if(fr.top < hb+6){ const cur=parseFloat(getComputedStyle(sc).paddingTop)||0;
-        sc.style.paddingTop=(cur + (hb+8-fr.top))+"px"; }
-    }
-  }
   /* --- hint toast: click-through + idle fade --- */
   let lastHint="", hintAt=Date.now();
   function toastFix(){
@@ -19932,13 +19827,6 @@ if(typeof ending==="function"){ var _e605=ending; ending=async function(kind){ i
 #dm-thread #dm-send{position:absolute;right:24px;background:none;border:none;color:#0095f6;font-weight:700;font-size:14.5px;cursor:pointer;display:none;z-index:2;font-family:inherit}
 #dm-thread .cmt-input.has-text #dm-send{display:block}
 #dm-thread .cmt-input.has-text .v628-ricons{display:none}
-#v258-dmpanel .v628-notes{display:flex;gap:16px;padding:12px 14px 4px;overflow-x:auto}
-#v258-dmpanel .v628-note{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#262626;flex:none;width:62px;text-align:center}
-#v258-dmpanel .v628-note .nb{background:#f0f0f3;border-radius:14px;padding:5px 8px;font-size:10.5px;color:#262626;max-width:62px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-#v258-dmpanel .v628-note img{width:52px;height:52px;border-radius:50%;object-fit:cover}
-#v258-dmpanel .v628-search{margin:10px 14px 2px;background:#efefef;border-radius:10px;display:flex;align-items:center;gap:7px;padding:8px 11px}
-#v258-dmpanel .v628-search input{border:none;background:none;outline:none;flex:1;font-size:14px;font-family:inherit}
-#v258-dmpanel .v628-sec{display:flex;align-items:center;padding:12px 14px 4px}
 #v258-dmpanel .v628-frow{display:flex;gap:11px;padding:10px 14px;align-items:center;cursor:pointer}
 #v258-dmpanel .v628-frow:active{background:#f4f4f8}
 #v258-dmpanel .v628-frow img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
@@ -20793,8 +20681,6 @@ try{
  }
  var siv=setInterval(function(){ if(subPosts()) clearInterval(siv); },900);
  /* ---- helpers ---- */
- function eligibleX(){ return typeof state!=="undefined" && state.phase==="scandal" && !state.act2 && !state.ended; }
- function busyX(){ var inc=document.querySelector("#call-incoming"); return !!state._answered || (inc && inc.style.display==="flex"); }
  function tlPrepend(p){ var tl=document.querySelector("#x-pane-tl"); if(tl) tl.prepend(postEl(p,false)); try{ bump("x"); }catch(e){} }
  /* ---- 3) any text post during scandal -> moderate storm (v384 covers risky words; avoid double) ---- */
  function watchMePosts(){
@@ -32072,11 +31958,9 @@ setInterval(function(){ var d=document.querySelector("#x-detail"); if(d&&d.style
 #v-line #group-chat .line-head .s{display:none}
 #v-line #group-chat .line-head .t{font-size:17px!important;font-weight:700}
 #v-line .v893-count{color:#8e8e93;font-size:15px;font-weight:400;margin-left:5px}
-#v-line .v893-searchbtn{background:none;border:none;cursor:pointer;display:flex;align-items:center;padding:4px;margin-left:auto}
 #v-line #line-call-btn{margin-left:2px!important;display:flex;align-items:center;padding:4px}
 #v-line.v893-inchat{padding-bottom:0!important}
 #v-line #line-chat .line-input>span.v878-plusmark{order:1}
-#v-line #line-chat .line-input>.v877-cam{order:2}
 #v-line #line-chat .line-input>#v435-pick-btn{order:3}
 #v-line #line-chat .line-input>.v877-pill{order:4}
 #v-line #line-chat .line-input>.v877-mic{order:5}
@@ -38572,15 +38456,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .lh1-agg .lh1-an{font-size:15.5px;font-weight:700;color:#111}
 .lh1-agg .lh1-as{font-size:12.5px;color:#8e8e93;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px;margin-top:1px}
 .lh1-agg .lh1-ac{margin-left:auto;font-size:14.5px;color:#8e8e93;display:flex;align-items:center;gap:1px;flex:none}
-.lh1-friends{display:none}
-.lh1-friends.open{display:block}
-#line-tab-panel .lh1-friends [data-row]{padding:10px 16px!important}
 .lh1-agg .lh1-chev{display:flex;color:#c7c7cc;transition:transform .18s}
 .lh1-agg.open .lh1-chev{transform:rotate(90deg)}
-.lh1-newssec{margin-top:10px}
-.lh1-nhead{font-size:15.5px;font-weight:800;margin:14px 16px 4px;color:#111}
-.lh1-newsrow{display:flex;align-items:center;gap:10px;width:100%;background:none;border:none;cursor:pointer;font-family:inherit;padding:10px 16px;font-size:14.5px;color:#111;text-align:left}
-.lh1-newsrow .lh1-nchev{margin-left:auto;color:#c7c7cc;font-size:19px}
 .lh1-approw{display:flex;align-items:center;gap:12px;padding:11px 2px;cursor:pointer}
 .lh1-appic{width:44px;height:44px;border-radius:12px;background:#f2f2f7;display:flex;align-items:center;justify-content:center;color:#111;flex:none}
 .lh1-approw .lh1-apn{font-size:15.5px;font-weight:600;color:#111}
@@ -38908,7 +38785,6 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 #v-ig.igh1-dmopen .igx-nav button.on:not([data-n="dm"]){background:transparent!important}
 #v258-dmpanel #v258-dmbody{padding-bottom:84px}
 #v258-dmpanel #v258-dmback{display:none!important}
-#v258-dmpanel .v628-search{border-radius:999px!important}
 /* ===== IGHEADER1-E: her profile action buttons stay light gray ===== */
 #v-ig .ig-pbtn{background:#efefef!important;color:#262626!important}
 </style>
@@ -40622,7 +40498,6 @@ window.__exposeWarm=function(){ if(window.__exposeWarmed) return; window.__expos
 
 var POST1_T="【晒します】\n書くかずっと迷いました。でも、私みたいな子が他にもいたら嫌なので書きます。\n\n現役アイドルの井汲大翔、Tinderやってます。\n9/27にマッチして、翌日の夜には会ってました。『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』って言われて、そのまま朝まで一緒でした。\nプロフには『暇つぶしで入れた。気軽に会える人がええな』って書いてあります。本人の言葉です。\n\n証拠のスクショ、全部置いときます。私の発言は消してます。\n『…見たら、消してな』って言われた写真も出します。ごめん、もう消せなかった。\n\n同じようなことされた子いたら、DMください。解放してます。\n#井汲大翔 #拡散希望";
 var POST2_T="【追記】\n『会ってない』って言ってる人へ。会いました。\n9/28の夜、終電がなくなってから呼ばれて、ホテルで朝まで一緒でした。朝の分のチャットも置いときます。\n『…起きたら、ベッドの横に、なおの髪留めがあった』『……返すだけじゃ、終わらせへんけど』——翌朝、本人が送ってきた言葉です。\n\nあと、ホテルで寝てる時の写真も置いときます。隣で寝てたので、起きる前に撮りました。無断で撮ったのは悪いと思ってます。でも『会ってない』って言うなら、これが一番の証拠だと思うので出します。\n\nDMで『私もこの人と会いました』って連絡、もう来てます。私だけじゃなかったみたいです。\n#井汲大翔 #拡散希望";
-var RA_T="プロフの『暇つぶしで入れた。気軽に会える人がええな』、本物なら終わってる。現役アイドルが自分のプロフに書く文じゃない";
 var RB_T="『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』。マッチして2日目の夜にこれ。普通にやばいって";
 var RC_T="髪留めのスクショが一番きつい。『……返すだけじゃ、終わらせへんけど』って、推しの口から出た言葉として、まだ受け止められてない";
 var NOTE2_T="（……『会ってない』って、擁護する声が出てきた。――じゃあ、これも出す）";
@@ -40689,9 +40564,6 @@ el.dataset.mine="1"; addStrip(el, STRIP2);
 el.addEventListener("click",function(){ userTouched=true; openDetail("p2");});
 return el;
 }
-function mkA(){
-return postEl({n:"速報まとめ",h:"@sokuho_mtm",t:RA_T,q:{n:"名無し",h:"@no_name_929",t:POST1_T},m:["💬 96","🔁 2,140","❤️ 5,208"]});
-}
 function mkB(quote){
 if(quote) return postEl({n:"通りすがり",h:"@tori_sugari_x",t:RB_T,q:{n:"名無し",h:"@no_name_929",t:POST2_T},m:["💬 61","🔁 1,507","❤️ 4,930"]});
 return postEl({n:"通りすがり",h:"@tori_sugari_x",t:RB_T,m:["💬 61","🔁 1,507","❤️ 4,930"]});
@@ -40715,13 +40587,6 @@ detail.classList.add("on");
 var sc=document.getElementById("ex3-dscroll"); if(sc) sc.scrollTop=0;
 }
 function closeDetail(){ if(detail) detail.classList.remove("on"); curDetail=null;}
-function liveRep(k){
-if(!curDetail) return;
-var set=REPS[curDetail]||[];
-if(set.indexOf(k)<0) return;
-if(dReps.querySelector("[data-rep='"+k+"']")) return;
-var r=repEl(k); r.dataset.rep=k; dReps.appendChild(r);
-}
 
 function build(){
 var phone=document.querySelector("#phone"); if(!phone) return false;
@@ -40753,7 +40618,6 @@ for(var i=0;i<views.length;i++){ mo.observe(views[i],{attributes:true,attributeF
 return true;
 }
 function hideOv(){ if(ov) ov.classList.remove("on"); closeDetail();}
-window.__expose3Open=function(){ if(build()) ov.classList.add("on");};
 
 function prependFeed(el){ feed.insertBefore(el, feed.firstChild); feed.scrollTop=0;}
 function notePill(text){
@@ -40773,83 +40637,7 @@ setTimeout(function(){ prependFeed(mkPost2()); fired.p2=true;},8000);
 })();
 </script>
 
-<script>
-/* ===== EXPOSE4: the morning after, for the expose ending only (her wish, 2026-12-14).
-EXPOSE1's runExpose tail is patched at exactly one call site: after his last
-LINE ("......genki de na", 9/30 13:42) and before the ending card, it awaits
-window.__expose4Morning(). This layer plays 10/1 (Wed) morning, still anchored
-in his LINE chat: she wakes, checks the phone; the story has become news; his
-official X carries only an office-drafted notice (his own words nowhere);
-his follower count has visibly dropped (the real profile element #v735-fol is
-updated in-memory only, 18.4万 -> 17.9万, no source value is touched); fans are
-split; and a friend who knows nothing brings the expose up as ordinary gossip
-in LINE (real fPush, so it lands in the talk list / unread / notification like
-any friend message). He gets NO new lines - his silence is the point, the
-six lines from yesterday stay last. The ending card, its text and all record
-handling (r4-record-v1 etc.) are EXPOSE1's, unchanged. No new store. ===== */
-(function(){
-if(window.__expose4) return; window.__expose4=true;
-var sleep=function(ms){ return new Promise(function(r){ setTimeout(r,ms);});};
-var NOTE_CSS="align-self:center;margin:5px auto;background:#f2f2f7;color:#6e6e73;font-size:12px;border-radius:12px;padding:7px 11px;max-width:88%;text-align:center;line-height:1.55;font-style:italic";
-function chat(){ return document.getElementById("chat");}
-function scrollChat(){ var c=chat(); if(!c) return; try{ c.scrollTop=99999;}catch(e){} try{ if(c.parentElement) c.parentElement.scrollTop=99999;}catch(e){}}
-function lineNote(text){ var c=chat(); if(!c) return; var d=document.createElement("div"); d.style.cssText=NOTE_CSS; d.textContent=text; c.appendChild(d); scrollChat();}
-function xCard(html){ var c=chat(); if(!c) return; var d=document.createElement("div");
-d.style.cssText="align-self:center;width:92%;background:#fff;border:1px solid #e5e5ea;border-radius:14px;padding:12px 13px;color:#111;margin:5px auto";
-d.innerHTML=html; c.appendChild(d); scrollChat();}
-function xHead(name,handle,when){ return '<div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:50%;background:#d9d9de;display:inline-block;flex:none"></span><span style="font-size:13px"><b>'+name+'</b> <span style="color:#8e8e93">'+handle+(when?' ・ '+when:'')+'</span></span></div>';}
 
-var done=false;
-window.__expose4Morning=async function(){
-if(done) return; done=true;
-/* --- she wakes up --- */
-await sleep(1600);
-try{ addDayChip("10月1日（水）");}catch(e){}
-lineNote("（――翌朝。目が覚めて、真っ先にスマホを手に取った）");
-await sleep(1900);
-lineNote("（彼のLINEは、昨日の六行のまま止まってる。……分かってたのに、開いてしまう）");
-await sleep(2200);
-/* --- it is news now --- */
-try{ push("ニュース速報","#e60012","N","井汲大翔の事務所、本日中に対応を発表へ","SNSの\u201C証拠\u201D投稿から一夜、続報を待つ声",function(){ show("news");});}catch(e){}
-await sleep(2600);
-try{ addNewsRow("assets/crown.jpg","\u201Cマチアプ疑惑\u201Dの井汲大翔、一夜明けても炎上やまず　擁護と失望、ファンの声は割れたまま","10月1日 ・ 朝",null);}catch(e){}
-await sleep(2400);
-/* --- his SNS: only the office's notice, his own words nowhere --- */
-lineNote("（……彼のSNS、見たらあかん。そう思ったのに、指が勝手に動いてた）");
-await sleep(2100);
-xCard(xHead("井汲大翔","@193hiroto","")
-+'<div style="font-size:12.5px;color:#536471;margin-top:7px">128 <span style="color:#8e8e93">フォロー中</span> ・ <b style="color:#111">17.9万</b> <span style="color:#8e8e93">フォロワー</span></div>'
-+'<div style="font-size:12px;color:#8e8e93;margin-top:5px">最新の投稿は、今朝のお知らせだけ</div>');
-try{ window.__expose4FolWatch=setInterval(function(){ var f=document.getElementById("v735-fol"); if(f && f.textContent!=="17.9万") f.textContent="17.9万"; },1000); }catch(e){}
-await sleep(2300);
-xCard(xHead("井汲大翔","@193hiroto","今朝")
-+'<div style="font-size:13.5px;line-height:1.75;margin-top:8px"><br>いつも井汲大翔を応援してくださっている皆さまへ。<br>昨日よりSNS上にて拡散されております件で、ご心配とご迷惑をおかけしておりますことを、深くお詫び申し上げます。<br>事実関係につきましては現在確認中のため、本人は当面の間、一部の活動を見合わせます。詳細が分かり次第、改めてご報告いたします。<br>――所属事務所</div>'
-+'<div style="display:flex;gap:18px;margin-top:9px;font-size:11.5px;color:#8e8e93"><span>💬 2,314</span><span>🔁 11,208</span><span>❤ 8,940</span></div>');
-await sleep(2600);
-lineNote("（本人の言葉は、どこにもなかった。フォロワーは、一晩で五千近く減ってる。IGも、昨日の朝から止まったまま）");
-await sleep(2400);
-/* --- fans, the morning after: believers and the ones who cooled off --- */
-xCard(xHead("大翔くん応援","@hiro_ouen_03","")
-+'<div style="font-size:13.5px;line-height:1.65;margin-top:8px">お知らせ、何回も読み返した。自粛って言葉が重い……。でも本人の言葉は、まだ何も出てない。私は、本人の口から聞くまで待つ</div>');
-await sleep(2500);
-xCard(xHead("通りすがり","@tori_sugari_x","")
-+'<div style="font-size:13.5px;line-height:1.65;margin-top:8px">お知らせ出るの早すぎる。事務所も火消しに必死なんやろな。正直、もう追う気力がない</div>');
-await sleep(2600);
-/* --- a friend who knows nothing, bringing it up as gossip --- */
-try{ if(typeof fPush==="function"){ fPush("yui","ねえねえ、井汲大翔の晒し、見た？ めっちゃバズってる");}}catch(e){}
-await sleep(2900);
-try{ if(typeof fPush==="function"){ fPush("yui","マチアプやってたんやって。お知らせも出たって");}}catch(e){}
-await sleep(2600);
-/* --- her monologue: no way back --- */
-lineNote("（……ゆいは、何も知らん。それでいい。知らんでいい）");
-await sleep(2100);
-lineNote("（謝りたくても、もう連絡はつかん。昨日の六行が、最後やった）");
-await sleep(2100);
-lineNote("（それでも朝は来て、彼の名前は、まだトレンドの一番上にあった）");
-await sleep(1200);
-};
-})();
-</script>
 
 
 <style id="real3b-css">
