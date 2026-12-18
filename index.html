@@ -883,7 +883,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1311</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1312</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -12011,7 +12011,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1311"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1312"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -44662,6 +44662,204 @@ window.__expose5Run=async function(){
  },120);
 })();
 </script>
+<style id="callreal1-css">
+/* ===== CALLREAL1: call screens rebuilt to the real iPhone layout.
+   Presentation only - voices, schedules, subtitles text/timing,
+   the manager chain and every call flow are untouched. ===== */
+/* incoming: real name size + the "携帯電話" label line */
+#v-call #call-inc-name{font-size:30px!important;white-space:nowrap}
+#call-inc-label{font-size:14.5px!important;color:#d5dae4!important;letter-spacing:.05em}
+/* active: name a touch larger, state line is the timer only */
+#v-call #call-act-name{font-size:26px!important;white-space:nowrap}
+#call-state{font-size:14.5px!important;color:#d5dae4!important;letter-spacing:.05em}
+/* subtitles sit on a dark pill so they stay readable over any photo */
+#v-call .call-sub{background:rgba(10,10,15,.52);border-radius:16px;padding:10px 16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center}
+/* the button row becomes a column: 3x2 grid, then the end row.
+   The taller control stack no longer fits under a vertically
+   centred header, so the header group anchors to the top,
+   exactly like the real call screen. */
+#v-call #call-active{justify-content:flex-start;padding-top:58px}
+#phone #call-active .call-btns{flex-direction:column;align-items:center;gap:0}
+#cr-grid{display:grid;grid-template-columns:repeat(3,84px);column-gap:22px;row-gap:15px;justify-content:center}
+#cr-grid.off{display:none}
+.cr-cell{display:flex;flex-direction:column;align-items:center}
+.cr-lab{font-size:11px;color:#dfe5ef;margin-top:6px;line-height:1}
+#cr-grid .cb{width:64px;height:64px;background:rgba(255,255,255,.14)!important;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+#cr-grid .cb:active{filter:brightness(1.5)}
+#cr-endrow{position:relative;width:100%;display:flex;justify-content:center;margin-top:22px}
+#cr-endrow #call-end{width:64px;height:64px;display:flex;align-items:center;justify-content:center}
+#cr-hide{position:absolute;right:16px;top:50%;transform:translateY(-50%);background:none;border:none;color:#fff;font-size:13.5px;font-family:inherit;cursor:pointer;visibility:hidden;padding:8px 4px}
+#cr-hide.on{visibility:visible}
+/* in-call keypad */
+#cr-pad{display:none;width:100%}
+#cr-pad.on{display:block}
+.cr-keys{display:grid;grid-template-columns:repeat(3,84px);column-gap:22px;row-gap:13px;justify-content:center;justify-items:center}
+.cr-key{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.13);border:none;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.cr-key .n{font-size:29px;line-height:1.02}
+.cr-key .l{font-size:8.5px;letter-spacing:.18em;color:#c9cedb;height:10px;margin-top:1px}
+.cr-key:active{background:rgba(255,255,255,.4)}
+#cr-digits{display:none;align-items:center;justify-content:center;gap:8px;min-height:42px;font-size:27px;letter-spacing:.07em;color:#fff;max-width:330px}
+#cr-digits.on{display:flex}
+#cr-del{background:none;border:none;cursor:pointer;padding:6px;display:none;flex:none}
+#cr-del.on{display:block}
+/* keypad open: header shrinks up, subtitle steps aside */
+#v-call.cr-padopen #call-active{justify-content:flex-start;padding-top:54px}
+#v-call.cr-padopen #call-act-img{width:82px;height:82px}
+#v-call.cr-padopen #call-sub{visibility:hidden}
+/* video mode: floating pill control bar, PiP with real shadow */
+#v-call.video-on #call-active .call-btns{display:none!important}
+#v-call.video-on #cr-digits{display:none!important}
+#v-call.video-on #r4-eq{display:none!important}
+#cr-pill{position:absolute;left:50%;transform:translateX(-50%);bottom:max(30px,calc(env(safe-area-inset-bottom) + 12px));z-index:60;display:none;align-items:center;gap:8px;background:rgba(28,28,32,.66);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;padding:9px 10px;box-shadow:0 12px 32px rgba(0,0,0,.42)}
+#cr-pill.on{display:flex}
+.cr-pb{width:54px;height:54px;border-radius:50%;border:none;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.cr-pb.on{background:#fff;color:#111}
+.cr-pb.end{background:#ff3b30;color:#fff}
+#v-call.video-on #call-pip{bottom:126px;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.5)}
+#v-call.video-on #call-sub{bottom:130px!important}
+/* expose ending call: his photo blooms behind it, like the real thing */
+#ex5-call{overflow:hidden}
+#ex5-call::before{content:"";position:absolute;inset:-24px;background:url("assets/ig-avatar.jpg") center/cover;filter:blur(28px) brightness(.5) saturate(1.15);z-index:0}
+#ex5-call>*{position:relative;z-index:1}
+</style>
+<script id="callreal1-js">
+/* ===== CALLREAL1 (companion script): rebuilds the in-call controls
+   into the real iPhone arrangement. It only MOVES the existing
+   buttons (all handlers, voices and flows stay exactly as they
+   were) and adds three presentation-only controls: keypad
+   (with a working dial pad), add and contacts (decorative,
+   like the game's other dummy rows). The v1310 decline fix is
+   not touched: #call-decline and its handler are left alone. ===== */
+(function(){
+ if(window.__callreal1) return; window.__callreal1=true;
+ var $=function(s){ return document.querySelector(s); };
+ var vc=$("#v-call"), act=$("#call-active"), inc=$("#call-incoming");
+ if(!vc||!act) return;
+ var btns=act.querySelector(".call-btns"); if(!btns) return;
+ var mute=$("#call-mute"), spk=$("#call-spk"), endBtn=$("#call-end");
+ var vb=null;
+ btns.querySelectorAll(".cb").forEach(function(b){ if(!b.id) vb=b; });
+ if(vb) vb.id="cr-video";
+
+ function cell(btn,label){
+   var d=document.createElement("div"); d.className="cr-cell"; d.appendChild(btn);
+   var l=document.createElement("div"); l.className="cr-lab"; l.textContent=label; d.appendChild(l);
+   return d;
+ }
+ function lineIcon(inner,size){
+   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';
+ }
+ var ICO_KEYPAD=(function(){ var c=""; [5,12,19].forEach(function(y){ [5,12,19].forEach(function(x){ c+='<circle cx="'+x+'" cy="'+y+'" r="2.3" fill="#fff"/>'; }); }); return '<svg width="26" height="26" viewBox="0 0 24 24">'+c+'</svg>'; })();
+ var ICO_ADD=lineIcon('<path d="M12 5v14M5 12h14"/>',26);
+ var ICO_CONTACT='<svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 20.4c.8-4 4.3-6.2 8.5-6.2s7.7 2.2 8.5 6.2"/></svg>';
+ function newBtn(id,icon){
+   var b=document.createElement("button"); b.type="button"; b.className="cb cr-new"; b.id=id; b.innerHTML=icon; return b;
+ }
+
+ /* ---- 3x2 grid ---- */
+ var grid=document.createElement("div"); grid.id="cr-grid";
+ if(mute) grid.appendChild(cell(mute,"ミュート"));
+ var keyBtn=newBtn("cr-keypad",ICO_KEYPAD); grid.appendChild(cell(keyBtn,"キーパッド"));
+ if(spk) grid.appendChild(cell(spk,"スピーカー"));
+ var addBtn=newBtn("cr-add",ICO_ADD); grid.appendChild(cell(addBtn,"追加"));
+ if(vb) grid.appendChild(cell(vb,"FaceTime"));
+ var conBtn=newBtn("cr-contacts",ICO_CONTACT); grid.appendChild(cell(conBtn,"連絡先"));
+
+ /* ---- keypad panel ---- */
+ var pad=document.createElement("div"); pad.id="cr-pad";
+ var keys=document.createElement("div"); keys.className="cr-keys";
+ var KEYS=[["1",""],["2","ABC"],["3","DEF"],["4","GHI"],["5","JKL"],["6","MNO"],["7","PQRS"],["8","TUV"],["9","WXYZ"],["*",""],["0","+"],["#",""]];
+ KEYS.forEach(function(k){
+   var b=document.createElement("button"); b.type="button"; b.className="cr-key"; b.dataset.k=k[0];
+   b.innerHTML='<span class="n">'+k[0]+'</span><span class="l">'+k[1]+'</span>';
+   b.addEventListener("click",function(){ if(digits.length<32){ digits+=k[0]; paintDigits(); } });
+   keys.appendChild(b);
+ });
+ pad.appendChild(keys);
+
+ /* ---- digits display (sits where the subtitle was, above the pad) ---- */
+ var digits="";
+ var dig=document.createElement("div"); dig.id="cr-digits";
+ var digTx=document.createElement("span"); digTx.id="cr-digits-tx";
+ var del=document.createElement("button"); del.type="button"; del.id="cr-del"; del.setAttribute("aria-label","削除");
+ del.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5H20a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9.5L3 12Z"/><path d="M12.5 9.5l5 5M17.5 9.5l-5 5"/></svg>';
+ del.addEventListener("click",function(){ digits=digits.slice(0,-1); paintDigits(); });
+ dig.appendChild(digTx); dig.appendChild(del);
+ function paintDigits(){ digTx.textContent=digits; del.classList.toggle("on",digits.length>0); }
+ var sub=$("#call-sub");
+ if(sub) act.insertBefore(dig,sub); else act.appendChild(dig);
+
+ /* ---- end row (end button centred, Hide at the right edge) ---- */
+ var endrow=document.createElement("div"); endrow.id="cr-endrow";
+ if(endBtn) endrow.appendChild(endBtn);
+ var hide=document.createElement("button"); hide.type="button"; hide.id="cr-hide"; hide.textContent="キーパッドを隠す";
+ endrow.appendChild(hide);
+
+ btns.appendChild(grid); btns.appendChild(pad); btns.appendChild(endrow);
+
+ function openPad(){ grid.classList.add("off"); pad.classList.add("on"); dig.classList.add("on"); hide.classList.add("on"); vc.classList.add("cr-padopen"); }
+ function closePad(){ grid.classList.remove("off"); pad.classList.remove("on"); dig.classList.remove("on"); hide.classList.remove("on"); vc.classList.remove("cr-padopen"); }
+ keyBtn.addEventListener("click",openPad);
+ hide.addEventListener("click",closePad);
+ addBtn.addEventListener("click",function(){ if(window.toast) toast("通話の追加はできないよ"); });
+ conBtn.addEventListener("click",function(){ if(window.toast) toast("連絡先は開けないよ"); });
+
+ /* ---- video mode: floating pill bar proxying the real buttons ---- */
+ function curIcon(inner,size){
+   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';
+ }
+ var ICO_P_MIC=curIcon('<path d="M9 5a3 3 0 0 1 6 0v5.5"/><path d="M5.5 11.5a6.5 6.5 0 0 0 11.6 3.4M12 18v3"/><path d="M4 4l16 16"/>',24);
+ var ICO_P_SPK='<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 9.5v5h3.4L12 18.7V5.3L7.4 9.5H4Z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+ var ICO_P_VID=curIcon('<rect x="2.8" y="6.5" width="12.5" height="11" rx="2.5"/><path d="M15.3 10.8 21 7.5v9l-5.7-3.3"/><path d="M3 3l18 18"/>',24);
+ var ICO_P_END='<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(135deg)"><path d="M5 4h4l1.5 4.5L8 10.5a12 12 0 0 0 5.5 5.5l2-2.5L20 15v4a1.8 1.8 0 0 1-2 1.8C10.5 20 4 13.5 3.2 6A1.8 1.8 0 0 1 5 4Z"/></svg>';
+ var pill=document.createElement("div"); pill.id="cr-pill";
+ function pbtn(cls,icon){ var b=document.createElement("button"); b.type="button"; b.className="cr-pb "+cls; b.innerHTML=icon; return b; }
+ var pMute=pbtn("mute",ICO_P_MIC), pSpk=pbtn("spk",ICO_P_SPK), pVid=pbtn("vid",ICO_P_VID), pEnd=pbtn("end",ICO_P_END);
+ pill.appendChild(pMute); pill.appendChild(pSpk); pill.appendChild(pVid); pill.appendChild(pEnd);
+ vc.appendChild(pill);
+ function syncPill(){
+   if(mute) pMute.classList.toggle("on",mute.classList.contains("on"));
+   if(spk) pSpk.classList.toggle("on",spk.classList.contains("on"));
+ }
+ pMute.addEventListener("click",function(){ if(mute) mute.click(); syncPill(); });
+ pSpk.addEventListener("click",function(){ if(spk) spk.click(); syncPill(); });
+ pVid.addEventListener("click",function(){ if(vb) vb.click(); });
+ pEnd.addEventListener("click",function(){ if(endBtn) endBtn.click(); });
+
+ /* ---- incoming: carrier label + real aux labels; state line = timer only ---- */
+ function setBtnText(b,t){
+   if(!b) return;
+   for(var i=0;i<b.childNodes.length;i++){ var n=b.childNodes[i];
+     if(n.nodeType===3&&n.nodeValue.trim()){ if(n.nodeValue!==t) n.nodeValue=t; return; } }
+ }
+ function fixIncoming(){
+   if(inc&&!inc.dataset.crLabel){
+     var divs=inc.querySelectorAll("div");
+     for(var i=0;i<divs.length;i++){
+       if(divs[i].children.length===0&&divs[i].textContent.indexOf("着信中")>=0){
+         divs[i].id="call-inc-label"; divs[i].textContent="携帯電話"; inc.dataset.crLabel="1"; break;
+       }
+     }
+   }
+   setBtnText($("#v476-remind"),"後で通知");
+   setBtnText($("#v476-msg"),"メッセージを送信");
+ }
+ fixIncoming();
+ var fixIv=setInterval(fixIncoming,900); setTimeout(function(){ clearInterval(fixIv); },20000);
+ var cst=$("#call-state");
+ if(cst){ for(var i=0;i<cst.childNodes.length;i++){ var n=cst.childNodes[i];
+   if(n.nodeType===3&&n.nodeValue.indexOf("通話中")>=0){ n.nodeValue=""; break; } } }
+
+ /* ---- keep the pill in sync; reset the pad when the call UI closes ---- */
+ setInterval(function(){
+   var actVis=vc.classList.contains("on")&&act.style.display==="flex";
+   pill.classList.toggle("on",!!(actVis&&vc.classList.contains("video-on")));
+   if(actVis&&vc.classList.contains("video-on")) syncPill();
+   if(!actVis){ if(pad.classList.contains("on")) closePad(); if(digits){ digits=""; paintDigits(); } }
+ },450);
+})();
+</script>
+
 </body>
 
 
