@@ -884,7 +884,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1306</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1307</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -972,9 +972,9 @@ function toast(html){const bx=$("#toastbox"); if(bx) bx.innerHTML=""; const t=do
 function setBadge(k,n){const b=$("#bd-"+k); if(!b)return; if(n>0){b.textContent=n>99?"99+":n;b.classList.add("on")}else b.classList.remove("on")}
 function bump(k){ if(k==="line"){ if(window.__line1RenderUn){ window.__line1RenderUn(); } else { state.lineUnread++; if(!$("#v-line").classList.contains("on")) setBadge("line",state.lineUnread); } }
 if(k==="x"){state.xMen++; $("#x-men-n").textContent="("+state.xMen+")"; const tb=$("#x-men-empty"); if(tb) tb.style.display="none"; if(!$("#v-x").classList.contains("on")) setBadge("x",state.xMen);}
-if(k==="ig"){ if(!$("#v-ig").classList.contains("on")) setBadge("ig",1);}
+if(k==="ig"){ state.igUnread=(state.igUnread||0)+1; if(!$("#v-ig").classList.contains("on")) setBadge("ig",state.igUnread);}
 if(k==="news"){state.news++; if(!$("#v-news").classList.contains("on")) setBadge("news",state.news);}}
-function clearBadge(k){setBadge(k,0); if(k==="line"){state.lineUnread=0;$("#line-unread").style.display="none"} if(k==="news"){state.news=0} if(k==="x"){state.xMen=0; const _mn=$("#x-men-n"); if(_mn) _mn.textContent="";}}
+function clearBadge(k){setBadge(k,0); if(k==="line"){state.lineUnread=0;$("#line-unread").style.display="none"} if(k==="news"){state.news=0} if(k==="ig"){state.igUnread=0} if(k==="x"){state.xMen=0; const _mn=$("#x-men-n"); if(_mn) _mn.textContent="";}}
 /* push */
 let pushCb=null;
 function pop(){ if(state.mute){ try{ if(navigator.vibrate) vib(12); }catch(e){} return; } try{ if(navigator.vibrate) vib(25); if(!window._ac) window._ac=new (window.AudioContext||window.webkitAudioContext)(); const ac=window._ac; if(ac.state==="suspended") ac.resume(); const o=ac.createOscillator(),g=ac.createGain(); o.type="sine"; o.frequency.value=920; g.gain.setValueAtTime(0.05,ac.currentTime); g.gain.exponentialRampToValueAtTime(0.001,ac.currentTime+0.16); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime+0.18);}catch(e){} }
@@ -12016,7 +12016,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1306"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1307"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -44605,6 +44605,121 @@ window.__expose5Run=async function(){
   overscroll-behavior:contain}
 </style>
 
+
+<script id="ovh3-js">
+/* ===== OVERHAUL3: mechanism depth (IG badge counting / his-live start push /
+   Spotlight content search). No story, visual or gesture changes. ===== */
+(function(){
+ if(window.__ovh3) return; window.__ovh3=true;
+
+ /* ---- (2) his IG live: one start-of-broadcast push per session ----
+    Fires only while the player is idling on the home screen, the lock
+    screen is off and no other banner is up, so it never lands mid-scene.
+    The callback's show("hisig") lets NOTI4 classify the history entry's
+    destination as {v:"hisig"} automatically. Session-flag only: no new
+    persistent store, nothing to register in REWIND1. */
+ var livePushed=false;
+ setInterval(function(){
+   if(livePushed) return;
+   try{
+     if(typeof state==="undefined"||!state) return;
+     if(state.phase!=="prologue"||(state.chapter||0)<2) return;
+     /* the plain unlock flow shows home via display without the .on
+        class, so visibility is judged by computed display, not class */
+     var home=document.querySelector("#v-home");
+     if(!home||getComputedStyle(home).display==="none") return;
+     var lk=document.querySelector("#v-lock");
+     if(lk&&(lk.classList.contains("on")||getComputedStyle(lk).display!=="none")) return;
+     var pb=document.querySelector("#push");
+     if(pb&&pb.classList.contains("in")) return;
+     livePushed=true;
+     push("Instagram","linear-gradient(45deg,#fa7e1e,#d62976,#962fbf)","🔴",
+       "ひろとがライブ配信を開始",
+       "193.hiroto_jixiang がライブ配信中 —— タップで見る",
+       function(){ show("hisig"); });
+   }catch(e){}
+ },1600);
+
+ /* ---- (3) Spotlight: content search (X posts / news / IG captions) ----
+    v973 renders app hits into #v973-list and wipes it on every render;
+    this layer appends a content section after each render. Sources are
+    the live DOM, so nothing from later story phases can leak into
+    results before it exists on screen somewhere. His IG is included
+    only once the story has reached him (chapter>=2 / started / scandal),
+    mirroring the IG search panel's lock. */
+ var sheet=document.querySelector("#v973-sheet");
+ var q=document.querySelector("#v973-q");
+ var list=document.querySelector("#v973-list");
+ if(sheet&&q&&list){
+   q.placeholder="アプリ・コンテンツを検索";
+   function esc(s){ return (s||"").replace(/\s+/g," ").trim(); }
+   function collect(query){
+     var hits=[], seen={};
+     function add(app,view,text){
+       text=esc(text); if(!text) return;
+       if(text.toLowerCase().indexOf(query)<0) return;
+       var key=view+"|"+text.slice(0,60); if(seen[key]) return; seen[key]=1;
+       hits.push({app:app,view:view,text:text});
+     }
+     document.querySelectorAll("#x-pane-tl .post").forEach(function(p){
+       var nm=p.querySelector(".nm"), tx=p.querySelector(".tx");
+       add("X","x",(nm?nm.textContent+" ":"")+(tx?tx.textContent:""));
+     });
+     document.querySelectorAll("#news-list .newsrow").forEach(function(r){
+       var h=r.querySelector(".h"); add("ニュース","news",h?h.textContent:r.textContent);
+     });
+     /* NOTE: her profile posts all carry inline display:none until a
+        grid cell is tapped (tab-state artifact, not a story lock), so
+        unlike the IG search panel no visibility skip is applied here;
+        the story gate below is what keeps his posts out early. */
+     document.querySelectorAll("#v-ig .ig-post").forEach(function(p){
+       var cap=p.querySelector(".cap"); add("Instagram","ig",cap?cap.textContent:"");
+     });
+     try{
+       if(typeof state!=="undefined"&&state&&((state.chapter||0)>=2||state.started||state.phase==="scandal")){
+         document.querySelectorAll("#v-hisig .ig-post").forEach(function(p){
+           var cap=p.querySelector(".cap"); add("ひろとの垢","hisig",cap?cap.textContent:"");
+         });
+       }
+     }catch(e){}
+     return hits.slice(0,8);
+   }
+   function renderContent(){
+     var query=(q.value||"").trim().toLowerCase();
+     var cur=list.querySelector(".ovh3-sec");
+     if(!query){ if(cur) cur.remove(); return; }
+     if(sheet.style.display!=="flex") return;
+     if(cur&&cur.dataset.q===query) return;
+     if(cur) cur.remove();
+     var hits=collect(query); if(!hits.length) return;
+     var sec=document.createElement("div"); sec.className="ovh3-sec"; sec.dataset.q=query;
+     sec.style.cssText="display:flex;flex-direction:column;gap:2px;margin-top:10px";
+     var hd=document.createElement("div");
+     hd.style.cssText="color:rgba(255,255,255,.85);font-size:12px;font-weight:800;padding:2px 4px 4px";
+     hd.textContent="コンテンツ";
+     sec.appendChild(hd);
+     hits.forEach(function(h){
+       var b=document.createElement("button"); b.type="button";
+       b.style.cssText="text-align:left;background:rgba(255,255,255,.92);border:none;border-radius:12px;padding:11px 14px;cursor:pointer;font-family:inherit;color:#111;display:flex;gap:9px;align-items:flex-start";
+       var chip=document.createElement("span");
+       chip.style.cssText="flex:none;font-size:10.5px;font-weight:800;background:#111;color:#fff;border-radius:999px;padding:2px 8px;margin-top:1px";
+       chip.textContent=h.app;
+       var tx=document.createElement("span");
+       tx.style.cssText="font-size:13.5px;line-height:1.5;min-width:0";
+       tx.textContent=h.text.length>72?h.text.slice(0,72)+"…":h.text;
+       b.appendChild(chip); b.appendChild(tx);
+       b.addEventListener("click",function(){ sheet.style.display="none"; show(h.view); });
+       sec.appendChild(b);
+     });
+     list.appendChild(sec);
+   }
+   var pending=false;
+   function schedule(){ if(pending) return; pending=true; setTimeout(function(){ pending=false; renderContent(); },60); }
+   q.addEventListener("input",schedule);
+   new MutationObserver(schedule).observe(list,{childList:true});
+ }
+})();
+</script>
 </body>
 
 
