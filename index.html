@@ -883,7 +883,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1315</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1316</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1719,7 +1719,7 @@ async function startAct2(kind){ if(state._act2) return; state._act2=true; state.
    askChoices("なおの返信を選んで",[
     {label:"後悔、してない？",fn:async()=>{ await himMsg("してへん。……してたら、あんな投稿せえへん"); await himMsg("なおは、後悔してへん？"); await himVoice("assets/vt-morning.mp3","0:07"); await himMsg("…ふたりなら、なんとかなる気がするねん"); doneT(); }},
     {label:"事務所、大丈夫なん？",fn:async()=>{ await himMsg("…朝から、電話鳴りっぱなしやで"); await himMsg("でも、自分の言葉で伝えたから。もう、嘘つかんでええねん"); await himMsg("嘘つかんでええ、って……こんなに楽なんやな"); await himVoice("assets/nv-s5.mp3","0:05"); doneT(); }},
-    {label:"今日だけ、普通の恋人みたいにしよ",fn:async()=>{ await himMsg("…ええな、それ"); await himMsg("昼、カフェオレ買ってくわ。……なおの分も、な"); await himMsg("今日は、なんでもない一日にしよ"); await himMsg("…夜は、もう少し一緒におりたいけどな"); await himMsg("普通の恋人、って言うたけどな"); await himMsg("俺、最初から普通にできてへん気がするわ"); doneT(); }}]); return; } await himMsg("…起きたか？",600); await himMsg(kind==="open"?"投稿、今さっき出したわ":"投稿、もう見た？"); await himMsg("出す前に、下書きフォルダを見返しててん"); await himMsg("昨夜、消したつもりの一文が、残っててん"); await himMsg("『お相手の子は、何も悪くない』ってやつ"); await himMsg("……結局、投稿には入れられへんかったけどな");
+    {label:"今日だけ、普通の恋人みたいにしよ",fn:async()=>{ await himMsg("…ええな、それ"); await himMsg("昼、カフェオレ買ってくわ。……なおの分も、な"); await himVoice("assets/nv-e6.mp3","0:05"); await himMsg("今日は、なんでもない一日にしよ"); await himMsg("…夜は、もう少し一緒におりたいけどな"); await himMsg("普通の恋人、って言うたけどな"); await himMsg("俺、最初から普通にできてへん気がするわ"); doneT(); }}]); return; } await himMsg("…起きたか？",600); await himMsg(kind==="open"?"投稿、今さっき出したわ":"投稿、もう見た？"); await himMsg("出す前に、下書きフォルダを見返しててん"); await himMsg("昨夜、消したつもりの一文が、残っててん"); await himMsg("『お相手の子は、何も悪くない』ってやつ"); await himMsg("……結局、投稿には入れられへんかったけどな");
    await himPhoto("assets/maron-nose.jpg"); await himMsg("マロンの顔、朝いちで撮ったわ"); await himMsg("…この顔見て、ちょっと息ついてな");
    toast("💭 <b>（息つく、どころやなかった。昨夜消した一文のことを、朝いちばんに話してくれる距離に、もうおるんや、私ら）</b>");
    const done191=()=>{ state._act2MorningDone=true; toast("💬 ここからはLINEで<b>自由に送れる</b>よ。下の入力欄からどうぞ"); };
@@ -11933,7 +11933,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1315"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1316"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -38992,7 +38992,8 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   "assets/nv-e2.mp3":"……元気にしてるってことにしよ",
   "assets/nv-e3.mp3":"次の日曜までは、何も言わずに待ってみるわ",
   "assets/nv-e4.mp3":"歌うのは、続けるから",
-  "assets/nv-e5.mp3":"……ほんまに、ありがとう。な"
+  "assets/nv-e5.mp3":"……ほんまに、ありがとう。な",
+  "assets/nv-e6.mp3":"昼、カフェオレ買ってくわ。……なおの分も、な"
  };
  var CSS="align-self:flex-start;margin:-2px 0 10px 44px;font-size:12.5px;font-weight:600;color:#14213d;background:rgba(255,255,255,.95);padding:6px 11px;border-radius:4px 12px 12px 12px;max-width:76%;line-height:1.65;box-shadow:0 1px 3px rgba(20,40,80,.20)";
  var CSS_T="align-self:flex-start;margin:-2px 0 10px 2px;font-size:12.5px;font-weight:600;color:#14213d;background:rgba(255,255,255,.95);padding:6px 11px;border-radius:4px 12px 12px 12px;max-width:76%;line-height:1.65;box-shadow:0 1px 3px rgba(20,40,80,.20)";
