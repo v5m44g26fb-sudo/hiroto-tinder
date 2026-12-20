@@ -883,7 +883,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1314</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1315</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -1307,11 +1307,11 @@ wait:{h:"エンディング：静かに待つ",t:"二人は表向き、静かに
 away:{h:"エンディング：連絡を絶つ",t:"『少しだけ』のつもりだった距離は、そのまま戻らなかった。日曜の夜、なおはトーク履歴を開いた。新しいメッセージは、なかった。スクロールする指が、最後のやり取りのところで止まった。『次の日曜まで待つ』と言った彼の言葉は、ちゃんと守られていた。その代わり、なおは写真フォルダを開いた。数日分の写真のうち、一枚だけを残して、あとは別のフォルダへ移した。消すのとは、違う。——物語は、ここで一区切り。",news:"続報なし　二人の行方は——"},
 half:{h:"エンディング：半年後、遠くのステージ",t:"『遠くから、見守る』——なおが選んだのは、終わらせない終わり方だった。連絡は、もうしない。半年は、思っていたより長かった。それでも、彼の歌う場所へは、ファンとして行く。一般発売の日、仕事の休憩中、震える手で取ったチケット。席は、後方のほうだった。それで、よかった。チケットは、財布の一ばん内側のポケットに入れた。",news:"半年後——彼はステージに立ち続けている"}}[kind];
 state.ending=kind;
-if(kind==="open"){ await himMsg("うん。……嘘つくほうが、しんどいわ"); await himMsg("事務所の文面な、さっき見せてもろた"); await himMsg("あれは、俺の言葉ちゃう"); await himMsg("短くてもええから、自分の名前で出すわ"); }
-else if(kind==="wait"){ await himMsg("うん、静かにしよ。……今は、な"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("コーラの写真、載せたらな"); await himMsg("……元気にしてるってことにしよ"); await himMsg("毎日飲むし、怪しまれへんやろ"); }
-else if(kind==="away"){ await himMsg("……わかった。もう、連絡はせえへん"); await himMsg("せめて、これだけ言わせて"); await himMsg("次の日曜までは、何も言わずに待ってみるわ"); await himMsg("それ以上は、約束できへんけど"); }
-else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席のどこにおっても、来てくれたんは分かる気がする"); await himMsg("歌うのは、続けるから"); }
-await himMsg("……ほんまに、ありがとう。な");
+if(kind==="open"){ await himMsg("うん。……嘘つくほうが、しんどいわ"); await himMsg("事務所の文面な、さっき見せてもろた"); await himMsg("あれは、俺の言葉ちゃう"); await himMsg("短くてもええから、自分の名前で出すわ"); await himVoice("assets/nv-e1.mp3","0:04"); }
+else if(kind==="wait"){ await himMsg("うん、静かにしよ。……今は、な"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("コーラの写真、載せたらな"); await himMsg("……元気にしてるってことにしよ"); await himVoice("assets/nv-e2.mp3","0:03"); await himMsg("毎日飲むし、怪しまれへんやろ"); }
+else if(kind==="away"){ await himMsg("……わかった。もう、連絡はせえへん"); await himMsg("せめて、これだけ言わせて"); await himMsg("次の日曜までは、何も言わずに待ってみるわ"); await himVoice("assets/nv-e3.mp3","0:04"); await himMsg("それ以上は、約束できへんけど"); }
+else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席のどこにおっても、来てくれたんは分かる気がする"); await himMsg("歌うのは、続けるから"); await himVoice("assets/nv-e4.mp3","0:02"); }
+await himMsg("……ほんまに、ありがとう。な"); await himVoice("assets/nv-e5.mp3","0:04");
 await showPOV(3); const main=$("#v-home"); setHeat(kind==="open"?88:kind==="wait"?45:kind==="half"?55:60);
 addNewsRow("assets/stage.jpg",box.news,"続報 ・ たった今",null);
 push("ニュース速報","#e60012","N",box.news,"タップで結末を確認",()=>{ show("home"); showEnding(box);});
@@ -11933,7 +11933,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1314"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1315"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -38987,7 +38987,12 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   "assets/nv-a2.mp3":"言い直すわ。彼氏やから、気になるねん",
   "assets/nv-a4.mp3":"待つ間も、俺はここにおるで。……そこは、変わらん",
   "assets/nv-s8.mp3":"けど、ほんまのところは、変えへんで。……変えられへん",
-  "assets/nv-b3.mp3":"…なぁ、写真、送って"
+  "assets/nv-b3.mp3":"…なぁ、写真、送って",
+  "assets/nv-e1.mp3":"短くてもええから、自分の名前で出すわ",
+  "assets/nv-e2.mp3":"……元気にしてるってことにしよ",
+  "assets/nv-e3.mp3":"次の日曜までは、何も言わずに待ってみるわ",
+  "assets/nv-e4.mp3":"歌うのは、続けるから",
+  "assets/nv-e5.mp3":"……ほんまに、ありがとう。な"
  };
  var CSS="align-self:flex-start;margin:-2px 0 10px 44px;font-size:12.5px;font-weight:600;color:#14213d;background:rgba(255,255,255,.95);padding:6px 11px;border-radius:4px 12px 12px 12px;max-width:76%;line-height:1.65;box-shadow:0 1px 3px rgba(20,40,80,.20)";
  var CSS_T="align-self:flex-start;margin:-2px 0 10px 2px;font-size:12.5px;font-weight:600;color:#14213d;background:rgba(255,255,255,.95);padding:6px 11px;border-radius:4px 12px 12px 12px;max-width:76%;line-height:1.65;box-shadow:0 1px 3px rgba(20,40,80,.20)";
