@@ -883,7 +883,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1320</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1321</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11943,7 +11943,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1320"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1321"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -33691,8 +33691,24 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(ham) head.insertBefore(b,ham); else head.appendChild(b);
  }
  /* ---- C4: phone favorites / voicemail tabs ---- */
- var FAV_HTML='<div style="font-size:34px;font-weight:800;margin-bottom:8px">お気に入り</div><div style="color:#8a8a8e;font-size:14px;padding:26px 0;text-align:center">お気に入りなし</div>';
- var VM_HTML='<div style="font-size:34px;font-weight:800;margin-bottom:8px">留守番電話</div><div style="color:#8a8a8e;font-size:14px;padding:26px 0;text-align:center">留守番電話なし</div>';
+ /* v1321: favorites / voicemail are seeded instead of empty - Hiroto in
+    favorites (row tap routes to his LINE talk, the v453/v460 pattern),
+    and one voicemail from him, playable from assets/vt-vmail2.mp3 (the
+    same voicemail asset v117 delivers in chat; its transcript is the
+    line that asset speaks). Playback is wired in the v1321 layer. */
+ var FAV_HTML='<div style="font-size:34px;font-weight:800;margin-bottom:8px">お気に入り</div>'
+  +'<div class="tel-row" data-v1321-fav="1"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="">'
+  +'<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15.5px">ひろと</div><div style="font-size:12.5px;color:#8a8a8e">携帯電話</div></div>'
+  +'<span style="color:#007aff;display:flex"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5.2 3.8h3.4l1.7 4.3-2.3 1.7a12.5 12.5 0 0 0 6.2 6.2l1.7-2.3 4.3 1.7v3.4a2 2 0 0 1-2.1 2A17.5 17.5 0 0 1 3.2 5.9a2 2 0 0 1 2-2.1z"/></svg></span></div>';
+ var VM_HTML='<div style="font-size:34px;font-weight:800;margin-bottom:8px">留守番電話</div>'
+  +'<div style="border-bottom:1px solid #eee;padding:4px 0 13px">'
+  +'<div style="display:flex;align-items:center;gap:11px"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none">'
+  +'<div style="flex:1;min-width:0"><div style="font-weight:700;font-size:15.5px">ひろと</div><div style="font-size:12.5px;color:#8a8a8e">携帯電話 ・ 0:07</div></div>'
+  +'<button type="button" data-v1321-vmplay="1" aria-label="留守電を再生" style="width:40px;height:40px;border-radius:50%;border:none;background:#007aff;color:#fff;font-size:14px;cursor:pointer;flex:none;font-family:inherit">▶</button></div>'
+  +'<div id="v1321-vmbar" style="height:3px;background:#e5e5ea;border-radius:2px;margin:11px 0 9px;display:none"><span style="display:block;height:100%;width:0;background:#007aff;border-radius:2px"></span></div>'
+  +'<div style="font-size:11px;color:#8a8a8e;margin-bottom:3px">文字起こし</div>'
+  +'<div style="font-size:13.5px;line-height:1.7;color:#3a3a3c">寝る前に聞いて。……おやすみ、言いたかっただけ</div>'
+  +'</div>';
  var telCur=null;
  function setupTel(){
   var tabs=$("#v453-tabs"); if(!tabs) return;
@@ -38412,7 +38428,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   if(k==="home") setActive("home");
   else if(k==="talk") setActive("talk");
   else if(k==="news"){ setActive("news"); var p=$("#line-tab-panel"); if(p) p.style.display="none"; }
-  else if(k==="shop"){ toast("ショッピングは物語の中だけ"); }
+  else if(k==="shop"){ setActive("shop"); if(typeof window.__v1320shop==="function") window.__v1320shop(); else toast("ショッピングは物語の中だけ"); }
   else if(k==="app"){ setActive("app"); openAppPage(); }
  },true);
  function proxyClick(kind){
@@ -44972,6 +44988,7 @@ window.__expose5Run=async function(){
   if(lk) lk.addEventListener("click",function(){ var on=lk.dataset.on==="1"; lk.dataset.on=on?"":"1"; var ic=panel.querySelector("#v1320-like-ic"); if(ic) ic.textContent=on?"🤍":"❤️"; });
  }
  var PAGES={"スタンプ":stampPage,"着せかえ":themePage,"ギフト":giftPage,"ショッピング":shopPage,"クーポン":couponPage,"VOOM":voomListPage};
+ window.__v1320shop=shopPage; /* v1321: the LINE bottom tab bar's shop tab calls this */
  document.addEventListener("click",function(e){
   var t=e.target; if(!t||!t.closest) return;
   var lv=t.closest(".tk-live");
@@ -44984,6 +45001,351 @@ window.__expose5Run=async function(){
   var rec=t.closest(".v899-rec");
   if(rec){ if(rec.dataset.name==="人気スタンプ特集"){ e.stopPropagation(); e.preventDefault(); stampPage(); } else if(rec.dataset.name==="新作きせかえ"){ e.stopPropagation(); e.preventDefault(); themePage(); } }
  },true);
+})();
+</script>
+
+<script>
+/* ===== v1321: five audit leftovers gain real faces (nao approved all).
+   1) The X account drawer's seven dummy rows (v738) stop toasting:
+      subscriptions / communities / spaces / creator studio / help
+      open real-X style panes inside #x-scroll (the v739 pane pattern),
+      calls opens the existing phone app (the home icon route v453
+      guards), and Grok Bot presses the bottom nav's real Grok slot.
+   2) The Grok pane answers: send / chips / Enter return story-aware
+      replies from an in-world keyword table (his posts, the fan
+      meeting, the scandal state, today's trends scraped from the
+      trend pane). No external API; the v258 grokOff toast is
+      intercepted on capture, and LEFT1's chip gating is untouched.
+   3) The Tinder deck's category pills (v275) stop toasting: Double
+      Date / astrology / sports open a featured-deck sheet built from
+      the existing candidate data - which, since v186 deleted every
+      dummy by nao's decision, is Hiroto's card alone, framed per
+      category. No people, tags, numbers or gates are added or
+      changed; おすすめ closes the sheet. The music pill is out of
+      scope and keeps its toast.
+   4) (in the lh1 layer) the LINE bottom shop tab now calls the
+      v1320 shopPage through window.__v1320shop instead of toasting.
+   5) (in the UI4 layer) phone favorites / voicemail are seeded -
+      Hiroto in favorites, one playable voicemail (vt-vmail2) with
+      its transcript; the playback and favorite-row routing are
+      wired here. Save keys, story numbers and his profile text are
+      untouched throughout. ===== */
+(function(){
+ if(window.__v1321) return; window.__v1321=true;
+ var $=function(q,r){ return (r||document).querySelector(q); };
+ var $$=function(q,r){ return Array.prototype.slice.call((r||document).querySelectorAll(q)); };
+ function toast_(h){ try{ if(typeof toast==="function") toast(h); }catch(e){} }
+ function st(){ try{ return (typeof state!=="undefined"&&state)?state:{}; }catch(e){ return {}; } }
+
+ /* ================= 1) X drawer destinations ================= */
+ function closeDrawer(){ var dr=$("#v738-drawer"); if(dr) dr.classList.remove("on"); }
+ var XPANES=["tl","trend","mention","me","search","fol","bmk","mefol","lists","subprof","hisprof","subfol","hisfollist","msg","tlsub"];
+ function hideXPanes(){
+  XPANES.forEach(function(k){ var p=$("#x-pane-"+k); if(p) p.style.display="none"; });
+  var th=$("#x-thread"); if(th) th.style.display="none";
+  var det=$("#x-detail"); if(det) det.style.display="none";
+ }
+ var dpane=null;
+ function dpHead(title,sub){
+  return '<div style="display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(255,255,255,.94);position:sticky;top:0;z-index:5;border-bottom:1px solid #eff3f4">'
+   +'<button type="button" id="v1321-dback" style="background:none;border:none;font-size:20px;cursor:pointer;padding:2px 4px;color:#0f1419">‹</button>'
+   +'<span><b style="font-size:16px;color:#0f1419">'+title+'</b>'+(sub?'<span style="display:block;color:#536471;font-size:12px">'+sub+'</span>':"")+'</span></div>';
+ }
+ function folCount(){
+  var el=$("#x-fol-n"); var n=el?parseInt((el.textContent||"").replace(/[^0-9]/g,""),10):NaN;
+  return isNaN(n)?189:n;
+ }
+ var DP_BODY={
+  subsc:function(){
+   return dpHead("サブスクリプション","@nao_0324")
+   +'<div style="padding:16px">'
+   +'<div style="border:1px solid #e6ecf0;border-radius:16px;padding:15px 16px"><div style="font-size:12px;color:#536471;font-weight:700">現在のプラン</div>'
+   +'<div style="font-size:18px;font-weight:900;margin-top:3px">無料プラン</div>'
+   +'<div style="font-size:13px;color:#536471;margin-top:4px;line-height:1.6">サブスクリプションはありません。課金中の項目はここに表示されます。</div></div>'
+   +'<div style="border-radius:16px;padding:16px;margin-top:12px;background:linear-gradient(135deg,#1d9bf0,#794bc4);color:#fff"><div style="font-size:17px;font-weight:900">X Premium</div>'
+   +'<div style="font-size:12.5px;opacity:.92;margin-top:2px">月額 ¥980〜（税込）</div>'
+   +'<div style="font-size:13.5px;line-height:1.9;margin-top:9px">・返信が優先的に表示される<br>・長文ポストと編集<br>・ブックマークフォルダ<br>・Grokへのフルアクセス<br>・プロフィールのカスタマイズ</div>'
+   +'<button type="button" id="v1321-planbtn" style="margin-top:12px;background:#fff;color:#0f1419;border:none;border-radius:999px;padding:9px 18px;font-weight:800;font-size:13.5px;cursor:pointer;font-family:inherit">プランを比べる</button>'
+   +'<div id="v1321-plancmp" style="display:none;margin-top:12px;background:rgba(255,255,255,.14);border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.9">無料：ポスト 140字相当 ／ 返信は通常表示<br>Premium：長文ポスト ／ 返信ブースト ／ 広告が半分<br>Premium+：広告なし ／ Grokの上位モデル</div></div>'
+   +'<div style="font-size:12px;color:#536471;margin-top:12px;line-height:1.7">※ この物語の中では登録できません（演出）。実際のXの画面構成をもとにしています。</div>'
+   +'</div>';
+  },
+  comm:function(){
+   var rows=[
+    ["👑","#e5c158","井汲大翔を応援する会","12,408"],
+    ["🍤","#ff8a3d","大阪グルメ部","8,214"],
+    ["✈️","#38a5e8","釜山旅行の記録","3,472"],
+    ["♨️","#00b8a9","サウナ好き集まれ","5,930"],
+    ["🎤","#b48ec9","推し活の記録","21,305"]];
+   return dpHead("コミュニティ","公開グループ")
+   +'<div>'+rows.map(function(r){
+     return '<div style="display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid #eff3f4">'
+      +'<span style="width:44px;height:44px;border-radius:12px;background:'+r[1]+';display:flex;align-items:center;justify-content:center;font-size:20px;flex:none">'+r[0]+'</span>'
+      +'<span style="flex:1;min-width:0"><b style="font-size:14.5px;display:block">'+r[2]+'</b><span style="color:#536471;font-size:12.5px">'+r[3]+' メンバー</span></span>'
+      +'<button type="button" data-v1321-join="1" style="flex:none;background:#0f1419;color:#fff;border:none;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit">参加する</button></div>';
+    }).join("")+'</div>';
+  },
+  space:function(){
+   return dpHead("スペース","音声でつながる場所")
+   +'<div style="padding:14px 16px 4px;font-weight:900;font-size:14px">開催中</div>'
+   +'<div style="margin:10px 16px;border:1.5px solid #794bc4;border-radius:16px;padding:14px 15px"><div style="display:flex;align-items:center;gap:7px"><span style="background:#f4212e;color:#fff;font-size:10.5px;font-weight:800;border-radius:5px;padding:2px 6px">LIVE</span><span style="color:#794bc4;font-size:12px;font-weight:700">328人が聞いています</span></div>'
+   +'<div style="font-size:16px;font-weight:900;margin-top:8px;line-height:1.45">大翔くんファンミ感想スペース</div>'
+   +'<div style="display:flex;align-items:center;gap:8px;margin-top:10px"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover"><span style="font-size:12.5px;color:#536471">ホスト @hiroto_ouen</span>'
+   +'<button type="button" data-v1321-join="1" data-on="聞いています" style="margin-left:auto;background:#794bc4;color:#fff;border:none;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit">参加する</button></div></div>'
+   +'<div style="padding:10px 16px 4px;font-weight:900;font-size:14px">予定</div>'
+   +'<div style="margin:10px 16px;border:1px solid #e6ecf0;border-radius:16px;padding:14px 15px"><div style="color:#536471;font-size:12px;font-weight:700">明日 21:00</div>'
+   +'<div style="font-size:16px;font-weight:900;margin-top:5px;line-height:1.45">今夜のトレンドを話す会</div>'
+   +'<div style="display:flex;align-items:center;gap:8px;margin-top:9px"><span style="font-size:12.5px;color:#536471">ホスト @matome_soku</span>'
+   +'<button type="button" data-v1321-join="1" data-on="設定中" style="margin-left:auto;background:#fff;color:#0f1419;border:1px solid #cfd9de;border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit">リマインダー</button></div></div>';
+  },
+  studio:function(){
+   var fol=folCount();
+   var bars=[38,52,44,61,57,72,66];
+   return dpHead("クリエイタースタジオ","@nao_0324 のアナリティクス")
+   +'<div style="padding:16px">'
+   +'<div style="font-size:12.5px;color:#536471">過去28日間</div>'
+   +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:9px">'
+   +[["インプレッション","84,210"],["プロフィールアクセス","3,912"],["メンション","46"],["フォロワー",fol.toLocaleString("ja-JP")+"（+27）"]].map(function(m){
+     return '<div style="border:1px solid #e6ecf0;border-radius:14px;padding:12px 13px"><div style="font-size:11.5px;color:#536471">'+m[0]+'</div><div style="font-size:19px;font-weight:900;margin-top:3px">'+m[1]+'</div></div>';
+    }).join("")+'</div>'
+   +'<div style="font-weight:900;font-size:14px;margin:18px 0 8px">インプレッション（過去7日）</div>'
+   +'<div style="display:flex;align-items:flex-end;gap:7px;height:86px;padding:0 2px">'+bars.map(function(h,i){
+     return '<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:5px"><div style="width:100%;height:'+h+'px;background:'+(i===5?"#1d9bf0":"#cfd9de")+';border-radius:5px 5px 0 0"></div><span style="font-size:10px;color:#536471">'+(i+1)+"/"+(24+i)+'</span></div>';
+    }).join("")+'</div>'
+   +'<div style="border-top:1px solid #eff3f4;margin-top:16px;padding-top:12px;font-size:12.5px;color:#536471;line-height:1.7">メディアスタジオ：投稿した写真・動画の管理は、プロフィールの「メディア」タブと連動しています。</div>'
+   +'</div>';
+  },
+  help:function(){
+   var faqs=[
+    ["ポストを削除するには？","自分のポストの右上にある「…」メニューから「削除」を選びます。削除したポストは、タイムライン・プロフィール・検索のすべてから消えます。"],
+    ["アカウントを切り替えるには？","左上のアイコンからドロワーを開き、右上のサブ垢アイコンをタップします。この物語では本垢（@nao_0324）とサブ垢の2つを切り替えられます。"],
+    ["Grokとは何ですか？","Xのポストをもとに答えるAIです。下部ナビのGrokタブ、またはドロワーの「Grok Botをお試しください」から使えます。"],
+    ["晒しやなりすましを見つけたら？","対象ポストの「…」メニューから「ポストを報告する」を選びます。あわせて、相手のプロフィールからミュート／ブロックもできます。"],
+    ["フォロワーが急に増えたら？","「自分」タブのフォロワー数をタップすると、新しくフォローした人の一覧が見られます。炎上時は通知も増えるので、メンション欄とあわせて確認を。"]];
+   return dpHead("ヘルプセンター","よくある質問")
+   +'<div style="padding:14px 16px"><input placeholder="ヘルプを検索" autocomplete="off" style="width:100%;box-sizing:border-box;background:#eff3f4;border:none;border-radius:999px;padding:11px 16px;font-size:13.5px;font-family:inherit"></div>'
+   +'<div>'+faqs.map(function(f){
+     return '<div style="border-bottom:1px solid #eff3f4"><button type="button" data-v1321-faq="1" style="width:100%;background:none;border:none;text-align:left;padding:14px 16px;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;color:#0f1419">'+f[0]+'<span style="float:right;color:#536471">⌄</span></button>'
+      +'<div style="display:none;padding:0 16px 14px;font-size:13.5px;line-height:1.75;color:#3a3a3c">'+f[1]+'</div></div>';
+    }).join("")+'</div>'
+   +'<div style="padding:14px 16px;font-size:12.5px;color:#536471;line-height:1.7">解決しない場合は、公式サポート（@Support）へのメンションが最速です。</div>';
+  }
+ };
+ function ensureDPane(){
+  if(dpane) return dpane;
+  var sc=$("#x-scroll"); if(!sc) return null;
+  dpane=document.createElement("div"); dpane.id="x-pane-drawer"; dpane.style.display="none"; dpane.style.background="#fff";
+  sc.appendChild(dpane); return dpane;
+ }
+ function closeDPane(){
+  if(dpane) dpane.style.display="none";
+  var b=document.querySelector('[data-xtab="tl"]'); if(b) b.click();
+ }
+ function openDPane(key){
+  var p=ensureDPane(); if(!p||!DP_BODY[key]) return;
+  closeDrawer(); hideXPanes();
+  p.innerHTML=DP_BODY[key]();
+  p.style.display="block";
+  var sc=$("#x-scroll"); if(sc) sc.scrollTop=0;
+  var bk=p.querySelector("#v1321-dback"); if(bk) bk.addEventListener("click",closeDPane);
+  var pb=p.querySelector("#v1321-planbtn"); if(pb) pb.addEventListener("click",function(){ var c=p.querySelector("#v1321-plancmp"); if(c) c.style.display=c.style.display==="none"?"block":"none"; });
+  $$("[data-v1321-join]",p).forEach(function(b){
+   b.addEventListener("click",function(){
+    var on=b.dataset.on2==="1"; b.dataset.on2=on?"":"1";
+    var base=b.dataset.base||(b.dataset.base=b.textContent);
+    b.textContent=on?base:(b.dataset.on||"参加中");
+    if(on){ b.style.background=""; b.style.color=""; } else { b.style.background="#0f1419"; b.style.color="#fff"; }
+   });
+  });
+  $$("[data-v1321-faq]",p).forEach(function(b){
+   b.addEventListener("click",function(){ var a=b.nextElementSibling; if(a) a.style.display=a.style.display==="none"?"block":"none"; });
+  });
+ }
+ function openPhoneApp(){
+  var icons=$$(".appicon");
+  for(var i=0;i<icons.length;i++){ if(icons[i].querySelector(".ic-tel")){ icons[i].click(); return; } }
+  toast_("電話アプリが見つからなかった");
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var row=t.closest("#v738-subsc,#v738-tel,#v738-comm,#v738-space,#v738-studio,#v738-grok,#v738-help");
+  if(row){
+   e.stopPropagation(); e.preventDefault();
+   if(row.id==="v738-tel"){ closeDrawer(); openPhoneApp(); return; }
+   if(row.id==="v738-grok"){ closeDrawer(); var gb=document.querySelector('#x-nav [data-xn="grok"]'); if(gb) gb.click(); else { var g=$("#x-pane-grok"); if(g) g.classList.add("on"); } return; }
+   openDPane(row.id.replace("v738-","")); return;
+  }
+  if(dpane && dpane.style.display!=="none" && (t.closest("[data-xtab]")||t.closest("#x-nav"))) dpane.style.display="none";
+ },true);
+
+ /* ================= 2) Grok answers ================= */
+ var gLog=null, gBusy=false;
+ function ensureGLog(){
+  var g=$("#x-pane-grok"); if(!g) return null;
+  if(gLog && gLog.parentNode===g) return gLog;
+  gLog=document.createElement("div"); gLog.id="xg-log";
+  gLog.style.cssText="position:absolute;left:16px;right:16px;top:238px;bottom:90px;overflow-y:auto;display:flex;flex-direction:column;gap:10px";
+  g.appendChild(gLog); return gLog;
+ }
+ function scandalOn(){ var s=st(); return !!(s.started||s.act2||s.phase==="scandal"); }
+ function grokTrends(){
+  var kws=$$("#x-pane-trend .trend .kw").map(function(el){ return (el.textContent||"").trim(); }).filter(Boolean).slice(0,3);
+  return kws.length? kws.join("、") : "";
+ }
+ function grokAnswer(q){
+  var t=q||"";
+  if(/炎上|晒し|晒され|まとめ/.test(t)){
+   if(scandalOn()) return "要約すると——彼のTinder利用をうたう晒しポストが拡散し、引用やメンションが急増しています。ファンの間では「本人なのか」を確かめる声と、心配する声に割れている状態です。公式からの発表はまだありません。関連ポストはトレンド欄と、あなたのメンション欄に集まっています。";
+   return "いまのところ、この物語で大きな炎上は起きていません。タイムラインは平常運転です。動きが出るとすれば、まずトレンド欄とメンション欄に現れます。";
+  }
+  if(/ファンミ|ファンミーティング|公演|ライブ|チケット/.test(t)) return "彼のファンミーティングは追加公演が決まって、タイムラインでも大きな話題です。日程や会場の詳細は、彼のポスト「ファンミーティング追加公演が決定しました！」にまとまっています。チケットの相談は、友達とのDMでも進んでいましたよ。";
+  if(/大翔|ひろと|ヒロト|井汲/.test(t)) return "井汲大翔は、歌とダンスの仕事をしている24歳。最近のポストは「レッスン終わり。今日もありがとう」と「次のファンミ、楽しみにしててね」が中心です。プロフィール固定の告知ポストもチェックしてみてください。";
+  if(/今日の話題|トレンド|話題/.test(t)){
+   var w=grokTrends();
+   return w? "今日の話題はこのあたりです："+w+"。気になるワードは、そのまま検索タブから追えます。彼の名前が出てくる日は、メンション欄もだいぶ賑やかになります。"
+           : "今日はトレンドも比較的静かです。フォロー中のタイムラインでは、彼のレッスン報告とファンミの話題が中心ですね。";
+  }
+  if(/ポスト|投稿|タイムライン/.test(t)) return "最近目立つのは、彼の「レッスン終わり。今日もありがとう」と「次のファンミ、楽しみにしててね」。あなたのポストは、下部ナビ右端のプロフィール（「自分」タブ）から見返せます。";
+  if(/なお|私|自分|アカウント|フォロワ/.test(t)) return "あなたのアカウントは @nao_0324（なお）です。フォロワーは"+folCount()+"人。サブ垢への切り替えは、左上のアイコンで開くドロワーの右上アイコンからできます。";
+  var GEN=[
+   "Xのポストをふまえて答えます。その話題は、フォロー中のタイムラインではファンミ告知のまわりで一番動いています。詳しくはトレンド欄も見てみてください。",
+   "うーん、その件はまだポストが少なめです。彼の名前や「ファンミ」「炎上」みたいに聞いてもらえると、もう少し具体的に答えられます。",
+   "その質問、タイムライン基準だと「様子見」が多いです。新しいポストが出たら答えも変わるので、また聞いてください。"];
+  return GEN[Math.floor(Math.random()*GEN.length)];
+ }
+ function grokSend(text){
+  var log=ensureGLog(); if(!log) return;
+  var q=(text||"").trim(); if(!q||gBusy) return;
+  var u=document.createElement("div");
+  u.style.cssText="align-self:flex-end;max-width:82%;background:#0f1419;color:#fff;border-radius:18px 18px 4px 18px;padding:9px 13px;font-size:13.5px;line-height:1.55";
+  u.textContent=q; log.appendChild(u);
+  var g=document.createElement("div");
+  g.style.cssText="align-self:flex-start;max-width:88%;background:#eff3f4;color:#0f1419;border-radius:18px 18px 18px 4px;padding:9px 13px;font-size:13.5px;line-height:1.65";
+  g.textContent="考え中…"; log.appendChild(g);
+  log.scrollTop=log.scrollHeight; gBusy=true;
+  setTimeout(function(){ g.textContent=grokAnswer(q); log.scrollTop=log.scrollHeight; gBusy=false; },650);
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  if(t.closest("#xg-send")){
+   e.stopPropagation(); e.preventDefault();
+   var inp=$("#xg-q"); var v=inp?inp.value:""; if(inp) inp.value=""; grokSend(v); return;
+  }
+  var chip=t.closest("#x-pane-grok .xg-chip");
+  if(chip){ e.stopPropagation(); e.preventDefault(); grokSend(chip.textContent); }
+ },true);
+ document.addEventListener("keydown",function(e){
+  if(e.key==="Enter" && e.target && e.target.id==="xg-q"){ e.preventDefault(); var v=e.target.value; e.target.value=""; grokSend(v); }
+ });
+
+ /* ================= 3) Tinder featured decks ================= */
+ var HCARD={img:"assets/tinder-bed.jpg",name:"ひろと",age:24,meta:"距離 1km ・ 大阪",bio:"大阪。暇つぶしで入れた。気軽に会える人がええな。ごはんとコーラは好き",tags:["お酒","コーラ","ごはん","犬","音楽"]};
+ var tSheet=null;
+ function hirotoState(){
+  var s=st();
+  if((s.chapter||0)>=2 || (s.phase && s.phase!=="prologue")) return "gone";
+  if(s._tinderNoped) return "noped";
+  return "here";
+ }
+ function tCardHTML(extra){
+  return '<div style="position:relative;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 10px 28px rgba(0,0,0,.35)">'
+   +'<img loading="lazy" decoding="async" src="'+HCARD.img+'" alt="" style="width:100%;height:330px;object-fit:cover;display:block">'
+   +'<div style="position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.86))"></div>'
+   +'<div style="position:absolute;left:0;right:0;bottom:0;padding:15px">'+(extra||"")
+   +'<div style="font-size:26px;font-weight:900">'+HCARD.name+' <span style="font-size:19px;font-weight:600">'+HCARD.age+'</span></div>'
+   +'<div style="font-size:12.5px;opacity:.92;margin-top:2px">'+HCARD.meta+'</div>'
+   +'<div style="font-size:13.5px;line-height:1.55;margin-top:6px">'+HCARD.bio+'</div>'
+   +'<div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:6px">'+HCARD.tags.map(function(t){ return '<span style="background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 9px;font-size:11.5px">'+t+'</span>'; }).join("")+'</div>'
+   +'</div></div>';
+ }
+ function tSheetBody(label){
+  var hs=hirotoState();
+  var head='<div style="display:flex;align-items:center;gap:8px"><b style="font-size:19px">'+label+'</b><span style="font-size:11.5px;background:rgba(255,255,255,.16);border-radius:999px;padding:4px 9px">特集デッキ</span>'
+   +'<button type="button" id="v1321-tx" style="margin-left:auto;background:rgba(255,255,255,.14);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer">✕</button></div>';
+  var foot='<button type="button" id="v1321-tback" style="margin-top:16px;width:100%;background:#fff;color:#161823;border:none;border-radius:999px;padding:12px;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit">おすすめに戻る</button>';
+  if(hs!=="here"){
+   var msg=hs==="gone"? "近くに表示できる人がいません<br><span style=\"font-size:12px\">ひろとのアカウントは削除されました</span>"
+                      : "今は表示できる人がいません<br><span style=\"font-size:12px\">この特集でも、表示できるカードはまだありません</span>";
+   return head+'<div style="text-align:center;padding:70px 20px;color:#b9b9c0;font-size:14px;line-height:1.9">'+msg+'</div>'+foot;
+  }
+  var intro="", extra="";
+  if(label==="Double Date"){
+   intro='<div style="font-size:13px;line-height:1.7;color:#d7d7de;margin:10px 0 14px">友達と2人で一緒にスワイプする特集デッキ。今この世界で表示できるカードは、この1枚だけです。</div>';
+   extra='<div style="display:flex;align-items:center;margin-bottom:10px"><img loading="lazy" decoding="async" src="assets/nao-avatar4.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff"><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" alt="" style="width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid #fff;margin-left:-12px"><span style="background:#7b61ff;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;margin-left:9px">Double Date</span></div>';
+  } else if(label==="占星術"){
+   var now=new Date(); var pct=75+((now.getDate()*7+now.getMonth()*13)%21);
+   intro='<div style="font-size:13px;line-height:1.7;color:#d7d7de;margin:10px 0 14px">星まわりで選ばれた、今夜の1枚。相性は今日の運勢から算出しています。</div>';
+   extra='<div style="margin-bottom:10px"><span style="background:rgba(123,97,255,.92);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px">✦ 今日の相性 '+pct+'%</span></div>';
+  } else if(label==="スポーツ"){
+   intro='<div style="font-size:13px;line-height:1.7;color:#d7d7de;margin:10px 0 14px">体を動かすのが好きな人の特集。仕事そのものが歌とダンス——毎日フル稼働の1枚です。</div>';
+   extra='<div style="margin-bottom:10px"><span style="background:rgba(255,122,69,.95);color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:5px 11px">🏃 アクティブ</span></div>';
+  }
+  return head+intro+tCardHTML(extra)+foot;
+ }
+ function ensureTSheet(){
+  if(tSheet) return tSheet;
+  var view=$("#v-tinder"); if(!view) return null;
+  tSheet=document.createElement("div"); tSheet.id="v1321-tsheet";
+  tSheet.style.cssText="position:absolute;inset:0;z-index:86;background:#16181d;color:#fff;display:none;flex-direction:column;padding:60px 16px 22px;overflow-y:auto;font-family:inherit";
+  view.appendChild(tSheet); return tSheet;
+ }
+ function setPill(label){ $$("#tdeck-head .tdh-pills span").forEach(function(p){ p.classList.toggle("on",(p.textContent||"").trim()===label); }); }
+ function closeTSheet(){ if(tSheet) tSheet.style.display="none"; }
+ function openTSheet(label){
+  var sh=ensureTSheet(); if(!sh) return;
+  sh.innerHTML=tSheetBody(label); sh.style.display="flex"; sh.scrollTop=0;
+  var x=sh.querySelector("#v1321-tx"); if(x) x.addEventListener("click",function(){ closeTSheet(); setPill("おすすめ"); });
+  var bk=sh.querySelector("#v1321-tback"); if(bk) bk.addEventListener("click",function(){ closeTSheet(); setPill("おすすめ"); });
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var p=t.closest("#tdeck-head .tdh-pills span");
+  if(p){
+   var label=(p.textContent||"").trim();
+   if(label==="ミュージック") return; /* Music is out of scope: v275 toast stays */
+   e.stopPropagation(); e.preventDefault();
+   if(label==="おすすめ"){ closeTSheet(); setPill("おすすめ"); return; }
+   if(label==="Double Date"||label==="占星術"||label==="スポーツ"){ setPill(label); openTSheet(label); }
+   return;
+  }
+  if(tSheet && tSheet.style.display!=="none" && t.closest("#tpill")){ closeTSheet(); setPill("おすすめ"); }
+ },true);
+
+ /* ================= 5) phone favorites / voicemail ================= */
+ var vmAud=null;
+ function stopVM(){
+  if(vmAud && !vmAud.paused){ try{ vmAud.pause(); }catch(e){} }
+  var pb=$("[data-v1321-vmplay]"); if(pb) pb.textContent="▶";
+ }
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var tb=t.closest("#v453-tabs [data-ttab]");
+  if(tb && tb.dataset.ttab!=="vm") stopVM();
+  var fav=t.closest("[data-v1321-fav]");
+  if(fav){
+   stopVM();
+   var ov=$("#v453-tel"); if(ov) ov.classList.remove("on");
+   if(typeof show==="function") show("line");
+   setTimeout(function(){
+    var r=$$("#v-line .talkrow").filter(function(x){ return (x.textContent||"").indexOf("ひろと")>=0; })[0];
+    if(r) r.click();
+   },450);
+   return;
+  }
+  var pb=t.closest("[data-v1321-vmplay]");
+  if(pb){
+   e.stopPropagation();
+   var bar=$("#v1321-vmbar"), fill=bar?bar.querySelector("span"):null;
+   if(vmAud && !vmAud.paused){ vmAud.pause(); pb.textContent="▶"; return; }
+   if(!vmAud) vmAud=new Audio("assets/vt-vmail2.mp3");
+   try{ vmAud.currentTime=0; }catch(err){}
+   vmAud.ontimeupdate=function(){ if(fill && vmAud.duration) fill.style.width=(vmAud.currentTime/vmAud.duration*100)+"%"; };
+   vmAud.onended=function(){ pb.textContent="▶"; if(fill) fill.style.width="0"; };
+   if(bar) bar.style.display="block";
+   pb.textContent="❚❚";
+   var pr=vmAud.play(); if(pr&&pr.catch) pr.catch(function(){ pb.textContent="▶"; });
+  }
+ },false);
 })();
 </script>
 
