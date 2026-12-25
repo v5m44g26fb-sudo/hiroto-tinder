@@ -883,7 +883,7 @@ input,textarea{font-size:16px!important}
 <div class="setrow"><span>🐶 ひろとの愛犬</span><span style="color:#8e8e93;font-size:12.5px">マロン</span></div>
 <button class="btn-main" style="background:#ff3b30;color:#fff;width:100%;margin:6px 0 12px" onclick="window.__resumeOff=true;try{localStorage.setItem('r5-fullreset','1');localStorage.removeItem('r5-resume-v1')}catch(e){};location.reload()">🔁 物語を最初からやり直す</button>
 <div style="font-size:13px;font-weight:800;margin:2px 2px 8px">📞 通話履歴</div><div id="set-calllog" style="background:#fff;border-radius:12px;padding:6px 14px;margin-bottom:6px"><div style="font-size:12.5px;color:#8e8e93;padding:8px 0">まだ通話はない</div></div><button id="calllog-clear" style="background:none;border:none;color:#8e8e93;font-size:12px;cursor:pointer;font-family:inherit;padding:2px 2px 12px">通話履歴を消す</button>
-<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1319</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
+<div style="background:#fff;border-radius:12px;padding:14px;font-size:12.5px;line-height:1.9;color:#3a3a3c">『現役アイドル、Tinderやってた件』 <b>v1320</b><br>※ この作品は創作フィクションです。<br>※ 通話の声はAI生成音声（AnyVoice）を使用しています。<br>※ フォロワー数などは物語上の演出です。</div>
 </div>
 </section>
 
@@ -11943,7 +11943,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1319"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1320"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -44826,6 +44826,167 @@ window.__expose5Run=async function(){
   setInterval(sync,400);
 })();
 </script>
+
+<script>
+/* ===== v1320: LINE home services & VOOM gain real faces, TikTok LIVE wired
+   (category A continuation - the LINE home face in #line-tab-panel,
+   v896-v900, and the TikTok feed top row). Until now only two of the
+   eight home service tiles did anything (points -> the points page,
+   news -> the news screen); stamps / themes / gifts / shopping /
+   coupons toasted "not in this world", the home VOOM rail cards and
+   the VOOM tab's big cards (cand1) toasted the same, and the TikTok
+   feed's LIVE button toasted "display only in this story" even
+   though his LIVE room has existed since v886 (reachable only from
+   the banner on his TikTok profile). This appended layer gives each
+   service a real page inside #line-tab-panel, in the exact frame
+   v122 / cand1 use (header + scroll, x closes the panel, home is
+   rebuilt by v122/v896 on the next home tap): a stamp shop whose
+   first pack costs the same 120pt the points history records for
+   the 10/25 stamp purchase, a theme shop, a gift shop, a shopping
+   list and a coupon wallet - all display faces built from the
+   world's own numbers (the 1,240pt balance is the only balance
+   anywhere, and it is quoted, never changed). The VOOM rail cards,
+   the VOOM service tile and the VOOM tab cards now open a watch
+   page for the same three videos (title, poster, description,
+   like toggle, comments written for each video) with a back key
+   to the VOOM list. The TikTok LIVE button is wired to the
+   existing v886 room via window.__v886open(). Clicks are taken
+   on document capture, ahead of the tiles' own toast wiring, and
+   only for the named targets - points and news keep their v896
+   wiring, the svc2 row (manga / Keep / weather / music) is out of
+   scope and keeps its toasts, and no state, flag, gate, number or
+   save field is touched; his profile text is untouched. ===== */
+(function(){
+ if(window.__v1320) return; window.__v1320=true;
+ function toast_(t){ try{ if(typeof toast==="function") toast(t); }catch(e){} }
+ function panel_(){ return document.getElementById("line-tab-panel"); }
+ function openPage(title,html,backFn){
+  var panel=panel_(); if(!panel) return;
+  panel.classList.remove("v894-home","v898-points");
+  panel.innerHTML='<div style="padding:58px 16px 10px;border-bottom:1px solid #eee;display:flex;align-items:center">'
+   +(backFn?'<button id="ltp-back" style="border:none;background:none;font-size:21px;cursor:pointer;padding:0 10px 0 0;line-height:1">‹</button>':"")
+   +'<b style="font-size:16.5px">'+title+'</b><button id="ltp-x" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div>'
+   +'<div style="overflow-y:auto;padding:12px 16px 28px">'+html+'</div>';
+  panel.style.display="flex";
+  var x=panel.querySelector("#ltp-x"); if(x) x.addEventListener("click",function(){ panel.style.display="none"; });
+  var bk=panel.querySelector("#ltp-back"); if(bk) bk.addEventListener("click",backFn);
+ }
+ function row_(tile,name,sub,right){
+  return '<div style="display:flex;align-items:center;gap:13px;padding:11px 2px;border-bottom:1px solid #f2f2f4">'
+   +tile+'<div style="min-width:0"><div style="font-weight:700;font-size:14.5px">'+name+'</div><div style="font-size:12px;color:#8e8e93;margin-top:2px">'+sub+'</div></div>'
+   +(right?'<span style="margin-left:auto;font-weight:800;font-size:14px;flex:none">'+right+'</span>':"")+'</div>';
+ }
+ function tile_(bg,inner){ return '<span style="width:52px;height:52px;border-radius:14px;background:'+bg+';display:flex;align-items:center;justify-content:center;font-size:27px;flex:none">'+inner+'</span>'; }
+ /* ---- stamp shop ---- */
+ var STAMPS=[["🐰","うさぎの毎日","ことり堂","120 pt","linear-gradient(140deg,#ffe3ee,#ffd3e2)"],
+  ["🐱","ねこの休日","にゃん工房","120 pt","linear-gradient(140deg,#fff3d6,#ffe3ae)"],
+  ["🐻","くまさんの挨拶","くまラボ","120 pt","linear-gradient(140deg,#e8f9ee,#cdeeda)"],
+  ["💬","関西弁でいこ","なにわ堂","240 pt","linear-gradient(140deg,#eaf2ff,#cfdefe)"],
+  ["🐧","ペンギンの遠足","ぺんぺん社","120 pt","linear-gradient(140deg,#e6f7ff,#c8ecff)"]];
+ function stampPage(){
+  var html='<div style="font-size:12.5px;color:#76767c;margin-bottom:6px">LINEポイントで購入できます（残高 1,240 pt）</div>'
+   +STAMPS.map(function(s){ return row_(tile_(s[4],s[0]),s[1],s[2],s[3]); }).join("");
+  openPage("スタンプショップ",html);
+ }
+ /* ---- theme shop ---- */
+ var THEMES=[["パステルチェック","やさしいピンクのチェック柄","¥370","linear-gradient(140deg,#ffd9e8,#ffb8d1)"],
+  ["モノトーン","白黒でまとめたシンプルテーマ","¥370","linear-gradient(140deg,#4a4a4f,#17171a)"],
+  ["夜空と星","深い紺に星が瞬くテーマ","¥610","linear-gradient(140deg,#2b3a67,#10182e)"],
+  ["さくら","淡い桜色の春テーマ","¥370","linear-gradient(140deg,#ffeef4,#ffd9e6)"],
+  ["シンプル・ホワイト","真っ白で軽いベーシック","無料","linear-gradient(140deg,#ffffff,#ececf0)"]];
+ function themePage(){
+  var html=THEMES.map(function(t){ return row_(tile_(t[3],""),t[0],t[1],t[2]); }).join("");
+  openPage("着せかえショップ",html);
+ }
+ /* ---- gift shop ---- */
+ var GIFTS=[["🎟️","カフェ ドリンクチケット","全国のカフェで使えるチケット","¥500"],
+  ["🍮","コンビニスイーツ引換券","人気スイーツと引き換え","¥320"],
+  ["🧴","ハンドクリーム（ゆずの香り）","保湿ケアのプチギフト","¥1,650"],
+  ["🛁","入浴剤アソート","5種類の香りの詰め合わせ","¥1,980"],
+  ["💐","ミニブーケ","季節の花の小さな花束","¥3,300"]];
+ function giftPage(){
+  var html='<div style="font-size:12.5px;color:#76767c;margin-bottom:6px">大切な人にギフトを贈ろう</div>'
+   +GIFTS.map(function(g){ return row_(tile_("linear-gradient(140deg,#ffe9f2,#ffd9e8)",g[0]),g[1],g[2],g[3]); }).join("");
+  openPage("LINEギフト",html);
+ }
+ /* ---- shopping ---- */
+ var SHOPS=[["🧣","ハンドタオル 3枚セット","10%ポイント還元","¥990"],
+  ["🔋","モバイルバッテリー 10000mAh","5%ポイント還元","¥2,980"],
+  ["💄","リップティント（韓国コスメ）","ポイント+100pt","¥1,430"],
+  ["🕯️","ルームフレグランス","5%ポイント還元","¥1,650"],
+  ["🍤","エビせんべい詰め合わせ","10%ポイント還元","¥1,080"]];
+ function shopPage(){
+  var html=SHOPS.map(function(s){ return row_(tile_("linear-gradient(140deg,#fff1e3,#ffdfc2)",s[0]),s[1],s[2],s[3]); }).join("");
+  openPage("LINEショッピング",html);
+ }
+ /* ---- coupons ---- */
+ var COUPONS=[["☕","コンビニ コーヒー 50円引き","11/30まで"],
+  ["💊","ドラッグストア 10%OFF","11/15まで"],
+  ["🎤","カラオケ 室料20%OFF","12/31まで"],
+  ["🍟","ファストフード ポテトS無料","11/30まで"]];
+ function couponPage(){
+  var html=COUPONS.map(function(c){
+   return '<div style="display:flex;align-items:center;gap:13px;padding:13px 14px;border:1.5px dashed #00b8a9;border-radius:14px;margin-bottom:10px;background:#f4fffd">'
+    +'<span style="font-size:26px">'+c[0]+'</span><div><div style="font-weight:700;font-size:14.5px">'+c[1]+'</div><div style="font-size:12px;color:#8e8e93;margin-top:2px">'+c[2]+'</div></div></div>';
+  }).join("");
+  openPage("クーポン",html);
+ }
+ /* ---- VOOM ---- */
+ var VOOM=[
+  {t:"推し活ダンス踊ってみた",d:"0:58",v:"12.4万回視聴",date:"10月26日",g:"linear-gradient(140deg,#f857a6,#a04df0)",by:"MIOのダンス練習室",likes:"3.2万",
+   desc:"推しの新曲、発売日に踊ってみた！ 振り付けは2日で覚えたよ。最後のポーズまで見てね♪",
+   cmts:[["saki_dance","振り付け完璧すぎる…！","1,204"],["yuna_04","何回もリピートしてる","862"],["dance_love","最後のポーズ決まってる✨","733"],["momo","私も覚えたい〜","410"]]},
+  {t:"釜山グルメ旅まとめ",d:"2:34",v:"8.1万回視聴",date:"10月30日",g:"linear-gradient(140deg,#ffb03a,#ff7847)",by:"旅するグルメ日記",likes:"1.8万",
+   desc:"週末の釜山グルメ旅をまとめました。市場のおばちゃんおすすめの海鮮が優勝。次は屋台編！",
+   cmts:[["tabi_suki","カンジャンセウ美味しそう…","954"],["busan_lover","釜山行きたくなった","701"],["gourmet_k","市場の雰囲気いいなあ","389"],["hana","次回の屋台編も楽しみ","256"]]},
+  {t:"サウナ後の至福ルーティン",d:"1:12",v:"5.7万回視聴",date:"11月1日",g:"linear-gradient(140deg,#00b8a9,#38a5e8)",by:"サウナ女子の休日",likes:"9,842",
+   desc:"仕事帰りのサウナ→外気浴→コーラまでが私の至福ルーティン。整ったあとの顔が別人って言われる。",
+   cmts:[["sauna_bozu","整いたい…","512"],["yuttari","水風呂のあとのコーラは正義","468"],["onsen_girl","どこのサウナですか？","233"],["kenko_1st","休日に真似します","121"]]}];
+ function voomListPage(){
+  var html=VOOM.map(function(v){
+   return '<div class="v1320-voom" data-name="'+v.t+'" style="margin-bottom:16px;cursor:pointer"><div style="position:relative;height:210px;border-radius:14px;background:'+v.g+'"><span style="position:absolute;right:8px;top:8px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px">'+v.d+'</span><span style="position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="16" height="16" fill="#111"><path d="M8 5.5v13l11-6.5z"/></svg></span></div><div style="font-size:13.5px;font-weight:600;line-height:1.4;margin-top:7px">'+v.t+'</div><div style="font-size:11.5px;color:#8e8e93;margin-top:1px">'+v.v+'</div></div>';
+  }).join("");
+  openPage("VOOM",html);
+ }
+ function watchPage(name){
+  var v=null; VOOM.forEach(function(x){ if(x.t===name) v=x; });
+  if(!v) return;
+  var html='<div style="position:relative;height:300px;border-radius:14px;background:'+v.g+';margin:-2px -4px 0">'
+   +'<span style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center"><svg viewBox="0 0 24 24" width="28" height="28" fill="#111"><path d="M8 5.5v13l11-6.5z"/></svg></span>'
+   +'<span style="position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;padding:2px 7px;border-radius:6px">'+v.d+'</span>'
+   +'<span style="position:absolute;left:10px;right:10px;bottom:34px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)"><span style="display:block;width:38%;height:100%;border-radius:2px;background:#fff"></span></span></div>'
+   +'<div style="font-size:16.5px;font-weight:800;line-height:1.4;margin-top:13px">'+v.t+'</div>'
+   +'<div style="font-size:12px;color:#8e8e93;margin-top:3px">'+v.v+' ・ '+v.date+'</div>'
+   +'<div style="display:flex;align-items:center;gap:10px;margin-top:13px"><span style="width:38px;height:38px;border-radius:50%;background:'+v.g+';display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px">'+v.by.charAt(0)+'</span><span style="font-weight:700;font-size:14px">'+v.by+'</span><button type="button" id="v1320-fol" style="margin-left:auto;border:none;background:#111;color:#fff;font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 15px;cursor:pointer">フォロー</button></div>'
+   +'<div style="font-size:13.5px;line-height:1.65;margin-top:12px">'+v.desc+'</div>'
+   +'<div style="display:flex;gap:22px;margin-top:14px;padding:11px 2px;border-top:1px solid #f2f2f4;border-bottom:1px solid #f2f2f4">'
+   +'<button type="button" id="v1320-like" style="border:none;background:none;cursor:pointer;display:flex;align-items:center;gap:6px;font-size:13.5px;color:#111;padding:0"><span id="v1320-like-ic" style="font-size:17px">🤍</span><span id="v1320-like-n">'+v.likes+'</span></button>'
+   +'<span style="display:flex;align-items:center;gap:6px;font-size:13.5px">💬 '+v.cmts.length+'</span></div>'
+   +'<div style="font-weight:800;font-size:14.5px;margin:16px 0 4px">コメント</div>'
+   +v.cmts.map(function(c){ return '<div style="display:flex;gap:10px;padding:9px 0"><span style="width:34px;height:34px;border-radius:50%;background:#ececf0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#55555c;flex:none">'+c[0].charAt(0).toUpperCase()+'</span><div style="min-width:0"><div style="font-size:12.5px;color:#8e8e93;font-weight:600">'+c[0]+'</div><div style="font-size:13.5px;line-height:1.5;margin-top:1px">'+c[1]+'</div><div style="font-size:11.5px;color:#b0b0b6;margin-top:2px">いいね '+c[2]+'</div></div></div>'; }).join("");
+  openPage("VOOM",html,function(){ voomListPage(); });
+  var panel=panel_(); if(!panel) return;
+  var fol=panel.querySelector("#v1320-fol");
+  if(fol) fol.addEventListener("click",function(){ var on=fol.dataset.on==="1"; fol.dataset.on=on?"":"1"; fol.textContent=on?"フォロー":"フォロー中"; fol.style.background=on?"#111":"#e60012"; });
+  var lk=panel.querySelector("#v1320-like");
+  if(lk) lk.addEventListener("click",function(){ var on=lk.dataset.on==="1"; lk.dataset.on=on?"":"1"; var ic=panel.querySelector("#v1320-like-ic"); if(ic) ic.textContent=on?"🤍":"❤️"; });
+ }
+ var PAGES={"スタンプ":stampPage,"着せかえ":themePage,"ギフト":giftPage,"ショッピング":shopPage,"クーポン":couponPage,"VOOM":voomListPage};
+ document.addEventListener("click",function(e){
+  var t=e.target; if(!t||!t.closest) return;
+  var lv=t.closest(".tk-live");
+  if(lv && typeof window.__v886open==="function"){ e.stopPropagation(); e.preventDefault(); window.__v886open(); return; }
+  var panel=panel_(); if(!panel||!panel.contains(t)) return;
+  var svc=t.closest(".v896-svc");
+  if(svc && PAGES[svc.dataset.name]){ e.stopPropagation(); e.preventDefault(); PAGES[svc.dataset.name](); return; }
+  var vm=t.closest(".v900-voom,.cand1-voom,.v1320-voom");
+  if(vm){ e.stopPropagation(); e.preventDefault(); watchPage(vm.dataset.name); return; }
+  var rec=t.closest(".v899-rec");
+  if(rec){ if(rec.dataset.name==="人気スタンプ特集"){ e.stopPropagation(); e.preventDefault(); stampPage(); } else if(rec.dataset.name==="新作きせかえ"){ e.stopPropagation(); e.preventDefault(); themePage(); } }
+ },true);
+})();
+</script>
+
 </body>
 
 
