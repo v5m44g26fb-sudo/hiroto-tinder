@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <title>現役アイドル、Tinderやってた件｜ひろととスワイプで出会う</title>
+<meta name="description" content="現役アイドル・井汲大翔とTinderでマッチしてしまった、なおの物語。スワイプから始まる、内緒のスマホ風SNSファンゲーム。">
+<meta property="og:title" content="現役アイドル、Tinderやってた件｜ひろととスワイプで出会う">
+<meta property="og:description" content="現役アイドル・井汲大翔とTinderでマッチしてしまった、なおの物語。スワイプから始まる、内緒のスマホ風SNSファンゲーム。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://v5m44g26fb-sudo.github.io/hiroto-tinder/">
+<meta property="og:image" content="https://v5m44g26fb-sudo.github.io/hiroto-tinder/assets/stage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/ig-avatar.jpg">
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
@@ -642,7 +651,7 @@ input,textarea{font-size:16px!important}
 <img alt="" loading="lazy" decoding="async" class="pimg" src="assets/cafe-latte.jpg" alt="なおの投稿（カフェのラテ）">
 <div class="acts"><span class="like-btn"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></span><span>💬</span><span>✈️</span><span class="save-btn">🔖</span></div>
 <div class="cap"><b>nao_0324</b> 静かなカフェで、ほっとした日☕ <span style="color:#8e8e93">いいね！36件</span><div style="color:#8e8e93;font-size:12px;margin-top:2px">11月1日</div></div>
-<div id="ig-cmts">
+<div class="ig-cmts">
 <div class="cmt"><b>sauna_m</b>落ち着くカフェいいな<span class="tm">11月1日</span></div>
 <div class="cmt"><b>yui_s</b>ラテアートかわいい<span class="tm">11月1日</span></div>
 </div>
@@ -898,6 +907,35 @@ input,textarea{font-size:16px!important}
 
 
 <script>
+/* ===== v1327 MIG: separate the six localStorage keys this game used to
+   share with the scandal game (same origin, shared storage) into
+   tinder_-prefixed keys. Runs once, before every other script, and is
+   idempotent via tinder_mig_v1. Old shared keys are NEVER deleted:
+   strings in hiroto_xmine_v1 (this game's posts) are copied to the
+   tinder key, while objects (post/quote - the other game's format)
+   stay in the old key untouched; the other keys are copied verbatim. ===== */
+(function(){ if(window.__tinderMig) return; window.__tinderMig=true;
+ try{
+  if(localStorage.getItem("tinder_mig_v1")==="1") return;
+  var copy=function(oldK,newK){ try{ if(localStorage.getItem(newK)==null){ var v=localStorage.getItem(oldK); if(v!=null) localStorage.setItem(newK,v); } }catch(e){} };
+  copy("hiroto_bmk_v1","tinder_hiroto_bmk_v1");
+  copy("hiroto_xact_v1","tinder_hiroto_xact_v1");
+  copy("hiroto_xfol193","tinder_hiroto_xfol193");
+  copy("v765-tapbacks","tinder_v765-tapbacks");
+  copy("r5-vol","tinder_r5-vol");
+  try{
+   if(localStorage.getItem("tinder_hiroto_xmine_v1")==null){
+    var raw=localStorage.getItem("hiroto_xmine_v1");
+    if(raw!=null){ var arr=null; try{ arr=JSON.parse(raw); }catch(e){}
+     if(Array.isArray(arr)){ var strs=arr.filter(function(x){ return typeof x==="string"; });
+      if(strs.length) localStorage.setItem("tinder_hiroto_xmine_v1", JSON.stringify(strs)); } }
+   }
+  }catch(e){}
+  try{ localStorage.setItem("tinder_mig_v1","1"); }catch(e){}
+ }catch(e){}
+})();
+</script>
+<script>
 /* ===== REAL1 (phone + Tinder realism pass): the in-call button row
    kept the base gap:56px - with the fourth (video) button appended
    the row is 416px wide on a 402px screen and both end buttons clip
@@ -980,87 +1018,87 @@ function toScandal(){ if(state.phase==="scandal") return; state.phase="scandal";
 function chapter(n){ if(state.phase!=="prologue") return; state.chapter=n; const LD={1:"9月27日 土曜日",2:"10月4日 土曜日",3:"10月12日 日曜日",4:"10月18日 土曜日",5:"11月1日 土曜日"}; if(LD[n]) $("#lock-date").textContent=LD[n]; const ND={1:"9月27日（土）夜",2:"10月4日（土）夜",3:"10月12日（日）夜",4:"10月18日（土）夜",5:"11月1日（土）夜"}; if(ND[n]) $("#news-note").textContent=ND[n]; const t=state._token; if(n===1) ch1(t); else if(n===2) ch2(t); else if(n===3) ch3(t); else if(n===4) ch4(t); else if(n===5) ch5(t); }
 async function ch1(t){ setChapterWidget("第1話『最初のSuper Like』","分かってて、右に振った夜。"); chapterCard("第1話","最初のSuper Like","試されて、見透かされて、それでも眠れなかった夜。<br><span class=\"cc-when\">9月27日（土） ・ Tinderで出会った日 —— ホームの Tinder を開いてね</span>"); state._tinderWaiting=true; toast("<b>Tinder</b>を開いて、スワイプしてみて"); }
 async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2話『ちゃんとしたデート』","2回目に会う日。返すはずの髪留めと、最初からデートのつもりの彼。"); chapterCard("第2話","ちゃんとしたデート","一度会ってしまった二人。預けたままの髪留めを口実に、最初からデートと決めて会う一日。<br><span class=\"cc-when\">10月4日（土） ・ 待ち合わせ場所 —— LINEを開いてね</span>"); later(()=>toast("📍 <b>待ち合わせ</b>：柱のそば、黒キャップ。私を見つけて、小さく手が上がった。…2回目やのに、初めてみたいに緊張した"),500); later(()=>toast("💭 <b>（歩き方も、後ろ姿も、もう覚えてる。……『デート』と言い切られた日から、ずっとこの日を考えてた）</b>"),2400); later(()=>toast("💓 <b>（近づくにつれて、どんどん緊張してくる。2回目でも、まるで慣れへん。……手、汗かいてた）</b>"),4700); later(()=>toast("🚶 <b>（人混みで離れかけたら、袖口をそっと掴まれた。指先だけ。…なのに、熱い）</b>"),6900);
-  await himMsg("…お、なお",700); if(!alive(t))return; await himMsg("髪留め、持ってきたで"); if(!alive(t))return; await himMsg("……渡す前に、言うとくわ"); if(!alive(t))return; await himMsg("今日な、返すだけのつもりちゃうねん"); if(!alive(t))return; await himMsg("最初から、デートのつもりで来た"); if(!alive(t))return;
+  await himMsg("…お、なお",700); if(!alive(t))return; await himMsg("髪留め、持ってきたで"); if(!alive(t))return; await himMsg("渡す前に、言うとくわ"); if(!alive(t))return; await himMsg("今日な、返すだけのつもりちゃうねん"); if(!alive(t))return; await himMsg("最初から、デートのつもりで来た"); if(!alive(t))return;
   if(!alive(t))return; askChoices("なおの反応は——",[
-    {label:"髪留めは口実、ってこと？",fn:async()=>{ if(!alive(t))return; await himMsg("バレたか"); if(!alive(t))return; await himMsg("……口実がないと、呼べへんかったんや"); if(!alive(t))return; await himMsg("今日は、俺の意思で誘ってん。…デートで、頼むわ"); ch2main(t); }},
-    {label:"私、ずっとファンやったんやけど？",fn:async()=>{ if(!alive(t))return; await himMsg("……知ってる"); if(!alive(t))return; await himMsg("でも今日は、そういうの抜きにして、なおとデートしたいねん"); ch2main(t); }},
+    {label:"髪留めは口実、ってこと？",fn:async()=>{ if(!alive(t))return; await himMsg("バレたか"); if(!alive(t))return; await himMsg("誘いたかっただけやねん。髪留めは、ついでや"); if(!alive(t))return; await himMsg("今日は、俺の意思で誘ってん。…デートで、頼むわ"); ch2main(t); }},
+    {label:"私、ずっとファンやったんやけど？",fn:async()=>{ if(!alive(t))return; await himMsg("知ってる"); if(!alive(t))return; await himMsg("でも今日は、そういうの抜きにして、なおとデートしたいねん"); ch2main(t); }},
   ]); }
 async function ch2main(t){ if(!alive(t))return;
   later(()=>toast("🍻 <b>（待ち合わせから、迷いなく一軒目へ直行。2回目の乾杯は、前より自然で、前より近かった）</b>"),600);
   later(()=>toast("💓 <b>（隣で聞く生の声は、電話越しより低くて、近い。笑うたび、肩が触れそうになった）</b>"),3200);
   await himMsg("…2回目やな、俺ら",900); if(!alive(t))return; await himMsg("……ずっと、また会いたいと思ってたし"); await himVoice("assets/vm-t-again.mp3","0:04");
-  await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); if(!alive(t))return; await himMsg("柱の周り、3周したわ"); if(!alive(t))return; await himMsg("…見つけたとき、思わず袖、掴んでもうたやろ");
+  await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); if(!alive(t))return; await himMsg("柱の周り、3周したわ"); if(!alive(t))return; await himMsg("見つけたとき、思わず袖、掴んでもうたやろ");
   if(!alive(t))return; const cont2=async()=>{ if(!alive(t))return;
   later(()=>{ memKeep("今日の写真"); },2500);
   later(()=>toast("🍻 <b>（一軒目を出ても、帰る話は出なかった。店の前で、どっちも足が止まってた。……出したくなかったんや、どっちも）</b>"),2600);
   later(()=>toast("🐙 <b>（屋台のたこ焼きの前で足が止まった。……気づいたら彼が、先に列に並んでた）</b>"),3400);
-  if(!alive(t))return; await himMsg("……あ。これ、持ってきててん",1400); if(!alive(t))return; await himMsg("羽織っとき",900);
+  if(!alive(t))return; await himMsg("あ。これ、持ってきててん",1400); if(!alive(t))return; await himMsg("羽織っとき",900);
   later(()=>toast("💭 <b>（カバンから出てきた、畳まれた上着。私のじゃない。……最初から、私に渡すつもりで持ってきたやつやった）</b>"),1400);
-  if(!alive(t))return; await himMsg("…ちょっと、待っててな",1300); if(!alive(t))return; await himMsg("ここの、焼きたてが正解やねん",900); if(!alive(t))return; await himMsg("一口目、なおにあげるわ",1100); await himVoice("assets/nv-a3.mp3","0:03"); if(!alive(t))return; await himMsg("……熱いから、冷ましてからな",1200);
+  if(!alive(t))return; await himMsg("…ちょっと、待っててな",1300); if(!alive(t))return; await himMsg("ここの、焼きたてが正解やねん",900); if(!alive(t))return; await himMsg("一口目、なおにあげるわ",1100); await himVoice("assets/nv-a3.mp3","0:03"); if(!alive(t))return; await himMsg("熱いから、冷ましてからな",1200);
   later(()=>toast("💭 <b>（自分の分より先に、私の分を冷ましている横顔。ステージの人じゃなかった。隣で笑う、ただの食いしん坊やった）</b>"),1500);
   later(()=>{ addPhoto("assets/takoyaki.jpg","屋台のたこ焼き"); memPush("屋台のたこ焼き"); },2400);
   if(!alive(t))return; await himMsg("なお。口元、ソースついてる",1300); if(!alive(t))return; await himMsg("…取ってええ？",1500);
   later(()=>toast("💓 <b>（指先が、唇の端に触れた。拭う、というより、確かめるみたいな触れ方やった）</b>"),1500);
-  if(!alive(t))return; await himMsg("……ごめん、急に触ってもうた",1100); if(!alive(t))return; await himMsg("嫌やったら、言うてな",1100); if(!alive(t))return; await himMsg("……嫌がられたら、俺、だいぶ凹むけどな",1000);
-  if(!alive(t))return; await himMsg("この後、まだ行ける？",1600); if(!alive(t))return; await himMsg("…もう一軒、どう？"); if(!alive(t))return; await himMsg("……今日、まだ帰りたないねん",900);
+  if(!alive(t))return; await himMsg("ごめん、急に触ってもうた",1100); if(!alive(t))return; await himMsg("嫌やったら、言うてな",1100); if(!alive(t))return; await himMsg("嫌がられたら、俺、だいぶ凹むけどな",1000);
+  if(!alive(t))return; await himMsg("この後、まだ行ける？",1600); if(!alive(t))return; await himMsg("もう一軒、どう？"); if(!alive(t))return; await himMsg("今日、まだ帰りたないねん",900);
   if(!alive(t))return; const drinks=async()=>{ if(!alive(t))return;
   later(()=>toast("🍻 <b>（二軒目。個室の隅、さっきより一つ分近い距離。近づいたのは、席だけじゃなかった。彼の手が、テーブルの端で、私のグラスのすぐ横にあった）</b>"),1200);
-  await himMsg("なおってな",1400); if(!alive(t))return; await himMsg("ステージの俺、見てきたやろ",1200); if(!alive(t))return; await himMsg("あの顔と、今の俺、全然ちゃうと思うねん",1300); if(!alive(t))return; await himMsg("…今のほう、なおにしか見せてへん",1400); if(!alive(t))return; await himMsg("……見せたいのも、なおだけやねんけど",1300);
+  await himMsg("なおってな",1400); if(!alive(t))return; await himMsg("ステージの俺、見てきたやろ",1200); if(!alive(t))return; await himMsg("あの顔と、今の俺、全然ちゃうと思うねん",1300); if(!alive(t))return; await himMsg("今のほう、なおにしか見せてへん",1400); if(!alive(t))return; await himMsg("見せたいのも、なおだけやねんけど",1300);
   later(()=>toast("💭 <b>（結局、顔なんや。……でも、面と向かって言われたら、やっぱり嬉しくなる）</b>"),1500);
-  if(!alive(t))return; await himMsg("終電、とっくにないで",1700); if(!alive(t))return; await himMsg("明日から、また何日か会われへんねん",1400); if(!alive(t))return; await himMsg("…今日のうちに、なおで充電しとかな、持たへん",1300);
-  if(!alive(t))return; await himMsg("……帰したない、が勝ってる、今",1300); if(!alive(t))return; await himMsg("…このまま、朝まで一緒におりたいねん",1200); if(!alive(t))return; await himMsg("…なおも、同じやったらええのに",1200);
+  if(!alive(t))return; await himMsg("終電、とっくにないで",1700); if(!alive(t))return; await himMsg("明日から、また何日か会えへんねん",1400); if(!alive(t))return; await himMsg("今日のうちに、なおで充電しとかな、持たへん",1300);
+  if(!alive(t))return; await himMsg("帰したないねん、正直",1300); if(!alive(t))return; await himMsg("このまま、朝まで一緒におりたいねん",1200); if(!alive(t))return; await himMsg("なおも、同じやったらええのに",1200);
   later(()=>toast("💓 <b>（彼の膝が、また触れてた。今度は、私からも離さなかった）</b>"),900); later(()=>toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"),1600);
   later(()=>toast("🌅 <b>（目が覚めたら、朝だった。昨日は確かに、デートやった。……でも、私たちがどういう関係なのかは、まだ名前がなかった）</b>"),3400);
   later(()=>povGate(1,3),5200); };
   askChoices("なおの返信を選んで",[
     {label:"行く。帰りたい理由が、ない",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに、ええんか"); drinks(); }},
-    {label:"一軒だけ、やで",fn:async()=>{ if(!alive(t))return; await himMsg("…それは、行ってみてからやな"); drinks(); }},
+    {label:"一軒だけ、やで",fn:async()=>{ if(!alive(t))return; await himMsg("それは、行ってみてからやな"); drinks(); }},
     {label:"人目につかん店、頼むわ",fn:async()=>{ if(!alive(t))return; await himMsg("任せて"); await himMsg("奥の席、取れる店、あるで"); drinks(); }},
   ]); };
   askChoices("なおの返信を選んで",[
     {label:"40分前って。……顔に出まくってたで",fn:async()=>{ if(!alive(t))return; await himMsg("そんな出てた？　…参ったわ"); cont2(); }},
-    {label:"私も、着いてから5分、遠くで見てた",fn:async()=>{ if(!alive(t))return; await himMsg("…見られてたんか、俺"); if(!alive(t))return; await himMsg("3周する俺を、か"); if(!alive(t))return; await himMsg("……参ったわ、ほんまに"); cont2(); }},
+    {label:"私も、着いてから5分、遠くで見てた",fn:async()=>{ if(!alive(t))return; await himMsg("見られてたんか、俺"); if(!alive(t))return; await himMsg("3周する俺を、か"); if(!alive(t))return; await himMsg("参ったわ、ほんまに"); cont2(); }},
   ]); }
 async function ch3(t){ addDayChip("10月12日（日）"); setChapterWidget("第3話『ブレーキ』","越えてしまったからこそ、ここで止まる。"); chapterCard("第3話","ブレーキ","夕方の並木道。二人きりの帰り道で、彼は自分からブレーキを踏んだ。<br><span class=\"cc-when\">10月12日（日）夕方 ・ 帰り道 —— LINEを開いてね</span>"); later(()=>toast("🌙 <b>（並木道。少し遠回りになる道。歩く速さが、ずっと私に寄ってた）</b>"),1400); later(()=>toast("🍂 <b>（影が伸びて、並んだ二つの影だけがやたら近かった。ほんまの距離も、あと少しやったのに）</b>"),3700); later(()=>toast("💭 <b>（歩くたび、腕が触れそうになって、どっちも避けなかった。三回目に触れたときは、もう偶然の顔もせんかった）</b>"),4900); later(()=>toast("🚶 <b>（駅の明かりが見えてきた頃、彼が急に黙った。……ずっと、何か言いたそうやった）</b>"),6000);
-  await himMsg("なお",1500); if(!alive(t))return; await himMsg("さっきすれ違った犬な、マロンにそっくりやってん",900); if(!alive(t))return; await himMsg("マロンな、一回懐いたら、離れへんねん",900); if(!alive(t))return; await himMsg("……俺と、一緒やな",900);
+  await himMsg("なお",1500); if(!alive(t))return; await himMsg("さっきすれ違った犬な、マロンにそっくりやってん",900); if(!alive(t))return; await himMsg("マロンな、一回懐いたら、離れへんねん",900); if(!alive(t))return; await himMsg("俺と、一緒やな",900);
   later(()=>toast("🏪 <b>（駅前のコンビニ。断りもなく立ち寄って、私が振り返る前に、もう戻ってきてた）</b>"),400);
   if(!alive(t))return; await himMsg("ちょい、待っとって",1000); if(!alive(t))return; await himMsg("ほい。持っとけ",900);
   later(()=>toast("💭 <b>（渡されたのは、温かいほうじ茶。言ってないのに、私の分までちゃんと温かいほうを選んでた）</b>"),1200);
   if(!alive(t))return; await himMsg("手、冷えてたやろ",900); if(!alive(t))return; await himMsg("……俺のポケット、入れるか",1000);
   later(()=>toast("💓 <b>（言ってから、自分で驚いた顔をした。差し出しかけた手は、引っ込めるでも伸ばすでもなく、半端な場所で止まってた。……私の手も、同じくらい冷えてた）</b>"),1400);
-  if(!alive(t))return; await himMsg("…ごめん、今の、忘れて",900); if(!alive(t))return; await himMsg("飲みながら、行こ",800);
-  if(!alive(t))return; await himMsg("ここで言わな、あかんことあってん",1700); if(!alive(t))return; await himMsg("初めて会った日のことは、後悔してへん",1300); if(!alive(t))return; await himMsg("でも、あのまま続けるんは違うと思って",1200); if(!alive(t))return; await himMsg("……なおのこと、内緒のままにしたくないねん",1300); if(!alive(t))return; await himMsg("せやけど、今の俺には、それができへん",1200); if(!alive(t))return; await himMsg("…俺、最初から、ちゃんとした関係にする覚悟がなかったんやと思う",1300);
-  if(!alive(t))return; const cont3=async()=>{ if(!alive(t))return; await himMsg("ほんまは、このまま駅まで送って、終わるのが正解なんやと思うけど",1300); if(!alive(t))return; await himMsg("これ以上、なおと会ったら、俺…",1500); if(!alive(t))return; await himMsg("…悪い。今のは、なかったことにして",1300); later(()=>toast("✋ <b>（指先が、私の袖に触れるかどうかで止まった。その止まり方に、全部出てた）</b>"),1500); later(()=>toast("💭 <b>（止めたのは手だけやった。目は、ずっと私を見てた）</b>"),2900); if(!alive(t))return; await himMsg("俺の立場は、もう分かってるやろ",1100); if(!alive(t))return; await himMsg("付き合う、って形にはできへんねん",1400); if(!alive(t))return; await himVoice("assets/vt-line2.mp3","0:08"); if(!alive(t))return; await himMsg("会うのをやめたい、わけちゃうねん",1100); if(!alive(t))return; await himMsg("…会ったら、また同じことになる。それが分かってるから、怖いねん",1300); if(!alive(t))return; await himMsg("歯止め、俺のほうにないねん。……なおの前やと",1200); await himVoice("assets/nv-w2.mp3","0:05"); if(!alive(t))return; await himMsg("…なおがほかの誰かと、とか。それも、嫌やねんけど",1200); if(!alive(t))return; await himMsg("…歯切れ悪いな、俺",1000); if(!alive(t))return; await himMsg("……駅までの道、もっと長かったらええのに、って思ってる時点で、俺、もうあかんねん",1300);
+  if(!alive(t))return; await himMsg("ごめん、今の、忘れて",900); if(!alive(t))return; await himMsg("飲みながら、行こ",800);
+  if(!alive(t))return; await himMsg("ここで言わな、あかんことあってん",1700); if(!alive(t))return; await himMsg("初めて会った日のことは、後悔してへん",1300); if(!alive(t))return; await himMsg("でも、あのまま続けるんは違うと思って",1200); if(!alive(t))return; await himMsg("なおのこと、内緒のままにしたくないねん",1300); if(!alive(t))return; await himMsg("せやけど、今の俺には、それができへん",1200); if(!alive(t))return; await himMsg("俺、最初から、ちゃんとした関係にする覚悟がなかったんやと思う",1300);
+  if(!alive(t))return; const cont3=async()=>{ if(!alive(t))return; await himMsg("ほんまは、このまま駅まで送って、終わるのが正解なんやと思うけど",1300); if(!alive(t))return; await himMsg("これ以上、なおと会ったら、俺…",1500); if(!alive(t))return; await himMsg("悪い。今のは、なかったことにして",1300); later(()=>toast("✋ <b>（指先が、私の袖に触れるかどうかで止まった。その止まり方に、全部出てた）</b>"),1500); later(()=>toast("💭 <b>（止めたのは手だけやった。目は、ずっと私を見てた）</b>"),2900); if(!alive(t))return; await himMsg("俺の立場は、もう分かってるやろ",1100); if(!alive(t))return; await himMsg("付き合う、って形にはできへんねん",1400); if(!alive(t))return; await himVoice("assets/vt-line2.mp3","0:08"); if(!alive(t))return; await himMsg("会うのをやめたい、わけちゃうねん",1100); if(!alive(t))return; await himMsg("会ったら、また同じことになる。それが分かってるから、怖いねん",1300); if(!alive(t))return; await himMsg("歯止め、俺のほうにないねん。……なおの前やと",1200); await himVoice("assets/nv-w2.mp3","0:05"); if(!alive(t))return; await himMsg("なおがほかの誰かと、とか。それも、嫌やねんけど",1200); if(!alive(t))return; await himMsg("歯切れ悪いな、俺",1000); if(!alive(t))return; await himMsg("駅までの道、もっと長かったらええのに、って思ってる時点で、俺、もうあかんねん",1300);
   if(!alive(t))return; const fin=async()=>{ later(async()=>{ if(!alive(t))return; await showPOV(2); if(!alive(t))return; startInterlude(t); },2600); };
   askChoices("なおの答えは——",[
     {label:"頭では、分かってるよ",fn:async()=>{ if(!alive(t))return; await himMsg("助かるわ、その言い方。……ほんまに",800); if(!alive(t))return; await himMsg("…それでも、まだ会ってくれる？",1500); fin(); }},
-    {label:"私は、私で引かへんけど",fn:async()=>{ if(!alive(t))return; await himMsg("…ごめんな",1300); if(!alive(t))return; await himMsg("なおのその気持ちな、ほんまに嬉しいねん",1100); if(!alive(t))return; await himMsg("応えられるって言い切れへんまま、期待だけさせたくないねん",1300); fin(); }},
-    {label:"ごめん、今夜だけ考えさせて",fn:async()=>{ if(!alive(t))return; await himMsg("うん。いくらでも待つわ",800); addDayChip("10月13日（月）"); await himMsg("おはよ。…眠れた？",1600); if(!alive(t))return; await himMsg("出さなあかん答えなんか、ないからな",1200); if(!alive(t))return; askChoices("なおの答えは——",[{label:"昨日の話は分かった。……でも、私の気持ちはまだ変わってないよ",fn:async()=>{ if(!alive(t))return; await himMsg("…ありがとう。なお",900); if(!alive(t))return; await himMsg("……その気持ち、なかったことにはせえへん",1100); fin(); }},{label:"やっぱ無理、私は引けへん",fn:async()=>{ if(!alive(t))return; await himMsg("…ごめんな",1200); if(!alive(t))return; await himMsg("気持ちは、まっすぐ受け取ったから",1100); fin(); }}]); }},
+    {label:"私は、私で引かへんけど",fn:async()=>{ if(!alive(t))return; await himMsg("ごめんな",1300); if(!alive(t))return; await himMsg("嬉しいわ",1100); if(!alive(t))return; await himMsg("でも今、ええ返事できひんのが、ずるいよな",1300); fin(); }},
+    {label:"ごめん、今夜だけ考えさせて",fn:async()=>{ if(!alive(t))return; await himMsg("うん。いくらでも待つわ",800); addDayChip("10月13日（月）"); await himMsg("おはよ。…眠れた？",1600); if(!alive(t))return; await himMsg("出さなあかん答えなんか、ないからな",1200); if(!alive(t))return; askChoices("なおの答えは——",[{label:"昨日の話は分かった。……でも、私の気持ちはまだ変わってないよ",fn:async()=>{ if(!alive(t))return; await himMsg("ありがとう。なお",900); if(!alive(t))return; await himMsg("その気持ち、なかったことにはせえへん",1100); fin(); }},{label:"やっぱ無理、私は引けへん",fn:async()=>{ if(!alive(t))return; await himMsg("ごめんな",1200); if(!alive(t))return; await himMsg("気持ちは、まっすぐ受け取ったから",1100); fin(); }}]); }},
   ]); };
   askChoices("なおの返信を選んで",[
     {label:"…なに、その顔。ドキッとする",fn:async()=>{ if(!alive(t))return; await himMsg("うまく言える自信、ないねんけど",1100); cont3(); }},
     {label:"ごめん、いったん深呼吸させて",fn:async()=>{ if(!alive(t))return; await himMsg("怖い顔、してた？　…ごめんな",900); cont3(); }},
   ]); }
 async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4話『曖昧な距離』","プリンと雨と、帰さない理由。"); chapterCard("第4話","曖昧な距離","言い訳は、プリンと雨。それでも、帰らなかった夜。<br><span class=\"cc-when\">10月18日（土） ・ 夜 —— LINEを開いてね</span>"); later(()=>toast("🌆 <b>（昼の映画のあと、土曜の夕方。隣の席は、思ってたより近かった。今日は、誘われたら行く。……そう決めてた）</b>"),1300);
-  await himPhoto("assets/pudding-new.jpg"); if(!alive(t))return; await himMsg("写真、見た？",800); if(!alive(t))return; await himMsg("新作のプリン。発売前のやつ",1000); if(!alive(t))return; await himMsg("試作品、店には出されへんねん",1000); if(!alive(t))return; await himMsg("味見できるの、家だけやねん",1000); if(!alive(t))return; await himMsg("…なおの分、冷蔵庫に残してある",1100); await himStamp("😎"); if(!alive(t))return; await himMsg("マロンも、玄関で待ってるで。……たぶん、俺より本気で",1300); if(!alive(t))return; await himMsg("…今日、親が夜までおらんねん",1100); if(!alive(t))return; await himMsg("…このまま、来る？",1200); if(!alive(t))return; await himMsg("……来てくれたら、俺、冷静でおられへんけど",1100); if(!alive(t))return; await himMsg("口実はプリンやけど",1100); if(!alive(t))return; await himMsg("…試食なんか、明日でもできたんや",1100); if(!alive(t))return; await himMsg("今日がええねん。…会いたい、だけやけどな",1000); later(()=>toast("🍮 <b>（プリンと犬と、試食の口実。断れない理由が、三つも揃ってしまった）</b>"),1400);
-  if(!alive(t))return; const cont4=async()=>{ if(!alive(t))return; await himMsg("ほな、決まり。…着いたら、連絡して",900); if(!alive(t))return; await himMsg("……やっぱ駅まで行くわ",900); if(!alive(t))return; await himMsg("家で待ってるん、落ち着かへん",1100);
+  await himPhoto("assets/pudding-new.jpg"); if(!alive(t))return; await himMsg("写真、見た？",800); if(!alive(t))return; await himMsg("新作のプリン。発売前のやつ",1000); if(!alive(t))return; await himMsg("試作品、店には出されへんねん",1000); if(!alive(t))return; await himMsg("味見できるの、家だけやねん",1000); if(!alive(t))return; await himMsg("なおの分、冷蔵庫に残してある",1100); await himStamp("😎"); if(!alive(t))return; await himMsg("マロンも、玄関で待ってるで。……たぶん、俺より本気で",1300); if(!alive(t))return; await himMsg("今日、親が夜までおらんねん",1100); if(!alive(t))return; await himMsg("…このまま、来る？",1200); if(!alive(t))return; await himMsg("来てくれたら、俺、冷静でおられへんけど",1100); if(!alive(t))return; await himMsg("プリンは、ほんまについでやで",1100); if(!alive(t))return; await himMsg("試食なんか、明日でもできたんや",1100); if(!alive(t))return; await himMsg("今日がええねん。…会いたい、だけやけどな",1000); later(()=>toast("🍮 <b>（プリンと犬と、試食の口実。断れない理由が、三つも揃ってしまった）</b>"),1400);
+  if(!alive(t))return; const cont4=async()=>{ if(!alive(t))return; await himMsg("ほな、決まり。着いたら、連絡して",900); if(!alive(t))return; await himMsg("やっぱ駅まで行くわ",900); if(!alive(t))return; await himMsg("家で待ってるん、落ち着かへん",1100);
   later(()=>toast("📷 ひろとが<b>ストーリー</b>を更新した（彼の垢 ・ フォロワー全員に公開）"),4200);
   later(()=>toast("💭 <b>（向かいで寝てる人のストーリーを、向かいで開いた。……なんでもない練習風景やったのに、閉じるのが惜しかった）</b>"),5000);
   later(()=>toast("🚃 <b>（電車の向かいで、もう寝てる。起こすのもったいなくて、1枚だけ撮った）</b>"),5600);
   /* IGOWN1: her secret snapshot of him sleeping stays off her feed (no post, no push - the toast above already tells it) */
   later(()=>toast("🐶 <b>（マロンはすぐ膝に乗ってきた。帰り道、雨が降り出して——傘は、一本だけやった）</b>"),8000);
-  const ch4fade=async()=>{ if(!alive(t))return; toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("先に起きてた。…寝顔、見てたとか、ちゃうで",1100); if(!alive(t))return; await himMsg("昨日は、……ごめんな",1100); if(!alive(t))return; await himMsg("止めるって決めてたん、俺やのに",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("…起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("…それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("…それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
-    {label:"私も、止めへんかっただけ",fn:async()=>{ if(!alive(t))return; await himMsg("…救われる、その言い方",1000); last5(); }},
-    {label:"昨日のこと、なかったことには、せえへん",fn:async()=>{ if(!alive(t))return; await himMsg("…うん。消す気、ない",1200); if(!alive(t))return; await himMsg("…忘れる気も、ない",1000); last5(); }},
+  const ch4fade=async()=>{ if(!alive(t))return; toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("先に起きてた。…寝顔、見てたとか、ちゃうで",1100); if(!alive(t))return; await himMsg("昨日は、ごめんな",1100); if(!alive(t))return; await himMsg("止めるって決めてたん、俺やのに",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
+    {label:"私も、止めへんかっただけ",fn:async()=>{ if(!alive(t))return; await himMsg("救われる、その言い方",1000); last5(); }},
+    {label:"昨日のこと、なかったことには、せえへん",fn:async()=>{ if(!alive(t))return; await himMsg("うん。消す気、ない",1200); if(!alive(t))return; await himMsg("忘れる気も、ない",1000); last5(); }},
   ]); },3800); };
-  const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("…プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("一口目、目つぶって",900); if(!alive(t))return; await himMsg("感想、顔に出るタイプやろ、なおは",1000); if(!alive(t))return; toast("🍮 <b>（差し出されたスプーンが、思ってたより近かった。目を開けたら、彼は感想より先に、私の顔を見てた）</b>"); if(!alive(t))return; await himMsg("…どう？",800); if(!alive(t))return; await himMsg("…試作品を誰かに食べてもらうん、初めてやわ",1100); if(!alive(t))return; await himMsg("なおに最初に、って決めててん",1000); later(()=>toast("💭 <b>（『最初に』が、私やった。……マロンを抱く腕に、少しだけ力が入った）</b>"),900); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼の視線が、ずっとこっちにあった。マロンを見てるふり、下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); memPush("腕の中で寝るマロン"); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himVoice("assets/nv-s1.mp3","0:03"); await himMsg("…雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); await himVoice("assets/nv-w1.mp3","0:03"); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; toast("☂️ <b>（彼の肩は、もう濡れてる。傘は最後まで、私のほうに傾いたままやった）</b>"); later(()=>toast("💭 <b>（傘の下、触れた肩が離れへんかった。……駅までの道、こんなに短かったっけ）</b>"),2600); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); memPush("傘、一本の夜"); },2400); later(()=>{ memKeep("傘の下の二人"); },5400); later(()=>toast("🚉 <b>（改札まで、あと少し。彼は傘を閉じる動作を、二回やり直した）</b>"),5600); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("…送るって、言うたんは俺やのに",1100); if(!alive(t))return; await himMsg("足、止まってまうねん",1000); await himVoice("assets/nv-a1.mp3","0:02"); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); await himVoice("assets/nv-s2.mp3","0:03"); if(!alive(t))return; await himMsg("…帰したら、後悔する気しかせえへん",1100); if(!alive(t))return; await himMsg("…帰す理由、探すんも、もうやめたわ",1100); if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"うん。雨のせいに、しよ",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに？",1700); if(!alive(t))return; await himMsg("…なお",900); if(!alive(t))return; await himMsg("…帰すの、やめた",1300); ch4fade(); }},
-    {label:"帰らなあかん、はずなんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("…分かってる",1100); if(!alive(t))return; await himMsg("でも、口が勝手に引き止めてまうねん",1400); if(!alive(t))return; await himMsg("…ほんまに、ええんか",1200); if(!alive(t))return; toast("💭 <b>（帰らなあかん、はずやった。……でも、頷いてた。残るって、決めたんは私や）</b>"); later(()=>ch4fade(),2800); }},
+  const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("一口目、目つぶって",900); if(!alive(t))return; await himMsg("感想、顔に出るタイプやろ、なおは",1000); if(!alive(t))return; toast("🍮 <b>（差し出されたスプーンが、思ってたより近かった。目を開けたら、彼は感想より先に、私の顔を見てた）</b>"); if(!alive(t))return; await himMsg("…どう？",800); if(!alive(t))return; await himMsg("試作品を誰かに食べてもらうん、初めてやわ",1100); if(!alive(t))return; await himMsg("なおに最初に、って決めててん",1000); later(()=>toast("💭 <b>（『最初に』が、私やった。……マロンを抱く腕に、少しだけ力が入った）</b>"),900); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼の視線が、ずっとこっちにあった。マロンを見てるふり、下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); memPush("腕の中で寝るマロン"); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himVoice("assets/nv-s1.mp3","0:03"); await himMsg("雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); await himVoice("assets/nv-w1.mp3","0:03"); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; toast("☂️ <b>（彼の肩は、もう濡れてる。傘は最後まで、私のほうに傾いたままやった）</b>"); later(()=>toast("💭 <b>（傘の下、触れた肩が離れへんかった。……駅までの道、こんなに短かったっけ）</b>"),2600); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); memPush("傘、一本の夜"); },2400); later(()=>{ memKeep("傘の下の二人"); },5400); later(()=>toast("🚉 <b>（改札まで、あと少し。彼は傘を閉じる動作を、二回やり直した）</b>"),5600); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("送るって、言うたんは俺やのに",1100); if(!alive(t))return; await himMsg("足、止まってまうねん",1000); await himVoice("assets/nv-a1.mp3","0:02"); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); await himVoice("assets/nv-s2.mp3","0:03"); if(!alive(t))return; await himMsg("帰したら、後悔する気しかせえへん",1100); if(!alive(t))return; await himMsg("帰す理由、探すんも、もうやめたわ",1100); if(!alive(t))return; askChoices("なおの返信を選んで",[
+    {label:"うん。雨のせいに、しよ",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに？",1700); if(!alive(t))return; await himMsg("…なお",900); if(!alive(t))return; await himMsg("帰すの、やめた",1300); ch4fade(); }},
+    {label:"帰らなあかん、はずなんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("分かってる",1100); if(!alive(t))return; await himMsg("でも、口が勝手に引き止めてまうねん",1400); if(!alive(t))return; await himMsg("…ほんまに、ええんか",1200); if(!alive(t))return; toast("💭 <b>（帰らなあかん、はずやった。……でも、頷いてた。残るって、決めたんは私や）</b>"); later(()=>ch4fade(),2800); }},
   ]); };
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"行く。…プリンのせいだけちゃうけど",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに来るんやな",1100); if(!alive(t))return; await himMsg("…待ってる",1000); ch4night(); }},
-    {label:"ねえ。……私たちって、何なん？",fn:async()=>{ if(!alive(t))return; await himMsg("…ごめんな",1100); if(!alive(t))return; await himMsg("…答え、まだ出せへんねん",1200); if(!alive(t))return; await himMsg("でも、嘘だけはついてへん",1100); if(!alive(t))return; await himMsg("…曖昧にしてるのは、俺のほうや",1100); if(!alive(t))return; await himMsg("…それでも、会いたいねん",1100); ch4night(); }},
-    {label:"マロンに会えるん、楽しみ",fn:async()=>{ if(!alive(t))return; await himMsg("……マロンに負けた気するわ",900); await himMsg("でも、来てくれるんやったらええか",1200); ch4night(); }},
+    {label:"行く。…プリンのせいだけちゃうけど",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに来るんやな",1100); if(!alive(t))return; await himMsg("待ってる",1000); ch4night(); }},
+    {label:"ねえ。……私たちって、何なん？",fn:async()=>{ if(!alive(t))return; await himMsg("ごめんな",1100); if(!alive(t))return; await himMsg("答え、まだ出せへんねん",1200); if(!alive(t))return; await himMsg("でも、嘘だけはついてへん",1100); if(!alive(t))return; await himMsg("曖昧にしてるのは、俺のほうや",1100); if(!alive(t))return; await himMsg("それでも、会いたいねん",1100); ch4night(); }},
+    {label:"マロンに会えるん、楽しみ",fn:async()=>{ if(!alive(t))return; await himMsg("マロンに負けた気するわ",900); await himMsg("でも、来てくれるんやったらええか",1200); ch4night(); }},
   ]); };
   askChoices("なおの返信を選んで",[
     {label:"口実、三つも用意する？……行くけど",fn:async()=>{ if(!alive(t))return; await himMsg("ほんまに？　…ありがとう",900); cont4(); }},
@@ -1068,24 +1106,24 @@ async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4
   ]); }
 async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5話『少し空いた距離』","傘一本で、繋がってた二週間。"); chapterCard("第5話","少し空いた距離","返しそびれた傘と、言いそびれた本音。二週間ぶりのカフェで、やっと向き合う。<br><span class=\"cc-when\">11月1日（土） ・ 久しぶりのカフェ —— LINEを開いてね</span>");
   later(()=>toast("🌙 <b>（二週間ぶりの約束の日。……傘、持って行かなあかんのに、朝から鞄に入れては出し、してた）</b>"),1300);
-  await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; await himMsg("…久しぶり、やな",1200); if(!alive(t))return; await himMsg("先に、言うとくな",900); if(!alive(t))return; await himMsg("傘な、今日こそ返すつもりやった",1000); if(!alive(t))return; await himMsg("玄関まで、持って行ったんやけど",1000); if(!alive(t))return; await himMsg("……置いてきた",1400); if(!alive(t))return; await himMsg("返したら、口実、なくなるやろ",1300); await himVoice("assets/nv-a6.mp3","0:03"); if(!alive(t))return; await himMsg("…仕事、立て込んでたんは、ほんまやで",1100); if(!alive(t))return; await himMsg("でも、会われへんかった理由は、それだけちゃうねん",1300);
+  await himVoice("assets/vm-morning.mp3","0:02"); if(!alive(t))return; await himMsg("…久しぶり、やな",1200); if(!alive(t))return; await himMsg("先に、言うとくな",900); if(!alive(t))return; await himMsg("傘な、今日こそ返すつもりやった",1000); if(!alive(t))return; await himMsg("玄関まで、持って行ったんやけど",1000); if(!alive(t))return; await himMsg("置いてきた",1400); if(!alive(t))return; await himMsg("返したら、会う理由、なくなるやろ",1300); await himVoice("assets/nv-a6.mp3","0:04"); if(!alive(t))return; await himMsg("仕事、立て込んでたんは、ほんまやで",1100); if(!alive(t))return; await himMsg("でも、会えへんかった理由は、それだけちゃうねん",1300);
   later(()=>toast("☕ <b>（私より先に着いてた。窓際の席。……私の分まで、もう頼んである）</b>"),500);
-  if(!alive(t))return; await himMsg("席、取っといたで。いつもの窓際",900); if(!alive(t))return; await himMsg("カフェオレも頼んどいた",1000); if(!alive(t))return; await himMsg("……まだ温かいうちに来てくれてよかったわ",1000);
+  if(!alive(t))return; await himMsg("席、取っといたで。いつもの窓際",900); if(!alive(t))return; await himMsg("カフェオレも頼んどいた",1000); if(!alive(t))return; await himMsg("まだ温かいうちに来てくれてよかったわ",1000);
   later(()=>{ addPhoto("assets/cafe-latte.jpg","カフェのラテ"); memPush("カフェのラテ"); },2200);
   later(()=>toast("💭 <b>（甘さ控えめ。前のカフェで一回、言っただけやのに。……二週間って、なんやったんやろな）</b>"),2600);
-  if(!alive(t))return; const cont5b=async()=>{ if(!alive(t))return; await himMsg("二週間な、下書きにいっぱい溜まっててん",1500); if(!alive(t))return; await himMsg("『元気？』とか、『仕事、終わった』とか",1200); if(!alive(t))return; await himMsg("送る前に、全部消した",1100); if(!alive(t))return; await himMsg("送ったら、会いたくなるのが分かってたから",1300); later(()=>toast("💭 <b>（下書きの数だけ、会いたかったってことや。……私のほうにも、送らへんかった『元気？』が、ひとつ残ってる）</b>"),900); if(!alive(t))return; await himMsg("…会おうと思えば、会えたはずやねん。止めてたんは、俺や",1400); if(!alive(t))return; await himMsg("止めながら、なおが誰かと会ってたら、とか",1200); if(!alive(t))return; await himMsg("…最低な想像まで、してたわ",1200);
-  if(!alive(t))return; const cont5c=async()=>{ if(!alive(t))return; await himMsg("引き止めたんは、俺や",1100); if(!alive(t))return; await himMsg("引いた線を、自分で越えたんも、俺や",1200); if(!alive(t))return; await himMsg("…でも、後悔はしてへんねん",1600); if(!alive(t))return; await himMsg("また同じ夜が来たら、俺はまた止められへんと思う",1300); if(!alive(t))return; await himMsg("…なおも、止めてくれるなよ",1200); later(()=>toast("💭 <b>（止めてくれるな、って言われて、ほっとした。……私も、止まりたくなかったから）</b>"),900); if(!alive(t))return; await himMsg("新作プリン、感想聞かせて。……なおの『美味しい』が、一番信用できるねん",1200); if(!alive(t))return; await himMsg("帰り、送るわ。……今日は帽子、置いてきた",1200); if(!alive(t))return; await himMsg("隠れて歩くん、もうやめたいねん",1100);
+  if(!alive(t))return; const cont5b=async()=>{ if(!alive(t))return; await himMsg("二週間な、下書きにいっぱい溜まっててん",1500); if(!alive(t))return; await himMsg("『元気？』とか、『仕事、終わった』とか",1200); if(!alive(t))return; await himMsg("送る前に、全部消した",1100); if(!alive(t))return; await himMsg("送ったら、会いたくなるのが分かってたから",1300); later(()=>toast("💭 <b>（下書きの数だけ、会いたかったってことや。……私のほうにも、送らへんかった『元気？』が、ひとつ残ってる）</b>"),900); if(!alive(t))return; await himMsg("会おうと思えば、会えたはずやねん。止めてたんは、俺や",1400); if(!alive(t))return; await himMsg("止めながら、なおが誰かと会ってたら、とか",1200); if(!alive(t))return; await himMsg("最低な想像まで、してたわ",1200);
+  if(!alive(t))return; const cont5c=async()=>{ if(!alive(t))return; await himMsg("引き止めたんは、俺や",1100); if(!alive(t))return; await himMsg("引いた線を、自分で越えたんも、俺や",1200); if(!alive(t))return; await himMsg("でも、後悔はしてへんねん",1600); if(!alive(t))return; await himMsg("また同じ夜が来たら、俺はまた止められへんと思う",1300); if(!alive(t))return; await himMsg("なおも、止めてくれるなよ",1200); later(()=>toast("💭 <b>（止めてくれるな、って言われて、ほっとした。……私も、止まりたくなかったから）</b>"),900); if(!alive(t))return; await himMsg("新作プリン、感想聞かせて。……なおの『美味しい』が、一番信用できるねん",1200); if(!alive(t))return; await himMsg("帰り、送るわ。……今日は帽子、置いてきた",1200); if(!alive(t))return; await himMsg("隠れて歩くん、もうやめたいねん",1100);
   later(()=>toast("💭 <b>（遠回りは、してくれた。人混みを避けるためだけじゃなく、信号のたびに歩く速度が落ちる帰り道）</b>"),1400);
   /* IGOWN1: his night close-up is not her post - his own post that night is insta-post.jpg on his account */
   later(()=>toast("📷 ひろとが投稿したよ「このまま時間が止まればいいのに🙃」（彼の垢）"),6000);
   if(!alive(t))return; askChoices("なおの返信を選んで",[
-    {label:"今日、来てよかった",fn:async()=>{ if(!alive(t))return; await himMsg("…俺もや",900); if(!alive(t))return; await himMsg("今日、来てくれてありがとうな",1100); if(!alive(t))return; await himMsg("…会えて、よかったわ",1200); ch5end(t); }},
-    {label:"また、近いうちに会いたい",fn:async()=>{ if(!alive(t))return; await himMsg("…俺も。同じや",900); if(!alive(t))return; await himMsg("約束、とは言われへんけど。…また誘うわ",1300); if(!alive(t))return; await himMsg("…次は、2週間も空けへん。空けたくない",1000); ch5end(t); }},
-    {label:"傘、置いてきたん、わざと？",fn:async()=>{ if(!alive(t))return; await himMsg("…半分は、うっかり",1000); if(!alive(t))return; await himMsg("半分は……返したく、なかった",1300); ch5end(t); }},
+    {label:"今日、来てよかった",fn:async()=>{ if(!alive(t))return; await himMsg("俺もや",900); if(!alive(t))return; await himMsg("今日、来てくれてありがとうな",1100); if(!alive(t))return; await himMsg("会えて、よかったわ",1200); ch5end(t); }},
+    {label:"また、近いうちに会いたい",fn:async()=>{ if(!alive(t))return; await himMsg("俺も。同じや",900); if(!alive(t))return; await himMsg("約束、とは言われへんけど、また誘うわ",1300); if(!alive(t))return; await himMsg("次は、2週間も空けへん。空けたくない",1000); ch5end(t); }},
+    {label:"傘、置いてきたん、わざと？",fn:async()=>{ if(!alive(t))return; await himMsg("半分は、うっかり",1000); if(!alive(t))return; await himMsg("半分は、返したくなかった",1300); ch5end(t); }},
   ]); };
   askChoices("なおの返信を選んで",[
     {label:"私も、ずっと頭から離れへんかった",fn:async()=>{ if(!alive(t))return; await himMsg("…そっか",1100); if(!alive(t))return; await himMsg("下書き、送ればよかったな",1200); cont5c(); }},
-    {label:"忘れる努力は、したんやけどな",fn:async()=>{ if(!alive(t))return; await himMsg("努力させたん、俺やな",1100); if(!alive(t))return; await himMsg("…それでも、ええ。今日、おるから",1200); cont5c(); }},
+    {label:"忘れる努力は、したんやけどな",fn:async()=>{ if(!alive(t))return; await himMsg("努力させたん、俺やな",1100); if(!alive(t))return; await himMsg("それでも、ええ。今日、おるから",1200); cont5c(); }},
   ]); };
   askChoices("なおの返信を選んで",[
     {label:"ごめん。私も、連絡待ってばっかりやった",fn:async()=>{ if(!alive(t))return; await himMsg("待っててくれたんや",1100); if(!alive(t))return; await himMsg("…それ、聞けてよかったわ",1200); cont5b(); }},
@@ -1093,7 +1131,7 @@ async function ch5(t){ addDayChip("11月1日（土）"); setChapterWidget("第5�
   ]); }
 async function ch5end(t){ if(!alive(t))return; await himMsg("今日は、ありがとうな😎",900); if(!alive(t))return; await himMsg("今日のプリン、また一緒に食べに行こな",1200); if(!alive(t))return; await himVoice("assets/voice-msg-daily.mp3","0:04");
   later(()=>{ if(!alive(t))return; toast("📸 <b>（……今の音。レンズの閉まる音に、聞こえた。……気のせい、だよね）</b>"); },2500);
-  later(async()=>{ if(!alive(t))return; await himMsg("なぁ……今、光った？",1300); if(!alive(t))return; await himMsg("…気のせい、やな。……たぶん",1500); later(()=>{ if(alive(t)) toScandal(); },3200); },4200); }
+  later(async()=>{ if(!alive(t))return; await himMsg("なぁ、今、光った？",1300); if(!alive(t))return; await himMsg("気のせい、やな。たぶん",1500); later(()=>{ if(alive(t)) toScandal(); },3200); },4200); }
 /* ============ story start ============ */
 function scheduleFirstPush(){ if(state._pushScheduled) return; state._pushScheduled=true;
   later(()=>{ if(state.started) return;
@@ -1138,7 +1176,7 @@ function openArticle(){ $("#news-list").style.display="none"; const a=$("#news-a
 function addArticleDefault(){}
 function openStatement(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>事務所がコメント発表「${state._route==="dating"?"プライベートは本人に任せています":"交際の事実はございません"}」</h2><div class="m">芸能デスク ・ たった今</div><img loading="lazy" decoding="async" src="assets/stage.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>所属事務所は報道について、次のようにコメントした。</p><div class="box">${state._route==="dating"?"「お相手とされる方とのプライベートにつきましては、本人に任せています。マッチングアプリの利用につきましては、本人に確認中です。今後の活動に変更はありません」":"「お相手とされる方との交際の事実はございません。マッチングアプリの利用につきましては、本人に確認中です。今後の活動に変更はありません」"}</div><p>${state._route==="dating"?"コメントが出たのは、報道から半日ほど経ってからだった。交際については、否定も肯定もされなかった。アプリ利用については『確認中』の三文字が残り、SNSでは『認めたようなもの』『大人の私生活に踏み込みすぎ』と声が割れ続けている。グループではなく、ソロ。コメントの一語一句が、そのまま本人の評価になる立場だ。":"コメントが出たのは、報道から半日ほど経ってからだった。交際は否定された。ただ、アプリ利用については『確認中』の三文字が残り、SNSでは『使っていたなら、そこは正直に』『大人なんだから自由では』と声が割れ続けている。グループではなく、ソロ。コメントの一語一句が、そのまま本人の評価になる立場だ。"}</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">12,408件</span></h3>
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">a</span> aaa***さん</div><div class="yt">${state._route==="dating"?"『本人に任せています』って、事務所も思い切ったな。活動に変更なしは、安心した":"『活動に変更なし』、そこが一番ほっとした。アプリの説明は、本人から聞きたい"}</div><div class="yb"><span class="like-btn">👍 そう思う 4,208</span><span>返信 312件</span></div></div>
-<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">r</span> rot***さん</div><div class="yt">${state._route==="dating"?"認めたなら、相手の子を叩くのは違うと思う。それは筋が通らん":"お相手の女の子を叩く流れだけは、違うと思う。始めたのは彼の側の話やん"}</div><div class="yb"><span class="like-btn">👍 そう思う 3,914</span><span>返信 208件</span></div></div>
+<div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">r</span> rot***さん</div><div class="yt">${state._route==="dating"?"否定もされてへんのに、相手の子を叩くのは違うと思う。それは筋が通らん":"お相手の女の子を叩く流れだけは、違うと思う。始めたのは彼の側の話やん"}</div><div class="yb"><span class="like-btn">👍 そう思う 3,914</span><span>返信 208件</span></div></div>
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#8a8a8a">y</span> yun***さん</div><div class="yt">ファンミで聞いた言葉と、今日のコメント。矛盾してないか、自分の中でずっと確かめてる</div><div class="yb"><span class="like-btn">👍 そう思う 2,577</span><span>返信 489件</span></div></div>
 <div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7ac68d">s</span> sak***さん</div><div class="yt">24歳の大人やで。アプリ使うくらい、ほんまは自由やと思うけどな。叩きすぎは違う</div><div class="yb"><span class="like-btn">👍 そう思う 5,102</span><span>返信 156件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
 function openTinderArticle(){ $("#news-list").style.display="none"; const a=$("#news-article"); a.style.display="block"; a.innerHTML=`<div class="article"><button class="btn-main" style="background:#f2f2f7;width:auto;padding:7px 14px;margin:0 0 12px" onclick="newsBack()">‹ 一覧に戻る</button><h2>出会いはアプリの『Super Like』か　お相手は、マッチした瞬間に気づいていた？</h2><div class="m">週刊デジタル ・ たった今</div><img loading="lazy" decoding="async" src="assets/tinder-bed.jpg" alt="" style="width:100%;border-radius:12px;margin:6px 0 12px"><p>マッチングアプリ利用が報じられた井汲大翔（24）について、出会いの経緯に新たな情報が出てきた。拡散中のプロフィールには登録時期を示す表示があり、騒動の少し前から使われていた可能性が高いという。関係者によれば、きっかけはアプリ内の『Super Like』。送ったのは、彼の側だった。${state._route==="dating"?"なお、事務所は二人の関係について「プライベートは本人に任せています」としている。":"なお、事務所は二人の交際を否定している。"}</p><p>お相手の女性は元々彼のファンで、名前と顔写真が一致していたため、マッチした時点で本人ではないかと気づいていたという。拡散されているプロフィール写真は、ステージ衣装ではなく私服の自撮りで、本人のInstagramには載っていないものだった。</p><div class="box">同じカフェの常連『あの日、二人で入ってきたのを見ました。彼は帽子を取って、普通に笑ってた。隠れてる感じじゃなかったです』</div><p>ネットでは『ファンなら気づくやろ、当然』『気づいたうえで会いに行ったのか』『現役アイドルが一般の人と同じようにアプリを使う時代か』と賛否が分かれている。所属事務所はアプリの利用について『確認中』としている。</p><h3 style="margin-top:20px;font-size:15.5px">コメント <span style="color:#8e8e93;font-size:12.5px">19,204件</span></h3><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#7a9cc6">t</span> tat***さん</div><div class="yt">気づいてたなら、なおさら運命やん。ファンが推しとマッチするなんて、叩いていい話じゃないと思う</div><div class="yb"><span class="like-btn">👍 そう思う 6,311</span><span>返信 402件</span></div></div><div class="ycmt"><div class="yh"><span class="ava-txt" style="width:26px;height:26px;font-size:11px;background:#c67a7a">f</span> fan***さん</div><div class="yt">アプリで一般の人みたいに振る舞ってたなら、説明はほしい。でも、相手の子への攻撃は見ててつらい</div><div class="yb"><span class="like-btn">👍 そう思う 3,872</span><span>返信 517件</span></div></div></div>`; $("#news-scroll").scrollTop=0}
@@ -1148,7 +1186,7 @@ const X_POSTS=[
 {n:"ニュース速報 @NewsFlash",h:"@news_flash_jp ☑",t:"井汲大翔にマッチングアプリ利用報道。週刊誌が一般女性とのカフェ写真を掲載し、SNSは騒然。事務所は『事実関係を確認中』",m:["💬 8,412","🔁 32,105","❤️ 41,208"],imp:312},
 {n:"芸能ウォッチャー",h:"@geino_watch",t:"目撃情報が出た途端、相手のインスタ特定班がもう動いてる。早すぎるって…。しかも出てくるのが『ただの休日』の写真ばっかりで、余計に複雑",m:["💬 1,204","🔁 9,870","❤️ 12,400"]},
 {n:"ロットダン💙",h:"@rottdan_love",t:"交際は否定されてる、それは信じる。引っかかってるのは、否定されなかったほう。アプリの『確認中』だけが、ずっと残ってる",m:["💬 903","🔁 4,102","❤️ 18,930"]},
-{n:"ゆん",h:"@yun_o0",t:"日プの頃から見てる身としては、アプリの件より『暇つぶしで入れた』の正直さの方が刺さった。飾らない人だとは思ってたけど、ここまでとは",m:["💬 2,311","🔁 1,540","❤️ 3,208"]},
+{n:"ゆん",h:"@yun_o0",t:"日プの頃から見てるけど、アプリの件より『暇つぶしで入れた』って正直さが一番刺さった。え、そこ隠さへんのって二度見した",m:["💬 2,311","🔁 1,540","❤️ 3,208"]},
 {n:"現場レポ",h:"@genba_repo",t:"レポ垢として思い返してるけど、ファンミで彼は『彼女いません』って言い方、一度もしてなかった気がする。『今は歌だけ見て』やった。その言葉の選び方、今なら分かる気がする",m:["💬 412","🔁 1,870","❤️ 9,640"]},
 {n:"特定班",h:"@tokutei_work",t:"検証班メモ：①プロフ写真はIG未掲載の私服自撮り ②プロフ文の言い回しが本人の配信の口癖と一致 ③目撃されたカフェは本人の休日投稿の店と内装が一致",m:["💬 5,671","🔁 21,340","❤️ 9,876"]},
 {n:"さくらの推し活",h:"@sakura_act",t:"24歳、大人、一般の人とコーヒー飲んだだけ。犯罪でもなんでもない。あと、マロンは関係ない。マロンだけは守って",m:["💬 432","🔁 3,987","❤️ 22,150"]},
@@ -1158,7 +1196,7 @@ const X_POSTS=[
 {n:"ロットダン💙",h:"@rottdan_love",t:"彼のほうから Super Like、か……。交際じゃないなら、余計にファンへの説明がいる話やと思う。整理、つかん",m:["💬 1,180","🔁 5,204","❤️ 21,870"]},
 {n:"布教垢",h:"@fukyou_hiro",t:"荒れてるタイムラインに布教置いとくね。彼のダンス、まずこれ見てから判断してほしい。ステージの上の人と、記事の中の人が同じ人に見えないなら、それが答えだと思う",m:["💬 640","🔁 8,910","❤️ 19,270"]},
 {n:"芸能ウォッチャー",h:"@geino_watch",t:"事務所の次の動き待ち。ファンミの払い戻し案内もまだ出てない。この沈黙がいちばん憶測を呼ぶやつ",m:["💬 861","🔁 5,430","❤️ 8,214"]},
-{n:"まひろ",h:"@mahiro_kk",t:"叩かれてる理由が『アプリを使ってたこと』だけで成立してるの、時代を感じる。昔なら交際そのものが燃えてたはずやのに",m:["💬 1,540","🔁 7,802","❤️ 26,540"]},
+{n:"まひろ",h:"@mahiro_kk",t:"燃えてる理由が『アプリ使ってた』だけって、なんか時代やな。昔やったら交際そのもので大炎上やったやろ",m:["💬 1,540","🔁 7,802","❤️ 26,540"]},
 {n:"海外ファン垢",h:"@hiroto_global",t:"海外のファン垢も一斉に声明の翻訳を回してる。創造営の頃から見てる子たちが、言葉の壁越しに同じモヤモヤを抱えてる。鯖番オタク、こういう時の団結だけ早い",m:["💬 890","🔁 6,430","❤️ 14,120"]},
 {n:"特定班",h:"@tokutei_work",t:"プロフ文の『ごはんとコーラは好き』、盛ってなさすぎて逆に本物。アイドルのプロフって、普通もっと飾るやろ",m:["💬 3,208","🔁 15,670","❤️ 12,305"]},
 {n:"さくらの推し活",h:"@sakura_act",t:"泣いてる同担の隣で、私まで泣きそうになった。でも、彼の言葉が出るまでは誰の言葉も鵜呑みにしないって、決めた",m:["💬 289","🔁 2,410","❤️ 15,980"]},
@@ -1183,7 +1221,7 @@ function xesc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,
 function postEl(p,hot){const d=document.createElement("div");d.className="post";d.innerHTML=`${avaTxt(p.n)}<span style="min-width:0"><span class="nm">${p.n}</span> <span class="hd">${p.h} ・ ${p.tm||"今"}</span><div class="tx">${xesc(p.t)}</div>${p.q?`<div style="border:1px solid rgba(128,128,128,.45);border-radius:12px;padding:9px 11px;margin-top:8px"><div style="font-size:12.5px"><b>${p.q.n}</b> <span style="color:#71767b">${p.q.h} ・ ${p.q.tm||"今"}</span></div><div style="font-size:13.5px;margin-top:2px">${xesc(p.q.t)}</div>${p.q.img?`<img loading="lazy" decoding="async" src="${p.q.img}" style="width:100%;border-radius:9px;margin-top:7px;display:block" alt="">`:""}</div>`:""}<div class="mt" data-v258="1"><span class="${hot?'hot':''}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>${xcnt9(p.m[0])&&xcnt9(p.m[0])!=="0"?" <b>"+xcnt9(p.m[0])+"</b>":""}</span><span class="rp-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1.5 21 5.5l-4 4"/><path d="M3 12.5V11a3 3 0 0 1 3-3h15"/><path d="m7 22.5-4-4 4-4"/><path d="M21 11.5V13a3 3 0 0 1-3 3H3"/></svg>${xcnt9(p.m[1])?" <b>"+xcnt9(p.m[1])+"</b>":""}</span><span class="like-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>${xcnt9(p.m[2])?" <b>"+xcnt9(p.m[2])+"</b>":""}</span>${p.imp?`<span><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><rect x="3.5" y="11" width="3.4" height="9" rx="1"/><rect x="10.3" y="4" width="3.4" height="16" rx="1"/><rect x="17.1" y="8" width="3.4" height="12" rx="1"/></svg> <span id="imp-n">${p.imp}万</span></span>`:""}</div></span>`;
  const tog=(sel,emo,col)=>{ const el=d.querySelector(sel); if(!el) return; el.style.cursor="pointer"; el.addEventListener("click",e=>{ e.stopPropagation(); const on=el.dataset.on==="1"; var bEl=el.querySelector("b"); const num=bEl?(parseInt((bEl.textContent||"").replace(/[^0-9]/g,""))||0):(parseInt((el.textContent||"").replace(/[^0-9]/g,""))||0); const nx=on?Math.max(0,num-1):num+1; if(el.querySelector("svg")){ if(!bEl){ el.insertAdjacentHTML("beforeend"," <b></b>"); bEl=el.querySelector("b"); } [...el.childNodes].forEach(function(cn){ if(cn.nodeType===3) cn.remove(); }); if(bEl) bEl.textContent=nx.toLocaleString("ja-JP"); var svgEl=el.querySelector("svg"); if(svgEl&&el.classList.contains("like-btn")){ if(!on){ svgEl.setAttribute("fill","#f91880"); svgEl.removeAttribute("stroke"); } else { svgEl.setAttribute("fill","none"); svgEl.setAttribute("stroke","currentColor"); } } } else el.textContent=emo+" "+nx.toLocaleString("ja-JP"); if(el.classList.contains("like-btn")) el.classList.toggle("liked",!on); el.dataset.on=on?"":"1"; el.style.color=on?"":col; el.style.fontWeight=on?"":"700"; }); };
  tog(".like-btn","❤️","#f91880"); tog(".rp-btn","🔁","#00ba7c"); if(window.__xApply) window.__xApply(d,p); return d}
-function buildTimeline(){const tl=$("#x-pane-tl"); X_POSTS.forEach((p,i)=>later(()=>{ if(p.t){ if(p.t.indexOf("カフェ写真を掲載")>=0) p=Object.assign({},p,{t:p.t.replace("一般女性とのカフェ写真を掲載","一般女性とのカフェでの目撃情報を掲載")}); if(p.t.indexOf("カフェ写真が出た途端")>=0) p=Object.assign({},p,{t:p.t.replace("カフェ写真が出た途端","目撃情報が出た途端")}); } if(state._route==="dating"&&p.t){ if(p.t.indexOf("事務所が第1報コメント")===0) p=Object.assign({},p,{t:"事務所が第1報コメント『プライベートは本人に任せています』。アプリ利用は『確認中』のまま #大翔Tinder"}); else if(p.t.indexOf("交際自体は事務所が否定済み")>=0) p=Object.assign({},p,{t:p.t.replace("交際自体は事務所が否定済み","交際自体は事務所が否定も肯定もしてない")}); else if(p.t.indexOf("交際は否定されてる")>=0) p=Object.assign({},p,{t:p.t.replace("交際は否定されてる","交際、否定はされてへん")}); else if(p.t.indexOf("交際じゃないなら")>=0) p=Object.assign({},p,{t:p.t.replace("交際じゃないなら","交際してるなら")}); else if(p.t.indexOf("交際については改めて否定")>=0) p=Object.assign({},p,{t:p.t.replace("交際については改めて否定","交際については明言を避けた")}); } const el=postEl(p,i===0); tl.prepend(el); if(i===0){el.style.cursor="pointer"; el.title="タップでスレッド表示"; el.addEventListener("click",openThread);}},i*2600));
+function buildTimeline(){const tl=$("#x-pane-tl"); X_POSTS.forEach((p,i)=>later(()=>{ if(p.t){ if(p.t.indexOf("カフェ写真を掲載")>=0) p=Object.assign({},p,{t:p.t.replace("一般女性とのカフェ写真を掲載","一般女性とのカフェでの目撃情報を掲載")}); if(p.t.indexOf("カフェ写真が出た途端")>=0) p=Object.assign({},p,{t:p.t.replace("カフェ写真が出た途端","目撃情報が出た途端")}); } if(state._route==="dating"&&p.t){ if(p.t.indexOf("事務所が第1報コメント")===0) p=Object.assign({},p,{t:"事務所が第1報コメント『プライベートは本人に任せています』。アプリ利用は『確認中』のまま #大翔Tinder"}); else if(p.t.indexOf("交際自体は事務所が否定済み")>=0) p=Object.assign({},p,{t:p.t.replace("交際自体は事務所が否定済み","交際自体は事務所が否定も肯定もしてない")}); else if(p.t.indexOf("引っかかってるのは、否定されなかったほう")>=0) p=Object.assign({},p,{t:"事務所、交際は否定も肯定もしてへんのか。アプリも『確認中』のままやし、余計に気になる"}); else if(p.t.indexOf("交際は否定されてる")>=0) p=Object.assign({},p,{t:p.t.replace("交際は否定されてる","交際、否定はされてへん")}); else if(p.t.indexOf("交際じゃないなら")>=0) p=Object.assign({},p,{t:p.t.replace("交際じゃないなら","交際してるなら")}); else if(p.t.indexOf("交際については改めて否定")>=0) p=Object.assign({},p,{t:p.t.replace("交際については改めて否定","交際については明言を避けた")}); } const el=postEl(p,i===0); tl.prepend(el); if(i===0){el.style.cursor="pointer"; el.title="タップでスレッド表示"; el.addEventListener("click",openThread);}},i*2600));
 const mine=document.createElement("div"); $("#x-me-posts").appendChild(postEl({n:"なお",h:"@nao_0324",t:"（このアカウント、今めちゃくちゃ見られてる…）",m:["💬 0","🔁 0","❤️ 0"]},false));}
 const TRENDS=[["エンターテイメント ・ トレンド","#大翔Tinder","128,409 件のポスト"],["日本のトレンド","井汲大翔","96,540 件のポスト"],["日本のトレンド","事務所コメント","84,210 件のポスト"],["日本のトレンド","Super Like","61,003 件のポスト"],["エンターテイメント ・ トレンド","マッチングアプリ","52,118 件のポスト"],["日本のトレンド","マロン","31,204 件のポスト"],["日本のトレンド","プリンのストーリー","18,204 件のポスト"],["エンターテイメント ・ トレンド","ワイドショー","44,812 件のポスト"],["スポーツ ・ トレンド","甲子園 組み合わせ","27,540 件のポスト"]];
 function buildTrends(){const w=$("#x-pane-trend"); w.innerHTML=""; TRENDS.forEach((t,i)=>{const d=document.createElement("div");d.className="trend";d.style.cursor="pointer";d.title="タップで検索";d.addEventListener("click",()=>{ $("#x-q").value=t[1].replace("#",""); doSearch(t[1].replace("#","")); });d.innerHTML=`<div class="cat">${i+1} ・ ${t[0]}</div><div class="kw">${t[1]}</div><div class="cnt">${t[2]}</div>`;w.appendChild(d)})}
@@ -1219,7 +1257,7 @@ const IG_CMTS=[
 ["misaki_s2","コメント欄、荒れてるけど。私らは変わらんから"],
 ["rina_s","なおの投稿はいつも通りでいいの！　味方はここにおるよ"]
 ];
-function floodComments(){IG_CMTS.forEach((c,i)=>later(()=>{const d=document.createElement("div");d.className="cmt";d.innerHTML=`<b>${c[0]}</b>${(state._route==="dating"&&IG_D8[c[0]])?IG_D8[c[0]]:c[1]}<span class="tm">今</span>`;const _cb=$("#ig-cmts"); if(_cb) _cb.appendChild(d); state.igCmt++;$("#ig-cmt-n").textContent=state.igCmt;$("#ig-bell").textContent="•";bump("ig");const h=document.createElement("div");h.className="cmt";if(i%3===0){var HISF=["例の投稿、掘り返されてるよ…","大翔、無理しないで","コメント欄、荒らさないであげて","本人の言葉、待とう","事務所のコメント見た？","心配で見に来ちゃった","今はそっとしておいてほしい","応援してる人、ここにもいるよ"];h.innerHTML=`<b>${["fan_no_hitori","dotan_x","koha_fan","fan_3nen"][((i/3)|0)%4]}</b>${HISF[((i/3)|0)%HISF.length]}`;$("#his-cmts").appendChild(h)}},4000+i*6500))}
+function floodComments(){IG_CMTS.forEach((c,i)=>later(()=>{const d=document.createElement("div");d.className="cmt";d.innerHTML=`<b>${c[0]}</b>${(state._route==="dating"&&IG_D8[c[0]])?IG_D8[c[0]]:c[1]}<span class="tm">今</span>`;const _cb=document.querySelector("#v-ig .ig-cmts"); if(_cb) _cb.appendChild(d); state.igCmt++;$("#ig-cmt-n").textContent=state.igCmt;$("#ig-bell").textContent="•";bump("ig");const h=document.createElement("div");h.className="cmt";if(i%3===0){var HISF=["例の投稿、掘り返されてるよ…","大翔、無理しないで","コメント欄、荒らさないであげて","本人の言葉、待とう","事務所のコメント見た？","心配で見に来ちゃった","今はそっとしておいてほしい","応援してる人、ここにもいるよ"];h.innerHTML=`<b>${["fan_no_hitori","dotan_x","koha_fan","fan_3nen"][((i/3)|0)%4]}</b>${HISF[((i/3)|0)%HISF.length]}`;$("#his-cmts").appendChild(h)}},4000+i*6500))}
 const DMS=[
 ["yun_o0","話聞かせて？　本当なの？"],["geino_scoop","週刊デジタルです。コメントいただけませんか"],["m_support","味方もいるからね"],["tokutei_jp","プロフ写真の出どころ教えて"],["yui_s","なお電話出て！！"],["hiro_fan_88","大翔の好きなところ教えてください"],["maron_love","マロンにだけは、何もないですよね…？　犬は悪くない"],["geino_scoop","週刊デジタルです。写真の買い取りの件で一度だけ、お話を聞かせてください"]
 ];
@@ -1240,17 +1278,17 @@ function meMsg(text){ try{ window.__se ? __se.send() : pop(); }catch(e){}const d
 function askChoices(q,opts){const w=$("#choices");w.innerHTML=`<div class="q">${q}</div>`;opts.forEach(o=>{const b=document.createElement("button");b.textContent=o.label;b.addEventListener("click",()=>{ if(w.dataset.done) return; w.dataset.done="1"; $$("#choices button").forEach(x=>x.disabled=true); w.classList.remove("on"); meMsg(o.label); o.fn(); setTimeout(()=>{delete w.dataset.done},600); });w.appendChild(b)});w.classList.add("on");$("#chat").scrollTop=$("#chat").scrollHeight}
 async function lineSequence1(){ if(state.act2||state.ended||state._seq1) return; state._seq1=true;
 push("LINE","#06c755","💬","ひろと","「なお」——タップでトークを開く",()=>{show("line");openChat()});
-await himMsg("なお、見たか？",700); await himMsg("出たわ。……アプリのこと、名前つきで",1200); await himMsg("発端は、俺がアプリ入れてたことや",1300); await himMsg("俺は、平気や。ほんまに",1000); await himMsg("でも、なおが何か言われてへんか、それが心配やねん",1500); await himVoice("assets/vm-t-sorry.mp3","0:04"); await himMsg("…声でしか、言えんくて、な",1000); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("通知、切っとき。今は見んでええから",1200); await himMsg("……ひとりで抱えんといてな",1300); await himVoice("assets/vm-t-hitori.mp3","0:02");
+await himMsg("なお、見たか？",700); await himMsg("出たわ。アプリのこと、名前つきで",1200); await himMsg("発端は、俺がアプリ入れてたことや",1300); await himMsg("俺は、平気や。ほんまに",1000); await himMsg("でも、なおが何か言われてへんか、それが心配やねん",1500); await himVoice("assets/vm-t-sorry.mp3","0:04"); await himMsg("声でしか、言えんくて",1000); await himVoice("assets/voice-msg-scandal.mp3","0:06"); await himMsg("通知、切っとき。今は見んでええから",1200); await himMsg("……ひとりで抱えんといてな",1300); await himVoice("assets/vm-t-hitori.mp3","0:02");
 toast("💭 <b>（騒ぎは広がる一方やのに、二人の距離だけ逆に縮んでた。……彼の声が、いちばん近くにあった）</b>");
 askChoices("なおの返信を選んで",[
-{label:"うん。私は、平気",fn:async()=>{state.choice1="strong";await himMsg("……ほんまか？",1000);await himMsg("顔見て、確認したいわ",1200);await himMsg("…無理だけは、すんな。……な",1400);lineSequence2();}},
-{label:"平気なわけ、ないやん",fn:async()=>{state.choice1="scared";await himMsg("ごめん",1100);await himMsg("そばにおれんのが、一番あかん",1300); await himMsg("…せめて今夜は、声の届く距離におらせて",1200);await himMsg("俺が、順番に話すから。……聞いてな",1500);lineSequence2();}},
+{label:"うん。私は、平気",fn:async()=>{state.choice1="strong";await himMsg("ほんまか？",1000);await himMsg("顔見て、確認したいわ",1200);await himMsg("無理だけは、すんなよ",1400);lineSequence2();}},
+{label:"平気なわけ、ないやん",fn:async()=>{state.choice1="scared";await himMsg("ごめん",1100);await himMsg("そばにおれんのが、一番あかん",1300); await himMsg("せめて今夜は、声の届く距離におらせて",1200);await himMsg("俺が、順番に話すから。聞いてな",1500);lineSequence2();}},
 {label:"声、聞かせて。……今すぐ",fn:async()=>{state.choice1="call";await himMsg("俺もや",900);await himMsg("今、かける",1000);later(showIncomingCall,1200);}},
 ]);
 }
 async function lineSequence2(){ if(!state.started||state._seq2) return; state._seq2=true;
   
-if(state._route==="dating"){ await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「プライベートは本人に任せています」や",1400); await himMsg("「交際の事実はない」とは、言わせへんかった",1300); await himMsg("アプリの件は、俺自身のこととして説明する",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("今日、電話するって約束してたのに、こんな形になって、ごめんな",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himVoice("assets/nv-s4.mp3","0:04"); await himMsg("…巻き込んだな。……ごめん",1500); } else { await himMsg("…長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("…事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「交際の事実はない」や",1400); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。……そこは、通した",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("…巻き込んだな。……ごめん",1500); await himVoice("assets/vm-t-bye.mp3","0:03"); }
+if(state._route==="dating"){ await himMsg("長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「プライベートは本人に任せています」や",1400); await himMsg("「交際の事実はない」とは、言わせへんかった",1300); await himMsg("アプリの件は、俺自身のこととして説明する",1200); await himMsg("なおの名前は、出させへん。そこは、通した",1400); await himMsg("今日、電話するって約束してたのに、こんな形になって、ごめんな",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himVoice("assets/nv-s4.mp3","0:04"); await himMsg("巻き込んだな。ごめん",1500); } else { await himMsg("長かったわ、電話",1100); await himMsg("先に、結果だけ言うな",1000); await himMsg("事務所と、話してきた",1200); await himMsg("コメント、出ることになったわ",1100); await himMsg("中身は「交際の事実はない」や",1400); await himMsg("アプリの件は、全部俺の名前で出す",1200); await himMsg("なおの名前は、出させへん。そこは、通した",1400); await himMsg("…なおを失うんが、仕事失うより怖いわ",1400); await himMsg("巻き込んだな。ごめん",1500); await himVoice("assets/vm-t-bye.mp3","0:03"); }
 toast("💭 <b>（『失う』って言葉を、この人が私に向けて使う日が来るとは。……怖いのは、私も同じやった）</b>");
 askChoices("これから、どうする？",[
 {label:"嘘は、つかずにいこう",fn:()=>ending("open")},
@@ -1270,7 +1308,7 @@ if(customLines){ const playN=n=>{ if(state.caller!=="manager") return; if((state
  timers.push(setTimeout(step,Math.max(4200,Math.round(MGR_DUR[0]*1000)+350))); }
 else { startCallVoice(); }
 }
-$("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall("📞 "+(state._callWho||"ひろと")+" ・ 通話 "+Math.floor(state.callSec/60)+":"+String(state.callSec%60).padStart(2,"0")+" ・ "+nowTime()); state._answered=false; } clearInterval(state.callTimer); stopCallVoice(); ringStop(); if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeAfter) interludeAfter(); return; } if(state._tinderCall){ state._tinderCall=false; state.caller="hiroto"; show("tinder"); if(window.__tinderAfterCall) __tinderAfterCall(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所、電話したんか？"); await himMsg("「連絡は控えて」って、言われたんやろ"); await himMsg("連絡控えてって言われたんは分かってる"); await himMsg("……でも、何も言わんままにはできへんかった");
+$("#call-end").addEventListener("click",async()=>{ if(state._answered){ logCall("📞 "+(state._callWho||"ひろと")+" ・ 通話 "+Math.floor(state.callSec/60)+":"+String(state.callSec%60).padStart(2,"0")+" ・ "+nowTime()); state._answered=false; } clearInterval(state.callTimer); stopCallVoice(); ringStop(); if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeAfter) interludeAfter(); return; } if(state._tinderCall){ state._tinderCall=false; state.caller="hiroto"; show("tinder"); if(window.__tinderAfterCall) __tinderAfterCall(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所、電話したんか？"); await himMsg("「連絡は控えて」って、言われたんやろ"); await himMsg("連絡控えてって言われたんは分かってる"); await himMsg("でも、何も言わんままにはできへんかった");
    toast("💭 <b>（止められたはずの画面が、また開いてる。……私も、閉じる気はなかった）</b>");
    const w198=$("#choices");
    if(w198&&!w198.classList.contains("on")&&!state.ended&&!state.act2){ askChoices("なおの返信を選んで",[
@@ -1285,11 +1323,11 @@ wait:{h:"エンディング：静かに待つ",t:"二人は表向き、静かに
 away:{h:"エンディング：連絡を絶つ",t:"『少しだけ』のつもりだった距離は、そのまま戻らなかった。日曜の夜、なおはトーク履歴を開いた。新しいメッセージは、なかった。スクロールする指が、最後のやり取りのところで止まった。『次の日曜まで待つ』と言った彼の言葉は、ちゃんと守られていた。その代わり、なおは写真フォルダを開いた。数日分の写真のうち、一枚だけを残して、あとは別のフォルダへ移した。消すのとは、違う。——物語は、ここで一区切り。",news:"続報なし　二人の行方は——"},
 half:{h:"エンディング：半年後、遠くのステージ",t:"『遠くから、見守る』——なおが選んだのは、終わらせない終わり方だった。連絡は、もうしない。半年は、思っていたより長かった。それでも、彼の歌う場所へは、ファンとして行く。一般発売の日、仕事の休憩中、震える手で取ったチケット。席は、後方のほうだった。それで、よかった。チケットは、財布の一ばん内側のポケットに入れた。",news:"半年後——彼はステージに立ち続けている"}}[kind];
 state.ending=kind;
-if(kind==="open"){ await himMsg("うん。……嘘つくほうが、しんどいわ"); await himMsg("事務所の文面な、さっき見せてもろた"); await himMsg("あれは、俺の言葉ちゃう"); await himMsg("短くてもええから、自分の名前で出すわ"); await himVoice("assets/nv-e1.mp3","0:04"); }
-else if(kind==="wait"){ await himMsg("うん、静かにしよ。……今は、な"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("コーラの写真、載せたらな"); await himMsg("……元気にしてるってことにしよ"); await himVoice("assets/nv-e2.mp3","0:03"); await himMsg("毎日飲むし、怪しまれへんやろ"); }
+if(kind==="open"){ await himMsg("うん。嘘つくほうが、しんどいわ"); await himMsg("事務所の文面な、さっき見せてもろた"); await himMsg("あれは、俺の言葉ちゃう"); await himMsg("短くてもええから、自分の名前で出すわ"); await himVoice("assets/nv-e1.mp3","0:04"); }
+else if(kind==="wait"){ await himMsg("うん、静かにしよ。今はな"); await himMsg("でも、ゼロにはしたくないねん"); await himMsg("…なあ、合図、決めよ"); await himMsg("コーラの写真、載せたらな"); await himMsg("……元気にしてるってことにしよ"); await himVoice("assets/nv-e2.mp3","0:03"); await himMsg("毎日飲むし、怪しまれへんやろ"); }
 else if(kind==="away"){ await himMsg("……わかった。もう、連絡はせえへん"); await himMsg("せめて、これだけ言わせて"); await himMsg("次の日曜までは、何も言わずに待ってみるわ"); await himVoice("assets/nv-e3.mp3","0:04"); await himMsg("それ以上は、約束できへんけど"); }
-else { await himMsg("…うん。……それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席のどこにおっても、来てくれたんは分かる気がする"); await himMsg("歌うのは、続けるから"); await himVoice("assets/nv-e4.mp3","0:02"); }
-await himMsg("……ほんまに、ありがとう。な"); await himVoice("assets/nv-e5.mp3","0:04");
+else { await himMsg("うん。それが、ええのかもな"); await himMsg("連絡は、もうせん。約束する"); await himMsg("……『見に来て』とは、言われへん立場やけど"); await himMsg("客席のどこにおっても、来てくれたんは分かる気がする"); await himMsg("歌うのは、続けるから"); await himVoice("assets/nv-e4.mp3","0:02"); }
+await himMsg("ありがとうな。ほんまに"); await himVoice("assets/nv-e5.mp3","0:03");
 await showPOV(3); const main=$("#v-home"); setHeat(kind==="open"?88:kind==="wait"?45:kind==="half"?55:60);
 addNewsRow("assets/stage.jpg",box.news,"続報 ・ たった今",null);
 push("ニュース速報","#e60012","N",box.news,"タップで結末を確認",()=>{ show("home"); showEnding(box);});
@@ -1346,7 +1384,7 @@ function gMsg(name,text){ const f=FRIENDS[name]; const FRG={"ゆい":"assets/fr-
 function gMe(text){ const d=document.createElement("div"); d.className="msg me"; d.innerHTML=`<span class="bub"></span><span class="meta">既読<br>${nowTime()}</span>`; d.querySelector(".bub").textContent=text; $("#gchat").appendChild(d); $("#g-preview").textContent="あなた："+text; $("#gchat").scrollTop=$("#gchat").scrollHeight }
 const FRIEND_REPLIES=["ちょ、詳しく聞かせて","それ大丈夫なやつ！？","今から電話する？","まずお茶飲んで深呼吸","なおの味方やからね、われら"];
 function sendGroup(){ pop(); const inp=$("#g-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; gMe(v);
-  const R=[[/旅行|釜山|韓国|ホテル|飛行機|予約/,"ゆい",["任せて、日程とホテル候補まとめるわ","釜山やろ？　店のリストも作っとく"],["行きたい","候補見るの楽しみ"]],[/炎上|ニュース|記事|報道/,"ゆい",["記事は最後まで読んだ。大丈夫、変な飛び火はないか見てる","情報は追えてる。なおは今、ネット見んでいいよ"],["うん…","なおは見んでいいよ"]],[/不安|悩|どうしよ|しんど|疲れ|泣|つら/,"みさき",["深呼吸。まず、温かいもの飲も","無理に答え出さんでいいと思う。ゆっくりでいいよ"],["聞いてる","そばにおるから"]],[/ありがと/,"りな",["ええって！　いつでも言うて","こういう時のための、いつメンやろ"],["いつメン！","うんうん"]],[/ごめん/,"みさき",["謝らんでいいって。ほんまに","ごめんは要らん。味方やで"],["ほんまに","うん"]],[/見て|かわいい|やばい|すごい|笑/,"りな",["見た見た！　やばくない！？","それはテンション上がるやつ！"],["やばい","分かる"]]];
+  const R=[[/旅行|釜山|韓国|ホテル|飛行機|予約/,"ゆい",["任せて、日程とホテル候補まとめるわ","釜山やろ？　店のリストも作っとく"],["行きたい","候補見るの楽しみ"]],[/炎上|ニュース|記事|報道/,"ゆい",["記事は最後まで読んだ。大丈夫、変な飛び火はないか見てる","情報は追えてる。なおは今、ネット見んでいいよ"],["うん…","なおは見んでいいよ"]],[/不安|悩|どうしよ|しんど|疲れ|泣|つら/,"みさき",["X閉じとき。スクショとか送られてきても開かんでいいで","無理に答え出さんでいいと思う。ゆっくりでいいよ"],["聞いてる","そばにおるから"]],[/ありがと/,"りな",["ええって！　いつでも言うて","こういう時のための、いつメンやろ"],["いつメン！","うんうん"]],[/ごめん/,"みさき",["謝らんでいいって。ほんまに","ごめんは要らん。味方やで"],["ほんまに","うん"]],[/見て|かわいい|やばい|すごい|笑/,"りな",["見た見た！　やばくない！？","それはテンション上がるやつ！"],["やばい","分かる"]]];
   let who=null, line=null, second=["うんうん","それな"];
   for(const [re,w,arr,sec] of R){ if(re.test(v)){ who=w; line=pick(arr); if(sec) second=sec; break; } }
   if(!who){ who=pick(Object.keys(FRIENDS)); line=pick(FRIEND_REPLIES); }
@@ -1409,7 +1447,7 @@ function requestCall(){ if(state.phase==="prologue"&&state.chapter<3){ toast("�
 $("#hp-call").addEventListener("click",requestCall);
 $("#line-call-btn").addEventListener("click",requestCall);
 /* ===== v5: nao comment post ===== */
-function postNaoComment(){ const inp=$("#nao-cmt-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; const d=document.createElement("div"); d.className="cmt"; d.innerHTML="<b>nao_0324</b> "; d.appendChild(document.createTextNode(v)); const box=$("#ig-cmts"); if(!box) return; box.insertBefore(d,box.firstChild);
+function postNaoComment(){ const inp=$("#nao-cmt-text"); const v=inp.value.trim(); if(!v) return; inp.value=""; const d=document.createElement("div"); d.className="cmt"; d.innerHTML="<b>nao_0324</b> "; d.appendChild(document.createTextNode(v)); const box=document.querySelector("#v-ig .ig-cmts"); if(!box) return; box.insertBefore(d,box.firstChild);
   if(state.started&&!state.act2&&!state.ended) later(()=>toast("♡ <b>193.hiroto_jixiang</b> があなたのコメントにいいねしました"),15000); }
 $("#nao-cmt-send").addEventListener("click",postNaoComment);
 $("#nao-cmt-text").addEventListener("keydown",e=>{ if(e.key==="Enter") postNaoComment(); });
@@ -1491,7 +1529,7 @@ const GEN_MEN_HOT_D8=["@nao_0324 認めたのは分かった。でもファン�
 function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function genContent(){ if(state._genN>=16) return; state._genN=(state._genN||0)+1;
   const ok=state.phase!=="scandal"&&Math.random()<(state.act2?0.85:0.45); const nm=pick(GEN_NAMES);
-  if(state._genN%2===0){ const d=document.createElement("div"); d.className="cmt"; d.innerHTML=`<b>${nm}</b>${ok?pick(GEN_IG_OK):pick(state._route==="dating"?GEN_IG_HOT_D8:GEN_IG_HOT)}<span class="tm">今</span>`; const _gb=$("#ig-cmts"); if(_gb) _gb.appendChild(d); state.igCmt++; $("#ig-cmt-n").textContent=state.igCmt; bump("ig");
+  if(state._genN%2===0){ const d=document.createElement("div"); d.className="cmt"; d.innerHTML=`<b>${nm}</b>${ok?pick(GEN_IG_OK):pick(state._route==="dating"?GEN_IG_HOT_D8:GEN_IG_HOT)}<span class="tm">今</span>`; const _gb=document.querySelector("#v-ig .ig-cmts"); if(_gb) _gb.appendChild(d); state.igCmt++; $("#ig-cmt-n").textContent=state.igCmt; bump("ig");
   } else { const list=$("#x-men-list"); const d=document.createElement("div"); d.className="post"; d.innerHTML=`${avaTxt(nm)}<span style="min-width:0"><span class="nm">${nm}</span> <span class="hd">@${nm} ・ 今</span><div class="tx">${ok?pick(GEN_MEN_OK):pick(state._route==="dating"?GEN_MEN_HOT_D8:GEN_MEN_HOT)}</div><div class="mt" data-v258="1"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 1.5 21 5.5l-4 4"/><path d="M3 12.5V11a3 3 0 0 1 3-3h15"/><path d="m7 22.5-4-4 4-4"/><path d="M21 11.5V13a3 3 0 0 1-3 3H3"/></svg></span><span class="like-btn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg> <b>${Math.floor(Math.random()*900+3)}</b></span></div></span>`; list.prepend(d); bump("x"); }
 }
 /* ===== v2: LINE free send + his auto replies ===== */
@@ -1515,7 +1553,7 @@ const REPLY_CALM=["うんうん","今、何してたん？","こっちはマロ�
 const POST_RULES=[
  [/好き|大好き|すき/,["…ありがとう","言ってくれるのは、嬉しいで"]],
  [/ごめん/,["なおが謝ること、なんもないで"]],
- [/会いたい|あいたい/,["…ごめん","今は、会われへんねん"]],
+ [/会いたい|あいたい/,["…ごめん","今は、会えへんねん"]],
  [/元気|大丈夫/,["大丈夫やで","ちゃんと、やってる"]],
  [/疲れた|しんどい|つらい|泣きそう/,["無理は、せんといてな","ちゃんと寝るんやで"]],
  [/ありがとう/,["うん","なおも、元気でな"]],
@@ -1673,7 +1711,7 @@ const MGR_LINES_DATING=["「…もしもし、なおさんですか。私、井�
 $("#call-answer").addEventListener("click",()=>{ ringStop(); $("#call-incoming").style.display="none"; $("#call-active").style.display="flex"; const mgr=state.caller==="manager";
   $("#call-act-name").textContent=mgr?"マネージャー（事務所）":"ひろと"; $("#call-act-img").src=mgr?"assets/default-avatar.svg":"assets/ig-avatar.jpg";
   state._mgrMute=(mgr&&state._route==="dating")?[3]:[]; startCall(mgr?(state._route==="dating"?MGR_LINES_DATING:MGR_LINES):null); state._answered=true; state._callWho=mgr?"マネージャー（事務所）":"ひろと"; });
-$("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.caller==="manager"?"マネージャー（事務所）":"ひろと")+" ・ 不在着信（拒否） ・ "+nowTime()); ringStop(); $("#call-incoming").style.display="none"; if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeDeclined) interludeDeclined(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所から、着信、あったやろ",300); await himMsg("無理して出んでよかった"); await himMsg("連絡控えてって言われたんは分かってる"); await himMsg("……でも、何も言わんままにはできへんかった");
+$("#call-decline").addEventListener("click",async()=>{ logCall("📵 "+(state.caller==="manager"?"マネージャー（事務所）":"ひろと")+" ・ 不在着信（拒否） ・ "+nowTime()); ringStop(); $("#call-incoming").style.display="none"; if(state._interludeCall){ state._interludeCall=false; state.caller="hiroto"; show("line"); openChat(); if(window.interludeDeclined) interludeDeclined(); return; } if(state.caller==="manager"){ state.caller="hiroto"; show("line"); openChat(); await himMsg("事務所から、着信、あったやろ",300); await himMsg("無理して出んでよかった"); await himMsg("連絡控えてって言われたんは分かってる"); await himMsg("でも、何も言わんままにはできへんかった");
    const w198=$("#choices");
    if(w198&&!w198.classList.contains("on")&&!state.ended&&!state.act2){ askChoices("なおの返信を選んで",[
     {label:"なんて、言いたかったんやろ",fn:async()=>{ await himMsg("中身は、俺が聞いた。事実確認と、例のコメントの話"); await himMsg("「連絡は控えて」も。それだけや"); }},
@@ -1978,7 +2016,7 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
   const like=document.querySelector("#nao-like-n");
   if(like){ const v=parseInt(like.textContent,10); if(!isNaN(v)) like.textContent=v+Math.floor(Math.random()*3); }
   if(n>=CMTS.length||Math.random()>0.4) return;
-  const box=document.querySelector("#ig-cmts"); if(!box) return;
+  const box=document.querySelector("#v-ig .ig-cmts"); if(!box) return;
   const c=CMTS[n++];
   const d=document.createElement("div"); d.className="cmt";
   d.innerHTML="<b></b><span></span> <span class='tm'>たった今</span>";
@@ -1998,8 +2036,8 @@ document.addEventListener("click",e=>{ if(e.target.closest("#v-tiktok")) return;
 
 /* ===== v41: individual friend chats (yui / misaki / rina) ===== */
 const FCHATS={
- yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","韓国旅行の計画、航空券セール始まったって！"],["f","なおの希望、釜山で合ってる？"]],calm:["幹事にまかせとき","ホテルは西面か海雲台か、迷う〜","カンジャンセウは必須で入れとく"],scandalLog:["ニュース見た。…何も聞かん。味方やから","一人で抱えんといて。……電話しよ"],scandal:["夜中でも起きてるから","味方はここにおるよ"]},
- misaki:{name:"みさき",ini:"み",color:"#7a9cc6",sub:"相談役",log:[["f","なお最近どう？ 無理してへん？"]],calm:["それ、焦らんで大丈夫やと思う","私はね、人の目より自分の気持ちを大事にしたい派やねん","迷ったら、後悔の少ない方を選ぶのが私の決め方やねん"],scandalLog:["ネットの声、全部は受け止めんでいいから","私は、なおの言葉だけ信じる"],scandal:["深呼吸。まず、温かいもの飲も","そばにおるから","私は、なおの言うことだけ信じるって決めてる"]},
+ yui:{name:"ゆい",ini:"ゆ",color:"#e879a0",sub:"幹事担当🍻",log:[["f","韓国旅行の計画、航空券セール始まったって！"],["f","なおの希望、釜山で合ってる？"]],calm:["幹事にまかせとき","ホテルは西面か海雲台か、迷う〜","カンジャンセウは必須で入れとく"],scandalLog:["見た。今どこ？ うち来れる？ 釜山の話は一旦なしでええ","一人で抱えんといて。……電話しよ"],scandal:["夜中でも起きてるから","味方はここにおるよ"]},
+ misaki:{name:"みさき",ini:"み",color:"#7a9cc6",sub:"相談役",log:[["f","なお最近どう？ 無理してへん？"]],calm:["それ、焦らんで大丈夫やと思う","私はね、人の目より自分の気持ちを大事にしたい派やねん","迷ったら、後悔の少ない方を選ぶのが私の決め方やねん"],scandalLog:["ネットの声、全部は受け止めんでいいから","私は、なおの言葉だけ信じる"],scandal:["X閉じとき。スクショとか送られてきても開かんでいいで","そばにおるから","私は、なおの言うことだけ信じるって決めてる"]},
  rina:{name:"りな",ini:"り",color:"#8fbf7a",sub:"テンション担当",log:[["f","なおの好きな化粧水、買っといたよ〜"]],calm:["それ事件！！","早く会って語ろ🥺"],scandalLog:["なおー！？　トレンドに、名前出てる！！","無事！？　既読だけ、つけて！？"],scandal:["腹立つけど、相手にせんとこ。なおは何も書かんでいいからね","なおは私が守るから！！"]}
 };
 let fCur=null;
@@ -2427,24 +2465,24 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   async function stepWork(){
     await tThem("先に言っとく");
     await tThem("俺、普段あんま喋らんねん");
-    await tThem("……やのに、なおには、喋りすぎてる");
+    await tThem("やのに、なおには、喋りすぎてる");
     tChoices("なおの返信を選んで",[
-      {label:"知ってる。普段は無口なとこも", fn:async()=>{ await tTyping(1900); await tThem("…そこまで見てるんやな"); tNote("（分かってて、言ってる。普段の彼を知ってる私に、試されてる気がした）"); stepFood(); }},
-      {label:"じゃあ、その声、私にだけ使って", fn:async()=>{ await tThem("……独占欲、強いな"); await tThem("ええよ"); await tThem("その代わり、なおの声も、俺だけに聞かせて"); stepFood(); }},
-      {label:"喋らん時間も、一緒におりたい", fn:async()=>{ await tThem("沈黙、気まずないタイプ？"); await tThem("……それ、一番危ないやつや"); await tThem("隣に座られたら、俺、平気でおれる自信、ないしな"); stepFood(); }}
+      {label:"知ってる。普段は無口なとこも", fn:async()=>{ await tTyping(1900); await tThem("そこまで見てるんやな"); tNote("（分かってて、言ってる。普段の彼を知ってる私に、試されてる気がした）"); stepFood(); }},
+      {label:"じゃあ、その声、私にだけ使って", fn:async()=>{ await tThem("独占欲、強いな"); await tThem("ええよ"); await tThem("その代わり、なおの声も、俺だけに聞かせて"); stepFood(); }},
+      {label:"喋らん時間も、一緒におりたい", fn:async()=>{ await tThem("沈黙、気まずないタイプ？"); await tThem("それ、一番危ないやつや"); await tThem("隣に座られたら、俺、平気でおれる自信、ないしな"); stepFood(); }}
     ]);
   }
   async function stepFood(){
     tChip("9月28日（日）");
     await tThem("おはよ");
     await tThem("昨日、寝れた？");
-    await tThem("……俺は、あんまり");
+    await tThem("俺は、あんまり");
     await tThem("なぁ、今夜の話、していい？");
-    await tThem("……我慢、だいぶしててん");
+    await tThem("我慢、だいぶしててん");
     tNote("（2日目で、今夜。昨日の続きみたいな速さで、距離を詰めてくる）");
     tChoices("なおの返信を選んで",[
       {label:"今夜って、今日の夜のこと？", fn:async()=>{ await tThem("うん、今日"); await tThem("行きたい店の限定プリン、今日で終わるねん"); await tThem("……口実やけどな"); await tThem("プリンは、ついでやけどな"); stepMaron(); }},
-      {label:"口実、要るん？", fn:async()=>{ await tTyping(1700); await tThem("……要らんかったな"); await tThem("会いたい。それだけや"); stepMaron(); }},
+      {label:"口実、要るん？", fn:async()=>{ await tTyping(1700); await tThem("要らんかったな"); await tThem("会いたい。それだけや"); stepMaron(); }},
       {label:"直球すぎ。……嫌いじゃないけど", fn:async()=>{ await tThem("自覚はある"); await tThem("でも、今日逃したら、次いつ会えるか分からん"); stepMaron(); }}
     ]);
   }
@@ -2454,9 +2492,9 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     tNote("（投稿で何度も見たマロン。その写真が、今日は私にだけ届いた）");
     await tThem("こいつ、俺が出かける日、分かるねん");
     tChoices("なおの返信を選んで",[
-      {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えたら、こんな顔すると思うで"); await tThem("……俺より、人気あるけどな"); stepNight(); }},
-      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("…そこまで見てくれてるんやな"); await tThem("俺の帰りを待つんも、いつものことやねん"); stepNight(); }},
-      {label:"マロンと私、どっちが待つの上手いと思う？", fn:async()=>{ await tTyping(1600); await tThem("……比べるんや"); await tThem("マロンは素直やで"); await tThem("なおは、素直ちゃうとこが気になるねんけど"); await tThem("……気になりすぎて、困ってるほうやけどな"); stepNight(); }}
+      {label:"マロンによろしく。ファンですって", fn:async()=>{ await tThem("伝えたら、こんな顔すると思うで"); await tThem("俺より、人気あるけどな"); stepNight(); }},
+      {label:"バッグに乗るの、いつもの癖なん？", fn:async()=>{ await tTyping(1600); await tThem("そこまで見てくれてるんやな"); await tThem("俺の帰りを待つんも、いつものことやねん"); stepNight(); }},
+      {label:"マロンと私、どっちが待つの上手いと思う？", fn:async()=>{ await tTyping(1600); await tThem("比べるんや"); await tThem("マロンは素直やで"); await tThem("なおは、素直ちゃうとこが気になるねんけど"); await tThem("気になりすぎて、困ってるほうやけどな"); stepNight(); }}
     ]);
   }
   async function stepNight(){
@@ -2464,7 +2502,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
     await tThem("なぁ");
     await tThem("眠れへん夜に聴く曲、決まってる？");
     await tThem("俺のは、自分の曲ちゃうねん");
-    await tThem("……誰にも、言うたことないやつ");
+    await tThem("誰にも、言うたことないやつ");
     await tThem("……なおにだけ、聞かせたいねん");
     tNote("（夜の話題に、わざと寄せてきてる。分かってるのに、部屋の明かり、少し落とした）");
     tChoices("なおの返信を選んで",[
@@ -3639,7 +3677,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   {no:"第6話",tt:"バレた日",dt:"11月2日（日） ・ 夜",sy:"カフェでの目撃写真と、拡散されていくTinderのプロフィール。「人気アイドル、マッチングアプリ利用か」——騒ぎの矛先は、交際ではなく“アプリを使っていたこと”そのものへ。なおのSNSにも、波が押し寄せる。",un:()=>past(),go:()=>jumpLine("11月2日（日）")},
   {no:"炎上編",tt:"コメントと声明",dt:"11月2日（日） ・ 深夜",sy:"事務所がコメントを出し、彼はアプリの利用を認めて謝罪する。マネージャーからの電話——「彼との連絡についても、しばらく控えていただきたいです」。その一言が、ふたりの明日を試していく。",un:()=>!!state.started||!!state.act2,go:()=>show("news")},
   {no:"エンディング",tt:"付き合わなかった、という結末",dt:"11月2日（日） ・ 夜の終わり",sy:"彼は声明を出し、アプリを退会した。付き合うことは、最初からなかった。それでも、Super Like から始まった数日間は本物だった——結末は、なおの選んだ言葉で変わる。",un:()=>(!!state.ended||!!state.act2)&&state._route!=="dating",go:jumpNewsEnd},
-  {no:"エンディング",tt:"ふたりで、決めた結末",dt:"11月2日（日） ・ 夜の終わり",sy:"熱愛と、アプリ利用。二重の炎上の中で、ふたりは逃げずに並んで立つことを選んだ。事務所の否定コメントと、彼の謝罪。それでも、ふたりの関係は、ふたりで決めた——結末は、なおの選んだ言葉で変わる。",un:()=>!!state.ended&&state._route==="dating",go:jumpNewsEnd},
+  {no:"エンディング",tt:"ふたりで、決めた結末",dt:"11月2日（日） ・ 夜の終わり",sy:"熱愛と、アプリ利用。二重の炎上の中で、ふたりは逃げずに並んで立つことを選んだ。事務所のコメントと、彼の謝罪。それでも、ふたりの関係は、ふたりで決めた——結末は、なおの選んだ言葉で変わる。",un:()=>!!state.ended&&state._route==="dating",go:jumpNewsEnd},
   {no:"翌朝編",tt:"少しずつ、日常が戻る",dt:"11月3日（月） ・ 朝",sy:"トレンドから名前が消えた朝。彼の言葉が届く人も、届かない人もいる。それでも、消えないやり取りと一緒に、日常は少しずつ戻っていく。",un:()=>!!state.act2,go:()=>jumpLine("11月3日（月）")},
   {no:"半年後",tt:"遠くのステージ",dt:"翌年5月 ・ ライブ会場",sy:"連絡を絶って、半年。一般発売で取ったチケットを握って、なおは会場の後方にいた。会うためじゃない。ファンとして、彼のステージを見届けるため。MCの合間、客席を見渡す彼の目が止まった気がしたのは、一瞬だけ。——それで、十分だった。",un:()=>state.ending==="half"&&!!state._act2MorningDone,go:()=>{ if(window.showEpilogueV20) window.showEpilogueV20(); else show("news"); }},
   {no:"一週間後",tt:"名前のついた関係",dt:"11月10日（月） ・ 夜",sy:"炎上から、一週間。付き合っていることは、もう公の事実。事務所の発表はそのまま、彼の日常は通常運転に戻った。でも、夜になると、LINEのいちばん上が光る。ふたりの全部が、表に出たわけじゃない。表に出さなかった分は、二人だけの秘密のまま。——もう、『名前のないもの』じゃない。",un:()=>state.ending==="together"&&!!state._act2MorningDone,go:()=>{ if(window.showTogetherEpilogue) window.showTogetherEpilogue(); else show("news"); }},
@@ -3772,7 +3810,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    {k:"mono",t:"（どっちも消した。結局、送ったのは——）"},
    {k:"him",t:"おはよ"},
    {k:"him",t:"昨日の帰り道のこと、まだ考えてた"},
-   {k:"him",t:"…ごめんな"}
+   {k:"him",t:"ごめんな"}
   ]},
   5:{sub:"彼のスマホ —— 11月2日（日）深夜 ・ 声明のあと",steps:[
    {k:"note",t:"11月2日（日）23:58"},
@@ -4547,29 +4585,29 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
    ["☕ カフェ","assets/cafe3.jpg",[["assets/cafe3.jpg","カフェで腕組み"],["assets/hoodie.jpg","フーディ彼氏"],["assets/ig-drink.jpg","本人の投稿🥤"]]]];
   const player=document.createElement("div"); player.id="hl-player";
   player.style.cssText="position:absolute;inset:0;z-index:90;background:#000;display:none;flex-direction:column";
-  player.innerHTML='<div id="hl-bars" style="display:flex;gap:4px;padding:52px 10px 8px"></div>'+
-   '<div style="display:flex;align-items:center;padding:2px 12px;color:#fff;font-size:13.5px"><img alt="" loading="lazy" decoding="async" src="assets/ig-avatar.jpg" style="width:30px;height:30px;border-radius:50%;margin-right:8px" alt=""><b>193.hiroto_jixiang</b><span id="hl-title" style="margin-left:8px;opacity:.75"></span><button id="hl-x" style="margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button></div>'+
-   '<div style="flex:1;position:relative"><img loading="lazy" decoding="async" id="hl-img" style="width:100%;height:100%;object-fit:contain" alt=""><div id="hl-cap" style="position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.9)"></div>'+
-   '<div id="hl-prev" style="position:absolute;left:0;top:0;bottom:0;width:35%"></div><div id="hl-next" style="position:absolute;right:0;top:0;bottom:0;width:65%"></div></div>';
+  player.innerHTML='<div id="v116-bars" style="display:flex;gap:4px;padding:52px 10px 8px"></div>'+
+   '<div style="display:flex;align-items:center;padding:2px 12px;color:#fff;font-size:13.5px"><img alt="" loading="lazy" decoding="async" src="assets/ig-avatar.jpg" style="width:30px;height:30px;border-radius:50%;margin-right:8px" alt=""><b>193.hiroto_jixiang</b><span id="v116-title" style="margin-left:8px;opacity:.75"></span><button id="v116-x" style="margin-left:auto;background:none;border:none;color:#fff;font-size:20px;cursor:pointer">✕</button></div>'+
+   '<div style="flex:1;position:relative"><img loading="lazy" decoding="async" id="v116-img" style="width:100%;height:100%;object-fit:contain" alt=""><div id="v116-cap" style="position:absolute;left:0;right:0;bottom:26px;text-align:center;color:#fff;font-size:15px;text-shadow:0 1px 8px rgba(0,0,0,.9)"></div>'+
+   '<div id="v116-prev" style="position:absolute;left:0;top:0;bottom:0;width:35%"></div><div id="v116-next" style="position:absolute;right:0;top:0;bottom:0;width:65%"></div></div>';
   v.appendChild(player);
   const r5st=document.createElement("style"); r5st.textContent="@keyframes r5fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}"; v.appendChild(r5st);
   let segs=[], idx=0, timer=null, curSet=0;
   const draw=()=>{ const [src,cap]=segs[idx];
-   player.querySelector("#hl-img").src=src; player.querySelector("#hl-cap").textContent=cap;
-   player.querySelector("#hl-bars").innerHTML=segs.map((_,i)=>'<span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden">'+(i<idx?'<b style="position:absolute;inset:0;background:#fff;transform:scaleX(1);transform-origin:left"></b>':i===idx?'<b class="r5cur" style="position:absolute;inset:0;background:#fff;transform-origin:left;animation:r5fill 3.5s linear forwards"></b>':'<b style="position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left"></b>')+'</span>').join("");
+   player.querySelector("#v116-img").src=src; player.querySelector("#v116-cap").textContent=cap;
+   player.querySelector("#v116-bars").innerHTML=segs.map((_,i)=>'<span style="flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden">'+(i<idx?'<b style="position:absolute;inset:0;background:#fff;transform:scaleX(1);transform-origin:left"></b>':i===idx?'<b class="r5cur" style="position:absolute;inset:0;background:#fff;transform-origin:left;animation:r5fill 3.5s linear forwards"></b>':'<b style="position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left"></b>')+'</span>').join("");
    clearTimeout(timer); timer=setTimeout(()=>step(1),3500); };
   const step=d=>{ idx+=d; if(idx<0) idx=0; if(idx>=segs.length){ close(); return; } draw(); };
   const close=()=>{ player.style.display="none"; clearTimeout(timer); };
-  player.querySelector("#hl-x").addEventListener("click",close);
-  player.querySelector("#hl-next").addEventListener("click",()=>step(1));
-  player.querySelector("#hl-prev").addEventListener("click",()=>step(-1));
+  player.querySelector("#v116-x").addEventListener("click",close);
+  player.querySelector("#v116-next").addEventListener("click",()=>step(1));
+  player.querySelector("#v116-prev").addEventListener("click",()=>step(-1));
   let r5hold=false;
-  player.addEventListener("pointerdown",e=>{ if(e.target.closest("#hl-x")) return; if(player.style.display==="none") return; r5hold=true; clearTimeout(timer); const f=player.querySelector("#hl-bars .r5cur"); if(f) f.style.animationPlayState="paused"; });
-  const r5resume=()=>{ if(!r5hold) return; r5hold=false; if(player.style.display==="none") return; const f=player.querySelector("#hl-bars .r5cur"); if(f){ f.style.animation="none"; void f.offsetWidth; f.style.animation=""; } clearTimeout(timer); timer=setTimeout(()=>step(1),3500); };
+  player.addEventListener("pointerdown",e=>{ if(e.target.closest("#v116-x")) return; if(player.style.display==="none") return; r5hold=true; clearTimeout(timer); const f=player.querySelector("#v116-bars .r5cur"); if(f) f.style.animationPlayState="paused"; });
+  const r5resume=()=>{ if(!r5hold) return; r5hold=false; if(player.style.display==="none") return; const f=player.querySelector("#v116-bars .r5cur"); if(f){ f.style.animation="none"; void f.offsetWidth; f.style.animation=""; } clearTimeout(timer); timer=setTimeout(()=>step(1),3500); };
   player.addEventListener("pointerup",r5resume); player.addEventListener("pointercancel",r5resume); player.addEventListener("pointerleave",r5resume);
   HLS.forEach(([label,cover,ss],si)=>{ const b=document.createElement("button");
    b.innerHTML='<span class="ring"><img loading="lazy" decoding="async" data-lz="'+cover+'" alt=""></span>'+label;
-   b.addEventListener("click",()=>{ segs=ss; curSet=si; idx=0; player.querySelector("#hl-title").textContent=label; player.style.display="flex"; draw(); });
+   b.addEventListener("click",()=>{ segs=ss; curSet=si; idx=0; player.querySelector("#v116-title").textContent=label; player.style.display="flex"; draw(); });
    row.appendChild(b); }); })();
 
  /* ---- v117: voicemail on a missed call (texts come from the v105 follow-up) ---- */
@@ -5885,7 +5923,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
     setTimeout(()=>{ if(!state.started&&!state.ended&&!state.act2) himMsg(Q[Math.floor(Math.random()*Q.length)]); },3400); }
    return r; }; }
 })();
-/* ===== v32 (orig v163): free talk answers her actual words - keyword reactions from him while they are still in touch. After the farewell, himReply's own POST_RULES take priority (e.g. 会いたい -> …ごめん / 今は、会われへんねん), so this layer stays silent ===== */
+/* ===== v32 (orig v163): free talk answers her actual words - keyword reactions from him while they are still in touch. After the farewell, himReply's own POST_RULES take priority (e.g. 会いたい -> …ごめん / 今は、会えへんねん), so this layer stays silent ===== */
 (function(){
  if(typeof himReply==="function"&&!state._v163k){ state._v163k=true; const _hr4=himReply;
   const RULES=[
@@ -7405,7 +7443,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
  const closeSheet=()=>{ sheet.style.display="none"; curPost=null; };
  sheet.querySelector("#v254-bd").addEventListener("click",closeSheet);
  const submit=()=>{ const v=inp.value.trim(); if(!v||!curPost) return;
-  if(curPost.querySelector("#ig-cmts")){ const legacy=document.querySelector("#nao-cmt-text");
+  if(curPost.querySelector(".ig-cmts")){ const legacy=document.querySelector("#nao-cmt-text");
    if(legacy&&typeof postNaoComment==="function"){ legacy.value=v; postNaoComment(); }
   } else { const d=document.createElement("div"); d.className="cmt";
    d.innerHTML="<b>nao_0324</b> "; d.appendChild(document.createTextNode(v));
@@ -10181,7 +10219,7 @@ setInterval(upd,900); upd();
   await himMsg("…近くにおったら、また手、止められへん気がして",1300); if(!alive(t))return;
    await himMsg("今日も、ポケットの中で、ずっと握ってた",1200); if(!alive(t))return;
   const confess=async()=>{ if(!alive(t))return;
-   await himMsg("…ごめんな",1200); if(!alive(t))return;
+   await himMsg("ごめんな",1200); if(!alive(t))return;
    await himMsg("今の、聞かんかったことにして",1100); if(!alive(t))return;
    if(!canDate()){ await himMsg("疲れで、口が滑っただけや",1100); friendsGo(); return; }
    await himMsg("……いや、やっぱ無理や",1200); if(!alive(t))return;
@@ -10426,7 +10464,7 @@ await himMsg("終わるん、夜になると思う",1100); if(!alive(t))return;
 /* v251: sakuya-grade icons */
 (function(){
 var spr=document.createElement("div");spr.style.cssText="position:absolute;width:0;height:0;overflow:hidden";spr.setAttribute("aria-hidden","true");
-spr.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="s15gIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient><linearGradient id="s15gTel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe86e"/><stop offset="1" stop-color="#23cc3e"/></linearGradient><linearGradient id="s15gSet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#c6c6cc"/></linearGradient><linearGradient id="s15gGear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63636a"/><stop offset="1" stop-color="#3f3f45"/></linearGradient><linearGradient id="s15gNote" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fee58f"/><stop offset="1" stop-color="#f9d854"/></linearGradient><linearGradient id="s15gNews" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient><path id="s15note" d="M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z"/><symbol id="s15-line" viewBox="0 0 60 60"><rect width="60" height="60" fill="#06c755"/><path d="M30 10.5c10.8 0 19.5 7.1 19.5 15.9S40.8 42.3 30 42.3c-2.4 0-4.7-.4-6.8-1.1L14.5 45.6l1.3-6C13 36.7 10.5 31.9 10.5 26.4 10.5 17.6 19.2 10.5 30 10.5z" fill="#fff"/><text x="30" y="31.4" text-anchor="middle" font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" font-size="12.6" font-weight="900" letter-spacing=".2" fill="#06c755">LINE</text></symbol><symbol id="s15-ig" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#s15gIg)"/><rect x="14.5" y="14.5" width="31" height="31" rx="9" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="30" cy="30" r="7.8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="39" cy="21" r="2.2" fill="#fff"/></symbol><symbol id="s15-tt" viewBox="0 0 60 60"><rect width="60" height="60" fill="#000"/><use href="#s15note" fill="#25f4ee" transform="translate(-1.4 -1.15)"/><use href="#s15note" fill="#fe2c55" transform="translate(1.4 1.15)"/><use href="#s15note" fill="#fff"/></symbol><symbol id="s15-x" viewBox="0 0 60 60"><rect width="60" height="60" fill="#000"/><path transform="translate(9,9) scale(1.75)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></symbol><symbol id="s15-tel" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#s15gTel)"/><path transform="translate(10.5 10.5) scale(1.625)" fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol><symbol id="s15-photo" viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></symbol><symbol id="s15-set" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#s15gSet)"/><path fill="url(#s15gGear)" fill-rule="evenodd" d="M26.93 16.14 L27.23 8.98 L32.77 8.98 L33.07 16.14 A14.2 14.2 0 0 1 37.63 18.02 L42.91 13.18 L46.82 17.09 L41.98 22.37 A14.2 14.2 0 0 1 43.86 26.93 L51.02 27.23 L51.02 32.77 L43.86 33.07 A14.2 14.2 0 0 1 41.98 37.63 L46.82 42.91 L42.91 46.82 L37.63 41.98 A14.2 14.2 0 0 1 33.07 43.86 L32.77 51.02 L27.23 51.02 L26.93 43.86 A14.2 14.2 0 0 1 22.37 41.98 L17.09 46.82 L13.18 42.91 L18.02 37.63 A14.2 14.2 0 0 1 16.14 33.07 L8.98 32.77 L8.98 27.23 L16.14 26.93 A14.2 14.2 0 0 1 18.02 22.37 L13.18 17.09 L17.09 13.18 L22.37 18.02 A14.2 14.2 0 0 1 26.93 16.14 Z M23.40 30.00 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0 Z"/></symbol><symbol id="s15-note" viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="60" height="19" fill="url(#s15gNote)"/><rect x="10" y="29" width="34" height="2.8" rx="1.4" fill="#d8d8de"/><rect x="10" y="37.5" width="40" height="2.8" rx="1.4" fill="#d8d8de"/><rect x="10" y="46" width="40" height="2.8" rx="1.4" fill="#d8d8de"/></symbol><symbol id="s15-news" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#s15gNews)"/><rect x="18" y="12.5" width="31" height="31" rx="3" fill="#fff" opacity=".45"/><rect x="12" y="16" width="31" height="31" rx="3" fill="#fff"/><rect x="16" y="20.5" width="10.5" height="8.5" rx="1.2" fill="#f43f5e"/><g fill="#a8a8b3"><rect x="29" y="21" width="10" height="2.4" rx="1.2"/><rect x="29" y="25.4" width="10" height="2.4" rx="1.2"/><rect x="16" y="32.5" width="23" height="2.4" rx="1.2"/><rect x="16" y="37" width="23" height="2.4" rx="1.2"/><rect x="16" y="41.5" width="15" height="2.4" rx="1.2"/></g></symbol><symbol id="s15-tinder" viewBox="0 0 60 60"><defs><linearGradient id="s15gTinder" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fd267d"/><stop offset="1" stop-color="#ff7854"/></linearGradient></defs><rect width="60" height="60" fill="url(#s15gTinder)"/><path fill="#fff" d="M32.6 6.5c1.1 6.2-1.1 10-3.6 13.6-2 2.9-4.3 5.8-4.3 9.8a7.2 7.2 0 0 0 14.4 0c0-2.3-1.1-4.1-2.4-5.9-.5-.7.1-1.6 1-1.2 4.2 2.4 7.3 6.9 7.3 12.2a13.5 13.5 0 1 1-27 0c0-5.8 3-10 6.5-14.4 2.4-3 6.4-6.4 8.1-13.3z"/></symbol></defs></svg>';
+spr.innerHTML='<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="v251gIg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#feda75"/><stop offset=".28" stop-color="#fa7e1e"/><stop offset=".55" stop-color="#d62976"/><stop offset=".8" stop-color="#962fbf"/><stop offset="1" stop-color="#4f5bd5"/></linearGradient><linearGradient id="v251gTel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe86e"/><stop offset="1" stop-color="#23cc3e"/></linearGradient><linearGradient id="v251gSet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5f5f7"/><stop offset="1" stop-color="#c6c6cc"/></linearGradient><linearGradient id="v251gGear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63636a"/><stop offset="1" stop-color="#3f3f45"/></linearGradient><linearGradient id="v251gNote" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fee58f"/><stop offset="1" stop-color="#f9d854"/></linearGradient><linearGradient id="v251gNews" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f43f5e"/><stop offset="1" stop-color="#be123c"/></linearGradient><path id="s15note" d="M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z"/><symbol id="s15-line" viewBox="0 0 60 60"><rect width="60" height="60" fill="#06c755"/><path d="M30 10.5c10.8 0 19.5 7.1 19.5 15.9S40.8 42.3 30 42.3c-2.4 0-4.7-.4-6.8-1.1L14.5 45.6l1.3-6C13 36.7 10.5 31.9 10.5 26.4 10.5 17.6 19.2 10.5 30 10.5z" fill="#fff"/><text x="30" y="31.4" text-anchor="middle" font-family="\'Helvetica Neue\',Helvetica,Arial,sans-serif" font-size="12.6" font-weight="900" letter-spacing=".2" fill="#06c755">LINE</text></symbol><symbol id="s15-ig" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#v251gIg)"/><rect x="14.5" y="14.5" width="31" height="31" rx="9" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="30" cy="30" r="7.8" fill="none" stroke="#fff" stroke-width="3.4"/><circle cx="39" cy="21" r="2.2" fill="#fff"/></symbol><symbol id="s15-tt" viewBox="0 0 60 60"><rect width="60" height="60" fill="#000"/><use href="#s15note" fill="#25f4ee" transform="translate(-1.4 -1.15)"/><use href="#s15note" fill="#fe2c55" transform="translate(1.4 1.15)"/><use href="#s15note" fill="#fff"/></symbol><symbol id="s15-x" viewBox="0 0 60 60"><rect width="60" height="60" fill="#000"/><path transform="translate(9,9) scale(1.75)" fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></symbol><symbol id="s15-tel" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#v251gTel)"/><path transform="translate(10.5 10.5) scale(1.625)" fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></symbol><symbol id="s15-photo" viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><g fill-opacity=".55"><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f7c948"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#f2994a" transform="rotate(45 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#eb5757" transform="rotate(90 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#bb6bd9" transform="rotate(135 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#2f80ed" transform="rotate(180 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#56ccf2" transform="rotate(225 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#219653" transform="rotate(270 30 30)"/><ellipse cx="30" cy="18" rx="6.2" ry="12.4" fill="#6fcf97" transform="rotate(315 30 30)"/></g></symbol><symbol id="s15-set" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#v251gSet)"/><path fill="url(#v251gGear)" fill-rule="evenodd" d="M26.93 16.14 L27.23 8.98 L32.77 8.98 L33.07 16.14 A14.2 14.2 0 0 1 37.63 18.02 L42.91 13.18 L46.82 17.09 L41.98 22.37 A14.2 14.2 0 0 1 43.86 26.93 L51.02 27.23 L51.02 32.77 L43.86 33.07 A14.2 14.2 0 0 1 41.98 37.63 L46.82 42.91 L42.91 46.82 L37.63 41.98 A14.2 14.2 0 0 1 33.07 43.86 L32.77 51.02 L27.23 51.02 L26.93 43.86 A14.2 14.2 0 0 1 22.37 41.98 L17.09 46.82 L13.18 42.91 L18.02 37.63 A14.2 14.2 0 0 1 16.14 33.07 L8.98 32.77 L8.98 27.23 L16.14 26.93 A14.2 14.2 0 0 1 18.02 22.37 L13.18 17.09 L17.09 13.18 L22.37 18.02 A14.2 14.2 0 0 1 26.93 16.14 Z M23.40 30.00 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0 Z"/></symbol><symbol id="s15-note" viewBox="0 0 60 60"><rect width="60" height="60" fill="#fff"/><rect width="60" height="19" fill="url(#v251gNote)"/><rect x="10" y="29" width="34" height="2.8" rx="1.4" fill="#d8d8de"/><rect x="10" y="37.5" width="40" height="2.8" rx="1.4" fill="#d8d8de"/><rect x="10" y="46" width="40" height="2.8" rx="1.4" fill="#d8d8de"/></symbol><symbol id="s15-news" viewBox="0 0 60 60"><rect width="60" height="60" fill="url(#v251gNews)"/><rect x="18" y="12.5" width="31" height="31" rx="3" fill="#fff" opacity=".45"/><rect x="12" y="16" width="31" height="31" rx="3" fill="#fff"/><rect x="16" y="20.5" width="10.5" height="8.5" rx="1.2" fill="#f43f5e"/><g fill="#a8a8b3"><rect x="29" y="21" width="10" height="2.4" rx="1.2"/><rect x="29" y="25.4" width="10" height="2.4" rx="1.2"/><rect x="16" y="32.5" width="23" height="2.4" rx="1.2"/><rect x="16" y="37" width="23" height="2.4" rx="1.2"/><rect x="16" y="41.5" width="15" height="2.4" rx="1.2"/></g></symbol><symbol id="s15-tinder" viewBox="0 0 60 60"><defs><linearGradient id="v251gTinder" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fd267d"/><stop offset="1" stop-color="#ff7854"/></linearGradient></defs><rect width="60" height="60" fill="url(#v251gTinder)"/><path fill="#fff" d="M32.6 6.5c1.1 6.2-1.1 10-3.6 13.6-2 2.9-4.3 5.8-4.3 9.8a7.2 7.2 0 0 0 14.4 0c0-2.3-1.1-4.1-2.4-5.9-.5-.7.1-1.6 1-1.2 4.2 2.4 7.3 6.9 7.3 12.2a13.5 13.5 0 1 1-27 0c0-5.8 3-10 6.5-14.4 2.4-3 6.4-6.4 8.1-13.3z"/></symbol></defs></svg>';
 document.body.appendChild(spr);
 var M={"line":"s15-line","tinder":"s15-tinder","ig":"s15-ig","tiktok":"s15-tt","x":"s15-x","photos":"s15-photo","settings":"s15-set","news":"s15-news","memo":"s15-note","phone":"s15-tel"};
 function sw(){document.querySelectorAll(".ic").forEach(function(ic){if(ic.dataset.s15)return;var a=ic.closest("[data-open]");if(!a)return;var id=M[a.dataset.open];if(!id)return;var badges=[].slice.call(ic.querySelectorAll(".bdg"));ic.innerHTML='<svg viewBox="0 0 60 60" style="display:block;width:100%;height:100%"><use href="#'+id+'"/></svg>';badges.forEach(function(b){ic.appendChild(b)});ic.style.background="transparent";ic.dataset.s15="1";});
@@ -10631,7 +10669,7 @@ sw();let n=0;const iv=setInterval(function(){sw();if(++n>40)clearInterval(iv)},1
 <script>
 /* v256: every home icon is one self-contained svg (rounded tile + glyph, gradients inlined) */
 (function(){
-var IC={"line": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#06c755\"/><path d=\"M30 10.5c10.8 0 19.5 7.1 19.5 15.9S40.8 42.3 30 42.3c-2.4 0-4.7-.4-6.8-1.1L14.5 45.6l1.3-6C13 36.7 10.5 31.9 10.5 26.4 10.5 17.6 19.2 10.5 30 10.5z\" fill=\"#fff\"/><text x=\"30\" y=\"31.4\" text-anchor=\"middle\" font-family=\"'Helvetica Neue',Helvetica,Arial,sans-serif\" font-size=\"12.6\" font-weight=\"900\" letter-spacing=\".2\" fill=\"#06c755\">LINE</text></svg>", "tinder": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"s15gTinder\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fd267d\"/><stop offset=\"1\" stop-color=\"#ff7854\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#s15gTinder)\"/><path fill=\"#fff\" d=\"M32.6 6.5c1.1 6.2-1.1 10-3.6 13.6-2 2.9-4.3 5.8-4.3 9.8a7.2 7.2 0 0 0 14.4 0c0-2.3-1.1-4.1-2.4-5.9-.5-.7.1-1.6 1-1.2 4.2 2.4 7.3 6.9 7.3 12.2a13.5 13.5 0 1 1-27 0c0-5.8 3-10 6.5-14.4 2.4-3 6.4-6.4 8.1-13.3z\"/></svg>", "ig": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"s15gIg\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#feda75\"/><stop offset=\".28\" stop-color=\"#fa7e1e\"/><stop offset=\".55\" stop-color=\"#d62976\"/><stop offset=\".8\" stop-color=\"#962fbf\"/><stop offset=\"1\" stop-color=\"#4f5bd5\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#s15gIg)\"/><rect x=\"14.5\" y=\"14.5\" width=\"31\" height=\"31\" rx=\"9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><circle cx=\"30\" cy=\"30\" r=\"7.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><circle cx=\"39\" cy=\"21\" r=\"2\" fill=\"#fff\"/></svg>", "tiktok": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#000\"/><path d=\"M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z\" fill=\"#25f4ee\" transform=\"translate(-1.4 -1.15)\"/><path d=\"M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z\" fill=\"#fe2c55\" transform=\"translate(1.4 1.15)\"/><path d=\"M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z\" fill=\"#fff\"/></svg>", "x": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#000\"/><path transform=\"translate(9,9) scale(1.75)\" fill=\"#fff\" d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z\"/></svg>", "photos": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#fff\"/><g fill-opacity=\".78\"><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FFCC02\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FF9500\" transform=\"rotate(45 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FF3B30\" transform=\"rotate(90 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FF2D55\" transform=\"rotate(135 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#AF52DE\" transform=\"rotate(180 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#007AFF\" transform=\"rotate(225 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#5AC8FA\" transform=\"rotate(270 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#4CD964\" transform=\"rotate(315 30 30)\"/></g></svg>", "settings": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"s15gSet\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f5f5f7\"/><stop offset=\"1\" stop-color=\"#c6c6cc\"/></linearGradient><linearGradient id=\"s15gGear\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#63636a\"/><stop offset=\"1\" stop-color=\"#3f3f45\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#s15gSet)\"/><path fill=\"url(#s15gGear)\" fill-rule=\"evenodd\" d=\"M26.93 16.14 L27.23 8.98 L32.77 8.98 L33.07 16.14 A14.2 14.2 0 0 1 37.63 18.02 L42.91 13.18 L46.82 17.09 L41.98 22.37 A14.2 14.2 0 0 1 43.86 26.93 L51.02 27.23 L51.02 32.77 L43.86 33.07 A14.2 14.2 0 0 1 41.98 37.63 L46.82 42.91 L42.91 46.82 L37.63 41.98 A14.2 14.2 0 0 1 33.07 43.86 L32.77 51.02 L27.23 51.02 L26.93 43.86 A14.2 14.2 0 0 1 22.37 41.98 L17.09 46.82 L13.18 42.91 L18.02 37.63 A14.2 14.2 0 0 1 16.14 33.07 L8.98 32.77 L8.98 27.23 L16.14 26.93 A14.2 14.2 0 0 1 18.02 22.37 L13.18 17.09 L17.09 13.18 L22.37 18.02 A14.2 14.2 0 0 1 26.93 16.14 Z M23.40 30.00 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0 Z\"/></svg>", "news": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"s15gNews\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fd445f\"/><stop offset=\"1\" stop-color=\"#d81e26\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#s15gNews)\"/><path fill=\"#fff\" d=\"M19.5 45V15h5.8l9.4 21.5V15h5.8v30h-5.8l-9.4-21.5V45Z\"/></svg>", "memo": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"s15gNote\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fee58f\"/><stop offset=\"1\" stop-color=\"#f9d854\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#fff\"/><rect width=\"60\" height=\"19\" fill=\"url(#s15gNote)\"/><rect x=\"10\" y=\"29\" width=\"34\" height=\"2.8\" rx=\"1.4\" fill=\"#d8d8de\"/><rect x=\"10\" y=\"37.5\" width=\"40\" height=\"2.8\" rx=\"1.4\" fill=\"#d8d8de\"/><rect x=\"10\" y=\"46\" width=\"40\" height=\"2.8\" rx=\"1.4\" fill=\"#d8d8de\"/></svg>", "phone": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"s15gTel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6fe86e\"/><stop offset=\"1\" stop-color=\"#23cc3e\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#s15gTel)\"/><path transform=\"translate(10.5 10.5) scale(1.625)\" fill=\"#fff\" d=\"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z\"/></svg>"};
+var IC={"line": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#06c755\"/><path d=\"M30 10.5c10.8 0 19.5 7.1 19.5 15.9S40.8 42.3 30 42.3c-2.4 0-4.7-.4-6.8-1.1L14.5 45.6l1.3-6C13 36.7 10.5 31.9 10.5 26.4 10.5 17.6 19.2 10.5 30 10.5z\" fill=\"#fff\"/><text x=\"30\" y=\"31.4\" text-anchor=\"middle\" font-family=\"'Helvetica Neue',Helvetica,Arial,sans-serif\" font-size=\"12.6\" font-weight=\"900\" letter-spacing=\".2\" fill=\"#06c755\">LINE</text></svg>", "tinder": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"icgTinder\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fd267d\"/><stop offset=\"1\" stop-color=\"#ff7854\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#icgTinder)\"/><path fill=\"#fff\" d=\"M32.6 6.5c1.1 6.2-1.1 10-3.6 13.6-2 2.9-4.3 5.8-4.3 9.8a7.2 7.2 0 0 0 14.4 0c0-2.3-1.1-4.1-2.4-5.9-.5-.7.1-1.6 1-1.2 4.2 2.4 7.3 6.9 7.3 12.2a13.5 13.5 0 1 1-27 0c0-5.8 3-10 6.5-14.4 2.4-3 6.4-6.4 8.1-13.3z\"/></svg>", "ig": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"icgIg\" x1=\"0\" y1=\"1\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#feda75\"/><stop offset=\".28\" stop-color=\"#fa7e1e\"/><stop offset=\".55\" stop-color=\"#d62976\"/><stop offset=\".8\" stop-color=\"#962fbf\"/><stop offset=\"1\" stop-color=\"#4f5bd5\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#icgIg)\"/><rect x=\"14.5\" y=\"14.5\" width=\"31\" height=\"31\" rx=\"9\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><circle cx=\"30\" cy=\"30\" r=\"7.8\" fill=\"none\" stroke=\"#fff\" stroke-width=\"2.9\"/><circle cx=\"39\" cy=\"21\" r=\"2\" fill=\"#fff\"/></svg>", "tiktok": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#000\"/><path d=\"M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z\" fill=\"#25f4ee\" transform=\"translate(-1.4 -1.15)\"/><path d=\"M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z\" fill=\"#fe2c55\" transform=\"translate(1.4 1.15)\"/><path d=\"M41 7v5.2c.5 3.9 3.3 7 7.8 7.6v6.4c-1.7.1-3.7-.2-5.8-1v15.1c0 7.3-5.6 12.7-12.9 12.7C23 53 17.5 47.8 17.5 40.5c0-7.2 5.9-12.6 13.3-12.2v6.5c-3.9-.6-7.2 2.2-7.2 5.8 0 3.3 2.7 5.9 6 5.9 3.5 0 6.1-2.6 6.1-6.3V7H41z\" fill=\"#fff\"/></svg>", "x": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#000\"/><path transform=\"translate(9,9) scale(1.75)\" fill=\"#fff\" d=\"M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z\"/></svg>", "photos": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#fff\"/><g fill-opacity=\".78\"><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FFCC02\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FF9500\" transform=\"rotate(45 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FF3B30\" transform=\"rotate(90 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#FF2D55\" transform=\"rotate(135 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#AF52DE\" transform=\"rotate(180 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#007AFF\" transform=\"rotate(225 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#5AC8FA\" transform=\"rotate(270 30 30)\"/><ellipse cx=\"30\" cy=\"18\" rx=\"6.2\" ry=\"12.4\" fill=\"#4CD964\" transform=\"rotate(315 30 30)\"/></g></svg>", "settings": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"icgSet\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f5f5f7\"/><stop offset=\"1\" stop-color=\"#c6c6cc\"/></linearGradient><linearGradient id=\"icgGear\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#63636a\"/><stop offset=\"1\" stop-color=\"#3f3f45\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#icgSet)\"/><path fill=\"url(#icgGear)\" fill-rule=\"evenodd\" d=\"M26.93 16.14 L27.23 8.98 L32.77 8.98 L33.07 16.14 A14.2 14.2 0 0 1 37.63 18.02 L42.91 13.18 L46.82 17.09 L41.98 22.37 A14.2 14.2 0 0 1 43.86 26.93 L51.02 27.23 L51.02 32.77 L43.86 33.07 A14.2 14.2 0 0 1 41.98 37.63 L46.82 42.91 L42.91 46.82 L37.63 41.98 A14.2 14.2 0 0 1 33.07 43.86 L32.77 51.02 L27.23 51.02 L26.93 43.86 A14.2 14.2 0 0 1 22.37 41.98 L17.09 46.82 L13.18 42.91 L18.02 37.63 A14.2 14.2 0 0 1 16.14 33.07 L8.98 32.77 L8.98 27.23 L16.14 26.93 A14.2 14.2 0 0 1 18.02 22.37 L13.18 17.09 L17.09 13.18 L22.37 18.02 A14.2 14.2 0 0 1 26.93 16.14 Z M23.40 30.00 a6.6 6.6 0 1 0 13.2 0 a6.6 6.6 0 1 0 -13.2 0 Z\"/></svg>", "news": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"icgNews\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fd445f\"/><stop offset=\"1\" stop-color=\"#d81e26\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#icgNews)\"/><path fill=\"#fff\" d=\"M19.5 45V15h5.8l9.4 21.5V15h5.8v30h-5.8l-9.4-21.5V45Z\"/></svg>", "memo": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"icgNote\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fee58f\"/><stop offset=\"1\" stop-color=\"#f9d854\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"#fff\"/><rect width=\"60\" height=\"19\" fill=\"url(#icgNote)\"/><rect x=\"10\" y=\"29\" width=\"34\" height=\"2.8\" rx=\"1.4\" fill=\"#d8d8de\"/><rect x=\"10\" y=\"37.5\" width=\"40\" height=\"2.8\" rx=\"1.4\" fill=\"#d8d8de\"/><rect x=\"10\" y=\"46\" width=\"40\" height=\"2.8\" rx=\"1.4\" fill=\"#d8d8de\"/></svg>", "phone": "<svg viewBox=\"0 0 60 60\" style=\"display:block;width:100%;height:100%\"><defs><linearGradient id=\"icgTel\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6fe86e\"/><stop offset=\"1\" stop-color=\"#23cc3e\"/></linearGradient></defs><rect width=\"60\" height=\"60\" rx=\"13.5\" fill=\"url(#icgTel)\"/><path transform=\"translate(10.5 10.5) scale(1.625)\" fill=\"#fff\" d=\"M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z\"/></svg>"};
 function sw(){document.querySelectorAll(".ic").forEach(function(ic){if(ic.dataset.s16)return;var a=ic.closest("[data-open]");if(!a)return;var svg=IC[a.dataset.open];if(!svg)return;var badges=[].slice.call(ic.querySelectorAll(".bdg"));ic.innerHTML=svg;badges.forEach(function(b){ic.appendChild(b)});ic.style.background="transparent";ic.dataset.s16="1";});
 document.querySelectorAll(".p-ic,.lk-ic").forEach(function(ic){if(ic.dataset.s16)return;var a=ic.closest("[data-open]");if(!a)return;var svg=IC[a.dataset.open];if(!svg)return;ic.innerHTML=svg;ic.style.background="transparent";ic.dataset.s16="1";});}
 sw();let n=0;const iv=setInterval(function(){sw();if(++n>70)clearInterval(iv)},1200);
@@ -11857,7 +11895,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1326"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1327"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -11922,7 +11960,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
  if(window.__v274) return; window.__v274=true;
  /* the Tinder app icon (official gradient SVG, ICON1) on the home grid - badge preserved,
     and the v256 sweep is told this one is already dressed (data-s16) */
- var IMG='<svg viewBox="0 0 60 60" style="display:block;width:100%;height:100%"><defs><linearGradient id="s15gTinder" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fd267d"/><stop offset="1" stop-color="#ff7854"/></linearGradient></defs><rect width="60" height="60" rx="13.5" fill="url(#s15gTinder)"/><path fill="#fff" d="M32.6 6.5c1.1 6.2-1.1 10-3.6 13.6-2 2.9-4.3 5.8-4.3 9.8a7.2 7.2 0 0 0 14.4 0c0-2.3-1.1-4.1-2.4-5.9-.5-.7.1-1.6 1-1.2 4.2 2.4 7.3 6.9 7.3 12.2a13.5 13.5 0 1 1-27 0c0-5.8 3-10 6.5-14.4 2.4-3 6.4-6.4 8.1-13.3z"/></svg>';
+ var IMG='<svg viewBox="0 0 60 60" style="display:block;width:100%;height:100%"><defs><linearGradient id="imggTinder" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fd267d"/><stop offset="1" stop-color="#ff7854"/></linearGradient></defs><rect width="60" height="60" rx="13.5" fill="url(#imggTinder)"/><path fill="#fff" d="M32.6 6.5c1.1 6.2-1.1 10-3.6 13.6-2 2.9-4.3 5.8-4.3 9.8a7.2 7.2 0 0 0 14.4 0c0-2.3-1.1-4.1-2.4-5.9-.5-.7.1-1.6 1-1.2 4.2 2.4 7.3 6.9 7.3 12.2a13.5 13.5 0 1 1-27 0c0-5.8 3-10 6.5-14.4 2.4-3 6.4-6.4 8.1-13.3z"/></svg>';
  var dress=function(ic){
    if(!ic) return;
    var keep=[].slice.call(ic.children).filter(function(el){ return (el.id && el.id.indexOf("bd-")===0) || el.classList.contains("badge") || el.classList.contains("bdg"); });
@@ -12472,8 +12510,8 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   localStorage.removeItem("r5-fullreset");
   var KEYS=["r5-resume-v1","r5-noti","r5-noti-rk","r5-noti-seen","r5-noti4-mig","r5-mynotes",
    "hiroto_igfol_v1","hiroto_iglike_v1","hiroto_igcmt_v1","hiroto_igsave_v1","hiroto_igrp_v1","hiroto_igupost_v1","hiroto_igbio_v1","hiroto_igreact_v1","hiroto_linewp_v1","hiroto_igact_v1","hiroto_igreq_v1","hiroto_igdm_v1","hiroto_dm2_v1","hiroto_line1_v1","hiroto_storyseen_v1","hiroto_igrank_v1","hiroto_ambsent_v1",
-   "hiroto_xmine_v1","hiroto_xact_v1","hiroto_xdlike_v1","hiroto_bmk_v1","hiroto_xfol193","hiroto_subfolmap_v1","hiroto_xdel_v1","hiroto_xpin_v1",
-   "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
+   "tinder_hiroto_xmine_v1","tinder_hiroto_xact_v1","hiroto_xdlike_v1","tinder_hiroto_bmk_v1","tinder_hiroto_xfol193","hiroto_subfolmap_v1","hiroto_xdel_v1","hiroto_xpin_v1",
+   "v770-dmrxn","v857-hdmrxn","v858-xdmrxn","tinder_v765-tapbacks","v773-linerxn","v28-grprxn","hiroto_tunread_v1"];
   for(var i=0;i<KEYS.length;i++){ try{ localStorage.removeItem(KEYS[i]); }catch(e){} }
   for(var j=localStorage.length-1;j>=0;j--){ var k=localStorage.key(j); if(k&&k.indexOf("r5-slot-")===0){ try{ localStorage.removeItem(k); }catch(e){} } }
  }catch(e){}
@@ -12755,7 +12793,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
 /* ---- v325: volume preference (small / medium / large) applied to all audio ---- */
 (function(){
  const LEVELS=[["小",0.35],["中",0.65],["大",1.0]];
- const get=()=>{ const v=parseFloat(localStorage.getItem("r5-vol")||"1"); return isNaN(v)?1:v; };
+ const get=()=>{ const v=parseFloat(localStorage.getItem("tinder_r5-vol")||"1"); return isNaN(v)?1:v; };
  const apply=()=>{ const v=get(); document.querySelectorAll("audio").forEach(a=>{ try{ a.volume=v; }catch(e){} }); };
  setInterval(apply, 1200);
  const build=()=>{ const sc=document.querySelector("#v-settings .scroll"); if(!sc||document.querySelector("#r5-vol-row")) return;
@@ -12763,7 +12801,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   row.innerHTML='<span>🔊 音量</span><span style="margin-left:auto;display:flex;gap:6px">'+LEVELS.map(l=>'<button data-v="'+l[1]+'" style="border:1px solid #d9d9de;background:#fff;color:#111;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit">'+l[0]+'</button>').join("")+'</span>';
   sc.appendChild(row);
   const paint=()=>{ const v=get(); row.querySelectorAll("button").forEach(b=>{ const on=Math.abs(parseFloat(b.dataset.v)-v)<0.01; b.style.background=on?"#ffd60a":"#fff"; b.style.color="#111"; b.style.borderColor=on?"#ffd60a":"#d9d9de"; }); };
-  row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ localStorage.setItem("r5-vol", b.dataset.v); apply(); paint(); if(typeof toast==="function") toast("🔊 音量を「"+b.textContent+"」にしたよ"); }));
+  row.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{ localStorage.setItem("tinder_r5-vol", b.dataset.v); apply(); paint(); if(typeof toast==="function") toast("🔊 音量を「"+b.textContent+"」にしたよ"); }));
   paint(); };
  const mo=new MutationObserver(build); mo.observe(document.body,{childList:true,subtree:true});
  setTimeout(build, 2500);
@@ -13034,7 +13072,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
 /* ===== v368: his TikTok comments turn during the scandal ===== */
 (function(){
  if(window.__v368) return; window.__v368=true;
- var HOT=[["tokutei_jp","\u4f8bのアプリの件、ほんと？"],["dan_fan2","ダンスは変わらず最高なのに、複雑…"],["ouen_dan","叩くつもりはない。説明、待ってます"],["hrt_mama","信じてるからね"]];
+ var HOT=[["tokutei_jp","\u4f8bのアプリの件、ほんと？"],["dan_fan2","ダンスは変わらず最高なのに、複雑…"],["ouen_dan","叩くつもりはないけど、これは説明ほしい。待ってるから"],["hrt_mama","信じてるからね"]];
  setInterval(function(){
   try{
    if(typeof state==="undefined") return;
@@ -13163,7 +13201,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
    {n:"さくらの推し活",h:"@sakura_act",tm:"今",t:"お願いだから今は静かにしてて…って思うけど、写真自体はただのツーショットなんだよな。叩きすぎも違うと思う",m:["💬 864","🔁 5,109","❤️ 19,204"]},
    {n:"現場レポ",h:"@genba_repo",tm:"今",t:"否定コメント出したばっかりのタイミングでこれは、事務所も頭抱えてるやろ",m:["💬 402","🔁 2,870","❤️ 6,455"]},
    {n:"ただのファン",h:"@tada_fan",tm:"今",t:"大翔のファンやけど、相手の子を特定して叩く流れは普通に見ててしんどい",m:["💬 689","🔁 9,314","❤️ 31,208"]}];
-  if(state._route==="dating"){ const SW={"【悲報】相手の女性、事務所が交際否定した直後に匂わせ投稿——トレンド1位が「匂わせ投稿」に":"【悲報】相手の女性、騒動の最中にツーショット投稿 → トレンド1位に","否定コメント出したばっかりのタイミングでこれは、事務所も頭抱えてるやろ":"コメント出したばっかりのタイミングでこれは、事務所も頭抱えてるやろ"}; TL.forEach(p=>{ if(SW[p.t]) p.t=SW[p.t]; }); WAVES.forEach(w=>{ w.cs=w.cs.map(c=>{ if(c[1]==="否定コメント出た日にこれ？ 頭わいてる") return [c[0],"コメント出た日にこれ？ 頭わいてる"]; if(c[1]==="付き合ってない男にこの距離、普通に引く。事務所、訴えた方がいい") return [c[0],"付き合ってるって認めた人とこの距離の写真、出回るのはさすがに可哀想"]; return c; }); }); }
+  if(state._route==="dating"){ const SW={"【悲報】相手の女性、事務所が交際否定した直後に匂わせ投稿——トレンド1位が「匂わせ投稿」に":"【悲報】相手の女性、騒動の最中にツーショット投稿 → トレンド1位に","否定コメント出したばっかりのタイミングでこれは、事務所も頭抱えてるやろ":"コメント出したばっかりのタイミングでこれは、事務所も頭抱えてるやろ"}; TL.forEach(p=>{ if(SW[p.t]) p.t=SW[p.t]; }); /* v1327: the WAVES comment swap lives in the v656 consumer now (WAVES is scoped inside that IIFE; referencing it here threw ReferenceError and killed the rest of the storm) */ }
   TL.forEach(function(p,i){ later(function(){ var tl=document.querySelector("#x-pane-tl"); if(tl) tl.prepend(postEl(p,false)); try{ bump("x"); }catch(e){} }, 6000+i*7000); });
   var MEN=[["wish_0271","ねえ、さっきの投稿の写真、どういうつもりなん…"],["sakura_act","叩かれてるけど、写真は消さないのね。強い"],["tokutei_jp","スクショもう拡散されてるよ。投稿、消した方がいい"]];
   MEN.forEach(function(m,i){ later(function(){ try{ mentionV7(m[0],m[1]); }catch(e){} }, 13000+i*9000); });
@@ -13181,7 +13219,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
   var react=function(){ tries++;
    if(state.ended||state._seq2) return;
    if(busy()){ if(tries<=2) later(react,20000); return; }
-   (async function(){ try{ if(typeof state!=="undefined" && state._route!=="dating"){ await himMsg("…なお。投稿、見た"); await himMsg("…何、してくれてんの"); await himMsg("消して。今すぐ、消して"); await himMsg("俺ら、付き合ってすら、ないのに"); await himMsg("事務所の否定も、全部パーになるで"); await himMsg("消したら、俺が事務所に言う。……順番、間違えんなよ"); } else { await himMsg("…なお、投稿、見た"); await himMsg("あの写真は、二人だけのやつやったやろ"); await himMsg("あれは、今はまずいって。……な"); } }catch(e){} })();
+   (async function(){ try{ if(typeof state!=="undefined" && state._route!=="dating"){ await himMsg("なお。投稿、見た"); await himMsg("何、してくれてんの"); await himMsg("消して。今すぐ、消して"); await himMsg("俺ら、付き合ってすら、ないのに"); await himMsg("事務所の否定も、全部パーになるで"); await himMsg("消したら、俺が事務所に言う。……順番、間違えんなよ"); } else { await himMsg("なお、投稿、見た"); await himMsg("あの写真は、二人だけのやつやったやろ"); await himMsg("あれは、今はまずいって。……な"); } }catch(e){} })();
   };
   later(react,32000);
  }
@@ -13869,7 +13907,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
 (function(){
  if(window.__v410) return; window.__v410=true;
  var ctx=null, master=null, lastPlay=0;
- function vol(){ var v=parseFloat(localStorage.getItem("r5-vol")||"1"); return isNaN(v)?1:v; }
+ function vol(){ var v=parseFloat(localStorage.getItem("tinder_r5-vol")||"1"); return isNaN(v)?1:v; }
  function on(){ try{ if(typeof state!=="undefined"&&state.mute) return false; }catch(e){} return true; } /* REAL8C: r5-se gate dropped - #set-sound is the only sound toggle */
  function ac(){
    if(!on()) return null;
@@ -13941,7 +13979,7 @@ if(sbIc){ var sbtn=sbIc.closest("button"); if(sbtn) sbtn.removeAttribute("data-t
  var timer=null, step=0, nodes=[];
  var CH=[[110,164.81,220,261.63],[87.31,130.81,174.61,220],[130.81,196,261.63,329.63],[98,146.83,196,246.94]];
  var CHD=[[110,130.81,164.81,220],[98,123.47,146.83,196],[87.31,110,130.81,174.61],[82.41,103.83,123.47,164.81]];
- function vol(){ var v=parseFloat(localStorage.getItem("r5-vol")||"1"); return isNaN(v)?1:v; }
+ function vol(){ var v=parseFloat(localStorage.getItem("tinder_r5-vol")||"1"); return isNaN(v)?1:v; }
  function bgmOn(){ return localStorage.getItem("r5-bgm")==="1"; }
  function stop(){
    if(timer){ clearInterval(timer); timer=null; }
@@ -14980,8 +15018,8 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
  var br=cc.querySelector("#v442-bright"); br.value=bright;
  br.addEventListener("input",function(){ bright=+br.value; save(); applyBright(); });
  var vv=cc.querySelector("#v442-vol");
- try{ vv.value=Math.round(parseFloat(localStorage.getItem("r5-vol")||"1")*100); }catch(e){ vv.value=100; }
- vv.addEventListener("input",function(){ try{ localStorage.setItem("r5-vol", String(+vv.value/100)); }catch(e){} });
+ try{ vv.value=Math.round(parseFloat(localStorage.getItem("tinder_r5-vol")||"1")*100); }catch(e){ vv.value=100; }
+ vv.addEventListener("input",function(){ try{ localStorage.setItem("tinder_r5-vol", String(+vv.value/100)); }catch(e){} });
  cc.querySelector("#v442-close").addEventListener("click",function(){ cc.classList.remove("on"); });
  cc.addEventListener("click",function(e){ if(e.target===cc) cc.classList.remove("on"); });
  if(sicons){ sicons.style.cursor="pointer"; sicons.addEventListener("click",function(e){ e.stopPropagation(); paint(); cc.classList.toggle("on"); }); }
@@ -15353,8 +15391,8 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
    pos=0; if(!bgmOn()) setBgm(true); draw();
  }
  var vv=np.querySelector("#v447-vol");
- try{ vv.value=Math.round(parseFloat(localStorage.getItem("r5-vol")||"1")*100); }catch(e){ vv.value=100; }
- vv.addEventListener("input",function(){ try{ localStorage.setItem("r5-vol", String(+vv.value/100)); }catch(e){} });
+ try{ vv.value=Math.round(parseFloat(localStorage.getItem("tinder_r5-vol")||"1")*100); }catch(e){ vv.value=100; }
+ vv.addEventListener("input",function(){ try{ localStorage.setItem("tinder_r5-vol", String(+vv.value/100)); }catch(e){} });
  var q=ov.querySelector("#v447-q");
  q.addEventListener("input",function(){
    var v=q.value.trim();
@@ -20450,11 +20488,13 @@ try{
    if(typeof state==="undefined" || !state._postedProof) return;
    var post=findPost(); if(!post) return;
    started=true; clearInterval(iv);
+   var CSW={"否定コメント出た日にこれ？ 頭わいてる":"コメント出た日にこれ？ 頭わいてる","付き合ってない男にこの距離、普通に引く。事務所、訴えた方がいい":"付き合ってるって認めた人とこの距離の写真、出回るのはさすがに可哀想"};
    WAVES.forEach(function(w){
      setTimeout(function(){
        var p=findPost(); if(!p) return;
-       w.cs.forEach(function(c){ addCmt(p,c[0],c[1]); });
-       if(w.push){ try{ push("Instagram","#e1306c","📷", w.cs[0][0], "コメント: "+w.cs[0][1], function(){ show("ig"); }); }catch(e){} }
+       var cs=w.cs.map(function(c){ return (typeof state!=="undefined"&&state._route==="dating"&&CSW[c[1]])?[c[0],CSW[c[1]]]:c; });
+       cs.forEach(function(c){ addCmt(p,c[0],c[1]); });
+       if(w.push){ try{ push("Instagram","#e1306c","📷", cs[0][0], "コメント: "+cs[0][1], function(){ show("ig"); }); }catch(e){} }
        if(w.dt===38000){ try{ setHeat(Math.min(100,(state.heat||0)+3)); }catch(e){} }
      }, w.dt);
    });
@@ -21669,7 +21709,7 @@ window.__v733inject=inject;
   {f:"stage.jpg", t:"ステージ", m:["402","3,318","24,907"], imp:"168"},
   {f:"studio.jpg", t:"レコーディング", m:["276","2,045","16,330"], imp:"121"}
  ];
- var curTab="posts", following=false; try{ following=localStorage.getItem("hiroto_xfol193")==="1"; }catch(e){}
+ var curTab="posts", following=false; try{ following=localStorage.getItem("tinder_hiroto_xfol193")==="1"; }catch(e){}
  var pane=document.createElement("div"); pane.id="x-pane-hisprof"; pane.style.display="none";
  var scroll=$("#x-scroll"); if(scroll) scroll.appendChild(pane);
  /* photo viewer (real-X style, his identity) */
@@ -21726,7 +21766,7 @@ window.__v733inject=inject;
    : curTab==="replies" ? '<div id="v736-replies"></div>' : curTab==="highlights" ? '<div id="v746-highlights"></div>' : '<div id="v735-posts"></div>';
   pane.innerHTML=head+body;
   var bk=$("#v735-back"); if(bk) bk.addEventListener("click", closeProf);
-  var fb=$("#v735-follow"); if(fb) fb.addEventListener("click",function(){ try{ var _ls=localStorage.getItem("hiroto_xfol193"); if(_ls!==null) following=(_ls==="1"); }catch(e){} following=!following; try{ localStorage.setItem("hiroto_xfol193", following?"1":"0"); }catch(e){} fb.textContent=following?"フォロー中":"フォローする"; fb.style.cssText=folBtnCss(); toast_(following?"<b>井汲大翔</b> さんをフォローしました":"フォローをやめたよ"); });
+  var fb=$("#v735-follow"); if(fb) fb.addEventListener("click",function(){ try{ var _ls=localStorage.getItem("tinder_hiroto_xfol193"); if(_ls!==null) following=(_ls==="1"); }catch(e){} following=!following; try{ localStorage.setItem("tinder_hiroto_xfol193", following?"1":"0"); }catch(e){} fb.textContent=following?"フォロー中":"フォローする"; fb.style.cssText=folBtnCss(); toast_(following?"<b>井汲大翔</b> さんをフォローしました":"フォローをやめたよ"); });
   $$("#x-pane-hisprof [data-v735tab]").forEach(function(b){ b.addEventListener("click",function(){ curTab=b.dataset.v735tab; renderProf(); }); });
   if(curTab==="posts"){
    var box=$("#v735-posts");
@@ -23622,8 +23662,8 @@ try{
  if(window.__v765) return; window.__v765=1;
  var EMOJIS=["\u2764\uFE0F","\uD83D\uDC4D","\uD83D\uDC4E","\uD83D\uDE02","\u203C\uFE0F","\u2753"];
  var store={};
- try{ store=JSON.parse(localStorage.getItem("v765-tapbacks")||"{}")||{}; }catch(e){ store={}; }
- function save(){ try{ localStorage.setItem("v765-tapbacks",JSON.stringify(store)); }catch(e){} }
+ try{ store=JSON.parse(localStorage.getItem("tinder_v765-tapbacks")||"{}")||{}; }catch(e){ store={}; }
+ function save(){ try{ localStorage.setItem("tinder_v765-tapbacks",JSON.stringify(store)); }catch(e){} }
  function threadName(){
   var th=document.querySelector("#sms-thread"); if(!th) return "?";
   var head=th.querySelector("div"); if(!head) return "?";
@@ -31096,7 +31136,7 @@ var EXACT2=[
 ["彼のほうから Super Like、か……。交際じゃないなら、余計にファンへの説明がいる話やと思う。整理、つかん",[["同担","@dotan_x","出会い方の話でしかない、って整理の仕方に救われる"],["ファンの一人","@fan_no_hitori","自分の中で整理がつかん、って正直なのがいい。無理に決めなくていい"],["古参ファン","@koha_fan","ロットダンの揺れ方が一番ファンの実態に近いと思う"]]],
 ["荒れてるタイムラインに布教置いとくね",[["布教され組","@fukyou_sare","このタイミングの布教でダンス見た。ステージの人は別人みたいだった"],["鯖番オタ","@saba_ota2","記事の中の人とステージの人が同じに見えないなら答え、は強い言葉"],["新規ファン","@shinki_fan","荒れたTLで一番まともな判断材料は、結局パフォーマンスだと思う"]]],
 ["事務所の次の動き待ち。ファンミの払い戻し案内もまだ出てない。この沈黙がいちばん憶測を呼ぶやつ",[["ファンミ待ち","@fanmi_machi","ファンミの開催可否が一番気になる。チケット持ってる側は落ち着かない"],["記事検証班","@kiji_kensho","『確認中』が長引くほど憶測が増えるタイプ、まさにその通りの展開"],["様子見","@yousumi_jp","出てないものは出てない。それ以上は誰も分からないはずなのに"]]],
-["叩かれてる理由が『アプリを使ってたこと』だけで成立してるの、時代を感じる。昔なら交際そのものが燃えてたはずやのに",[["一般人","@ippanjin_jp","象徴的、って表現が一番しっくりくる炎上だと思う"],["冷静派","@reisei_ha","切ないけど、っていう温度感がこの件の本質かも"],["通りすがり","@toorisugari_x","時代の話に広がってるのを見ると、個人の話じゃ終わらない感じがする"]]],
+["燃えてる理由が『アプリ使ってた』だけって、なんか時代やな。昔やったら交際そのもので大炎上やったやろ",[["一般人","@ippanjin_jp","象徴的、って表現が一番しっくりくる炎上だと思う"],["冷静派","@reisei_ha","切ないけど、っていう温度感がこの件の本質かも"],["通りすがり","@toorisugari_x","時代の話に広がってるのを見ると、個人の話じゃ終わらない感じがする"]]],
 ["海外のファン垢も一斉に声明の翻訳を回してる",[["海外ファン垢","@hiroto_global","創造営の頃からの子たちの団結の速さ、今回もすごかった"],["同担","@dotan_x","言葉の壁越しに同じモヤモヤ、って表現が正確すぎる"],["ファンの一人","@fan_no_hitori","海外まで一斉に動くの、彼の活動範囲の広さの証明でもある"]]],
 ["プロフ文の『ごはんとコーラは好き』、盛ってなさすぎて逆に本物",[["特定班ウォッチ","@tokutei_watch","盛ってなさすぎて本物、は検証班の言葉として一番説得力ある"],["一般人","@ippanjin_jp","アイドルのプロフって普通もっと飾るやろ、はほんとそれ"],["さくらの推し活","@sakura_act","ごはんとコーラ、彼の素の感じがそのまま出てる文だよね"]]],
 ["泣いてる同担の隣で、私まで泣きそうになった。でも、彼の言葉が出るまでは誰の言葉も鵜呑みにしないって、決めた",[["心配なファン","@shinpai_fan","彼の口から聞くまでは結論を出さない、って決められるの強い"],["同担","@dotan_x","隣に座ってた、っていう静かな支え方が一番ファンらしい"],["ファンの一人","@fan_no_hitori","気持ちは痛いほど分かる、の前置きがあるから刺さる"]]],
@@ -33070,9 +33110,9 @@ function fScandal(key){ const fc=FCHATS[key]; if(!fc||fc._scandalShown) return; 
 /* ===== v980: X action store v2 - handle|text keys, localStorage, thread replies, cross-pane sync ===== */
 (function(){
  var S={like:{}, rp:{}, rep:{}};
- try{ var raw=localStorage.getItem("hiroto_xact_v1"); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object"){ S.like=p.like||{}; S.rp=p.rp||{}; S.rep=p.rep||{}; } } }catch(e){}
+ try{ var raw=localStorage.getItem("tinder_hiroto_xact_v1"); if(raw){ var p=JSON.parse(raw); if(p&&typeof p==="object"){ S.like=p.like||{}; S.rp=p.rp||{}; S.rep=p.rep||{}; } } }catch(e){}
  window.__xAct=S;
- function save(){ try{ localStorage.setItem("hiroto_xact_v1", JSON.stringify(S)); }catch(e){} }
+ function save(){ try{ localStorage.setItem("tinder_hiroto_xact_v1", JSON.stringify(S)); }catch(e){} }
  function K(h,t){ return (h||"")+"|"+(t||""); }
  function bumpB(span,delta){ if(!span) return; var b=span.querySelector("b"); var n=b?parseInt((b.textContent||"").replace(/[^0-9]/g,""))||0:0; n=Math.max(0,n+delta); if(!b){ if(n===0) return; span.insertAdjacentHTML("beforeend"," <b></b>"); b=span.querySelector("b"); } b.textContent=n.toLocaleString("ja-JP"); }
  function setBtn(btn,on,kind){ if(!btn) return; var was=btn.dataset.on==="1"||btn.classList.contains("liked"); if(was===on) return; btn.dataset.on=on?"1":""; btn.classList.toggle("liked",on&&kind==="like"); btn.style.color=on?(kind==="like"?"#f91880":"#00ba7c"):""; btn.style.fontWeight=on?"700":""; var svg=btn.querySelector("svg"); if(svg&&kind==="like"){ if(on){ svg.setAttribute("fill","#f91880"); svg.removeAttribute("stroke"); } else { svg.setAttribute("fill","none"); svg.setAttribute("stroke","currentColor"); } } bumpB(btn,on?1:-1); }
@@ -33177,7 +33217,7 @@ function fScandal(key){ const fc=FCHATS[key]; if(!fc||fc._scandalShown) return; 
 <script>
 /* ===== v983: follow state sync (profile <-> her list), his-list row profile cards ===== */
 (function(){
- var KEY="hiroto_xfol193";
+ var KEY="tinder_hiroto_xfol193";
  function getLS(){ try{ return localStorage.getItem(KEY); }catch(e){ return null; } }
  function setLS(v){ try{ localStorage.setItem(KEY, v?"1":"0"); }catch(e){} }
  var mefol=document.querySelector("#x-pane-mefol");
@@ -33275,8 +33315,8 @@ function fScandal(key){ const fc=FCHATS[key]; if(!fc||fc._scandalShown) return; 
 <script>
 /* ===== v985: X bookmarks persist across reloads (keyed by handle|text) ===== */
 (function(){
- var B=[]; try{ B=JSON.parse(localStorage.getItem("hiroto_bmk_v1")||"[]")||[]; }catch(e){ B=[]; }
- function save(){ try{ localStorage.setItem("hiroto_bmk_v1", JSON.stringify(B)); }catch(e){} }
+ var B=[]; try{ B=JSON.parse(localStorage.getItem("tinder_hiroto_bmk_v1")||"[]")||[]; }catch(e){ B=[]; }
+ function save(){ try{ localStorage.setItem("tinder_hiroto_bmk_v1", JSON.stringify(B)); }catch(e){} }
  function keyOf(post){ var hd=post.querySelector(".hd"), tx=post.querySelector(".tx"); return (hd?hd.textContent.trim().split("・")[0].trim():"")+"|"+(tx?tx.textContent:""); }
  document.addEventListener("click",function(e){
    var b=e.target.closest?e.target.closest(".bm-btn"):null; if(!b) return;
@@ -33301,9 +33341,9 @@ function fScandal(key){ const fc=FCHATS[key]; if(!fc||fc._scandalShown) return; 
 </script>
 
 <script>
-/* ===== v1031: persist nao's own X posts (localStorage hiroto_xmine_v1) ===== */
+/* ===== v1031: persist nao's own X posts (localStorage tinder_hiroto_xmine_v1) ===== */
 (function(){
- var KEY="hiroto_xmine_v1", SEED="（このアカウント、今めちゃくちゃ見られてる…）";
+ var KEY="tinder_hiroto_xmine_v1", SEED="（このアカウント、今めちゃくちゃ見られてる…）";
  function load(){ try{ var a=JSON.parse(localStorage.getItem(KEY)||"[]"); return Array.isArray(a)?a.filter(function(x){return typeof x==="string"&&x&&x!==SEED;}):[]; }catch(e){ return []; } }
  function save(a){ try{ localStorage.setItem(KEY, JSON.stringify(a.slice(0,50))); }catch(e){} }
  var restoring=false;
@@ -33371,7 +33411,7 @@ function fScandal(key){ const fc=FCHATS[key]; if(!fc||fc._scandalShown) return; 
  ["#v-ig","#v-hisig"].forEach(function(sel){ var v=document.querySelector(sel); if(v) mo.observe(v,{childList:true,subtree:true}); });
  function mkCmt(t){ var d=document.createElement("div"); d.className="cmt"; d.setAttribute("data-reg3r","1"); d.innerHTML="<b>nao_0324</b> "; d.appendChild(document.createTextNode(t)); var tm=document.createElement("span"); tm.className="tm"; tm.textContent="今"; d.appendChild(tm); return d; }
  function deriveBase(p){ if(p.dataset.v272base!==undefined) return parseInt(p.dataset.v272base,10)||0; var n=0; var acts=p.querySelector(".acts"); if(acts){ for(var i=0;i<acts.children.length;i++){ var m=(acts.children[i].textContent||"").match(/💬\s*([\d,]+)/); if(m){ n=parseInt(m[1].replace(/,/g,""),10); break; } } } if(!n){ var m2=(p.textContent||"").match(/コメント\s*([\d,]+)\s*件/); if(m2) n=parseInt(m2[1].replace(/,/g,""),10); } if(!n) n=p.querySelectorAll(".cmt").length; return n; }
- function apply(){ var by={}; load().forEach(function(x){ (by[x.f]=by[x.f]||[]).push(x.t); }); document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(function(p){ var f=fname(p); if(!f||!by[f]) return; var want=by[f]; var have=0; p.querySelectorAll(".cmt").forEach(function(c){ if(isUser(c)&&!c.hasAttribute("data-reg3base")) have++; }); if(have>=want.length) return; var missing=want.slice(have); var his=!!p.closest("#v-hisig"); var legacy=p.querySelector("#ig-cmts");
+ function apply(){ var by={}; load().forEach(function(x){ (by[x.f]=by[x.f]||[]).push(x.t); }); document.querySelectorAll("#v-ig .ig-post, #v-hisig .ig-post").forEach(function(p){ var f=fname(p); if(!f||!by[f]) return; var want=by[f]; var have=0; p.querySelectorAll(".cmt").forEach(function(c){ if(isUser(c)&&!c.hasAttribute("data-reg3base")) have++; }); if(have>=want.length) return; var missing=want.slice(have); var his=!!p.closest("#v-hisig"); var legacy=p.querySelector(".ig-cmts");
   missing.forEach(function(t){ if(his){ p.dataset.v272base=String(deriveBase(p)+1); var box=p.querySelector("#his-cmts")||p; box.appendChild(mkCmt(t)); var acts=p.querySelector(".acts"); if(acts){ for(var i=0;i<acts.children.length;i++){ var s=acts.children[i]; if((s.textContent||"").indexOf("💬")>=0){ var m=s.textContent.match(/([\d,]+)/); if(m) s.textContent="💬 "+(parseInt(m[1].replace(/,/g,""),10)+1).toLocaleString("ja-JP"); } } } }
    else if(legacy){ legacy.insertBefore(mkCmt(t), legacy.firstChild); }
    else { p.appendChild(mkCmt(t)); } }); }); }
@@ -34345,7 +34385,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* ===== FIXX2: X own-post delete overhaul - real-X confirm dialog, removal from every surface, persistence sync, shared pin ===== */
 (function(){
  if(window.__xFixDel2) return; window.__xFixDel2=true;
- var KEY="hiroto_xmine_v1";
+ var KEY="tinder_hiroto_xmine_v1";
  function ptext(p){ var t=p&&p.querySelector?p.querySelector(".tx"):null; return t?t.textContent.trim():""; }
  function isMine(p){ var h=p&&p.querySelector?p.querySelector(".hd"):null; return !!h&&h.textContent.indexOf("@nao_0324")>=0; }
  function copies(text){
@@ -37583,7 +37623,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    starts clean. The restore repaints the same badges/dots the v16
    match watcher paints.
    X1: her X "フォロー中 96" never moved with his follow state
-   (hiroto_xfol193). Mirroring FOL2: the count is adjusted by the delta
+   (tinder_hiroto_xfol193). Mirroring FOL2: the count is adjusted by the delta
    against the store default only (default = not following; the 96
    baseline itself is never rewritten). Both display cells are covered:
    her profile (#x-pane-me .counts) and the drawer, whose cell is
@@ -37610,7 +37650,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
  setInterval(function(){ var cur=window.__tUnread?1:0;
    if(cur!==tuLast){ tuLast=cur; lsSet(TUKEY,String(cur)); } },800);
  /* --- X1: her X following count follows his follow state --- */
- var XKEY="hiroto_xfol193";
+ var XKEY="tinder_hiroto_xfol193";
  function xDelta(){ return lsGet(XKEY)==="1"?1:0; }
  function paintCell(el,d){ if(!el) return; var cur=parseInt((el.textContent||"").replace(/[^\d]/g,""),10); if(isNaN(cur)) return;
    var prev=el.dataset.af1d; var p=(prev===undefined||prev==="")?0:parseInt(prev,10); if(isNaN(p)) p=0;
@@ -37939,11 +37979,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
    delete also records a tombstone in hiroto_xdel_v1, and re-rendered
    copies (v406 seeds, the timeline seed post, story posts) are removed
    again on scan - a delete survives reloads. A text that is back in
-   hiroto_xmine_v1 (she posted the same text again) is exempt and its
+   tinder_hiroto_xmine_v1 (she posted the same text again) is exempt and its
    tombstone is dropped. Other-person menus are untouched. ===== */
 (function(){
  if(window.__xOwnMenu1) return; window.__xOwnMenu1=true;
- var ME="@nao_0324", DELKEY="hiroto_xdel_v1", PINKEY="hiroto_xpin_v1", MINEKEY="hiroto_xmine_v1";
+ var ME="@nao_0324", DELKEY="hiroto_xdel_v1", PINKEY="hiroto_xpin_v1", MINEKEY="tinder_hiroto_xmine_v1";
  function loadDel(){ try{ var a=JSON.parse(localStorage.getItem(DELKEY)||"[]"); return Array.isArray(a)?a.filter(function(x){ return typeof x==="string"&&x; }):[]; }catch(e){ return []; } }
  function saveDel(a){ try{ localStorage.setItem(DELKEY, JSON.stringify(a.slice(0,60))); }catch(e){} }
  function loadPin(){ try{ return localStorage.getItem(PINKEY)||""; }catch(e){ return ""; } }
@@ -38929,7 +38969,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   "assets/nv-s1.mp3":"…このまま、帰したくなくなるわ",
   "assets/nv-a1.mp3":"足、止まってまうねん",
   "assets/nv-s2.mp3":"…もう少しだけ、おって",
-  "assets/nv-a6.mp3":"返したら、口実、なくなるやろ",
+  "assets/nv-a6.mp3":"返したら、会う理由、なくなるやろ",
   "assets/nv-s4.mp3":"…なおを失うんが、仕事失うより怖いわ",
   "assets/nv-s5.mp3":"嘘つかんでええ、って……こんなに楽なんやな",
   "assets/vt-morning.mp3":"おはよ。……声、聞けてよかった",
@@ -38944,7 +38984,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   "assets/nv-e2.mp3":"……元気にしてるってことにしよ",
   "assets/nv-e3.mp3":"次の日曜までは、何も言わずに待ってみるわ",
   "assets/nv-e4.mp3":"歌うのは、続けるから",
-  "assets/nv-e5.mp3":"……ほんまに、ありがとう。な",
+  "assets/nv-e5.mp3":"ありがとうな。ほんまに",
   "assets/nv-e6.mp3":"昼、カフェオレ買ってくわ。……なおの分も、な",
   "assets/nv-w1.mp3":"…濡れるから、もっとこっち寄り",
   "assets/nv-w2.mp3":"歯止め、俺のほうにないねん。……なおの前やと",
@@ -40065,7 +40105,7 @@ var CHATS=[
 {him:"ひろとです。……偽物ちゃうで"},
 {me:1},
 {him:"直接聞きたいねん。顔見て"},
-{him:"……やのに、なおには、喋りすぎてる"}
+{him:"やのに、なおには、喋りすぎてる"}
 ]},
 {tab:"チャット 2", title:"写真のやり取り", thumb:"assets/hiroto-send2.jpg", items:[
 {chip:"9月28日（日）夜"},
