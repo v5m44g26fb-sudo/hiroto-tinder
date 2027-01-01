@@ -1019,9 +1019,10 @@ function chapter(n){ if(state.phase!=="prologue") return; state.chapter=n; const
 /* ===== Tinder ver v1330 (2026-12-28, nao-approved): full prose-audit pass (all chapters + cross-chapter + character consistency, Grok audit series). Theme: cut the narration/his lines that re-explain a feeling already shown; his voice stays terse, desire leaks rather than declaims; Nao's choices read as her own will. Ch1: date unified (the free night is tomorrow, 9/28), choice-3 reply fixed (he cannot hear her inner monologue), the promised '3 questions' now actually asked at the first meeting, photo-exchange shown through his reaction, 'see it and delete it' contradiction unified, last-train/wall notes rewritten so staying is a choice both made, LINE-exchange reasons trimmed. Ch2: hairpin reply consolidated, 'nuiki ni shite' -> 'look at the me in front of you', the refusal-blocking line deleted, takoyaki note behaviour-only, 'nao de juuden' and the stay/ morning/ same-feeling stack collapsed into one honest line, morning note -> concrete anxiety (no next promise yet). Ch3: three 'close distance' notes merged, Maron line gets his embarrassed deflection, houjicha/pocket/finger-eye notes compressed, 'naisho no mama' concretised, 'kakugo ga nakatta' -> concrete regret, pre-confession monologue compressed ending on 'honma, katte ya na. ore', NEW choice: her pushback 'sore wa, zurai yaro' (the 'no friction' fix); the cannot-date axis stays his position (agency/idol standing). Ch4 normal: opening gains her reasons from ch3, invite stack trimmed (shop-only tasting line and the 'reisei de orarehen' line cut), the two choice stages re-roled (stage 1 = reaction to the invite, stage 2 = the decision), NEW stage-2 choice 'kyou wa, kaeru' (nao's explicit approval 2026-12-28): he accepts, keeps the pudding, asks to invite her again; her umbrella was already left in his bag at the daytime movie, so the interlude/ch5 umbrella thread stays intact on this route too. 'Tomeraren air' note -> her own will, pudding 'first' duplication merged, self-awareness line after the voiced 'kaeshitaku nakunaru wa', umbrella toast duplication cut (shoulder-touch version kept), station farewell cut from 4 same-meaning lines to the voiced core, morning apology now names what he broke (his own ch3 decision). Ch4 dating: jealousy triple-confirmation cut (voiced nv-a2 line kept). Interlude: umbrella ownership made explicit ('nao ga oite itta kasa') in the message, the chat archive and the POV text. Ch5 normal: the draft-lines contradiction with the interlude fixed (he DID message during the two weeks; the drafts are the words he did NOT send), umbrella action note, latte note gains her mixed feeling, 'tometeta n wa, ore ya' kept verbatim, 'tomete kureru na yo' replaced by his 'next time I do not want to decide alone' + her note gains her condition, hat line clarified (attitude, not dropping his guard in public), signal note -> behaviour, his IG post gains her reception note, shutter softened with asymmetric awareness, choice-3 reply fixed. Ch5 dating: NG explanation gains his motive line; the 'next' line kept. Ch6: agency-comment timeline fixed (first response 'confirming' vs the later statement; 'half a day later' removed), his first LINE gains the bluff showing, a concrete blocked action ('I want to come to you, they are stopping me'), distance note -> bodily sensation, name-protection concretised (name AND account, nothing made her explain, plus the limit he cannot stop the online hunt), manager-call route kept as a direct call WITH the missing link added in his aftermath (her number was his registered emergency contact at the agency), 'shigoto ushinau yori kowai' -> both-matter lines in BOTH routes (nv-s4 regenerated for the dating route), ending choice relabelled 'jijitsu wo, kakusazu ni ikou', dating agency statement rewritten to the no-answer form and every secondary quote of the old catchphrase swept to match (MGR_LINES_DATING subtitles excepted - voiced), Super Like / 'she noticed at match' source now shown to exist ('a person who knows the in-app exchanges') without naming anyone, wait ending de-coded: no cola signal any more - he just posts as usual, she does not reply, and the card/fin/morning texts frame waiting as HER decision. Voices regenerated with the original Hiroto voice file (irodori v5-mf/fast-24k) and transcription-verified (faster-whisper small+tiny): nv-s4 'demo, nao made ushinau n wa iya ya nen' (3.84s, label 0:04) and nv-e2 '...genki de oru kara, shinpai sunna' (3.28s, label 0:03); VOICEQ1 captions synced. Untouched: save format and keys, branch conditions and numbers, his profile, the expose route, dating-route together ending flow. ===== */
 /* ===== Tinder ver v1331 (2026-12-28): single fix - vm-t-sorry.mp3 regenerated. The old audio actually said a different line ('apuri no koto wa, honma ni gomen. nao wa warukunai kara na' per faster-whisper transcription) while the display text is 'demo, nao ga nani ka iwarete hen ka, sore ga shinpai ya nen'. Regenerated with the original Hiroto voice file (irodori-tts-v5-mf/fast-24k, seed 555), transcription-verified with faster-whisper small (exact match; final 'nen' read as 'ne', the usual dialect normalisation) - measured 4.92s, label 0:04 -> 0:05. Nothing else changed. ===== */
 /* ===== Tinder ver v1333 (2027-01-01, nao-approved): ch1-only prose-audit pass (Grok ch1 audit). Theme: break the sweet-line repetition structure (only-for-you / closer / want-to-see-you / can't-hold-back pushed in the same direction three times), turn narration from re-explaining feelings into Nao's concrete reactions, and make the first night read as a mutual choice. Details: s1 inner-voice duplication cut to one; s2 'game no katachi' note rewritten as her plain monologue (user rule: no forced noun-ending constructions like ~na katachi / ~na hou / ~na kao - swept across ch1, remaining 'kao' uses are literal faces); s3-A note -> her hesitating over the reply (nv-b1 untouched); s3-B name-secret 3-step compressed to 'nokori wa, atta toki ni iu wa' + '...sono toki, chanto yonde na' ('chikaku'/'genkai' stacking removed); s4 silence choice reworked to the audit's comfortable-silence exchange (the suggestive 'tonari ni suwararetara' line removed); s5 note -> '3 questions still unasked' and s5 opening line now differs by s3 route via state._ch1Route (A: the free night / B: the secret's continuation); s6 'watashi ni dake todokita' removed, choice-2 reply -> his everyday Maron line; s7 song exchange: secrecy triple-stack removed, replaced with his listening habit (no song title/feature invented - none exists in the data); s8 song reaction -> his listening behaviour ('2-kai tsuzukete kiita'), the 'donna kakkou' push removed (one push kept: 'ima, nani shiteru? ...koe, kikitai nen'), photo block's special-treatment triple-stack -> his embarrassment after sending, 'chikaku' reduced to a single use, closing -> 'konya wa koko made ni shitoku / tsuzuki wa, atta toki ni hanaso'; s8 choices 1/2 now set state._ch1Night and s9 opens with a differing Nao note per choice; s9 invite line rewritten to respect her choice ('shuuden, mou nai jikan ya kedo. soredemo, aitai nen. muri nara, ashita demo ee. ...demo, kite kuretara ureshii') and nv-s7 REGENERATED with the original Hiroto voice file (irodori-tts-v5-mf/fast-24k, seed 555), transcription-verified with faster-whisper small (full match; final 'nen' read as 'ne', the usual dialect normalisation) - measured 13.04s, label 0:03 -> 0:13, VOICEQ1 caption synced; s9 night: her sleeve-grab beat added after his line so the closing distance reads as mutual, wake-up location clarified (his room's bed, consistent with s10's hairpin by the bed); s10 hairpin repetition collapsed to the audit's three lines, her note -> the audit's version; s11 LINE exchange: his ask gains its purpose (no more abrupt 'neoki no koe'), choice 1 gains the QR step ('QR okuru wa' -> '...yomitotta. tsuika dekita de'), choice 2 unchanged; chapter card/widget unified to the audit's recommended text ('wakatte ite, migi ni swipe shita. soredemo, honnin kara todokita kotoba ni wa narenakatta'), s1 note's 'migi ni votta' aligned to 'swipe'. NOT done / reported: the '3 questions' payoff still does not exist in ch2/ch3 (checked again - hook left as-is per brief); ch6's exposure posts still quote the OLD nv-s7 line verbatim (other chapters untouched per brief - sync is a user decision for the ch6 flight). Untouched: all other chapters, free chat, POV, save format/keys, branch conditions, numbers. ===== */
+/* ===== Tinder ver v1334 (2027-01-01, nao-approved): ch2 + interlude 'after the 3 days' prose-audit pass (Grok ch2 audit). PRIORITY: (1) takoyaki lip-touch consent order fixed - he asks 'tottemo ee?', her nod is shown in the note BEFORE his fingertip touches, 'tashikameru mitai na' wording removed, aftermath -> 'gomen na, kyuu ni chikazuite' / '...iya ya nakatta?'; (2) her condition 'ikken dake, ya de' is now accepted ('wakatta. ikken dake ya na') instead of brushed off ('itte mite kara ya na'); (3) ch2 ending differentiated from ch1's last-train pattern: the shuuden line is gone, he asks 'nao wa? mada kaeritakunai?' and a mutual-choice beat (her nod -> his hand over hers on the table -> neither lets go) sits before the fade; the morning note's 'no promise for next time' anxiety kept verbatim, as is the knee note ('kondou wa, watashi kara mo hanasanakatta'); (4) chapter title: already unified to 'chanto shita date' at every display point in the shipped code (widget / card / menu / contents / SUB / TITLES) - the audit dump's 'ichido atta futari' label exists nowhere in index.html (checked v1332 too), so no change was needed there. NEXT: 10/2 recording slip 'nao no kao ukande furi han-byou okure-kaketa' -> pro-safe light version ('saigo no kyoku, itsumo yori kiai itte mouta' / '...riyuu wa kikan toite'); 10/1 'nao igai no hito to, hanasu ki nakunatte' softened to LINE-exchange pleasure ('Tinder yori, kotchi no hou ga hanashiyasui na' / '...tsuuchi kuru n, chotto tanoshimi ni shiteru'); private-room reservation gains its reason (hitome ni tsukan seki no hou ga ochitsuite hanaseru) and her 'tobira no shimaru heya' re-explanation note -> the audit's plain nervous note; takoyaki surroundings trimmed ('kaeru hanashi wa denakatta' triple explanation -> he does not walk off + she does not ask), jacket gains 'yoru, hieru yaro' and her note no longer asserts his intent ('youi shite kureteta n yarou ka'). DETAILS: interlude Maron 'rashii' hearsay fixed (he was there: 'bag no yoko kara hanarehen nen' / '...ore ga dete iku n, wakaru n kana'; the 'matsu no ga shigoto' line removed), 'matsu no dake wa tokui / ashita, shoumei suru wa' -> 'kaette kitara, meccha yorokobu nen' / '...ashita wa, nao ga kuru n matteru wa'; broadcast-day notes merged into one (calendar mark only; the read-time memorisation cut; the duplicate 'rainshuu no kin-youbi' note deleted); saved-photo target clarified (Maron's photo); work-talk notes -> the audit's versions (official-schedule-from-his-own-mouth / screen-vs-in-person made concrete); ch2 opening notes merged (the 'arukikata / zutto kangaeteta' duplicate cut) and the sleeve-grab note moved AFTER his 'saisho kara, date no tsumori de kita' line (toast retimed 6900 -> 9200, wording -> 'mae ni mo sareta koto ga aru noni, kyou wa myou ni ishiki shite shimau'); '40-fun mae / hashira no mawari, 3-shuu shita wa' exaggeration -> 'hayaku tsuki-sugite, konbini made itte modotte kita wa', choice-2 reply '3-shuu suru ore wo, ka' -> 'mirarareteta n ka' / '...sonna ni ochitsuki nakatta?'; nijigen 'kekkyoku, kao nan ya' note -> the audit's 'stage no Hiroto shika shiranakatta...'. Sweep: forced noun-endings (~na katachi / ~na hou / ~na kao) - zero hits in the ch2+interlude scope (remaining 'kao' uses are literal faces); leading '......' trimmed on 4 plain-text lines (scope count 32 -> 27). VOICES: no voiced line's text was changed (vm-t-again and nv-a3 untouched; the '40-fun mae' line is plain text in the current code and its own text is unchanged - only the following text-only lines changed), so no regeneration was needed and no text/audio mismatch was created. Untouched: all other chapters, free chat, POV, save format/keys, branch conditions, numbers. ===== */
 /* ===== Tinder ver v1332 (2026-12-28): single fix - ch5 opening note contradicted the umbrella's location. The note is common text in ch5() for both normal-route branches: on the 'go' branch her umbrella is at his house (interlude: 'nao ga oite itta kasa, kawaita de / genkan ni, tatekake toita'), and on the v1330 'kyou wa, kaeru' branch it stayed in his bag at the daytime movie - either way it is on HIS side on the morning of 11/1, and ch5 itself has him say he meant to bring it and left it behind. The old note ('kasa wo kaban ni irete, mata dashite...') had HER handling it in her own bag. Rewritten to her expecting it back today: '...kasa, kyou wa kaeshite moraou. asa kara, sore bakkari kangaeteta'. Nothing else changed. ===== */
 async function ch1(t){ setChapterWidget("第1話『最初のSuper Like』","分かっていて、右にスワイプした。"); chapterCard("第1話","最初のSuper Like","分かっていて、右にスワイプした。それでも、本人から届いた言葉には慣れなかった。<br><span class=\"cc-when\">9月27日（土） ・ Tinderで出会った日 —— ホームの Tinder を開いてね</span>"); state._tinderWaiting=true; toast("<b>Tinder</b>を開いて、スワイプしてみて"); }
-async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2話『ちゃんとしたデート』","2回目に会う日。返すはずの髪留めと、最初からデートのつもりの彼。"); chapterCard("第2話","ちゃんとしたデート","一度会ってしまった二人。預けたままの髪留めを口実に、最初からデートと決めて会う一日。<br><span class=\"cc-when\">10月4日（土） ・ 待ち合わせ場所 —— LINEを開いてね</span>"); later(()=>toast("📍 <b>待ち合わせ</b>：柱のそば、黒キャップ。私を見つけて、小さく手が上がった。…2回目やのに、初めてみたいに緊張した"),500); later(()=>toast("💭 <b>（歩き方も、後ろ姿も、もう覚えてる。……『デート』と言い切られた日から、ずっとこの日を考えてた）</b>"),2400); later(()=>toast("💓 <b>（2回目やのに、手に汗かいてる。……全然、慣れへん）</b>"),4700); later(()=>toast("🚶 <b>（人混みで離れかけたら、袖口をそっと掴まれた。指先だけ。…なのに、熱い）</b>"),6900);
+async function ch2(t){ addDayChip("10月4日（土）"); setChapterWidget("第2話『ちゃんとしたデート』","2回目に会う日。返すはずの髪留めと、最初からデートのつもりの彼。"); chapterCard("第2話","ちゃんとしたデート","一度会ってしまった二人。預けたままの髪留めを口実に、最初からデートと決めて会う一日。<br><span class=\"cc-when\">10月4日（土） ・ 待ち合わせ場所 —— LINEを開いてね</span>"); later(()=>toast("📍 <b>待ち合わせ</b>：柱のそばに、黒いキャップが見えた。目が合うと、小さく手が上がった。2回目やのに、また緊張してきた"),500); later(()=>toast("💓 <b>（2回目やのに、手に汗かいてる。……全然、慣れへん）</b>"),4700); later(()=>toast("🚶 <b>（人混みで少し離れかけたとき、袖口をそっと掴まれた。前にもされたことがあるのに、今日は妙に意識してしまう）</b>"),9200);
   await himMsg("…お、なお",700); if(!alive(t))return; await himMsg("髪留め、持ってきたで"); if(!alive(t))return; await himMsg("渡す前に、言うとくわ"); if(!alive(t))return; await himMsg("今日な、返すだけのつもりちゃうねん"); if(!alive(t))return; await himMsg("最初から、デートのつもりで来た"); if(!alive(t))return;
   if(!alive(t))return; askChoices("なおの反応は——",[
     {label:"髪留めは口実、ってこと？",fn:async()=>{ if(!alive(t))return; await himMsg("バレたか"); if(!alive(t))return; await himMsg("ほんまは、返す口実にしたかっただけやねん"); if(!alive(t))return; await himMsg("今日はちゃんと、デートとして来てほしかった"); ch2main(t); }},
@@ -1031,36 +1032,36 @@ async function ch2main(t){ if(!alive(t))return;
   later(()=>toast("🍻 <b>（待ち合わせから、迷いなく一軒目へ直行。2回目の乾杯は、前より自然で、前より近かった）</b>"),600);
   later(()=>toast("💓 <b>（隣で聞く生の声は、電話越しより低くて、近い。笑うたび、肩が触れそうになった）</b>"),3200);
   await himMsg("…2回目やな、俺ら",900); if(!alive(t))return; await himMsg("……ずっと、また会いたいと思ってたし"); await himVoice("assets/vm-t-again.mp3","0:04");
-  await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); if(!alive(t))return; await himMsg("柱の周り、3周したわ"); if(!alive(t))return; await himMsg("見つけたとき、思わず袖、掴んでもうたやろ");
+  await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); if(!alive(t))return; await himMsg("早く着きすぎて、コンビニまで行って戻ってきたわ"); if(!alive(t))return; await himMsg("見つけたとき、思わず袖、掴んでもうたやろ");
   if(!alive(t))return; const cont2=async()=>{ if(!alive(t))return;
   later(()=>{ memKeep("今日の写真"); },2500);
-  later(()=>toast("🍻 <b>（一軒目を出ても、帰る話は出なかった。店の前で、どっちも足が止まってた。……出したくなかったんや、どっちも）</b>"),2600);
+  later(()=>toast("🍻 <b>（一軒目を出たあと、彼はすぐに歩き出さなかった。私も、次の行き先を聞かなかった）</b>"),2600);
   later(()=>toast("🐙 <b>（屋台のたこ焼きの前で足が止まった。……気づいたら彼が、先に列に並んでた）</b>"),3400);
-  if(!alive(t))return; await himMsg("あ。これ、持ってきててん",1400); if(!alive(t))return; await himMsg("羽織っとき",900);
-  later(()=>toast("💭 <b>（カバンから出てきた、畳まれた上着。私のじゃない。……最初から、私に渡すつもりで持ってきたやつやった）</b>"),1400);
+  if(!alive(t))return; await himMsg("あ。これ、持ってきててん",1400); if(!alive(t))return; await himMsg("羽織っとき。夜、冷えるやろ",900);
+  later(()=>toast("💭 <b>（カバンから出てきた、畳まれた上着。私のじゃない。……私の服装を見て、用意してくれてたんやろか）</b>"),1400);
   if(!alive(t))return; await himMsg("…ちょっと、待っててな",1300); if(!alive(t))return; await himMsg("ここの、焼きたてが正解やねん",900); if(!alive(t))return; await himMsg("一口目、なおにあげるわ",1100); await himVoice("assets/nv-a3.mp3","0:03"); if(!alive(t))return; await himMsg("熱いから、冷ましてからな",1200);
   later(()=>toast("💭 <b>（自分の分より先に、私の分を冷ましている横顔。熱い、熱いって言いながら、自分の分はほったらかしやった）</b>"),1500);
   later(()=>{ addPhoto("assets/takoyaki.jpg","屋台のたこ焼き"); memPush("屋台のたこ焼き"); },2400);
-  if(!alive(t))return; await himMsg("なお。口元、ソースついてる",1300); if(!alive(t))return; await himMsg("…取ってええ？",1500);
-  later(()=>toast("💓 <b>（指先が、唇の端に触れた。拭う、というより、確かめるみたいな触れ方やった）</b>"),1500);
-  if(!alive(t))return; await himMsg("ごめん、急に触ってもうた",1100); if(!alive(t))return; await himMsg("嫌やったら、言うてな",1100);
+  if(!alive(t))return; await himMsg("なお。口元、ソースついてる",1300); if(!alive(t))return; await himMsg("……取ってもええ？",1500);
+  later(()=>toast("💓 <b>（頷くと、彼の指先が唇の端に触れた。ほんの一瞬やったのに、そこだけ妙に意識してしまう）</b>"),1500);
+  if(!alive(t))return; await himMsg("ごめんな、急に近づいて",1100); if(!alive(t))return; await himMsg("……嫌やなかった？",1100);
   if(!alive(t))return; await himMsg("この後、まだ行ける？",1600); if(!alive(t))return; await himMsg("もう一軒、どう？"); if(!alive(t))return; await himMsg("今日、まだ帰りたないねん",900);
   if(!alive(t))return; const drinks=async()=>{ if(!alive(t))return;
   later(()=>toast("🍻 <b>（二軒目。個室の隅、さっきより一つ分近い距離。近づいたのは、席だけじゃなかった。彼の手が、テーブルの端で、私のグラスのすぐ横にあった）</b>"),1200);
   await himMsg("なおってな",1400); if(!alive(t))return; await himMsg("ステージの俺、見てきたやろ",1200); if(!alive(t))return; await himMsg("あの顔と、今の俺、全然ちゃうと思うねん",1300); if(!alive(t))return; await himMsg("なおには、こっちの俺も、知っててほしいねん",1300);
-  later(()=>toast("💭 <b>（結局、顔なんや。……でも、面と向かって言われたら、やっぱり嬉しくなる）</b>"),1500);
-  if(!alive(t))return; await himMsg("終電、とっくにないで",1700); if(!alive(t))return; await himMsg("明日から、また何日か会えへんやろ",1400); if(!alive(t))return; await himMsg("……今日、もうちょっと一緒におりたいねん",1300);
-  later(()=>toast("💓 <b>（彼の膝が、また触れてた。今度は、私からも離さなかった）</b>"),900); later(()=>toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"),1600);
-  later(()=>toast("🌅 <b>（目が覚めたら、朝だった。昨日は確かに、デートやった。……でも、次に会う約束は、まだ何もなかった）</b>"),3400);
-  later(()=>povGate(1,3),5200); };
+  later(()=>toast("💭 <b>（ステージのひろとしか知らなかった。こうして話していると、知らないところがまだまだあるんやと思う）</b>"),1500);
+  if(!alive(t))return; await himMsg("明日から、また何日か会えへんやろ",1700); if(!alive(t))return; await himMsg("……せやから、今日はもうちょい一緒におりたい",1400); if(!alive(t))return; await himMsg("なおは？ まだ帰りたくない？",1300);
+  later(()=>toast("💓 <b>（彼の膝が、また触れてた。今度は、私からも離さなかった）</b>"),900); later(()=>toast("💭 <b>（『もう少しおってもええ？』そう聞かれて、私は頷いた）</b>"),2100); later(()=>toast("💓 <b>（彼の手が、テーブルの上に置いた私の手に重なった。今度は、どちらも離さなかった）</b>"),3600); later(()=>toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"),5100);
+  later(()=>toast("🌅 <b>（目が覚めたら、朝だった。昨日は確かに、デートやった。……でも、次に会う約束は、まだ何もなかった）</b>"),6900);
+  later(()=>povGate(1,3),8700); };
   askChoices("なおの返信を選んで",[
     {label:"行く。帰りたい理由が、ない",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに、ええんか"); drinks(); }},
-    {label:"一軒だけ、やで",fn:async()=>{ if(!alive(t))return; await himMsg("それは、行ってみてからやな"); drinks(); }},
+    {label:"一軒だけ、やで",fn:async()=>{ if(!alive(t))return; await himMsg("分かった。一軒だけやな"); drinks(); }},
     {label:"人目につかん店、頼むわ",fn:async()=>{ if(!alive(t))return; await himMsg("任せて"); await himMsg("奥の席、取れる店、あるで"); drinks(); }},
   ]); };
   askChoices("なおの返信を選んで",[
     {label:"40分前って。……顔に出まくってたで",fn:async()=>{ if(!alive(t))return; await himMsg("そんな出てた？　…参ったわ"); cont2(); }},
-    {label:"私も、着いてから5分、遠くで見てた",fn:async()=>{ if(!alive(t))return; await himMsg("見られてたんか、俺"); if(!alive(t))return; await himMsg("3周する俺を、か"); if(!alive(t))return; await himMsg("参ったわ、ほんまに"); cont2(); }},
+    {label:"私も、着いてから5分、遠くで見てた",fn:async()=>{ if(!alive(t))return; await himMsg("見られてたんか"); if(!alive(t))return; await himMsg("……そんなに落ち着きなかった？"); cont2(); }},
   ]); }
 async function ch3(t){ addDayChip("10月12日（日）"); setChapterWidget("第3話『ブレーキ』","越えてしまったからこそ、ここで止まる。"); chapterCard("第3話","ブレーキ","夕方の並木道。二人きりの帰り道で、彼は自分からブレーキを踏んだ。<br><span class=\"cc-when\">10月12日（日）夕方 ・ 帰り道 —— LINEを開いてね</span>"); later(()=>toast("🌙 <b>（少し遠回りになる並木道。彼の歩幅は、ずっと私に合っていた）</b>"),1400); later(()=>toast("💭 <b>（歩くたび、腕が触れた。……どっちも、離れへんかった。三回目に触れたときは、もう偶然の顔もせんかった）</b>"),4900); later(()=>toast("🚶 <b>（駅の明かりが見えてきた頃、彼が急に黙った。……ずっと、何か言いたそうやった）</b>"),6000);
   await himMsg("なお",1500); if(!alive(t))return; await himMsg("さっきすれ違った犬な、マロンにそっくりやってん",900); if(!alive(t))return; await himMsg("マロンな、一回懐いたら、離れへんねん",900); if(!alive(t))return; await himMsg("……俺も、そういうとこあるかもな",900);
@@ -9145,15 +9146,15 @@ setInterval(upd,900); upd();
   addDayChip("10月1日（水）");
   await himMsg("…ごめん、間、空いてもうたな",1400); if(!alive(t))return;
   await himMsg("LINE、交換して正解やったわ"); if(!alive(t))return;
-  await himMsg("アプリのほう、もう開いてへん"); if(!alive(t))return;
-  await himMsg("……なお以外の人と、話す気なくなって"); if(!alive(t))return;
+  await himMsg("Tinderより、こっちのほうが話しやすいな"); if(!alive(t))return;
+  await himMsg("……通知来るん、ちょっと楽しみにしてる"); if(!alive(t))return;
   await himMsg("あのさ、明日のことなんやけど"); if(!alive(t))return;
   await himMsg("朝イチから夜まで、収録で缶詰やねん"); if(!alive(t))return;
   await himMsg("返事、夜まで待ってな。……先に、言うとくな"); if(!alive(t))return;
-  toast("💭 <b>（仕事の話も、隠さず当たり前にしてくれる。その自然さに、ちょっと安心した）</b>");
+  toast("💭 <b>（公式の告知で見る収録予定を、本人から聞いてる。なんか、まだ不思議やった）</b>");
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"一日缶詰なんや。……じゃあ、今のうちに充電しとく",fn:async()=>{ await himMsg("充電、な"); await himMsg("……ほな、明日の俺の分まで、今夜もらっとくわ"); res(); }},
-   {label:"収録中、私のこと思い出したらどうするん",fn:async()=>{ await himMsg("……思い出す前提なんや"); await himMsg("本番前、ちょっと緊張しててな"); await himMsg("なんとなく、なおとのトーク開いてたわ"); await himMsg("……なんでやろな"); toast("💭 <b>（画面越しに見ていた人の、普通の仕事の話を聞いてる。不思議な感じやった）</b>"); res(); }}
+   {label:"一日缶詰なんや。……じゃあ、今のうちに充電しとく",fn:async()=>{ await himMsg("充電、な"); await himMsg("ほな、明日の俺の分まで、今夜もらっとくわ"); res(); }},
+   {label:"収録中、私のこと思い出したらどうするん",fn:async()=>{ await himMsg("思い出す前提なんや"); await himMsg("本番前、ちょっと緊張しててな"); await himMsg("なんとなく、なおとのトーク開いてたわ"); await himMsg("……なんでやろな"); toast("💭 <b>（いつも画面の向こうで見ていた人が、明日の収録の話をしている。出演情報を待つのとは、全然違う気分やった）</b>"); res(); }}
   ]); }); if(!alive(t))return;
   await himMsg("…ほんまは、もうちょい話してたいねんけど"); if(!alive(t))return;
   await himMsg("ほな、そろそろ寝るわ"); if(!alive(t))return;
@@ -9170,29 +9171,27 @@ setInterval(upd,900); upd();
   await himMsg("…終わった、やっと",2400); if(!alive(t))return;
   await himMsg("昼の既読な、楽屋の隅で隠れて開いてん",900); if(!alive(t))return;
   await himMsg("返事打つ時間はなかったけど"); if(!alive(t))return;
-  await himMsg("……見たよ、ってことだけは伝えたかってん"); if(!alive(t))return;
+  await himMsg("見たよ、ってことだけは伝えたかってん"); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"おつかれさま。本番、どうやった？",fn:async()=>{ await himMsg("最後の曲な、サビで一瞬、なおの顔浮かんで"); await himMsg("振り、半拍遅れかけたわ"); toast("💭 <b>（何聞いても、ためらわずに答えてくれる。何度も見てきたはずの仕事の話が、本人から聞くと違って聞こえる）</b>"); res(); }},
-   {label:"おつかれさま。今日はもう、寝とき",fn:async()=>{ await himMsg("ありがとう"); await himMsg("……寝る前に、声だけ聞きたかったけどな"); await himMsg("我慢するわ。……今日は"); res(); }}
+   {label:"おつかれさま。本番、どうやった？",fn:async()=>{ await himMsg("最後の曲、いつもより気合い入ってもうた"); await himMsg("……理由は聞かんといて笑"); toast("💭 <b>（何聞いても、ためらわずに答えてくれる。何度も見てきたはずの仕事の話が、本人から聞くと違って聞こえる）</b>"); res(); }},
+   {label:"おつかれさま。今日はもう、寝とき",fn:async()=>{ await himMsg("ありがとう"); await himMsg("寝る前に、声だけ聞きたかったけどな"); await himMsg("我慢するわ。……今日は"); res(); }}
   ]); }); if(!alive(t))return;
-  toast("💭 <b>（寝る前、放送日だけ調べた。来週の金曜。……気づいたら、カレンダーに印つけてた。昼の既読の時刻まで、覚えてる自分がおった）</b>");
+  toast("💭 <b>（寝る前、放送日を調べた。来週の金曜。カレンダーに印をつけてから、トーク画面をもう一度開く。いつもなら、ただ出演を楽しみに待つだけの日やったのに）</b>");
   await new Promise(r=>setTimeout(r,3100)); if(!alive(t))return;
   
   await new Promise(r=>setTimeout(r,3100)); if(!alive(t))return;
-  toast("💭 <b>（来週の金曜。いつもならただの放送日やのに、今はそこに、ひろとの顔が浮かぶ）</b>");
   /* --- 10/3: the photo he sent by mistake, and the eve of the date --- */
   addDayChip("10月3日（金）");
   await himMsg("おはよ。昨夜は遅くまで付き合わせて、悪かったな",1500); if(!alive(t))return;
   await himMsg("今日は夕方まで、オフやねん"); if(!alive(t))return;
   await himMsg("マロンの写真、送るわ"); if(!alive(t))return;
   await himPhoto("assets/maron-close.jpg"); if(!alive(t))return;
-  await himMsg("出かける支度してたらな"); if(!alive(t))return;
-  await himMsg("バッグの横から、離れへんかったらしい"); if(!alive(t))return;
-  await himMsg("……俺の帰り、待つのが仕事やねん、あいつ"); if(!alive(t))return;
+  await himMsg("出かける支度してたら、バッグの横から離れへんねん"); if(!alive(t))return;
+  await himMsg("……俺が出ていくん、分かるんかな"); if(!alive(t))return;
   toast("💭 <b>（グレーの服のまま、カメラ目線。……この子にも、いつか会えるんかな）</b>");
   await new Promise(r=>setTimeout(r,2600)); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
-   {label:"マロン、待つの上手そう",fn:async()=>{ await himMsg("上手いやろ"); await himMsg("……俺も、待つのだけは得意やで"); await himMsg("明日、証明するわ"); res(); }},
+   {label:"マロン、待つの上手そう",fn:async()=>{ await himMsg("上手いやろ"); await himMsg("俺が帰ってきたら、めっちゃ喜ぶねん"); await himMsg("……明日は、なおが来るん待ってるわ"); res(); }},
    {label:"飼い主より先に、私に懐いてたりして",fn:async()=>{ await himMsg("……それは、困るな"); await himMsg("先に懐いたの、俺のほうやし"); res(); }}
   ]); }); if(!alive(t))return;
   toast("💭 <b>（届いた写真、反射で保存した。あとでまた、見たくなる気がしたから）</b>");
@@ -9201,16 +9200,16 @@ setInterval(upd,900); upd();
   await himMsg("明日のこと、決めとくな",1800); if(!alive(t))return;
   await himMsg("12時、駅の柱のとこで"); if(!alive(t))return;
   await himMsg("俺、先に着いて待っとく"); if(!alive(t))return;
-  await himMsg("店、個室にしといたで。ゆっくり話せると思って"); if(!alive(t))return;
-  toast("💭 <b>（個室、って言葉だけ、頭に残った。……二人きりで、扉の閉まる部屋ってことやろ、それ）</b>");
+  await himMsg("店、個室にしといたで。人目につかん席のほうが、落ち着いて話せるやろ"); if(!alive(t))return;
+  toast("💭 <b>（個室なんや。……二人でゆっくり話せるのは嬉しいけど、ちょっと緊張する）</b>");
   await new Promise(r=>setTimeout(r,2400)); if(!alive(t))return;
-  await himMsg("あと、コーラ買っとくわ"); if(!alive(t))return;
-  await himMsg("なおの分。……冷えたやつ"); if(!alive(t))return;
+  await himMsg("あと、コーラも買っとくわ"); if(!alive(t))return;
+  await himMsg("前みたいに、冷えたやつな"); if(!alive(t))return;
   await new Promise(res=>{ askChoices("なおの返信を選んで",[
    {label:"楽しみすぎて、眠れへんかも",fn:async()=>{ await himMsg("…俺もやで",1900); await himMsg("明日、ちゃんと待っとく"); res(); }},
    {label:"柱のとこ、先に見つけるのは私やで",fn:async()=>{ await himMsg("言い切るな笑"); await himMsg("……見つけられたら、俺の負けでええわ"); await himMsg("負けたら、コーラ奢るし"); res(); }}
   ]); }); if(!alive(t))return;
-  toast("💭 <b>（結局、2時を回っても眠れへんかった。明日の服、出しては畳んで、また出して。……保存した写真、もう一回だけ開いた）</b>");
+  toast("💭 <b>（結局、2時を回っても眠れへんかった。明日の服、出しては畳んで、また出して。……保存したマロンの写真、もう一回だけ開いた）</b>");
  }
  var _chSus=window.chapter;
  window.chapter=async function(n){
@@ -11899,7 +11898,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1333"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1334"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
