@@ -11916,7 +11916,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1342"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1343"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -15179,7 +15179,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .m-trow.playing .tt{color:#fa2d48}
 #v447-mini{position:relative;flex:none;margin:0 10px 8px;height:58px;background:rgba(247,247,250,.94);backdrop-filter:blur(14px);border-radius:16px;box-shadow:0 8px 26px rgba(0,0,0,.18);display:flex;align-items:center;gap:10px;padding:0 12px;cursor:pointer;z-index:20}
 #v447-mini img{width:40px;height:40px;border-radius:8px;object-fit:cover}
-#v447-tabs{position:relative;flex:none;margin:0 10px 12px;height:64px;background:rgba(247,247,250,.94);backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 8px 26px rgba(0,0,0,.14);display:flex;z-index:20}
+#v447-tabs{position:relative;flex:none;margin:0 10px 12px;height:64px;background:rgba(247,247,250,.94);backdrop-filter:blur(14px);border-radius:22px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.10);display:flex;z-index:20}
 .m-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#8a8a8e;font-size:10px;cursor:pointer;background:none;border:none}
 .m-tab.on{color:#007aff}
 .m-pillbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;background:#f2f2f4;color:#fa2d48;border:none;border-radius:999px;padding:11px 0;font-size:15.5px;font-weight:700;cursor:pointer}
@@ -15479,7 +15479,7 @@ input,textarea,[contenteditable="true"]{-webkit-user-select:text;user-select:tex
 .sf-fav .lb{font-size:11px;margin-top:5px;color:#222}
 .sf-art{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid #e7e7ea;cursor:pointer;align-items:center}
 .sf-art img{width:58px;height:58px;border-radius:10px;object-fit:cover}
-#v452-bar{flex:none;margin:0 10px 12px;height:58px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 8px 26px rgba(0,0,0,.14);display:flex;align-items:center;gap:4px;padding:0 10px}
+#v452-bar{flex:none;margin:0 10px 12px;height:58px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-radius:20px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 10px 28px rgba(0,0,0,.10);display:flex;align-items:center;gap:4px;padding:0 10px}
 #v452-url{flex:1;background:#ececf0;border-radius:999px;height:36px;display:flex;align-items:center;justify-content:center;gap:5px;font-size:13px;color:#333;margin:0 4px}
 .sf-navbtn{background:none;border:none;color:#007aff;cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;height:36px}
 .sf-navbtn.dis{color:#c7c7cc}
@@ -38300,7 +38300,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
      behaviour, story flag or save field is touched. ===== -->
 <style id="lh1-css">
 /* --- bottom tab bar: floating pill, the real five tabs --- */
-#line-tabbar{left:10px!important;right:10px!important;bottom:10px!important;height:62px!important;padding:0 4px!important;background:rgba(255,255,255,.66)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 10px 30px rgba(0,0,0,.18)!important;z-index:70!important}
+#line-tabbar{left:10px!important;right:10px!important;bottom:10px!important;height:62px!important;padding:0 4px!important;background:rgba(255,255,255,.66)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(0,0,0,.05)!important;border-radius:999px!important;box-shadow:0 1px 2px rgba(0,0,0,.05),0 12px 32px rgba(0,0,0,.12)!important;z-index:70!important}
 #line-tabbar .lh1-tab{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:#a2a2a9;border-radius:999px;padding:0;min-width:0}
 #line-tabbar .lh1-tab .lh1-ic{display:flex;position:relative}
 #line-tabbar .lh1-tab .lh1-lb{font-size:10px!important;line-height:1.15;color:#a2a2a9!important}
@@ -38659,7 +38659,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* ===== IGHEADER1-B: floating pill nav ===== */
 .igx-nav{--igh1-tri:#fff;left:10px!important;right:10px!important;bottom:12px!important;height:56px!important;background:rgba(255,255,255,.94)!important;-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:none!important;border-radius:999px!important;box-shadow:0 8px 28px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.05);z-index:70!important;padding:0 6px!important;gap:2px}
 .igx-nav button{border-radius:999px!important;margin:5px 0!important}
-.igx-nav button.on{background:#efefef!important;color:#000!important}
+.igx-nav button.on{background:transparent!important;color:#000!important}
 .igx-nav button svg{width:25px;height:25px}
 #v-ig.igr-open .igx-nav,#v-hisig.igr-open .igx-nav{--igh1-tri:#1c1c1e;background:rgba(28,28,30,.55)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.16)}
 #v-ig.igr-open .igx-nav button,#v-hisig.igr-open .igx-nav button{color:#fff!important}
@@ -45404,6 +45404,12 @@ window.__expose5Run=async function(){
 /* crisper rendering; clock and metrics keep tabular figures */
 body{-webkit-font-smoothing:antialiased}
 .lock-time,.statusbar,.ig-stats .n{font-variant-numeric:tabular-nums}
+</style>
+<style id="ui-polish-v1343">
+/* ===== Tinder ver v1343: deep UI pass (screen-by-screen audit; visuals only - no layout, flow, save, branch or text changes) ===== */
+/* IG header create button: the bare fullwidth glyph read as a heavy text "+";
+   the real app uses a thin plus inside a rounded-square outline */
+#v-ig .ig-head #igh1-plus{width:26px!important;height:26px;border:2px solid #262626!important;border-radius:8px!important;font-size:15px!important;line-height:1!important;display:flex!important;align-items:center;justify-content:center;padding:0!important;flex:none;color:#262626}
 </style>
 </body>
 
