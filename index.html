@@ -1014,6 +1014,7 @@ function memPush(cap){ push("Instagram","#c13584","📷","思い出が追加さ�
 function memKeep(cap){ /* IGOWN1: a photo of him (or of the two of them, faces visible) never goes on her public main account - the relationship is secret until the leak, and these same shots live on the sub account. The beat stays as a private keepsake: a narration toast only, no post, no public notification. Delayed 1.8s because toast() wipes the previous toast - each beat sits inside a cluster of narration toasts and would otherwise be overwritten within a few hundred ms. */ later(()=>toast("📷 <b>「"+cap+"」——思い出に残した</b>（表には出さない、ふたりだけの記録）"),1800); }
 function schedulePrologue(){ if(state._proStarted) return; state._proStarted=true; $("#skip-btn").style.display="inline-block"; later(()=>chapter(1),1300); }
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
+/* ===== Tinder ver v1346 (2027-01-03, nao-directed upgrade wave 1: "keep upgrading until 3am, big - design, content, voice, images, anything"; Tinder side: "more ero-gake, quality of texture over quantity"; expansion steer: "you may go bigger - full screen rebuilds and a thicker omake are fine"): four items. (1) NEW bonus episodes in the EPS reader, TWO added (17 -> 19 total; settings row / timeline footer / credits / save-panel counts updated): 「おまけ ― 初めての手料理」 (39 lines) - first holiday after the one-week-later epilogue, lunch at his place, his first time cooking for anyone: shrimp bought because she likes it, the recipe read three times, the tasting spoon he had just used himself, a too-close kitchen pass, dishes side by side, a sofa nap he refuses to schedule an end to, then an evening walk with Maron where his pace keeps slowing and he says outright he does not want to let her go home; the "next time, night - a full course" tease is left as a tease. 「おまけ ― 休日の買い物」 (26 lines) - the following holiday, a supermarket run together: he pushes the cart, buys shrimp again ("好きなんやろ。……知ってる"), a child stares and he pulls his cap down but does not let go of the cart or her side, one shopping bag carried by two hands, and a dessert she had only looked at, produced at the station gate. Both unlock on the together ending + act2 morning done (same gate as 『一週間後』); Hiroto canon kept (light at first -> unexpectedly obsessed; not fan-exploitation, not body-first); nothing explicit, tension and care carry the heat. Playwright-verified through the real reader (scaffold harness): 19 rows, both episodes play to their last lines, read marks apply, locked state shows ？？？, 0 page errors. (2) VOICE backlog recovered: the ch2 line 「俺、40分前からおってん」, plain text since its synthesis collapsed in an earlier pass, is now voiced - assets/nv-a8.mp3 generated with the original Hiroto voice file (irodori-tts-v5-mf / fast-24k, seed 555 of 8 tried; 42/777/1/2026/314 collapsed or misread and were rejected), wired right after its text line in ch2main per the nv-a3 pattern, VOICEQ1 caption added, label 0:03 (measured 2.80s). Transcription check (faster-whisper small AND medium): 「俺、40分前から追って」 - the /otte/ is the homophone kanji choice and the final ん is dropped by whisper, the same dialect normalisation accepted for nv-s7 / vm-t-sorry; all content words match. Her real-device ear check is still the final word. (3) Existing-scene texture: ch4's fade (ch4fade) fired the blackout toast the instant the stay choice resolved - two narration beats now carry the walk back (the shared umbrella, closer than on the way out; his hand slow to close it at the door) before the fade, on both stay branches; no dialogue or voiced line touched. (4) UI: the v802-compacted story-dashboard cover (66px) printed the phase pill over the title's first glyphs (measured 9px overlap) - the cover was restructured into a bottom-anchored flex column with the pill above the title at the same 66px height, and the continue button joins the 0.96/150ms press standard (appended override block ui-polish-v1346). Under the expansion steer the other faces were re-measured for a rebuild and left alone as already matching the real apps: lock (padlock, date 21px/600 above the 94px/700 clock, notification cards, flashlight shortcut), passcode pad (blur, 6 dots, circular keys, 緊急/キャンセル), IG feed (wordmark header, story rings, verified badge), LINE talk list + group room (v433 header shape, date pill, tailed bubbles, full input bar), home (content fits one screen, no overflow). Untouched: save format and keys, branch conditions, numbers, all other dialogue text; hoodie candidate still NOT applied. ===== */
 /* ===== Tinder ver v1345: dead-code removal only (nao-approved branch-audit leftover). The v664 block ("extreme replies flood her X photo post") was unreachable: its firing flag state._xPhoto659 is never set anywhere in the code (the setter side was intentionally removed in v963), verified by full-text search - the flag name occurred exactly once, inside the v664 guard itself. Removed that whole <script> block (20 lines) and nothing else. The neighbouring v663/v665 spread-wave blocks, all reachable code, display, branch conditions, numbers, dialogue text and the save format are untouched; the unused helper functions reported alongside (visibleFigs etc.) were explicitly left alone. ===== */
 /* ===== Tinder ver v1344: two nao-approved leftovers. (1) assets/bp-profile.jpg regenerated (built-in gen only): the in-story BOYS PLANET-era official profile photo now carries his face from the real-photo references (studio.jpg / selfie.jpg) - softer thinner brows, softer rounder features, less adult/sharp than the previous archive-classified image; profile format kept identical (light-grey background, grey uniform blazer, white shirt, pink ribbon tie + brooch, front bust-up, 750x750 JPEG). Original backed up in hidden_files/face-check-v1344-backup/, candidate kept in hidden_files/face-candidates-v1344/. (2) Ch.6 quotes of the replaced ch.1 line synced: all 7 verbatim quotes of the old line 「…来たら、帰す気ないけどな」 (left pending in v1338) now quote the current ch.1 line ending 「……でも、来てくれたら嬉しい」 - CHATS chat-3 bubble, the @tori_sugari_x reaction post, POST1_T x2, RB_T x2, and the @yun_o0 reply in REPS_P1. All 7 are text-only surfaces (no voice attached), so no audio mismatch; no other lines touched. hoodie candidate (hidden_files/face-candidates-v1342/) still NOT applied, awaiting her choice. Save format, branch conditions and numbers untouched. ===== */
 /* ===== Tinder ver v1341: voice/subtitle full-audit A-class fixes (nao-approved "fix all of them"). The manager has no voice file to regenerate with, so subtitles were aligned to the actual audio (re-transcribed with faster-whisper small, beam 5). mgr-t-2: subtitle in BOTH MGR_LINES[1] and MGR_LINES_DATING[1] changed from 「一点、確認させてください。アプリで井汲と知り合い、実際に会われたということで間違いないでしょうか」 to the spoken wording 「アプリで知り合って、会われた、それは事実でしょうか」 (the audio has no lead-in and no 井汲と; the line appears nowhere else in the work). mgr-t-3: normal-route MGR_LINES[2] changed from 「事務所としては『交際の事実はございません』と、コメントを出します」 to the spoken wording 「交際ではないとコメントを出します。それで進めさせてください」; the published statement text quoted in news/X/POV surfaces is untouched (the manager paraphrases on the phone; the formal statement wording lives in those surfaces). Dating route needed NO change: wiring verified - the single manager-call entry (answer handler) sets state._mgrMute=[3] on the dating route and startCall's playN (1-based) skips muted lines, so mgr-t-3.mp3 already never plays on the dating route and MGR_LINES_DATING[2] already shows subtitle-only, per the v1338 precedent. No audio files changed; save format, branch conditions and numbers untouched. ===== */
@@ -1039,7 +1040,7 @@ async function ch2main(t){ if(!alive(t))return;
   later(()=>toast("🍻 <b>（待ち合わせから、迷いなく一軒目へ直行。2回目の乾杯は、前より自然で、前より近かった）</b>"),600);
   later(()=>toast("💓 <b>（隣で聞く生の声は、電話越しより低くて、近い。笑うたび、肩が触れそうになった）</b>"),3200);
   await himMsg("…2回目やな、俺ら",900); if(!alive(t))return; await himMsg("……ずっと、また会いたいと思ってたし"); await himVoice("assets/vm-t-again.mp3","0:04");
-  await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); if(!alive(t))return; await himMsg("早く着きすぎて、コンビニまで行って戻ってきたわ"); if(!alive(t))return; await himMsg("見つけたとき、思わず袖、掴んでもうたやろ");
+  await himMsg("なお、待ち合わせのことな",1200); if(!alive(t))return; await himMsg("俺、40分前からおってん"); await himVoice("assets/nv-a8.mp3","0:03"); if(!alive(t))return; await himMsg("早く着きすぎて、コンビニまで行って戻ってきたわ"); if(!alive(t))return; await himMsg("見つけたとき、思わず袖、掴んでもうたやろ");
   if(!alive(t))return; const cont2=async()=>{ if(!alive(t))return;
   later(()=>{ memKeep("今日の写真"); },2500);
   later(()=>toast("🍻 <b>（一軒目を出たあと、彼はすぐに歩き出さなかった。私も、次の行き先を聞かなかった）</b>"),2600);
@@ -1105,10 +1106,10 @@ async function ch4(t){ addDayChip("10月18日（土）"); setChapterWidget("第4
   later(()=>toast("🚃 <b>（電車の向かいで、もう寝てる。起こすのもったいなくて、着くまで見てた）</b>"),5600);
   /* IGOWN1: her secret snapshot of him sleeping stays off her feed (no post, no push - the toast above already tells it) */
   later(()=>toast("🐶 <b>（マロンはすぐ膝に乗ってきた。帰り道、雨が降り出して——傘は、一本だけやった）</b>"),8000);
-  const ch4fade=async()=>{ if(!alive(t))return; toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("先に起きてた。…寝顔、見てたとか、ちゃうで",1100); if(!alive(t))return; await himMsg("昨日は、ごめんな",1100); if(!alive(t))return; await himMsg("距離、置くって決めたの、俺やったのにな",1200); if(!alive(t))return; await himMsg("……守れへんかったんは、俺やから",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
+  const ch4fade=async()=>{ if(!alive(t))return; toast("🚶 <b>（来た道を、二人で戻ってた。傘の下、さっきより近い距離で。どっちも、何も言わへんかった）</b>"); later(()=>toast("💓 <b>（玄関の前。傘を閉じる彼の手が、少しだけ遅かった。……帰す気がないのは、もう分かってた）</b>"),2300); later(()=>{ toast("🌙 <b>——画面は、ここで静かに暗くなる</b>"); later(async()=>{ if(!alive(t))return; addDayChip("10月19日（日）"); await himMsg("…起きた？",1400); if(!alive(t))return; await himMsg("先に起きてた。…寝顔、見てたとか、ちゃうで",1100); if(!alive(t))return; await himMsg("昨日は、ごめんな",1100); if(!alive(t))return; await himMsg("距離、置くって決めたの、俺やったのにな",1200); if(!alive(t))return; await himMsg("……守れへんかったんは、俺やから",1200); if(!alive(t))return; await himMsg("なおのせい、ちゃうからな",1100); if(!alive(t))return; await himMsg("起きたら、なおがおって",1200); if(!alive(t))return; await himMsg("それだけで、よかったわ",1100); if(!alive(t))return; const last5=async()=>{ if(!alive(t))return; await himMsg("それでも、まだ会ってくれるか",1500); later(()=>chapter(5),2400); }; askChoices("なおの返信を選んで",[
     {label:"私も、止めへんかっただけ",fn:async()=>{ if(!alive(t))return; await himMsg("救われる、その言い方",1000); last5(); }},
     {label:"昨日のこと、なかったことには、せえへん",fn:async()=>{ if(!alive(t))return; await himMsg("うん。消す気、ない",1200); if(!alive(t))return; await himMsg("忘れる気も、ない",1000); last5(); }},
-  ]); },3800); };
+  ]); },3800); },4500); };
   const ch4night=async()=>{ if(!alive(t))return; toast("🏠 <b>（彼の家。マロンが玄関まで迎えに来て、そのまま私の膝に乗ってきた）</b>"); if(!alive(t))return; await himMsg("プリン、今出すわ",900); if(!alive(t))return; toast("🍵 <b>（温かいほうじ茶も一緒に出てきた。この前買ってくれたやつと、同じの）</b>"); if(!alive(t))return; await himMsg("一口目、目つぶって",900); if(!alive(t))return; await himMsg("感想、顔に出るタイプやろ、なおは",1000); if(!alive(t))return; toast("🍮 <b>（目を開けたら、彼は感想より先に、私の顔を見てた）</b>"); if(!alive(t))return; await himMsg("…どう？",800); if(!alive(t))return; await himMsg("試作品、誰に食べてもらうか迷っててん",1100); if(!alive(t))return; await himMsg("……なおがええなって、思ってた",1000); later(()=>toast("💭 <b>（私に、やったんや。……マロンを抱く腕に、少しだけ力が入った）</b>"),900); if(!alive(t))return; await himMsg("マロン、重いやろ。無理すんなよ",800); if(!alive(t))return; toast("🐶 <b>（マロンは私の腕の中で寝た。起こすのがもったいなくて、動けなかった）</b>"); toast("👀 <b>（彼はマロンを見てるふりをしてた。下手くそやった）</b>"); later(()=>{ addPhoto("assets/couple-24.jpg","腕の中で寝るマロン"); memPush("腕の中で寝るマロン"); },3000); if(!alive(t))return; if(!alive(t))return; await himMsg("…なぁ",900); if(!alive(t))return; await himMsg("…このまま、帰したくなくなるわ",1200); await himVoice("assets/nv-s1.mp3","0:03"); if(!alive(t))return; await himMsg("雨、降ってきた",1200); if(!alive(t))return; await himMsg("傘、うち一本しか置いてへんねん",1000); if(!alive(t))return; await himMsg("…濡れるから、もっとこっち寄り",1100); await himVoice("assets/nv-w1.mp3","0:03"); if(!alive(t))return; await himMsg("駅まで、送る",900); if(!alive(t))return; later(()=>toast("💭 <b>（傘の下、触れた肩が離れへんかった。……駅までの道、こんなに短かったっけ）</b>"),2600); later(()=>{ addPhoto("assets/rain-station.jpg","傘、一本の夜"); memPush("傘、一本の夜"); },2400); later(()=>{ memKeep("傘の下の二人"); },5400); if(!alive(t))return; await himMsg("なぁ、なお",1300); if(!alive(t))return; await himMsg("送るって、言うたんは俺やのに",1100); if(!alive(t))return; await himMsg("足、止まってまうねん",1000); await himVoice("assets/nv-a1.mp3","0:02"); if(!alive(t))return; await himMsg("…もう少しだけ、おって",1200); await himVoice("assets/nv-s2.mp3","0:03"); if(!alive(t))return; askChoices("なおの返信を選んで",[
     {label:"うん。……私も、まだ帰りたくない",fn:async()=>{ if(!alive(t))return; await himMsg("…ほんまに？",1700); if(!alive(t))return; await himMsg("…なお",900); if(!alive(t))return; await himMsg("帰すの、やめた",1300); ch4fade(); }},
     {label:"帰らなあかん、はずなんやけど",fn:async()=>{ if(!alive(t))return; await himMsg("分かってる",1100); if(!alive(t))return; await himMsg("でも、口が勝手に引き止めてまうねん",1400); if(!alive(t))return; await himMsg("…ほんまに、ええんか",1200); if(!alive(t))return; toast("💭 <b>（帰らなあかん、はずやった。……でも、頷いてた。残るって、決めたんは私や）</b>"); later(()=>ch4fade(),2800); }},
@@ -5573,9 +5574,76 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
    ["n","来ない、と分かっている画面を、人は何度も開いてしまう。"],
    ["me","（年が明けたら、変わるかな。…変わらんでも、待つけど）"],
    ["n","初詣のおみくじは、待人「来る。遅い」とあった。"],
-   ["n","彼女は笑って、それを財布にしまった。"]]}];
+   ["n","彼女は笑って、それを財布にしまった。"]]},
+  {t:"おまけ ― 初めての手料理", sub:"一週間後の休日 ・ 彼の家", un:()=>state.ending==="together"&&!!state._act2MorningDone, lines:[
+   ["n","一週間後の、初めての休日。約束は、彼の家で昼ごはん。それだけやった。"],
+   ["n","昼の家は、静かやった。玄関が開くより先に、マロンが飛んできた。"],
+   ["him","……来たな。マロン、順番な"],
+   ["me","マロンに負けた。はい、こんにちは"],
+   ["n","エプロン姿の彼が、台所に立っていた。似合いすぎて、少し笑ってしまった。"],
+   ["him","笑うな。……初めてやねん、人に作るの"],
+   ["me","何作ってくれるん？"],
+   ["him","内緒。……エビは、買ってある"],
+   ["n","彼女の好きなものを、彼はだいたい覚えていた。覚えていないふりが、下手なだけで。"],
+   ["n","狭い台所。皿を取ろうと伸ばした彼の腕が、私のすぐ横を通った。"],
+   ["him","……そこ、どいて。いや"],
+   ["him","もうちょっとだけ、そのままでおって"],
+   ["n","火のそばは熱い、という理由で、私はそのまま壁際で待った。"],
+   ["n","味見のスプーンが、口元に来た。彼がさっき、自分の口で確かめたやつやった。"],
+   ["him","どう？ 薄かったら言ってな"],
+   ["me","……おいしい。ほんまに初めて？"],
+   ["him","レシピ、三回読み直した。……なおに食わせるのに、失敗できひんやろ"],
+   ["n","食卓。彼は自分の茶碗より、私の皿の方をよく見ていた。"],
+   ["him","もっと食べてええで。……作りすぎたんは、わざとや"],
+   ["me","なんで"],
+   ["him","余ったら、持って帰れるやろ。……明日の分まで、俺の味にしときたいねん"],
+   ["n","マロンが足元で、小さく鼻を鳴らした。全員に、少しずつ甘い昼やった。"],
+   ["n","片付けは二人で。泡だらけの手が、水の中で一度だけ触れた。どっちも、何も言わへんかった。"],
+   ["n","ソファで、満腹の眠気。彼の肩の近くで、私は少しだけ目を閉じた。"],
+   ["him","……寝てええで。起こす時間、決めてへんから"],
+   ["n","帰りの電車の時間を、彼は夕方に三回聞いた。三回とも、まだ早い時間やった。"],
+   ["n","夕方、マロンの散歩に付き合った。リードは、彼が持つ。"],
+   ["n","公園のベンチで、マロンが二人の間を行ったり来たりする。"],
+   ["him","……今日、楽しかった？"],
+   ["me","うん。ひろとは？"],
+   ["him","……俺は、帰したくない。それだけや。聞くな"],
+   ["n","駅までの帰り道、歩く速さが、だんだん遅くなっていく。"],
+   ["n","信号が赤に変わるたび、少しだけ、ほっとした。"],
+   ["him","……なあ"],
+   ["him","次は、夜にしよか。……朝まで、コースで"],
+   ["me","……それ、どういうコース"],
+   ["him","ごはんの、コースや。……たぶん"],
+   ["n","笑いながら、私は靴を履いた。今日のところは、それで十分やった。"],
+   ["n","——初めての手料理は、こうして終わった。続きは、また次の休日に。"]]},
+  {t:"おまけ ― 休日の買い物", sub:"その次の休日 ・ 近所のスーパー", un:()=>state.ending==="together"&&!!state._act2MorningDone, lines:[
+   ["n","手料理の約束の、次の休日。今度は、買い物から一緒やった。"],
+   ["n","スーパーの入口で、彼はカートを引いてきた。慣れた手つきやった。"],
+   ["him","俺、ここの常連やねん。……マロンのごはん、ここでしか買わへん"],
+   ["me","じゃあ、今日は案内して"],
+   ["n","野菜売り場で、彼は真剣にトマトを眺めていた。"],
+   ["him","これ、今日のやつに使う。……お前の好きな、エビも買う"],
+   ["me","エビ、また？"],
+   ["him","好きなんやろ。……知ってる"],
+   ["n","知ってる、の一言が、思ったより深く刺さった。"],
+   ["n","精肉売り場の前で、小さい子が彼を見上げた。彼は帽子を、深くかぶり直した。"],
+   ["n","でも、カートを押す手は離さへんかった。私の隣も、離れへんかった。"],
+   ["him","……ごめん。大丈夫やった？"],
+   ["me","うん。……ありがとう"],
+   ["n","レジの袋詰めは彼の担当で、卵が一番上に来るよう、そっと詰めていた。"],
+   ["him","重い方は、俺が持つ"],
+   ["me","半分こしよ"],
+   ["him","……じゃあ、同じ袋、持つか"],
+   ["n","一つの袋の持ち手を、二人で持った。指が触れるたび、どっちも何も言わへんかった。"],
+   ["n","帰り道、彼の家の冷蔵庫に、買ったものを並べていく。"],
+   ["him","今日の夜ごはん、これで作る。……食べてく？"],
+   ["me","……今日は、帰る。明日、仕事やし"],
+   ["him","……そか。送るわ、駅まで"],
+   ["n","駅の改札で、彼はポケットから小さい袋を出した。さっき、私が見ていたデザートやった。"],
+   ["him","帰って、食べ。……感想、LINEして"],
+   ["n","電車の窓から、改札の彼が見えた。電車が出るまで、ずっとそこにいた。"],
+   ["n","——買い物だけの休日のはずやった。それだけ、のはずやった。"]]}];
  const row=document.createElement("div"); row.className="setrow"; row.style.cursor="pointer";
- row.innerHTML='<span>📖 ボーナスエピソード</span><b style="color:#8e8e93">17本</b>';
+ row.innerHTML='<span>📖 ボーナスエピソード</span><b style="color:#8e8e93">19本</b>';
  sc.appendChild(row);
  const panel=document.createElement("div"); panel.id="ep-panel";
  panel.style.cssText="position:absolute;inset:0;z-index:80;background:#f7f7fa;display:none;flex-direction:column;color:#111";
@@ -5628,7 +5696,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
   ["Instagramの投稿", document.querySelectorAll("#v-ig .ig-post").length+"件"],
   ["思い出の投稿", document.querySelectorAll("#v-ig .ig-post.mem-post").length+"件"],
   ["到達したエンディング", endStat()],
-  ["ボーナスエピソード既読", (()=>{ try{ const tot=document.querySelectorAll(".ep-row").length||17; return (window.__epRead?window.__epRead.size:0)+"/"+tot+"本"; }catch(e){ return "―"; } })()]];
+  ["ボーナスエピソード既読", (()=>{ try{ const tot=document.querySelectorAll(".ep-row").length||19; return (window.__epRead?window.__epRead.size:0)+"/"+tot+"本"; }catch(e){ return "―"; } })()]];
  const render=()=>{ panel.innerHTML='<div style="padding:58px 16px 10px;display:flex;align-items:center"><b style="font-size:16.5px">💾 セーブデータ</b><button id="sv-x" style="margin-left:auto;border:none;background:none;font-size:19px;cursor:pointer">✕</button></div>'+
   '<div style="overflow-y:auto;padding:8px 16px">'+stats().map(s=>'<div style="background:#fff;border-radius:13px;padding:13px 15px;margin-bottom:9px;display:flex;align-items:center"><span style="font-size:13.5px;color:#555">'+s[0]+'</span><b style="margin-left:auto;font-size:14.5px">'+s[1]+'</b></div>').join("")+
   '<button id="sv-copy" style="width:100%;background:#111;color:#fff;border:none;border-radius:999px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;margin-top:4px">📋 記録をコピーする</button>'+
@@ -8161,7 +8229,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
    /* the standalone his-screen section header is absorbed into the timeline */
    [...list.children].forEach(ch=>{ if(!ch.classList.contains("syn-card") && !ch.classList.contains("tl-date") && !ch.classList.contains("tl-foot") && (ch.textContent||"").includes("彼の画面")) ch.remove(); });
    if(!list.querySelector(".tl-foot")){ const f=document.createElement("div"); f.className="tl-foot";
-     f.innerHTML="📖 ボーナスエピソードを開く<small>前日談・幕間など、物語の外側の17本</small>";
+     f.innerHTML="📖 ボーナスエピソードを開く<small>前日談・幕間など、物語の外側の19本</small>";
      f.addEventListener("click",()=>{ const p=document.querySelector("#syn-panel"); if(p) p.style.display="none";
        const row=[...document.querySelectorAll("#v-settings .setrow")].find(r=>(r.textContent||"").includes("ボーナスエピソード")); if(row) row.click(); });
      list.appendChild(f); }
@@ -8289,7 +8357,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
   +'<div class="cr-l">出演<br>なお ／ ひろと</div>'
   +'<div class="cr-l">物語<br>Super Like から始まった、<br>結末を選ぶ二人の話</div>'
   +'<div class="cr-l">彼の視点<br>「彼の画面」全16編</div>'
-  +'<div class="cr-l">ボーナスエピソード<br>全17本</div>'
+  +'<div class="cr-l">ボーナスエピソード<br>全19本</div>'
   +'<div class="cr-l">声<br>AI生成音声（AnyVoice）</div>'
   +'<div class="cr-n">※ この作品は創作フィクションです。<br>実在の人物・団体とは関係ありません。<br>※ フォロワー数などは物語上の演出です。</div>'
   +'<div class="cr-fin">― fin ―</div></div>';
@@ -11918,7 +11986,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1345"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1346"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -38972,6 +39040,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
   "assets/nv-s6.mp3":"……ないって、言って",
   "assets/nv-s7.mp3":"…終電、もうない時間やけど。それでも、会いたいねん。無理なら、明日でもええ。……でも、来てくれたら嬉しい",
   "assets/nv-a3.mp3":"一口目、なおにあげるわ",
+  "assets/nv-a8.mp3":"俺、40分前からおってん",
   "assets/nv-s1.mp3":"…このまま、帰したくなくなるわ",
   "assets/nv-a1.mp3":"足、止まってまうねん",
   "assets/nv-s2.mp3":"…もう少しだけ、おって",
@@ -45392,6 +45461,24 @@ body{-webkit-font-smoothing:antialiased}
 /* IG header create button: the bare fullwidth glyph read as a heavy text "+";
    the real app uses a thin plus inside a rounded-square outline */
 #v-ig .ig-head #igh1-plus{width:26px!important;height:26px;border:2px solid #262626!important;border-radius:8px!important;font-size:15px!important;line-height:1!important;display:flex!important;align-items:center;justify-content:center;padding:0!important;flex:none;color:#262626}
+</style>
+<style id="ui-polish-v1346">
+/* ===== Tinder ver v1346: measured UI fix (visuals only - no layout flow, save, branch or text changes).
+   Story dashboard cover: v802 compacted the cover to 66px, but the phase pill
+   (absolute, top) and the title block (absolute, bottom) were designed for the
+   104-132px cover - measured on the real layout, the title's top edge (165px)
+   sat 9px UNDER the pill's bottom edge (174px), so the pill printed over the
+   title's first glyphs (worse with the long 幕間 phase labels). The cover is
+   now a bottom-anchored column: pill static above the title, both clear of
+   each other at the same 66px height, so v802's one-screen home fit is kept. */
+#story-dash .sd-cover{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:6px 12px 7px}
+#story-dash .sd-phase{position:static;font-size:9.5px;padding:2px 8px;letter-spacing:.12em;margin-bottom:3px}
+#story-dash .sd-tt{position:static}
+#story-dash .sd-title{font-size:15.5px;line-height:1.25}
+#story-dash .sd-date{font-size:10.5px;margin-top:0}
+/* the dashboard's continue button joins the house press standard (0.96 / 150ms) */
+#sd-go{transition:transform .15s ease}
+#sd-go:active{transform:scale(.96)}
 </style>
 </body>
 
