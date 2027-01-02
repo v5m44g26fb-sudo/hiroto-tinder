@@ -1014,6 +1014,7 @@ function memPush(cap){ push("Instagram","#c13584","📷","思い出が追加さ�
 function memKeep(cap){ /* IGOWN1: a photo of him (or of the two of them, faces visible) never goes on her public main account - the relationship is secret until the leak, and these same shots live on the sub account. The beat stays as a private keepsake: a narration toast only, no post, no public notification. Delayed 1.8s because toast() wipes the previous toast - each beat sits inside a cluster of narration toasts and would otherwise be overwritten within a few hundred ms. */ later(()=>toast("📷 <b>「"+cap+"」——思い出に残した</b>（表には出さない、ふたりだけの記録）"),1800); }
 function schedulePrologue(){ if(state._proStarted) return; state._proStarted=true; $("#skip-btn").style.display="inline-block"; later(()=>chapter(1),1300); }
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
+/* ===== Tinder ver v1345: dead-code removal only (nao-approved branch-audit leftover). The v664 block ("extreme replies flood her X photo post") was unreachable: its firing flag state._xPhoto659 is never set anywhere in the code (the setter side was intentionally removed in v963), verified by full-text search - the flag name occurred exactly once, inside the v664 guard itself. Removed that whole <script> block (20 lines) and nothing else. The neighbouring v663/v665 spread-wave blocks, all reachable code, display, branch conditions, numbers, dialogue text and the save format are untouched; the unused helper functions reported alongside (visibleFigs etc.) were explicitly left alone. ===== */
 /* ===== Tinder ver v1344: two nao-approved leftovers. (1) assets/bp-profile.jpg regenerated (built-in gen only): the in-story BOYS PLANET-era official profile photo now carries his face from the real-photo references (studio.jpg / selfie.jpg) - softer thinner brows, softer rounder features, less adult/sharp than the previous archive-classified image; profile format kept identical (light-grey background, grey uniform blazer, white shirt, pink ribbon tie + brooch, front bust-up, 750x750 JPEG). Original backed up in hidden_files/face-check-v1344-backup/, candidate kept in hidden_files/face-candidates-v1344/. (2) Ch.6 quotes of the replaced ch.1 line synced: all 7 verbatim quotes of the old line 「…来たら、帰す気ないけどな」 (left pending in v1338) now quote the current ch.1 line ending 「……でも、来てくれたら嬉しい」 - CHATS chat-3 bubble, the @tori_sugari_x reaction post, POST1_T x2, RB_T x2, and the @yun_o0 reply in REPS_P1. All 7 are text-only surfaces (no voice attached), so no audio mismatch; no other lines touched. hoodie candidate (hidden_files/face-candidates-v1342/) still NOT applied, awaiting her choice. Save format, branch conditions and numbers untouched. ===== */
 /* ===== Tinder ver v1341: voice/subtitle full-audit A-class fixes (nao-approved "fix all of them"). The manager has no voice file to regenerate with, so subtitles were aligned to the actual audio (re-transcribed with faster-whisper small, beam 5). mgr-t-2: subtitle in BOTH MGR_LINES[1] and MGR_LINES_DATING[1] changed from 「一点、確認させてください。アプリで井汲と知り合い、実際に会われたということで間違いないでしょうか」 to the spoken wording 「アプリで知り合って、会われた、それは事実でしょうか」 (the audio has no lead-in and no 井汲と; the line appears nowhere else in the work). mgr-t-3: normal-route MGR_LINES[2] changed from 「事務所としては『交際の事実はございません』と、コメントを出します」 to the spoken wording 「交際ではないとコメントを出します。それで進めさせてください」; the published statement text quoted in news/X/POV surfaces is untouched (the manager paraphrases on the phone; the formal statement wording lives in those surfaces). Dating route needed NO change: wiring verified - the single manager-call entry (answer handler) sets state._mgrMute=[3] on the dating route and startCall's playN (1-based) skips muted lines, so mgr-t-3.mp3 already never plays on the dating route and MGR_LINES_DATING[2] already shows subtitle-only, per the v1338 precedent. No audio files changed; save format, branch conditions and numbers untouched. ===== */
 /* ===== Tinder ver v1340: minor wording fix (nao-approved). He has no stage name, so the word honmyou (real name) read wrong in two lines: ch.1 stepLazy secret line and the free-chat name reaction now use being called 「大翔」 instead. Full-text grep: those were the only two uses of the word in the work. Both lines are text-only (no voice), so no regeneration. Nothing else touched. ===== */
@@ -11917,7 +11918,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1344"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1345"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -20762,26 +20763,6 @@ try{
      if(!leaked) return;
      fired=true;
      later(function(){ tlPrepend({n:"特定班",h:"@tokutei_jp",tm:"今",t:"サブ垢、顔の近すぎる写真まであった。…これ本気のやつやん",q:{n:"流出画像",h:"@ryushutsu_img",tm:"10月18日",t:"近い、って分かってるのに",img:"assets/scar-nose.jpg"},m:["💬 2,140","🔁 16,980","❤️ 8,460"]}); },110000);
-   }catch(e){}
- },1000);
-})();
-</script>
-
-<script>
-/* ===== v664: extreme replies flood her X photo post ===== */
-(function(){
- if(window.__v664) return; window.__v664=true;
- function tlPrepend(p){ var tl=document.querySelector("#x-pane-tl"); if(tl) tl.prepend(postEl(p,false)); try{ bump("x"); }catch(e){} }
- var fired=false;
- setInterval(function(){
-   try{
-     if(fired || typeof state==="undefined" || !state._xPhoto659) return;
-     fired=true;
-     var R=[
-      {dt:42000, p:{n:"あんり",h:"@anri_h1029",tm:"今",t:"@nao_0324 二度と表に出てくんな。ファンの気持ち、踏みにじりすぎ",m:["💬 512","🔁 2,140","❤️ 6,540"]}},
-      {dt:58000, p:{n:"特定班",h:"@tokutei_jp",tm:"今",t:"@nao_0324 スクショ撮った。事務所にもファンクラブにも送ったから",m:["💬 388","🔁 1,870","❤️ 4,290"]}},
-      {dt:76000, p:{n:"すじこ",h:"@suji_chu",tm:"今",t:"@nao_0324 担降り続出してるの、見えてる？ あんたのせいだよ",m:["💬 296","🔁 1,240","❤️ 3,870"]}}];
-     R.forEach(function(r){ later(function(){ tlPrepend(r.p); }, r.dt); });
    }catch(e){}
  },1000);
 })();
