@@ -11916,7 +11916,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1341"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1342"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -45371,6 +45371,40 @@ window.__expose5Run=async function(){
 })();
 </script>
 
+<style id="ui-polish-v1342">
+/* ===== Tinder ver v1342: UI polish pass (better-ui exact values; visuals only - no layout, flow, save, branch or text changes) ===== */
+/* content-image outlines: pure black at 10%, inset 1px */
+.ig-grid img,.ig-post .pimg,#v-hisig .pimg,.newsrow img,.bub.photo img,.mp-album img{outline:1px solid oklch(0 0 0/.1);outline-offset:-1px}
+/* concentric radius: dock outer = icon radius 14px + dock padding 10px = 24px */
+.dock{border-radius:24px}
+/* pressed feedback: scale .96 over 150ms on tappables with no transform of their own */
+.appicon .ic{transition:transform .15s ease-out,filter .15s ease-out}
+.appicon:active .ic{transform:scale(.96)}
+.swipe-actions button{transition:transform .15s ease-out}
+.swipe-actions button:active{transform:scale(.96)}
+.tinder-tabs button{transition:transform .15s ease-out}
+.tinder-tabs button:active{transform:scale(.96)}
+.lock-notif{transition:transform .15s ease-out}
+.lock-notif:active{transform:scale(.98)}
+/* hover states only on hover-capable pointers (touch never latches them) */
+@media (hover:hover){
+.appicon:hover .ic{filter:brightness(1.08)}
+.post:hover,.trend:hover{background:#f7f9fa}
+.newsrow:hover{background:#f2f2f7}
+.swipe-actions button:hover{filter:brightness(.97)}
+}
+/* scrolling stays inside each in-phone scroller */
+.line-list,.chat-scroll,.choices,.dm-scroll,.swipe-wrap,.t-chat-scroll,.t-choices,.t-sheet .box,#hiroto-prof{overscroll-behavior:contain}
+/* lock-screen notifications arrive staggered by 100ms */
+.lock-notif{animation:fadeup .45s ease both}
+.lock-notif:nth-child(2){animation-delay:.1s}
+.lock-notif:nth-child(3){animation-delay:.2s}
+.lock-notif:nth-child(4){animation-delay:.3s}
+.lock-notif:nth-child(5){animation-delay:.4s}
+/* crisper rendering; clock and metrics keep tabular figures */
+body{-webkit-font-smoothing:antialiased}
+.lock-time,.statusbar,.ig-stats .n{font-variant-numeric:tabular-nums}
+</style>
 </body>
 
 
