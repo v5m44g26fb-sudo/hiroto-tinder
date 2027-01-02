@@ -1014,6 +1014,7 @@ function memPush(cap){ push("Instagram","#c13584","📷","思い出が追加さ�
 function memKeep(cap){ /* IGOWN1: a photo of him (or of the two of them, faces visible) never goes on her public main account - the relationship is secret until the leak, and these same shots live on the sub account. The beat stays as a private keepsake: a narration toast only, no post, no public notification. Delayed 1.8s because toast() wipes the previous toast - each beat sits inside a cluster of narration toasts and would otherwise be overwritten within a few hundred ms. */ later(()=>toast("📷 <b>「"+cap+"」——思い出に残した</b>（表には出さない、ふたりだけの記録）"),1800); }
 function schedulePrologue(){ if(state._proStarted) return; state._proStarted=true; $("#skip-btn").style.display="inline-block"; later(()=>chapter(1),1300); }
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
+/* ===== Tinder ver v1344: two nao-approved leftovers. (1) assets/bp-profile.jpg regenerated (built-in gen only): the in-story BOYS PLANET-era official profile photo now carries his face from the real-photo references (studio.jpg / selfie.jpg) - softer thinner brows, softer rounder features, less adult/sharp than the previous archive-classified image; profile format kept identical (light-grey background, grey uniform blazer, white shirt, pink ribbon tie + brooch, front bust-up, 750x750 JPEG). Original backed up in hidden_files/face-check-v1344-backup/, candidate kept in hidden_files/face-candidates-v1344/. (2) Ch.6 quotes of the replaced ch.1 line synced: all 7 verbatim quotes of the old line 「…来たら、帰す気ないけどな」 (left pending in v1338) now quote the current ch.1 line ending 「……でも、来てくれたら嬉しい」 - CHATS chat-3 bubble, the @tori_sugari_x reaction post, POST1_T x2, RB_T x2, and the @yun_o0 reply in REPS_P1. All 7 are text-only surfaces (no voice attached), so no audio mismatch; no other lines touched. hoodie candidate (hidden_files/face-candidates-v1342/) still NOT applied, awaiting her choice. Save format, branch conditions and numbers untouched. ===== */
 /* ===== Tinder ver v1341: voice/subtitle full-audit A-class fixes (nao-approved "fix all of them"). The manager has no voice file to regenerate with, so subtitles were aligned to the actual audio (re-transcribed with faster-whisper small, beam 5). mgr-t-2: subtitle in BOTH MGR_LINES[1] and MGR_LINES_DATING[1] changed from 「一点、確認させてください。アプリで井汲と知り合い、実際に会われたということで間違いないでしょうか」 to the spoken wording 「アプリで知り合って、会われた、それは事実でしょうか」 (the audio has no lead-in and no 井汲と; the line appears nowhere else in the work). mgr-t-3: normal-route MGR_LINES[2] changed from 「事務所としては『交際の事実はございません』と、コメントを出します」 to the spoken wording 「交際ではないとコメントを出します。それで進めさせてください」; the published statement text quoted in news/X/POV surfaces is untouched (the manager paraphrases on the phone; the formal statement wording lives in those surfaces). Dating route needed NO change: wiring verified - the single manager-call entry (answer handler) sets state._mgrMute=[3] on the dating route and startCall's playN (1-based) skips muted lines, so mgr-t-3.mp3 already never plays on the dating route and MGR_LINES_DATING[2] already shows subtitle-only, per the v1338 precedent. No audio files changed; save format, branch conditions and numbers untouched. ===== */
 /* ===== Tinder ver v1340: minor wording fix (nao-approved). He has no stage name, so the word honmyou (real name) read wrong in two lines: ch.1 stepLazy secret line and the free-chat name reaction now use being called 「大翔」 instead. Full-text grep: those were the only two uses of the word in the work. Both lines are text-only (no voice), so no regeneration. Nothing else touched. ===== */
 /* ===== Tinder ver v1339: photo flight (nao-approved). Wiring fixes per photo map: ig-sushi X-article thumbnail -> nao-street (subject match); tinder-bed article-side uses (news row + openTinderArticle main) -> hiroto-off-mirror (the "IG ni nai shifuku" shot is no longer his public Tinder profile photo #1; profile/archive/viewer uses unchanged); ch.5 opening memory "cafe no latte" -> cafe-table (cafe-latte stays sub-account avatar + her IG post only); chapter covers: sus -> couple-1, normlx -> couple-13, ch4 -> night (scar-street leak shot no longer a cover for 3 chapters); viewer IMG map aligned to chapter cards (ch1 scar-first / ch2 couple-4 / ch5 couple-15 / ch6 ig-gen-stage / scandal crown-full / ending ig-gen-backstage / half-year stage-may). stage.jpg redistribution (13 narrative spots): news hero -> leak-twoshot, agency-statement article/data/ART2 -> ig-gen-backstage, fanmi rows x3 -> fanmeet-2, ending follow-up rows x2 + act2 article main -> ig-gen-stage, late-night radio row -> ig-gen-studio, epilogue hero + half-year news row -> stage-may, ending overlay bg -> ig-gen-backstage, expose overlay bg -> crown-full. New generations (built-in gen, free): couple-24.jpg regenerated (bag strap + striped garment removed; Maron sleeping on a plain cream sleeve only - the "whose bag?" identifier is gone from his public IG post), maron-morning.jpg newly generated (cream Pomeranian, morning light) and wired to the act2 open/together route ("asa ichi de totta wa"); the away/wait/half route keeps maron-nose ("denwa no yoko de neteta"). Structural dedup of layered double definitions: NOT executed - survival check shows the layers are load-bearing override layers (e.g. STRIP1 defined twice, later wins); removing the shadowed layer risks breaking dynamic references, reported only. Unreferenced files (tt-poster x5, ig-may15) left in place. Other chapters, free chat, POV, save format, numbers untouched. Verified: script blocks parse 0 errors, build stamp v1339. ===== */
@@ -11916,7 +11917,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1343"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1344"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -40152,7 +40153,7 @@ var CHATS=[
 {him:"…今からでも、会える？"},
 {him:"…終電、もうない時間やけど"},
 {him:"それでも、来てほしいねん。……今"},
-{him:"…来たら、帰す気ないけどな"},
+{him:"……でも、来てくれたら嬉しい"},
 {chip:"9月29日（月）朝"},
 {him:"…起きたら、ベッドの横に、なおの髪留めがあった"},
 {him:"……返すだけじゃ、終わらせへんけど"},
@@ -40337,7 +40338,7 @@ tc.appendChild(p); wireStrip(p); scrollTc();
 /* 4. reaction B - quotes the invitation lines */
 setTimeout(function(){
 var r=xCard("通りすがり","@tori_sugari_x ・ たった今",
-"『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』。マッチして2日目の夜にこれ。普通にやばいって",
+"『…終電、もうない時間やけど』『……でも、来てくれたら嬉しい』。マッチして2日目の夜にこれ。普通にやばいって",
 "<span><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' style='vertical-align:-2px'><path d='M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z'/></svg> 61</span><span><svg width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' style='vertical-align:-2px'><path d='M17 1.5 21 5.5l-4 4'/><path d='M3 12.5V11a3 3 0 0 1 3-3h15'/><path d='m7 22.5-4-4 4-4'/><path d='M21 11.5V13a3 3 0 0 1-3 3H3'/></svg> 1,507</span><span><svg width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linejoin='round' style='vertical-align:-2px'><path d='M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z'/></svg> 4,930</span>");
 tc.appendChild(r); scrollTc();
 },11000);
@@ -40403,9 +40404,9 @@ if(window.__expose3) return; window.__expose3=true;
 window.__exposeWarm=function(){ if(window.__exposeWarmed) return; window.__exposeWarmed=true; ["assets/tinder-bed.jpg","assets/tinder-cap.jpg","assets/hiroto-send2.jpg","assets/tinder-night.jpg","assets/hiroto-hotel-sleep.jpg"].forEach(function(u){ var im=new Image(); im.src=u; }); };
 (function(){ var tv=document.querySelector("#v-tinder"); if(!tv||!window.MutationObserver){ window.__exposeWarm(); return; } if(tv.classList.contains("on")){ window.__exposeWarm(); return; } var mo=new MutationObserver(function(){ if(tv.classList.contains("on")){ window.__exposeWarm(); mo.disconnect(); } }); mo.observe(tv,{attributes:true,attributeFilter:["class"]}); })();
 
-var POST1_T="【晒します】\n書くかずっと迷いました。でも、私みたいな子が他にもいたら嫌なので書きます。\n\n現役アイドルの井汲大翔、Tinderやってます。\n9/27にマッチして、翌日の夜には会ってました。『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』って言われて、そのまま朝まで一緒でした。\nプロフには『暇つぶしで入れた。気軽に会える人がええな』って書いてあります。本人の言葉です。\n\n証拠のスクショ、全部置いときます。私の発言は消してます。\n『…見たら、消してな』って言われた写真も出します。ごめん、もう消せなかった。\n\n同じようなことされた子いたら、DMください。解放してます。\n#井汲大翔 #拡散希望";
+var POST1_T="【晒します】\n書くかずっと迷いました。でも、私みたいな子が他にもいたら嫌なので書きます。\n\n現役アイドルの井汲大翔、Tinderやってます。\n9/27にマッチして、翌日の夜には会ってました。『…終電、もうない時間やけど』『……でも、来てくれたら嬉しい』って言われて、そのまま朝まで一緒でした。\nプロフには『暇つぶしで入れた。気軽に会える人がええな』って書いてあります。本人の言葉です。\n\n証拠のスクショ、全部置いときます。私の発言は消してます。\n『…見たら、消してな』って言われた写真も出します。ごめん、もう消せなかった。\n\n同じようなことされた子いたら、DMください。解放してます。\n#井汲大翔 #拡散希望";
 var POST2_T="【追記】\n『会ってない』って言ってる人へ。会いました。\n9/28の夜、終電がなくなってから呼ばれて、ホテルで朝まで一緒でした。朝の分のチャットも置いときます。\n『…起きたら、ベッドの横に、なおの髪留めがあった』『……返すだけじゃ、終わらせへんけど』——翌朝、本人が送ってきた言葉です。\n\nあと、ホテルで寝てる時の写真も置いときます。隣で寝てたので、起きる前に撮りました。無断で撮ったのは悪いと思ってます。でも『会ってない』って言うなら、これが一番の証拠だと思うので出します。\n\nDMで『私もこの人と会いました』って連絡、もう来てます。私だけじゃなかったみたいです。\n#井汲大翔 #拡散希望";
-var RB_T="『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』。マッチして2日目の夜にこれ。普通にやばいって";
+var RB_T="『…終電、もうない時間やけど』『……でも、来てくれたら嬉しい』。マッチして2日目の夜にこれ。普通にやばいって";
 var RC_T="髪留めのスクショが一番きつい。『……返すだけじゃ、終わらせへんけど』って、推しの口から出た言葉として、まだ受け止められてない";
 var NOTE2_T="（……『会ってない』って、擁護する声が出てきた。――じゃあ、これも出す）";
 
@@ -43738,10 +43739,10 @@ function $(s){ return document.querySelector(s); }
 function viewOn(id){ var v=$("#v-"+id); return !!(v&&v.classList.contains("on")); }
 
 /* verbatim material, injected by apply_exposefix.py from the sources */
-var POST1_T="【晒します】\n書くかずっと迷いました。でも、私みたいな子が他にもいたら嫌なので書きます。\n\n現役アイドルの井汲大翔、Tinderやってます。\n9/27にマッチして、翌日の夜には会ってました。『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』って言われて、そのまま朝まで一緒でした。\nプロフには『暇つぶしで入れた。気軽に会える人がええな』って書いてあります。本人の言葉です。\n\n証拠のスクショ、全部置いときます。私の発言は消してます。\n『…見たら、消してな』って言われた写真も出します。ごめん、もう消せなかった。\n\n同じようなことされた子いたら、DMください。解放してます。\n#井汲大翔 #拡散希望";
+var POST1_T="【晒します】\n書くかずっと迷いました。でも、私みたいな子が他にもいたら嫌なので書きます。\n\n現役アイドルの井汲大翔、Tinderやってます。\n9/27にマッチして、翌日の夜には会ってました。『…終電、もうない時間やけど』『……でも、来てくれたら嬉しい』って言われて、そのまま朝まで一緒でした。\nプロフには『暇つぶしで入れた。気軽に会える人がええな』って書いてあります。本人の言葉です。\n\n証拠のスクショ、全部置いときます。私の発言は消してます。\n『…見たら、消してな』って言われた写真も出します。ごめん、もう消せなかった。\n\n同じようなことされた子いたら、DMください。解放してます。\n#井汲大翔 #拡散希望";
 var POST2_T="【追記】\n『会ってない』って言ってる人へ。会いました。\n9/28の夜、終電がなくなってから呼ばれて、ホテルで朝まで一緒でした。朝の分のチャットも置いときます。\n『…起きたら、ベッドの横に、なおの髪留めがあった』『……返すだけじゃ、終わらせへんけど』——翌朝、本人が送ってきた言葉です。\n\nあと、ホテルで寝てる時の写真も置いときます。隣で寝てたので、起きる前に撮りました。無断で撮ったのは悪いと思ってます。でも『会ってない』って言うなら、これが一番の証拠だと思うので出します。\n\nDMで『私もこの人と会いました』って連絡、もう来てます。私だけじゃなかったみたいです。\n#井汲大翔 #拡散希望";
 var RA_T="プロフの『暇つぶしで入れた。気軽に会える人がええな』、本物なら終わってる。現役アイドルが自分のプロフに書く文じゃない";
-var RB_T="『…終電、もうない時間やけど』『…来たら、帰す気ないけどな』。マッチして2日目の夜にこれ。普通にやばいって";
+var RB_T="『…終電、もうない時間やけど』『……でも、来てくれたら嬉しい』。マッチして2日目の夜にこれ。普通にやばいって";
 var RC_T="髪留めのスクショが一番きつい。『……返すだけじゃ、終わらせへんけど』って、推しの口から出た言葉として、まだ受け止められてない";
 var STMT="いつも井汲大翔を応援してくださっている皆さまへ。\n昨日よりSNS上にて拡散されております件で、ご心配とご迷惑をおかけしておりますことを、深くお詫び申し上げます。\n事実関係につきましては現在確認中のため、本人は当面の間、一部の活動を見合わせます。詳細が分かり次第、改めてご報告いたします。\n――所属事務所";
 var NOTES=["（――翌朝。目が覚めて、真っ先にスマホを手に取った）", "（彼のLINEは、昨日の六行のまま止まってる。……分かってたのに、開いてしまう）", "（……彼のSNS、見たらあかん。そう思ったのに、指が勝手に動いてた）", "（本人の言葉は、どこにもなかった。フォロワーは、一晩で五千近く減ってる。IGも、昨日の朝から止まったまま）", "（……ゆいは、何も知らん。それでいい。知らんでいい）", "（謝りたくても、もう連絡はつかん。昨日の六行が、最後やった）", "（それでも朝は来て、彼の名前は、まだトレンドの一番上にあった）"];
@@ -43805,7 +43806,7 @@ function basePost(key){
 var REPS_P1=[
  {n:"通りすがり",h:"@tori_sugari_x",t:RB_T,m:["💬 61","🔁 1,507","❤️ 4,930"]},
  {n:"ひろと応援団",h:"@hiroto_ouen_dan",t:"切り取りだけ見て決めつけんな。本人の言葉が出るまで、俺は叩かへん",m:["💬 88","🔁 402","❤️ 2,914"]},
- {n:"ゆん",h:"@yun_o0",t:"『…来たら、帰す気ないけどな』、推しに言われたら嬉しいはずの言葉が、証拠として回ってるのきつい",m:["💬 45","🔁 1,208","❤️ 5,377"]},
+ {n:"ゆん",h:"@yun_o0",t:"『……でも、来てくれたら嬉しい』、推しに言われたら嬉しいはずの言葉が、証拠として回ってるのきつい",m:["💬 45","🔁 1,208","❤️ 5,377"]},
  {n:"ファンミ待ち",h:"@fanmi_machi",t:"週末のファンミ、開催されるんかな。遠征組は新幹線の変更期限もあるんやけど",m:["💬 132","🔁 764","❤️ 3,102"]},
  {n:"芸能ウォッチャー",h:"@geino_watch",t:"相手の子の特定だけはやめとけ。晒しへの加担になる。見るなら本人の動向だけ見とけ",m:["💬 209","🔁 3,455","❤️ 11,208"]},
  {n:"大翔くん応援",h:"@hiro_ouen_03",t:RC_T,m:["💬 213","🔁 986","❤️ 6,412"]},
