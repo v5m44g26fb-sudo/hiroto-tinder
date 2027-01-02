@@ -1015,6 +1015,7 @@ function memKeep(cap){ /* IGOWN1: a photo of him (or of the two of them, faces v
 function schedulePrologue(){ if(state._proStarted) return; state._proStarted=true; $("#skip-btn").style.display="inline-block"; later(()=>chapter(1),1300); }
 $("#skip-btn").addEventListener("click",()=>{ if(state.phase!=="prologue") return; state._token++; toScandal(); });
 /* ===== Tinder ver v1346 (2027-01-03, nao-directed upgrade wave 1: "keep upgrading until 3am, big - design, content, voice, images, anything"; Tinder side: "more ero-gake, quality of texture over quantity"; expansion steer: "you may go bigger - full screen rebuilds and a thicker omake are fine"): four items. (1) NEW bonus episodes in the EPS reader, TWO added (17 -> 19 total; settings row / timeline footer / credits / save-panel counts updated): 「おまけ ― 初めての手料理」 (39 lines) - first holiday after the one-week-later epilogue, lunch at his place, his first time cooking for anyone: shrimp bought because she likes it, the recipe read three times, the tasting spoon he had just used himself, a too-close kitchen pass, dishes side by side, a sofa nap he refuses to schedule an end to, then an evening walk with Maron where his pace keeps slowing and he says outright he does not want to let her go home; the "next time, night - a full course" tease is left as a tease. 「おまけ ― 休日の買い物」 (26 lines) - the following holiday, a supermarket run together: he pushes the cart, buys shrimp again ("好きなんやろ。……知ってる"), a child stares and he pulls his cap down but does not let go of the cart or her side, one shopping bag carried by two hands, and a dessert she had only looked at, produced at the station gate. Both unlock on the together ending + act2 morning done (same gate as 『一週間後』); Hiroto canon kept (light at first -> unexpectedly obsessed; not fan-exploitation, not body-first); nothing explicit, tension and care carry the heat. Playwright-verified through the real reader (scaffold harness): 19 rows, both episodes play to their last lines, read marks apply, locked state shows ？？？, 0 page errors. (2) VOICE backlog recovered: the ch2 line 「俺、40分前からおってん」, plain text since its synthesis collapsed in an earlier pass, is now voiced - assets/nv-a8.mp3 generated with the original Hiroto voice file (irodori-tts-v5-mf / fast-24k, seed 555 of 8 tried; 42/777/1/2026/314 collapsed or misread and were rejected), wired right after its text line in ch2main per the nv-a3 pattern, VOICEQ1 caption added, label 0:03 (measured 2.80s). Transcription check (faster-whisper small AND medium): 「俺、40分前から追って」 - the /otte/ is the homophone kanji choice and the final ん is dropped by whisper, the same dialect normalisation accepted for nv-s7 / vm-t-sorry; all content words match. Her real-device ear check is still the final word. (3) Existing-scene texture: ch4's fade (ch4fade) fired the blackout toast the instant the stay choice resolved - two narration beats now carry the walk back (the shared umbrella, closer than on the way out; his hand slow to close it at the door) before the fade, on both stay branches; no dialogue or voiced line touched. (4) UI: the v802-compacted story-dashboard cover (66px) printed the phase pill over the title's first glyphs (measured 9px overlap) - the cover was restructured into a bottom-anchored flex column with the pill above the title at the same 66px height, and the continue button joins the 0.96/150ms press standard (appended override block ui-polish-v1346). Under the expansion steer the other faces were re-measured for a rebuild and left alone as already matching the real apps: lock (padlock, date 21px/600 above the 94px/700 clock, notification cards, flashlight shortcut), passcode pad (blur, 6 dots, circular keys, 緊急/キャンセル), IG feed (wordmark header, story rings, verified badge), LINE talk list + group room (v433 header shape, date pill, tailed bubbles, full input bar), home (content fits one screen, no overflow). Untouched: save format and keys, branch conditions, numbers, all other dialogue text; hoodie candidate still NOT applied. ===== */
+/* ===== Tinder ver v1347 (2027-01-03, nao-directed upgrade wave 3: "keep upgrading until 3am, bigger is fine"; Tinder side: "more ero-gake - texture, not quantity"): three items. (1) FREE-CHAT TEXTURE: his reply pools deepened in place (free-chat pool replacement is the settled scope; no new feature, no wiring change). REPLY_RULES grows from 12 rules x2 lines to 24 rules, most with a third line, and the new triggers are the close ones - 寂しい / 眠れない / 夢 / 寒い / ドキドキ / other men and exes / drinking parties / hand-holding and hugs / kiss / scent / wanting to be together - answered with the canon intact (light at first, unexpectedly obsessed underneath; never fan-exploitation, never body-first): the jealousy leaks through the restraint, the brake he keeps on himself stays visible, and anything further stays behind the fade, a secret for the two of them; nothing explicit. The 電話|声 pool's garbled second line is cleaned up in the same pass. REPLY_FREE 6 -> 10 and REPLY_CALM 4 -> 7 lines, same register. The v32 delayed-reaction layer gains 寂しい and 夢. A NEW dive layer in the established wrapper pattern (free-calm gates identical to v32/v164/v170: free time only, never started / ended / act2, each topic one-shot) adds a night set (21:00-02:00: closeness, scent, hands, kiss - kept at the tease, behind the fade) and a possessive set (other men / drinking parties) whose delayed lines let the obsession show. All new lines are text-only; no voice file, subtitle or voiced line is touched, and the post-ending POST pools keep their farewell tone untouched. (2) BOOT TEXTURE (ui-polish-v1347 + an unlock wrapper in the TITLECUT1 pattern): measured first - lock clock/date already true to the device (21px/600 over 94px/700, tabular), pad and Face ID flow already real; what was missing was the wake itself. The lock wallpaper now settles 1.07 -> 1 over 1.6s, date and clock rise in staggered fadeup, the lock clock names SF Pro Display first in its stack, and a successful unlock (only that path; class removed after 1.4s) brings the home dashboard, widget, app icons (50ms steps) and dock up in sequence instead of one flat frame. (3) PHOTO SURFACES: measured - the standalone Photos app no longer exists in this build (PHOTODEL1; story memories land on her IG), so the photo faces are the two IG profile grids, her saved grid, feed post images and the member album. Grid geometry measured true on both accounts (3 columns, 2px gaps, square cover thumbs, the v1342 1px inset outline) and left alone; the one soft spot was loading: lazy thumbs flashed raw white while decoding, where the real apps hold a light-grey ground. Grid/post/album/chat-photo images now sit on #efeff1 until the photo paints. Untouched: save format and keys, branch conditions, numbers, all story dialogue text; hoodie candidate still NOT applied. ===== */
 /* ===== Tinder ver v1345: dead-code removal only (nao-approved branch-audit leftover). The v664 block ("extreme replies flood her X photo post") was unreachable: its firing flag state._xPhoto659 is never set anywhere in the code (the setter side was intentionally removed in v963), verified by full-text search - the flag name occurred exactly once, inside the v664 guard itself. Removed that whole <script> block (20 lines) and nothing else. The neighbouring v663/v665 spread-wave blocks, all reachable code, display, branch conditions, numbers, dialogue text and the save format are untouched; the unused helper functions reported alongside (visibleFigs etc.) were explicitly left alone. ===== */
 /* ===== Tinder ver v1344: two nao-approved leftovers. (1) assets/bp-profile.jpg regenerated (built-in gen only): the in-story BOYS PLANET-era official profile photo now carries his face from the real-photo references (studio.jpg / selfie.jpg) - softer thinner brows, softer rounder features, less adult/sharp than the previous archive-classified image; profile format kept identical (light-grey background, grey uniform blazer, white shirt, pink ribbon tie + brooch, front bust-up, 750x750 JPEG). Original backed up in hidden_files/face-check-v1344-backup/, candidate kept in hidden_files/face-candidates-v1344/. (2) Ch.6 quotes of the replaced ch.1 line synced: all 7 verbatim quotes of the old line 「…来たら、帰す気ないけどな」 (left pending in v1338) now quote the current ch.1 line ending 「……でも、来てくれたら嬉しい」 - CHATS chat-3 bubble, the @tori_sugari_x reaction post, POST1_T x2, RB_T x2, and the @yun_o0 reply in REPS_P1. All 7 are text-only surfaces (no voice attached), so no audio mismatch; no other lines touched. hoodie candidate (hidden_files/face-candidates-v1342/) still NOT applied, awaiting her choice. Save format, branch conditions and numbers untouched. ===== */
 /* ===== Tinder ver v1341: voice/subtitle full-audit A-class fixes (nao-approved "fix all of them"). The manager has no voice file to regenerate with, so subtitles were aligned to the actual audio (re-transcribed with faster-whisper small, beam 5). mgr-t-2: subtitle in BOTH MGR_LINES[1] and MGR_LINES_DATING[1] changed from 「一点、確認させてください。アプリで井汲と知り合い、実際に会われたということで間違いないでしょうか」 to the spoken wording 「アプリで知り合って、会われた、それは事実でしょうか」 (the audio has no lead-in and no 井汲と; the line appears nowhere else in the work). mgr-t-3: normal-route MGR_LINES[2] changed from 「事務所としては『交際の事実はございません』と、コメントを出します」 to the spoken wording 「交際ではないとコメントを出します。それで進めさせてください」; the published statement text quoted in news/X/POV surfaces is untouched (the manager paraphrases on the phone; the formal statement wording lives in those surfaces). Dating route needed NO change: wiring verified - the single manager-call entry (answer handler) sets state._mgrMute=[3] on the dating route and startCall's playN (1-based) skips muted lines, so mgr-t-3.mp3 already never plays on the dating route and MGR_LINES_DATING[2] already shows subtitle-only, per the v1338 precedent. No audio files changed; save format, branch conditions and numbers untouched. ===== */
@@ -1561,21 +1562,33 @@ function genContent(){ if(state._genN>=16) return; state._genN=(state._genN||0)+
 }
 /* ===== v2: LINE free send + his auto replies ===== */
 const REPLY_RULES=[
- [/好き|大好き|すき/,["…俺もやで。言わすなや","その言葉、今日の燃料になる"]],
+ [/好き|大好き|すき/,["…俺もやで。言わすなや","その言葉、今日の燃料になる","…ほかの誰にも、言わんといてな"]],
  [/大丈夫/,["ほんまに？ 無理な日は、無理って言ってな","顔、見て確認したいくらいや"]],
  [/ごめん/,["謝らんでええ","謝るくらいなら、次は誘って"]],
- [/会いたい|あいたい/,["俺も、会いたい","今すぐは無理でも、声だけでも聞かせて"]],
- [/疲れた|しんどい|つらい|泣きそう/,["今日はもう、頑張らんでええ日や","風呂入って、早めに寝よな"]],
+ [/会いたい|あいたい/,["俺も、会いたい","今すぐは無理でも、声だけでも聞かせて","会いたいって言われたら、我慢できんくなるやろ"]],
+ [/疲れた|しんどい|つらい|泣きそう/,["今日はもう、頑張らんでええ日や","風呂入って、早めに寝よな","…近くにおったら、頭でも撫でられるのに"]],
  [/ありがとう/,["どういたしまして、やで","なおの笑顔で、十分返ってきてる"]],
- [/電話|声/,["今夜、かけよか","声、俺も聞きかってん…聞きたいねん"]],
+ [/電話|声/,["今夜、かけよか","声、俺も聞きたいねん。……寝る前に、ちょっとだけ","切るタイミング、毎回わからんくなる"]],
  [/おはよ/,["おはよ。…もう起きたん？ 早いな","朝のなおの声、レアやな"]],
- [/おやすみ/,["おやすみ、なお","夢で会えたら、起きんでええのにな"]],
+ [/おやすみ/,["おやすみ、なお","夢で会えたら、起きんでええのにな","おやすみって言うたら、終わってまうやん"]],
  [/炎上|ニュース|X|インスタ/,["見たくない日は閉じてええ","その日は、俺の声だけ聞いてて"]],
  [/ライブ|ステージ|配信|収録/,["見てくれてたんや。…ありがとうな","バレた？ 緊張、してたんやけど"]],
  [/歌|曲|アルバム/,["…照れるわ。でも、ほんまに嬉しい","なおに届いてたなら、それで十分や"]],
+ [/寂しい|さみしい/,["…俺もやで。声、聞くか？","寂しいって言われたら、ほっとかれへん"]],
+ [/眠れない|寝れない|寝つけない/,["俺も起きてる。…もうちょっとだけ、付き合うわ","寝られへん夜は、俺の声でも聞いてて"]],
+ [/夢/,["夢に出てきた？ …俺も、たまに見るで","ええ夢やったなら、ええけど。…誰が出てきたん？"]],
+ [/寒い|さむい/,["風邪ひくなよ。…近くにおったら、温められるのに","上着、着たか？ 心配やわ"]],
+ [/暑い|あつい/,["水分、とったか？ 無理したらあかんで","暑い日は、無理せんと家でダラダラしよな"]],
+ [/ドキドキ|ときめ/,["ドキドキしてるん？ …俺もやで","その顔、見てみたいわ"]],
+ [/他の人|ほかの人|他の男|ほかの男|元彼/,["……ふーん。で、今は誰と話してるん？","その話、ちょっとだけ面白くないわ"]],
+ [/飲み会|合コン/,["…誰と行くん？","楽しんでこい、とは言いたいけど。……あんまり、楽しまんといて"]],
+ [/手繋|手つな|抱きしめ|ぎゅー/,["…画面越しやから、できへんけど","次、会えたらな。……約束は、せんとく"]],
+ [/キス|ちゅー/,["…そういうのは、会えたときに","今言うたら、寝られへんくなるやろ"]],
+ [/匂い|香水|いい香り/,["匂い、覚えてるで。……近づいたときのやつ","その話、反則やわ"]],
+ [/一緒にいたい|そばにいたい|隣にいたい/,["俺も。……言わんとこうと思ってたけど","もうちょっとだけ、このまま話そ"]],
 ];
-const REPLY_FREE=["うん","それで？","なおの話、聞くの好きやねん","😎","ほんまに？ 笑","もっと聞かせて"];
-const REPLY_CALM=["うんうん","今、何してたん？","こっちはマロンとダラダラしてる","😎 笑"];
+const REPLY_FREE=["うん","それで？","なおの話、聞くの好きやねん","😎","ほんまに？ 笑","もっと聞かせて","…なあ、なお","聞いてるで。続けて","返事、遅なったらごめんな。……でも、必ず返すで","その話、もっと聞きたい"];
+const REPLY_CALM=["うんうん","今、何してたん？","こっちはマロンとダラダラしてる","😎 笑","今日、なんかええことあった？","こっちはレッスンの合間やで","……なおの通知、来たらすぐ見てまうねん"];
 /* v28: post-ending free-chat pools — after the farewell, replies are short, emoji-free, warm but distant (half/away are the farthest) */
 const POST_RULES=[
  [/好き|大好き|すき/,["…ありがとう","言ってくれるのは、嬉しいで"]],
@@ -6029,6 +6042,8 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
    [/ありがとう|ありがと/,["ええって。これくらい"]],
    [/ごはん|食べ|おなか|お腹/,["ちゃんと食べた？","なお、少食やから心配やねん"]],
    [/仕事|バイト/,["仕事、おつかれさま"]],
+   [/寂しい|さみしい/,["寂しい夜は、電話しよな","俺も、ちょっと寂しいわ"]],
+   [/夢/,["夢の話、もっと聞かせて","ええ夢やとええな"]],
    [/眠い|ねむい/,["眠いなら、寝ていいんやで"]]];
   himReply=async function(t,cb){ const r=await _hr4(t,cb);
    if(state._vmCalm&&!state.started&&!state.ended&&!state.act2&&typeof t==="string"){
@@ -11986,7 +12001,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1346"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1347"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -45462,6 +45477,104 @@ body{-webkit-font-smoothing:antialiased}
    the real app uses a thin plus inside a rounded-square outline */
 #v-ig .ig-head #igh1-plus{width:26px!important;height:26px;border:2px solid #262626!important;border-radius:8px!important;font-size:15px!important;line-height:1!important;display:flex!important;align-items:center;justify-content:center;padding:0!important;flex:none;color:#262626}
 </style>
+<style id="ui-polish-v1347">
+/* ===== Tinder ver v1347: boot texture + photo-surface loading finish (visuals only - no layout flow, save, branch or text changes).
+   Measured on the real layout (390x844): the lock clock/date already match the
+   real device (21px/600 over 94px/700, tabular figures), but they arrived with
+   only the generic view fade - no wake settle on the wallpaper, no rise on the
+   clock - and the home screen landed flat: dashboard, widget, icons and dock
+   all appeared in the same frame after the passcode. The boot now settles like
+   the real phone: wallpaper eases from 1.07 to 1, date and clock rise in
+   staggered, and an unlock (only an unlock - the class is added by the v1347
+   unlock wrapper below and removed after 1.4s) brings the dashboard, widget,
+   app icons (50ms steps) and dock up in sequence. The lock clock also names
+   SF Pro Display first, so on-device it renders in the real face instead of
+   falling through the generic stack.
+   Photo surfaces: grid and post images had no loading ground, so lazy thumbs
+   flashed raw white while decoding (the IG grids, her saved grid, feed post
+   images and the member album). They now sit on the real apps' light grey
+   (#efeff1) until the photo paints. Grid geometry itself measured true
+   (3 columns, 2px gaps, square cover thumbs on both IG accounts) and is
+   left alone. ===== */
+#v-lock .wallpaper{animation:v1347wall 1.6s ease-out both}
+@keyframes v1347wall{from{transform:scale(1.07)}to{transform:scale(1)}}
+#v-lock .lock-date{animation:fadeup .7s .1s ease both}
+#v-lock #lock-time{animation:fadeup .7s .18s ease both}
+#lock-time,#lock-date{font-family:"SF Pro Display","SF Pro Text",-apple-system,"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif}
+#v-home.venter #story-dash{animation:fadeup .5s .02s ease both}
+#v-home.venter .widget{animation:fadeup .5s .08s ease both}
+#v-home.venter .grid .appicon{animation:fadeup .45s ease both}
+#v-home.venter .grid .appicon:nth-child(1){animation-delay:.10s}
+#v-home.venter .grid .appicon:nth-child(2){animation-delay:.15s}
+#v-home.venter .grid .appicon:nth-child(3){animation-delay:.20s}
+#v-home.venter .grid .appicon:nth-child(4){animation-delay:.25s}
+#v-home.venter .grid .appicon:nth-child(5){animation-delay:.30s}
+#v-home.venter .grid .appicon:nth-child(6){animation-delay:.35s}
+#v-home.venter .grid .appicon:nth-child(7){animation-delay:.40s}
+#v-home.venter .grid .appicon:nth-child(8){animation-delay:.45s}
+#v-home.venter .dock{animation:fadeup .5s .32s ease both}
+.ig-grid img,.ig-post .pimg,#v-hisig .pimg,.mp-album img,.bub.photo img{background:#efeff1}
+</style>
+<script>
+/* ===== Tinder ver v1347: unlock entrance - the passcode success path (and
+   only that path) plays the home entrance above. window.unlock is wrapped,
+   not edited, in the same pattern as TITLECUT1 / v574w; the class is removed
+   after the sequence so plain home returns stay instant. ===== */
+(function(){ if(window.__v1347u) return; window.__v1347u=true;
+ if(typeof window.unlock!=="function") return;
+ var prev=window.unlock;
+ var wrapped=function(){ var r=prev.apply(this,arguments);
+  var home=document.querySelector("#v-home");
+  if(home){ home.classList.remove("venter"); void home.offsetWidth; home.classList.add("venter");
+   setTimeout(function(){ home.classList.remove("venter"); },1400); }
+  return r; };
+ wrapped.__v1347=true; window.unlock=wrapped;
+})();
+/* ===== Tinder ver v1347: free-chat dive - night closeness and the jealousy
+   that leaks. Same wrapper pattern and the same free-calm gates as the
+   v32/v164/v170 dives (free time only: never once the story has started,
+   never after an ending, never in act2); each topic fires at most once.
+   Texture over quantity, per nao's steer: fewer, closer lines - the night
+   set only wakes after 21:00, the possessive set answers talk of other men
+   and drinking parties with the obsession showing through the restraint.
+   Nothing explicit; anything further stays behind the fade, a secret for
+   the two of them. Text only - no voice line or subtitle is touched. ===== */
+(function(){
+ if(typeof himReply!=="function"||typeof state==="undefined") return;
+ if(state._v1347d) return; state._v1347d=true;
+ var _hr=himReply;
+ var NIGHT=[
+  [/ドキドキ|そばにいたい|一緒にいたい|会いたくて眠れ|夢に出て/,["…なあ、今の話、続ける？ 寝られへんくなるけど","画面越しでも、近いって思ってまうねん"]],
+  [/匂い|香水/,["その匂いの話、思い出したら寝られへん","…近づいたときの匂い、まだ覚えてる"]],
+  [/手繋|手つな|抱きしめ|ぎゅー/,["手、繋ぎたいって思うのは、俺もやで","…次に会えたら、離さんとくわ"]],
+  [/キス|ちゅー/,["…その話は、会えたときまで置いとこ","言うたな。……責任、とらすなよ"]]
+ ];
+ var POSSESS=[
+  [/他の男|ほかの男|元彼/,["…その人の話、終わり。次、俺の話しよ","比べたらあかん。俺が、いちばん近くにおる"]],
+  [/飲み会|合コン/,["帰り、連絡してな。……心配やから","誰がおるか、全部は聞かんとく"]]
+ ];
+ himReply=async function(t,cb){ var r=await _hr(t,cb);
+  if(state._vmCalm&&!state.started&&!state.ended&&!state.act2&&typeof t==="string"){
+   state._d1347=state._d1347||{};
+   var h=new Date().getHours(); var night=(h>=21||h<2);
+   var scan=function(rules,prefix,gate){
+    for(var i=0;i<rules.length;i++){
+     if(state._d1347[prefix+i]) continue;
+     if(rules[i][0].test(t)){
+      if(Math.random()<gate){ state._d1347[prefix+i]=true;
+       var line=rules[i][1][Math.floor(Math.random()*rules[i][1].length)];
+       setTimeout(function(){ if(!state.started&&!state.ended&&!state.act2) himMsg(line); },3200);
+      }
+      break;
+     }
+    }
+   };
+   if(night) scan(NIGHT,"n",0.85);
+   scan(POSSESS,"p",0.8);
+  }
+  return r; };
+})();
+</script>
 <style id="ui-polish-v1346">
 /* ===== Tinder ver v1346: measured UI fix (visuals only - no layout flow, save, branch or text changes).
    Story dashboard cover: v802 compacted the cover to 66px, but the phase pill
