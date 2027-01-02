@@ -4709,7 +4709,7 @@ function shareRecord(){ const t="『現役アイドル、Tinderやってた件�
   const row=v.querySelector(".stories"); if(!row) return;
   const live=document.createElement("div"); live.id="ig-live";
   live.style.cssText="position:absolute;inset:0;z-index:95;background:#000;display:none;flex-direction:column;color:#fff";
-  live.innerHTML='<video id="live-vid" src="assets/tt-shinee.mp4" playsinline loop muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>'+
+  live.innerHTML='<video id="live-vid" src="assets/tt-shinee.mp4" preload="none" playsinline loop muted style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>'+
    '<div style="position:relative;padding:54px 12px 0;display:flex;align-items:center;gap:8px"><span style="background:#e60012;font-weight:800;font-size:12px;padding:3px 8px;border-radius:5px">LIVE</span><img loading="lazy" decoding="async" src="assets/ig-avatar.jpg" style="width:32px;height:32px;border-radius:50%" alt=""><b style="font-size:13.5px;text-shadow:0 1px 6px rgba(0,0,0,.8)">193.hiroto_jixiang</b><span id="live-view" style="margin-left:auto;background:rgba(0,0,0,.45);border-radius:999px;padding:4px 10px;font-size:12px">👁 12,483</span><button id="live-x" style="background:none;border:none;color:#fff;font-size:21px;cursor:pointer">✕</button></div>'+
    '<div id="live-cmts" style="position:relative;margin-top:auto;padding:0 12px;max-height:38%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;gap:6px"></div>'+
    '<div style="position:relative;display:flex;gap:8px;padding:10px 12px 20px"><input id="live-in" placeholder="コメントを送信…" maxlength="60" style="flex:1;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 14px;color:#fff;font-size:13.5px;outline:none"><button id="live-heart" style="background:none;border:none;font-size:25px;cursor:pointer">❤️</button></div>'+
@@ -6230,7 +6230,7 @@ state._openPhone=()=>{ show("call"); app.style.display="flex"; views.contacts();
 (function(){
  const ov=document.querySelector("#mem-movie"); if(!ov) return;
  const sub=ov.querySelector("#mm-sub"); if(!sub) return;
- const bgm=document.createElement("video"); bgm.src="assets/tt-steady.mp4"; bgm.loop=true; bgm.playsInline=true; bgm.style.display="none"; ov.appendChild(bgm);
+ const bgm=document.createElement("video"); bgm.preload="none"; bgm.src="assets/tt-steady.mp4"; bgm.loop=true; bgm.playsInline=true; bgm.style.display="none"; ov.appendChild(bgm);
  let on=false;
  const btn=document.createElement("button"); btn.type="button"; btn.textContent="🎵 BGM OFF";
  btn.style.cssText="margin-left:10px;background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:4px 12px;font-size:11.5px;cursor:pointer";
@@ -12001,7 +12001,7 @@ if(folEl && window.MutationObserver){ var busy=false;
 if(window.__v270) return; window.__v270=true;
 /* visible build stamp in the page head, so the loaded build can be checked at a glance */
 var ph=document.querySelector(".page-head");
-if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1347"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
+if(ph && !document.getElementById("build-stamp")){ var st=document.createElement("p"); st.id="build-stamp"; st.textContent="build v1348"; st.style.cssText="font-size:11px;opacity:.55;margin-top:2px"; ph.appendChild(st); }
 var home=document.querySelector("#v-home"); if(!home) return;
 var dock=home.querySelector(".dock"); if(!dock) return;
 /* --- FIX1: old Safari (#safari-app) rebuild removed; the dock opens #v452-safari only.
@@ -45593,6 +45593,35 @@ body{-webkit-font-smoothing:antialiased}
 #sd-go{transition:transform .15s ease}
 #sd-go:active{transform:scale(.96)}
 </style>
+<script>
+/* ===== Tinder ver v1348: load optimization (same method as scandal v817; no
+   layout, flow, save, branch or text changes).
+   (1) JPG recompression: all 246 jpgs >= 40KB re-encoded at long-edge cap
+   1600px / quality 82 / progressive; where the re-encode came out larger the
+   original bytes were kept (181 replaced, 65 kept). JPG total
+   55,402,807 -> 44,654,783 bytes (-19.4%). Originals backed up under
+   hidden_files/load-opt-v1348-backup/.
+   (2) tt-treasure.mp4 was the only non-faststart video (moov at end, so even
+   a metadata preload had to fetch the whole file); remuxed with
+   -movflags +faststart, stream copy, no re-encode.
+   (3) Boot-time video deferral where display cannot change: the IG LIVE
+   background video (#live-vid, tt-shinee) now carries preload="none" - its
+   open handler already calls play(); the memories-movie BGM video
+   (tt-steady, display:none, only ever started by its BGM toggle) also gets
+   preload="none" before its src is set. The tt-card / profile-grid videos
+   keep preload="metadata": their first frames are the thumbnails, so
+   deferring them would change what those screens show.
+   Measured the scandal way (local server without Range support, bytes
+   fetched from load until the lock screen settles, two runs identical):
+   total 69,922,025 -> 64,952,899 bytes; video 65,286,493 -> 60,406,205
+   (tt-shinee fetches 4 -> 3: the LIVE copy no longer preloads); images
+   964,006 -> 875,133. On the production host (Range-capable) the metadata
+   preloads cost far less than this local figure; the JPG savings apply in
+   full on every photo view. Pixel-diffed before/after screenshots (title /
+   pad / home / LINE / IG): strong diffs confined to the clock digits and
+   the home notification-card timing; photo areas differ only by
+   sub-threshold recompression noise. ===== */
+</script>
 </body>
 
 
